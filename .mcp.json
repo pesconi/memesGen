@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "comfy-mcp": {
+      "command": "C:\\Projects\\memesGen\\.venv\\Scripts\\comfy-mcp.exe",
+      "args": [],
+      "env": {
+        "COMFY_BIN": "C:\\Projects\\memesGen\\.venv\\Scripts\\comfy.exe",
+        "COMFY_LOCAL_URL": "http://127.0.0.1:8188",
+        "DO_NOT_TRACK": "1",
+        "COMFY_NO_TELEMETRY": "1"
+      }
+    }
+  }
+}

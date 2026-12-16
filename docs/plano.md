@@ -4,11 +4,11 @@ Base: [viabilidade.md](viabilidade.md). Decisões: [decisoes.md](decisoes.md).
 
 ## 1. Painel
 
-**Próxima: 1.1 — conectar o Claude ao ComfyUI.** Nenhuma decisão pendente impede as entregas 1.1 a 2.4.
+**Próxima: 1.2 — clipe de teste e tempos confiáveis.** 1.1 concluída em 2026-12-16 (Claude conectado ao ComfyUI 0.49.1 em 127.0.0.1:8188; aceite pendente: aprovar o servidor comfy-mcp no próximo Claude Code aberto neste projeto). Nenhuma decisão pendente impede as entregas 1.2 a 2.4.
 
 | Entrega | O que o usuário ganha | Depende de | Decisão do usuário | Estado |
 |---|---|---|---|---|
-| 1.1 | Claude conectado ao ComfyUI local | — | — | a fazer |
+| 1.1 | Claude conectado ao ComfyUI local | — | — | concluída (aceite: aprovar o comfy-mcp) |
 | 1.2 | Clipe de teste e tempos confiáveis | 1.1 | talvez comprar RAM | a fazer |
 | 1.3 | Comando `/meme`, da ideia ao vídeo pronto | 1.2 | — | a fazer |
 | 2.1 | Fila que sobrevive a reinício | 1.3 | — | a fazer |
@@ -97,6 +97,9 @@ Cada registro guarda: apelido da pessoa, adulto ou menor, responsável (se menor
 **Aceite:** `server_info` mostra o ComfyUI 0.49.x no endereço certo; nenhuma segunda instalação; ferramentas pagas recusadas; telemetria do agente do Comfy conferida e relatada.
 **Usuário:** abrir uma nova sessão do Claude Code quando avisado.
 
+**Resultado da 1.1 (2026-12-16):** porta real 8188 (8000 recusa conexão). `comfy-cli` 1.32.0 e `comfy-mcp` 0.13.0 fixados no venv `.venv/` (ignorado pelo git); `comfy-cli` detectou sozinho a instalação do ComfyUI Desktop (`inst-1797377380582`), sem segunda instalação. `.mcp.json` define `COMFY_BIN`, `COMFY_LOCAL_URL=http://127.0.0.1:8188`, `DO_NOT_TRACK` e `COMFY_NO_TELEMETRY`; sem `COMFY_API_KEY`, Comfy Cloud ou `COMFY_MCP_ASSUME_CONSENT`. `server_info` (conferido pelo maestro via cliente stdio): `server.running=true`, url 8188, ComfyUI 0.49.1. Telemetria: o `comfy-mcp` não tem telemetria própria (log de falhas só local e opcional); o `comfy-cli` só envia analytics com opt-in e foi desligado (`comfy tracking disable`); uploads ao Comfy Cloud não ocorrem aqui. A telemetria do agente embutido no ComfyUI Desktop não foi examinada.
+**Pendente (não feito):** o usuário não autorizou `.claude/settings.json`, então as ferramentas `partner_generate`, `generate_image` e `auth_login` NÃO estão bloqueadas, e `install_node`, `update_comfyui`, `switch_comfyui_version`, `stop_comfyui` e `restart_comfyui` dependem só dos pedidos de confirmação do próprio comfy-mcp (que falha fechado). Sem `COMFY_API_KEY` as ferramentas pagas não têm como cobrar. Decidir o bloqueio formal antes da 1.2. Aceite do usuário: aprovar o servidor comfy-mcp no próximo Claude Code aberto neste projeto.
+
 ### Entrega 1.2 — Clipe de teste e tempos confiáveis
 **Fazer:** com o usuário ciente e o youtubeGen parado, gerar pelo MCP o modelo "LTX-2.5 Image to Video": 0,30 megapixel, 5 s, `prompt_enhance` desligado, com imagem que não seja de pessoa real. Depois, uma de cada vez: repetir com programas pesados fechados, testar o decodificador leve (pedir ok antes de baixar) e um clipe vertical. Registrar RAM, memória de vídeo, disco e tempo por etapa. Medir quanto o ComfyUI demora a cancelar e a soltar memória em cada etapa, e a RAM livre do PC com ele vazio e fechado.
 **Aceite:** um clipe com som toca corretamente; tabela com ao menos 5 medições em docs/viabilidade.md; mínimos de memória e tempo de cancelamento definidos. Mediana acima de 20 minutos depois dos ajustes gera ficha sobre RAM.
@@ -148,4 +151,4 @@ Cada registro guarda: apelido da pessoa, adulto ou menor, responsável (se menor
 
 ## 6. Prompt da próxima sessão
 
-> Execute a entrega 1.1 de docs/plano.md (conectar o Claude ao ComfyUI local). Leia antes `.claude/sessao.md`, o painel e a entrega. Confirme a porta do ComfyUI (em 2026-12-16 era 8188, não 8000). Não gere vídeo, não instale custom nodes, não configure COMFY_API_KEY nem Comfy Cloud e não altere C:\Projects\youtubeGen. Avise quando for preciso abrir uma nova sessão. Ao terminar, atualize o painel, faça commit em main e push fast-forward.
+> Execute a entrega 1.2 de docs/plano.md (clipe de teste e tempos confiáveis). Leia antes `.claude/sessao.md`, o painel e a entrega. O ComfyUI responde em http://127.0.0.1:8188; o comfy-mcp precisa estar aprovado no Claude Code. Só gere vídeo com o usuário ciente e o youtubeGen parado; uma geração por vez; não instale custom nodes nem baixe modelos sem ok; sem COMFY_API_KEY nem Comfy Cloud; não altere C:\Projects\youtubeGen. Ao terminar, atualize o painel, faça commit em main e push fast-forward.
