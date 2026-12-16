@@ -2,7 +2,7 @@
 
 ## Pendentes
 
-Nenhuma trava as entregas 1.1 a 2.4. Ordem: D1, D2, D3.
+Nenhuma trava as entregas 1.1 a 2.4. Ordem: D1, D2, D3, D4 (D4 é só o teste do decodificador leve, da 1.2).
 
 ### D1
 
@@ -153,6 +153,50 @@ a opção D, que faltava.
 Se você não responder: seguimos com a opção A.
 
 Responda: A, B, C ou D, ou a letra + ajuste, ou "explica melhor".
+```
+
+### D4
+
+```text
+DECISÃO D4 — Baixar o decodificador de vídeo leve do LTX-2.5 (1,35 GB)
+
+O que você está aprovando: "Pode baixar o arquivo ltx-2.5-video-vae-conv-bf16.safetensors
+(1,35 GB) do repositório oficial Lightricks/LTX-2.5 no Hugging Face, para a pasta de modelos
+do ComfyUI, só para medir se a finalização do vídeo fica mais rápida e leve. Nada mais é
+baixado ou instalado."
+
+Por que agora: é o último teste da entrega 1.2 (clipe de teste e tempos). Sem ele, a 1.2 fica
+concluída só com essa medição em aberto. Não trava nenhuma outra entrega.
+
+Contexto que você precisa saber:
+- Decodificador é a peça que transforma o resultado do cálculo em quadros de vídeo; é a
+  etapa de "finalização", que hoje leva 3,5 a 4 min dos ~6 min de cada clipe (fato, medido).
+- Já temos a versão normal (1,47 GB). A leve tem 1,35 GB, e a documentação do LTX-2.5 a
+  cita como alternativa mais econômica (fato, documentação oficial; ganho real não medido).
+- O clipe já leva 6 min, bem abaixo dos 20 min que pediriam ação (fato, medido). O ganho
+  esperado é pequeno (inferência nossa).
+- O arquivo vem do repositório oficial da fabricante do modelo; não usamos nodes novos.
+- Sua regra: baixar modelo só com seu ok.
+
+Opções:
+A) Baixar e testar — 1 clipe de 5 s com a versão leve, comparando tempo, memória e imagem.
+   + Fecha a medição e pode reduzir RAM na finalização (onde a memória fica no mínimo).
+   - Riscos: a qualidade da imagem piorar (chance: baixa; impacto: baixo; basta voltar ao
+     decodificador normal); ocupar 1,35 GB de disco (chance: certa; impacto: nenhum, há
+     1,27 TB livres).
+   Custo: zero, ~10 min de uma geração. Dá para voltar atrás? Sim, apagar o arquivo.
+B) Não baixar — fica o decodificador normal.
+   + Nada muda.
+   - Riscos: perder um ganho de memória que talvez importe se o youtubeGen disputar a RAM
+     (chance: baixa; impacto: baixo).
+   Custo: zero. Dá para voltar atrás? Sim, a qualquer momento.
+
+Recomendação: A — barato e reversível, e a RAM livre na finalização é o ponto mais apertado
+medido. Pode esperar: sem resposta, nada trava.
+Segunda opinião: dispensada (baixo risco, totalmente reversível, sem dinheiro).
+Se você não responder: nada é baixado; as próximas entregas seguem com o decodificador normal.
+
+Responda: A ou B, ou "explica melhor".
 ```
 
 ## Decididas

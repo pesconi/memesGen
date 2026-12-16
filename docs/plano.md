@@ -4,12 +4,12 @@ Base: [viabilidade.md](viabilidade.md). Decisões: [decisoes.md](decisoes.md).
 
 ## 1. Painel
 
-**Próxima: 1.2 — clipe de teste e tempos confiáveis.** 1.1 concluída em 2026-12-16 (Claude conectado ao ComfyUI 0.49.1 em 127.0.0.1:8188; aceite pendente: aprovar o servidor comfy-mcp no próximo Claude Code aberto neste projeto). Nenhuma decisão pendente impede as entregas 1.2 a 2.4.
+**Próxima: 1.3 — comando `/meme`.** 1.2 concluída em 2026-12-16: 6 tempos completos, mediana 6 min 42 s (sem ficha de RAM); cancelar leva até 23 s e liberar memória até 4 s; tabelas em `docs/viabilidade.md` seção 3.1. Aceites pendentes da 1.2: abrir os clipes de teste e conferir imagem e som; responder a ficha D4 (baixar o decodificador leve, 1,35 GB; opcional). 1.1 concluída em 2026-12-16 (Claude conectado ao ComfyUI 0.49.1 em 127.0.0.1:8188; aceite pendente: aprovar o servidor comfy-mcp no próximo Claude Code aberto neste projeto). Nenhuma decisão pendente impede as entregas 1.2 a 2.4.
 
 | Entrega | O que o usuário ganha | Depende de | Decisão do usuário | Estado |
 |---|---|---|---|---|
 | 1.1 | Claude conectado ao ComfyUI local | — | — | concluída (aceite: aprovar o comfy-mcp) |
-| 1.2 | Clipe de teste e tempos confiáveis | 1.1 | talvez comprar RAM | a fazer |
+| 1.2 | Clipe de teste e tempos confiáveis | 1.1 | D4 (opcional: baixar decodificador leve); RAM não precisa comprar | concluída (aceite: ver clipes; D4) |
 | 1.3 | Comando `/meme`, da ideia ao vídeo pronto | 1.2 | — | a fazer |
 | 2.1 | Fila que sobrevive a reinício | 1.3 | — | a fazer |
 | 2.2 | Registro de autorização por pessoa e foto | 2.1 | — | a fazer |
@@ -151,4 +151,4 @@ Cada registro guarda: apelido da pessoa, adulto ou menor, responsável (se menor
 
 ## 6. Prompt da próxima sessão
 
-> Execute a entrega 1.2 de docs/plano.md (clipe de teste e tempos confiáveis). Leia antes `.claude/sessao.md`, o painel e a entrega. O ComfyUI responde em http://127.0.0.1:8188; o comfy-mcp precisa estar aprovado no Claude Code. Só gere vídeo com o usuário ciente e o youtubeGen parado; uma geração por vez; não instale custom nodes nem baixe modelos sem ok; sem COMFY_API_KEY nem Comfy Cloud; não altere C:\Projects\youtubeGen. Ao terminar, atualize o painel, faça commit em main e push fast-forward.
+> Execute a entrega 1.3 de docs/plano.md (comando `/meme`). Leia antes `.claude/sessao.md`, o painel e a entrega, e `docs/viabilidade.md` seção 3.1 (mínimos: 12 GB de RAM livres para iniciar; reservar 35 s para cancelar e liberar; tolerar falhas isoladas de consulta ao ComfyUI). O ComfyUI responde em http://127.0.0.1:8188; o comfy-mcp precisa estar aprovado no Claude Code. Só gere vídeo com o usuário ciente e o youtubeGen parado; uma geração por vez; não instale custom nodes nem baixe modelos sem ok; sem COMFY_API_KEY nem Comfy Cloud; não altere C:\Projects\youtubeGen. Ao terminar, atualize o painel, faça commit em main e push fast-forward.

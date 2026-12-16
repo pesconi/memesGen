@@ -40,7 +40,45 @@ Três gerações "LTX-2.5 Image to Video", 5 s, cerca de 0,28 megapixel, 24 quad
 
 Medido no histórico e no log do ComfyUI. O preparo inclui carregar modelos, e as etapas não somam o total porque há trocas de modelo entre elas.
 
-**Leitura [inferência]:** os dois modelos principais somam 37 GB e não cabem juntos na RAM, então o Windows recorre ao disco. A causa ainda precisa ser provada com medição de RAM e disco durante a geração.
+**Leitura [inferência]:** os dois modelos principais somam 37 GB e não cabem juntos na RAM, então o Windows recorre ao disco. A entrega 1.2 (abaixo, seção 3.1) mostrou que, com 14 GB de RAM livres no início, o mesmo clipe leva cerca de 6 min; com pouca RAM livre, 14 a 21 min. A relação é forte, mas não foi isolada de outras diferenças entre as rodadas.
+
+### 3.1 Medições da entrega 1.2 (2026-12-16, youtubeGen parado, sem programas fechados)
+
+Mesmo fluxo "LTX-2.5 Image to Video", 5 s, 0,30 megapixel, 24 quadros/s, com som, `prompt_enhance` desligado, imagem de um ciborgue fictício (não é pessoa real). RAM, memória de vídeo e disco medidos a cada 5 s. Disco livre constante em 1.270,9 GB; leitura de pico de 590 a 1.240 MB/s só no primeiro minuto (carregar modelos); escrita no máximo 72 MB/s.
+
+| Rodada | Formato | Início | Total | RAM livre no início | RAM livre mínima | Vídeo livre mínimo | Paginação máx. |
+|---|---|---|---|---|---|---|---|
+| A | 16:9, modelos frios | 22:41 | **6 min 30 s** | 14,1 GB | 3,5 GB | 3,6 GB | 1,5 GB |
+| B | 9:16 (vertical), frios | 22:48 | **5 min 53 s** | 13,4 GB | 2,9 GB | 3,5 GB | 2,3 GB |
+| C | 16:9, modelos quentes | 22:55 | **6 min 05 s** | 5,2 GB | **1,9 GB** | 3,4 GB | 2,3 GB |
+
+Com as três de antes (6 min 55 s, 20 min 46 s, 13 min 51 s) são 6 tempos completos; **mediana 6 min 42 s**, bem abaixo dos 20 min que acionariam a ficha de compra de RAM. Não há ficha de RAM.
+
+Pontos que importam [medido]:
+- **Falta de RAM aparece, mas sem travar:** a RAM livre cai de 14 GB para 2 a 3,5 GB durante a geração, e a rodada C começou com 5,2 GB e chegou a 1,9 GB e terminou normalmente. O youtubeGen exige 7 GB livres para iniciar (seção 5): os memes **precisam liberar a memória na hora** quando ele pedir.
+- **A finalização ocupa o fim:** cerca de 3,5 a 4 min dos ~6 min são decodificação e gravação do vídeo, com a RAM no mínimo.
+- **Vertical (9:16) não custa mais:** 5 min 53 s contra 6 min 30 s no horizontal.
+- **Leitura do estado falha de vez em quando:** durante a finalização, por 15 a 20 s, o `/system_stats` voltou vazio e a ferramenta de espera do comfy-mcp respondeu `server_not_running` duas vezes, com o ComfyUI vivo e a geração terminando bem. O futuro controlador da fila não pode tratar uma falha de consulta como servidor morto: precisa de várias falhas seguidas e conferir a porta e o histórico.
+- **O som existe:** os três MP4 têm faixa de áudio AAC (conferido pela estrutura do arquivo). Que o som toque certo e o vídeo pareça bom só se vê abrindo: ver "Aceite pendente" na entrega 1.2.
+
+**Cancelar e liberar memória** (`POST /interrupt`, depois `POST /free` com `unload_models` e `free_memory`) [medido]:
+
+| Cancelado em | Fase | Tempo até parar | RAM livre depois de liberar | Vídeo livre depois de liberar |
+|---|---|---|---|---|
+| +25 s | carregando modelos | 5,3 s | 13,0 GB após 2 s; 13,8 GB após 4 s | 23,95 GB após 2 s |
+| +150 s | calculando | **23,0 s** | 11,0 GB após 2 s; 14,5 GB após 4 s | 23,95 GB após 2 s |
+| +310 s | finalizando | 0,8 s | 8,6 GB após 2 s; 14,2 GB após 4 s | 23,94 GB após 2 s |
+
+Fora de geração, liberar leva 2,6 s (RAM livre de 6,9 para 13,4 GB; vídeo de 9,4 para 23,9 GB). Com o ComfyUI vazio, o processo fica com cerca de 1,3 a 1,4 GB e o PC com cerca de 14 GB de RAM livres (com os programas do dia a dia do usuário abertos). A RAM é devolvida por completo em até 4 s; o pior tempo de cancelar é 23 s.
+
+**Mínimos definidos [nossa recomendação, derivada das medições]:**
+- Iniciar uma geração só com **pelo menos 12 GB de RAM livres** e 20 GB de memória de vídeo livres; a geração usa 9 a 12 GB de RAM. Abaixo disso, esperar ou não gerar.
+- **Reserva de cancelamento: 30 s** para parar mais 5 s para liberar, ou seja, 35 s do pedido do youtubeGen até a RAM voltar.
+- Depois de cada geração ou cancelamento, chamar `/free`.
+
+**Não feito na 1.2:**
+- "Fechar programas pesados e medir de novo": o PC já tinha 14 GB livres e a geração ficou em 6 min; não fechei programas do usuário. O teste só faria sentido se a mediana subisse.
+- **Decodificador leve** (`ltx-2.5-video-vae-conv-bf16.safetensors`, 1,35 GB, de `Lightricks/LTX-2.5`): exige baixar um modelo, então espera o ok do usuário. Ficha **D4** em `docs/decisoes.md`. Como o tempo já é de 6 min, o ganho esperado é pequeno.
 
 **Capacidade em 7 horas de noite, se o youtubeGen não usar o PC:**
 
@@ -53,7 +91,7 @@ Medido no histórico e no log do ComfyUI. O preparo inclui carregar modelos, e a
 O uso noturno do youtubeGen e as cenas refeitas reduzem esses números. São só três amostras.
 
 **O que testar para acelerar, do mais barato ao mais caro:**
-1. fechar programas pesados e medir de novo;
+1. fechar programas pesados e medir de novo (não necessário: ver 3.1);
 2. trocar o decodificador de vídeo pela versão leve (`-conv`), citada na [documentação do LTX-2.5](https://docs.comfy.org/tutorials/video/ltx/ltx-2-5);
 3. preparar os textos de todas as cenas de uma vez, antes dos vídeos;
 4. reduzir a memória reservada ao vídeo integrado;
