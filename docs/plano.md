@@ -6,7 +6,7 @@ Rumo (D5, 2026-12-17): estúdio local de vídeos curtos com qualidade profission
 
 ## 1. Painel
 
-**Próxima: A4, tomada realista estável com fala (Opus).** A5, revelação da máscara, feita em 2026-12-17 com corte seco (resultado na seção da entrega). A1, A2 e A3 feitas em 2026-12-17: roteiro em `projetos/natal/roteiro.md` (8 tomadas, 28 s), quadros t2i em `projetos/natal/quadros/` e os quadros finais com personagens iguais em `projetos/natal/quadros/a3/` (tabela na seção 8 do roteiro). As entregas A4 a A6 não precisam baixar nada. **Decisão pendente:** D6 (downloads da fase A). Ela só trava a A7 e está em `docs/decisoes.md`. Infraestrutura pronta: `/meme` (1.3), fila SQLite (2.1, `npm test` com 50 testes) e os testes de qualidade TQ1 a TQ4B.
+**A4 parada na decisão D9** (`docs/decisoes.md`): a tomada com fala acertou 2 de 3 seeds, e o aceite pede 3 de 3. A tomada calada passou em 3 de 3. Resultado na seção da entrega. A5, revelação da máscara, feita em 2026-12-17 com corte seco (resultado na seção da entrega). A1, A2 e A3 feitas em 2026-12-17: roteiro em `projetos/natal/roteiro.md` (8 tomadas, 28 s), quadros t2i em `projetos/natal/quadros/` e os quadros finais com personagens iguais em `projetos/natal/quadros/a3/` (tabela na seção 8 do roteiro). As entregas A4 a A6 não precisam baixar nada. **D6 respondida** (2026-12-17, opção A): RIFE e SeedVR2 já baixados para a A7. **Decisão pendente:** D9. Infraestrutura pronta: `/meme` (1.3), fila SQLite (2.1, `npm test` com 50 testes) e os testes de qualidade TQ1 a TQ4B.
 
 **Novo foco (usuário, 2026-12-17):** vídeo realista. A linha do personagem bonequinho (Pipo) e da deriva do laço foi abandonada a pedido do usuário. Análise do vídeo de referência e teste mínimo proposto em `docs/referencia-realista.md`. D8 encerrada: no teste de 2026-12-17 o LTX-2.5 gerou 4 clipes de 4 s com fala em pt-BR, rosto estável e boca no tempo da voz, e o usuário ouviu e aprovou ("Sim, serve"). A fala sai do próprio LTX-2.5, sem download; a opção B (Chatterbox + InfiniteTalk) fica dispensada por ora (seção 5 de `docs/referencia-realista.md`).
 
@@ -22,7 +22,7 @@ Rumo (D5, 2026-12-17): estúdio local de vídeos curtos com qualidade profission
 | A1 | Roteiro e cenas do vídeo de Natal | — | — | Opus | feita (2026-12-17); usuário lê o roteiro, sem bloquear |
 | A2 | Quadros-chave de cada cena | A1 | — | Sonnet | feita (2026-12-17); usuário olha as imagens, sem bloquear |
 | A3 | Personagens iguais em todas as cenas | A2 | — | Opus | feita (2026-12-17); usuário olha `quadros/a3/folha-a3.jpg`, sem bloquear |
-| A4 | Tomada realista estável, com fala | A3 | D6 só para o plano B | Opus | a fazer |
+| A4 | Tomada realista estável, com fala | A3 | **D9** | Opus | aceite não atingido (2026-12-17): fala 2 de 3, calada 3 de 3; espera a D9 |
 | A5 | Revelação da máscara (primeiro e último quadro) | A3 | — | Opus | feita (2026-12-17), pela alternativa do corte seco; trecho antes do corte refeito no mesmo dia; usuário assiste a `cenas/a5/corte_7201_6401b.mp4`, sem bloquear |
 | A6 | Conferência automática dos quadros | A4 | — | Sonnet | a fazer |
 | I1 | Porteiro automático (antiga 2.3) | 2.1 | aceite: ver os dois sinais em renders reais do youtubeGen | Opus | feita, aceite pendente (2026-12-17) |
@@ -175,6 +175,8 @@ Medir tempo e RAM livre mínima de cada variação.
 - uma regra escrita: qual combinação mantém rosto e objetos iguais em 3 de 3 seeds;
 - tempo por clipe e RAM mínima registrados em `docs/testes-qualidade.md`;
 - nenhum travamento do PC. Se 0,6 MP baixar a RAM livre de 8 GB, a variação é reprovada.
+
+**Resultado (2026-12-17): aceite não atingido; entrega aberta, à espera da D9.** Foram 18 clipes em 10 variações. A tomada calada de 2 s passou em 3 de 3 seeds. Com fala, as duas melhores receitas passaram em 2 de 3: atuação contida em plano médio (`c3`) e em quadro fechado (`c6`). As falhas são boca e dentes que se deformam e rosto que parece outra pessoa. (a) 0,6 MP deu a imagem mais nítida, mas a RAM livre caiu a 5,5 GB, e a 6,5 GB em tomada de 2 s: reprovada. (b) movimento lento trouxe legenda falsa. (c) cortar entre quadros-chave funciona. (d) DFR não foi testado. Tempo: ~285 s por tomada de 4 s, ~154 s por tomada de 2 s; nenhum travamento. Melhor clipe: `cenas/a4/corte_s4101.mp4` (5,04 s, fora do Git), aprovado com ressalva. Regra, tabela e defeitos típicos na etapa A4 de `docs/testes-qualidade.md`; como refazer: `scripts/clipes-a4.ts`.
 
 ### Entrega A5 — Revelação da máscara
 **Modelo:** Opus.
@@ -348,4 +350,12 @@ O plano anterior era uma fábrica de memes. As entregas abaixo foram feitas e co
 
 ## 7. Prompt da próxima sessão
 
-> Execute a entrega A4 de docs/plano.md (tomada realista estável, com fala em pt-BR pelo LTX-2.5), modelo Opus. Leia antes `.claude/sessao.md`, o painel, a entrega A4, `docs/referencia-realista.md` (seção 5), a seção 8 de `projetos/natal/roteiro.md` e as etapas TQ4B e A3 de `docs/testes-qualidade.md`. Use como imagem inicial `projetos/natal/quadros/a3/q2.png` (Dona Lurdes, cena 2; fora do Git, 688×1216). Pessoas inventadas e adultas. Gere uma coisa por vez, com o porteiro (`scripts/porteiro.ps1` e `npm run porteiro:vigiar -- --uma-vez`) antes de cada geração. Sem gastos; sem COMFY_API_KEY nem Comfy Cloud; não instale custom nodes; não altere C:\Projects\youtubeGen. Ao terminar, atualize o painel, faça commit em main e push fast-forward. A A5 (revelação da máscara, com `quadros/a3/q6a.png` e `q6b.png`) pode rodar em outra sessão ao mesmo tempo, mas o PC só gera uma coisa por vez: espere a fila do ComfyUI esvaziar.
+Depende da resposta da D9 (`docs/decisoes.md`).
+
+**Se for a opção A** (gerar mais de uma seed e escolher), a A4 fecha com a regra nova e a próxima é a A6:
+
+> Execute a entrega A6 de docs/plano.md (conferência automática com Qwen3-VL 4B), modelo Sonnet. Leia antes `.claude/sessao.md`, o painel, a entrega A6 e a etapa A4 de `docs/testes-qualidade.md`, que tem a lista de defeitos típicos e os clipes rotulados em bons e ruins (`cenas/a4/`, fora do Git). Confira boca e rosto em recorte grande. Porteiro antes de cada uso do ComfyUI, uma coisa por vez. Sem gastos; sem COMFY_API_KEY nem Comfy Cloud; não instale custom nodes; não altere C:\Projects\youtubeGen. Ao terminar, atualize o painel, faça commit em main e push fast-forward.
+
+**Se for a opção B** (testar o DFR antes), continue a A4:
+
+> Continue a entrega A4 de docs/plano.md, só a variação (d), DFR, modelo Opus. Leia antes a D9, a entrega A4 e a etapa A4 de `docs/testes-qualidade.md`. Use a receita `c3` de `scripts/clipes-a4.ts` nas seeds 4101, 4102 e 4103, meça tempo e RAM e faça revisão visual independente. Se o acesso ao repositório Lightricks/LTX-2.5 for negado, não aceite termo nem faça login: registre e pare.

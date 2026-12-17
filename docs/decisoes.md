@@ -2,6 +2,44 @@
 
 ## Pendentes
 
+### DECISÃO D9 — Como tratar as tomadas com fala, que acertam 2 em cada 3
+
+**O que você está aprovando:** a forma de produzir as cenas em que um personagem fala. Na opção recomendada, o padrão passa a ser: gerar até 3 versões de cada fala, descartar as defeituosas e usar a melhor, em vez de exigir que toda versão saia boa.
+
+**Por que agora:** a entrega A4 pedia uma receita que desse certo em 3 de 3 tentativas. Com fala, isso não foi atingido. A conferência automática (A6), o acabamento (A7) e o vídeo de Natal (A8) dependem dessa resposta.
+
+**Contexto que você precisa saber** (medido em 2026-12-17, salvo quando indicado):
+- Cena testada: Dona Lurdes, pessoa inventada, diz "Cadê o Zeca? Vai perder a ceia de novo!".
+- Tomada calada: 3 de 3 boas. Tomada com fala: as duas melhores receitas deram 2 de 3 cada uma, sempre com pequenas ressalvas.
+- Defeitos das versões ruins: boca ou dentes que se deformam, ou o rosto parece o de outra pessoa por cerca de 1 segundo. Algumas receitas descartadas também escreveram legenda falsa na imagem.
+- Cada tomada de 4 s leva cerca de 5 minutos de máquina. Três versões levam cerca de 15.
+- Dobrar a resolução deixa o rosto mais fiel, mas a memória livre cai a 5,5–6,5 GB, abaixo do limite de segurança de 8 GB. O PC não travou em nenhum teste.
+- Os vereditos são de um revisor automático que olhou quadros parados. Ninguém ouviu o som destes clipes.
+
+**Opções:**
+- **A) Gerar até 3 versões e ficar com a melhor (recomendada).**
+  - Ganho: usa o que já funciona; a A6 serve justamente para descartar as ruins.
+  - Riscos: as 3 saírem ruins (chance baixa: ~4% pela taxa medida, em amostra pequena; aí a cena é refeita ou vai para a sua revisão); a conferência automática deixar passar um defeito (chance média; você vê o vídeo antes de publicar).
+  - Custo: nenhum dinheiro; até 3 vezes mais tempo de máquina nas falas. Dá para voltar atrás facilmente.
+- **B) Testar antes o DFR,** outro modo de gerar do mesmo modelo, que pode reduzir a deformação.
+  - Ganho: possível melhora na taxa; não há garantia.
+  - Riscos: não ajudar (chance média) ou pesar mais na memória (chance média; o teste para se a RAM cair demais).
+  - Custo: um download gratuito e cerca de 1 hora de máquina (inferência nossa). Se o acesso for negado, você precisa entrar no Hugging Face e aceitar o termo do LTX-2.5.
+- **C) Baixar o limite de memória para 6 GB e gerar falas de 2 s em resolução dobrada.**
+  - Ganho: o rosto mais fiel dos testes, mas só com 1 clipe.
+  - Riscos: deixar o PC lento ou travar (chance média, impacto alto).
+  - Custo: frases precisam ser partidas em pedaços de 2 s, cerca de 5 minutos cada. Dá para voltar atrás.
+
+**Recomendação:** A. A taxa atual já permite um vídeo bom com seleção, sem download nem risco para o PC. O DFR fica guardado para o caso de a seleção não bastar.
+
+**Segunda opinião:** ainda não rodada sobre esta ficha; rodar antes de apresentar.
+
+**Se você não responder:** a A4 fica aberta. Nada mais é gerado com fala.
+
+**Para ver antes de decidir:** o melhor clipe é `cenas/a4/corte_s4101.mp4` (5 s). Exemplos de defeito: `cenas/a4/c6_s4101.mp4` (rosto) e `cenas/a4/c3_s4103.mp4` (boca).
+
+**Responda:** "D9 A", "D9 B", "D9 C" ou "explica melhor".
+
 ### DECISÃO D6 — Downloads de modelos da fase A (respondida em 2026-12-17: opção A)
 
 **O que você está aprovando:** quais modelos gratuitos baixar para o vídeo de Natal (fase A). Todos vêm de repositórios oficiais no Hugging Face e rodam no ComfyUI que já está instalado. Nada é pago. A voz em português depende de um custom node e fica para uma pergunta à parte (D7).
