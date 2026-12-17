@@ -1,3 +1,13 @@
 .venv/
 __pycache__/
 .env*
+
+# Mídia e dados pessoais: nunca no Git (pastas ficam com .gitkeep)
+fotos/*
+musicas/*
+cenas/*
+prontos/*
+!fotos/.gitkeep
+!musicas/.gitkeep
+!cenas/.gitkeep
+!prontos/.gitkeep

@@ -155,3 +155,8 @@ As [regras do Claude Code](https://code.claude.com/docs/en/legal-and-compliance)
 | Gasto acidental com geração paga | Baixa | Médio | Sem chave; ferramentas pagas bloqueadas |
 
 **O que inviabilizaria:** rosto irreconhecível na maioria das cenas; tempo mediano acima de 20 minutos por clipe mesmo depois dos ajustes; ou impossibilidade de liberar a memória para o youtubeGen em tempo útil.
+
+
+### 3.2 Medições da entrega 1.3 (2026-12-17)
+
+Três cenas de 5 s seguidas (LTX-2.5, 9:16, 0,3 MP): ~6 min cada. Após cada cena a RAM livre cai para ~5 GB; `free_memory` + ~6 s devolve ~13 GB. Na 3ª geração seguida o ComfyUI Desktop caiu (HIP `unspecified launch failure`, `Fatal Python error: Aborted` em `tiled_scale_multidim`, no VAE tiled); o Desktop não o reergueu sozinho. Relançado o python do `.venv`, a mesma cena passou. Regra: após cada cena `free_memory`; considerar reiniciar o ComfyUI a cada 2 cenas (a decidir na 2.1).
