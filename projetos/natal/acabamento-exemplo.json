@@ -1,0 +1,19 @@
+{
+  "fps": 48,
+  "aviso": { "ativo": true, "texto": "Feito com IA" },
+  "tomadas": [
+    {
+      "id": "cena2",
+      "arquivo": "cenas/a7/corte_s4101_1080x1920_48fps.mp4",
+      "legendas": [
+        { "inicio": 1.25, "fim": 2.75, "texto": "Cadê o Zeca?" },
+        { "inicio": 3.05, "fim": 5.0, "texto": "Vai perder a ceia\nde novo!" }
+      ]
+    },
+    {
+      "id": "cena6",
+      "arquivo": "cenas/a5/corte_7201_6401b.mp4",
+      "legendas": []
+    }
+  ]
+}

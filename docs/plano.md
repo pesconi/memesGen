@@ -26,7 +26,7 @@ Rumo (D5, 2026-12-17): estúdio local de vídeos curtos com qualidade profission
 | A5 | Revelação da máscara (primeiro e último quadro) | A3 | — | Opus | feita (2026-12-17), pela alternativa do corte seco; trecho antes do corte refeito no mesmo dia; usuário assiste a `cenas/a5/corte_7201_6401b.mp4`, sem bloquear |
 | A6 | Conferência automática dos quadros | A4 | — | Sonnet | a fazer |
 | I1 | Porteiro automático (antiga 2.3) | 2.1 | aceite: ver os dois sinais em renders reais do youtubeGen | Opus | feita, aceite pendente (2026-12-17) |
-| A7 | Acabamento: ampliar, suavizar, voz, música, efeitos, legenda, cor | A4 | D6; D7 para a voz Chatterbox | Sonnet (A7a, A7c, A7d), Opus (A7b) | a fazer |
+| A7 | Acabamento: ampliar, suavizar, voz, música, efeitos, legenda, cor | A4 | D6; D7 para a voz Chatterbox | Sonnet (A7a, A7c, A7d), Opus (A7b) | a fazer (A7d feita) |
 | A8 | Vídeo de Natal completo, 20–30 s | A5, A6, A7, I1 | **aceite da fase: o usuário diria que pagaria** | Opus | a fazer |
 | B1 | Registro de consentimento (antiga 2.2) | 2.1 | revisar o rascunho do termo (não bloqueia) | Sonnet | feita (2026-12-17) |
 | B2 | Rosto real nos quadros-chave (antiga 3.1) | A8, B1 | aprovar a semelhança | Opus | a fazer |
@@ -214,6 +214,7 @@ Dividida em quatro, cada uma provada sozinha sobre clipes da A4 e da A5.
 - **A7d (Sonnet):** legendas, cor, mixagem e volume uniforme no ffmpeg, e o aviso de IA.
   - Aceite: legenda legível no celular;
   - volume de -14 LUFS ±1.
+  - **Resultado (2026-12-17):** `scripts/acabamento.ts` (guia em `docs/acabamento.md`); exemplo `cenas/a7/exemplo_a7d.mp4` a -14,1 LUFS, pico -2 dBFS; legibilidade conferida em quadros, falta o usuário ver no celular. Etapa em `docs/testes-qualidade.md`.
 
 ### Entrega A8 — Vídeo de Natal completo
 **Modelo:** Opus.
@@ -282,6 +283,7 @@ O plano anterior era uma fábrica de memes. As entregas abaixo foram feitas e co
 
 - **2026-12-17, A4 fechada com regra nova (D9):** fala em até 3 seeds por cena; o 3 de 3 com fala não foi atingido.
 - **2026-12-17, A5 refeita:** trecho antes do corte da revelação da máscara regerado com a cabeça do tio na altura certa; clipe `cenas/a5/corte_7201_6401b.mp4`.
+- **2026-12-17, A7d:** legendas, cor, mixagem a -14 LUFS e aviso de IA no ffmpeg (`scripts/acabamento.ts`); A7 segue a fazer pelas outras partes.
 
 #### Entrega 1.1 — Conectar o Claude ao ComfyUI
 **Fazer:** ler https://docs.comfy.org/agent-tools/mcp; instalar `comfy-cli` e `comfy-mcp` com versões fixas num ambiente Python isolado; apontar para a instalação existente, sem criar outra; registrar no Claude Code com `COMFY_BIN` e `COMFY_LOCAL_URL`. **Usar `http://127.0.0.1:8188`**, conferindo antes: o pedido original dizia 8000, que hoje recusa conexão. Não configurar `COMFY_API_KEY`, Comfy Cloud nem `COMFY_MCP_ASSUME_CONSENT`. Bloquear no projeto `partner_generate`, `generate_image` e `auth_login`; exigir ok para `install_node`, `update_comfyui`, `switch_comfyui_version`, `stop_comfyui` e `restart_comfyui`. Criar o CLAUDE.md com as quatro regras do usuário: custom nodes só com ok; uma geração por vez; fotos só de adultos, ou menores com autorização do responsável, que aceitaram participar; personagens originais, sem copiar marcas.

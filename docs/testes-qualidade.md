@@ -218,3 +218,21 @@ A amostra é pequena: 2 de 3 não distingue a c3 da c6, nem prova que a c8 seja 
 Clipes rotulados para calibrar a A6, em `cenas/a4/` (fora do Git). Bons: `c1_s4101`, `c1_s4102`, `c1_s4103`, `c3_s4101`, `c6_s4102`. Ruins: `c2_s4102`, `c6_s4101` e `c8_s4102` (rosto), `c2_s4103`, `c3_s4103` e `c8_s4101` (boca), `b_s4101` e `c5_s4102` (legenda).
 
 Montagem (ffmpeg): `c1` com `trim=end_frame=24,crop=336:616:24:60,scale=384:704` + `c3` inteiro, `concat`, com 0,05 s de entrada no áudio da fala. Resultado: `cenas/a4/corte_s4101.mp4`, 5,04 s.
+
+## Etapa A7d — acabamento no ffmpeg (2026-12-17)
+
+Só CPU. `node scripts/acabamento.ts projetos/natal/acabamento-exemplo.json cenas/a7/exemplo_a7d.mp4` (guia em `docs/acabamento.md`). Exemplo: cena 2 (48 fps) + cena 6 (384x704, 24 fps), 9 s, 1080x1920, H.264 High e AAC; render em cerca de 15 s.
+
+| Medida | Resultado |
+|---|---|
+| Volume | -14,1 LUFS, pico -2 dBFS (aceite: -14 ±1) |
+| Fala da cena 2 | -17 LUFS na origem, ganho de 1 dB |
+| Som da cena 6 | -38,3 LUFS, quase mudo: deixado de fora. O exemplo fica em silêncio de ~4,8 s em diante até a A7c entregar trilha e efeitos |
+| Música sob a fala | cerca de 7 dB mais baixa (teste com tons; ainda não há trilha real) |
+| Luz no corte | 104,0 para 103,2: sem correção |
+| Cor | U e V médios iguais aos da origem |
+| Legenda | revisão visual (Fable) em quadros: legível, fora dos botões e textos dos aplicativos, sem cobrir rosto |
+
+Lições: juntar no ffmpeg uma tomada sem marcação de cor com uma bt709 converte as cores sem avisar (pele mais saturada); fixar a matriz em cada tomada. A luz média da tomada inteira não serve para comparar tomadas: medir perto do corte.
+
+Falta: o usuário ver a legenda no celular e ouvir o som.
