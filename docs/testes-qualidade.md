@@ -63,3 +63,20 @@ Imagem inicial: `tq1-a-segura-caixa.png`. Mesma seed 777, 3 s, 9:16 (384×704), 
 - **Som (queixa 3), medido sem ouvir [só nível]:** o áudio tem 3,01 s para 3,04 s de vídeo (sem acabar antes). O tamanho certo é automático; o conteúdo varia com o texto: sem descrição de som, o clipe nº 1 tem som contínuo, o nº 2 começa mudo; com som específico (nº 3), quase silêncio. Se o som "faz sentido" com a imagem só o usuário confere ao ouvir.
 - **Tempo e RAM:** ~3 min 40 s por clipe de 3 s (a de 5 s era ~6 min 40 s). RAM livre mínima de 8,8 a 10 GB, bem acima do clipe de 5 s (1,9 a 3,5 GB): clipes curtos pressionam muito menos a máquina. Três gerações seguidas sem queda (a queda da 1.3 foi na 3ª de 5 s). RAM livre inicial caiu para ~12,2 GB depois da 3ª (com `free_memory` e 6 s).
 - **Pendente:** quarto clipe (estado "aberta e vazia", `tq1-f`) não gerado por economia e para não fazer uma 4ª geração seguida; fica para a etapa 3/5.
+
+## Etapa 3 — seeds (TQ3, 2026-12-17)
+Mesmo texto composto da etapa 2 (nº 2), mesma imagem `tq1-a-segura-caixa.png`, 3 s, 9:16 (0,30 MP), `prompt_enhance` desligado, decodificador padrão, 24 quadros/s; muda só a seed (antes 777). Três gerações seguidas, uma por vez, porteiro LIBERADO antes de cada (RAM livre 18 GB), `free_memory` + ~6 s depois. Sem queda de GPU nem do ComfyUI; guarda de RAM (interrompe abaixo de 0,8 GB) nunca acionou. Clipes em `cenas/tq3/` (fora do Git). Áudio: 3,01 s a 3,04 s de vídeo em todos; "silêncio inicial" = abaixo de -45 dB.
+
+| Data | Etapa | Texto/seed | Tempo | RAM mín. | Rosto | Movimento | Som | Observação |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-17 | 3 | `tq3-1-seed1001.mp4`, seed 1001 | 3 min 40 s | 10,0 GB | 4 | 4 | pendente do usuário | Rosto estável; no meio inclina com o boné cobrindo os olhos; no fim, surpresa clara (boca aberta, braços abertos). Caixa inteira, mas o laço dourado some. Áudio: som de ~0,0 a 0,45 s, pausas em 0,45–1,36 s e 1,42–2,71 s, volta no fim; média -27 dB, pico -8 dB. |
+| 2026-12-17 | 3 | `tq3-2-seed2002.mp4`, seed 2002 | 3 min 39 s | 10,2 GB | 4 | 4 | pendente do usuário | Rosto estável, surpresa clara no fim. Aparece um objeto vermelho estranho (tampa ou segunda caixa) no chão à esquerda; o laço some. Áudio contínuo, sem silêncio inicial; média -22 dB, pico -3,6 dB (o mais alto). |
+| 2026-12-17 | 3 | `tq3-3-seed3003.mp4`, seed 3003 | 3 min 34 s | 10,4 GB | 5 | 4 | pendente do usuário | Melhor visual: rosto estável, caixa inteira e o laço dourado se mantém (vira tampa levantada ao lado), expressão de surpresa suave (boca pequena aberta, olhos grandes); sem objetos estranhos. Áudio contínuo, sem silêncio inicial; média -24 dB, pico -7,8 dB. |
+
+**Recomendada: seed 3003** (objetiva: rosto igual, caixa inteira com laço, sem artefatos). Alternativa se o usuário quiser surpresa mais forte: 1001. Ordem para assistir: **3, 1, 2**. ACEITE PENDENTE: o usuário assistir e ouvir (som e se a surpresa convence).
+
+### Lições da etapa 3
+- A seed muda pouco o rosto (nota 4–5 nas três) e bastante o detalhe da caixa: o laço dourado some em 2 de 3 e aparece um objeto extra em 1 de 3. Vale testar 3 seeds por cena e escolher; seed boa vira padrão da cena (3003 para esta).
+- A mesma frase de som (nenhuma descrita) gera áudio bem diferente por seed: dois contínuos e um com pausas; ainda decidir ouvindo. Não houve áudio mais curto que o vídeo.
+- Tempo estável (~3 min 35 s a 3 min 40 s por clipe de 3 s) e RAM mínima livre 10,0 a 10,4 GB, sem sinal de pressão. Três seguidas de 3 s passaram sem queda de GPU; a 4ª seguida não foi feita. Duas falhas isoladas de consulta do monitor durante a carga (não afetaram a geração).
+- Fluxo repetível: copiar `wf-N.json` e trocar só `398.noise_seed` e `75.filename_prefix`.
