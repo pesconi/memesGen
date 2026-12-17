@@ -236,3 +236,30 @@ Só CPU. `node scripts/acabamento.ts projetos/natal/acabamento-exemplo.json cena
 Lições: juntar no ffmpeg uma tomada sem marcação de cor com uma bt709 converte as cores sem avisar (pele mais saturada); fixar a matriz em cada tomada. A luz média da tomada inteira não serve para comparar tomadas: medir perto do corte.
 
 Falta: o usuário ver a legenda no celular e ouvir o som.
+
+## Etapa A7a — ampliar e suavizar (2026-12-17)
+
+`node scripts/acabamento-a7a.ts <clipe> --cortes <primeiro quadro de cada tomada nova>`: SeedVR2 3B int8 (um passo, cor `lab`) de 384x704 para 1080x1980, corte de 30 px em cima e embaixo (1080x1920, sem deformar) e RIFE 4.26 2x. Cada lado do corte seco é processado sozinho. O áudio é copiado sem recodificar e a duração não muda. Saídas em `cenas/a7/` (fora do Git), 48 qps (padrão) e 24 qps.
+
+| Clipe | Quadros | Ampliar | Suavizar | Total | RAM livre mínima |
+|---|---|---|---|---|---|
+| A4 `corte_s4101` (`--cortes 24`) | 121 | 1495 s | 50 s | 1630 s (27 min) | 7,4 GB |
+| A5 `corte_7201_6401b` (`--cortes 60`) | 95 | 1590 s | 40 s | 1705 s (28 min) | 7,7 GB |
+
+Os totais incluem carregar os modelos a cada bloco e eventual espera. Na prática, 5 a 7 minutos por segundo de vídeo.
+
+### Limites de memória (RX 7900 XTX, ComfyUI 0.49.1)
+- Codificar no VAE em blocos de 512 falha sempre: pede 28,7 GB de VRAM de uma vez. Com 256 passa.
+- Decodificar em blocos de 512 derrubou a RAM livre para 4,6 GB (a guarda de 5 GB cancelou). Com 256, a mínima foi 7,4 GB.
+- A decodificação é quase todo o tempo (cerca de 200 dos 258 s num trecho de 24 quadros).
+- Para a RAM não crescer com a tomada, a ampliação vai em blocos de 29 quadros, com 4 misturados na emenda. No A4 não há pico de diferença entre quadros nas emendas.
+- Tempo de geração se mede pelo `/history` (`execution_start` a `execution_success`): o envio pode ficar na fila atrás de outra sessão.
+
+### Qualidade
+- **A4: aprovado pelo usuário** (48 qps, ao lado do original): "A voz tá otima, o vídeo não ta perfeito, mas acho que ta bom o suficiente, talvez em um rosto menos enrugado seja mais fácil, mas considere aprovado." Lição: rostos com menos rugas devem ser mais fáceis (hipótese do usuário, ainda não testada).
+- **A5: revisão às cegas (Fable)** contra o original ampliado por lanczos: publicaria a versão ampliada, com ressalva. É a mesma pessoa em todos os pares; olhos, dentes e cabelo ficam definidos.
+- **O que piora:** no close depois do corte a pele ganha textura escamosa e brilho de plástico e o homem parece um pouco mais velho; num quadro a íris fica âmbar; a máscara vira um rosto mais fotográfico, com olhos que mudam de cor e dentes que não existiam; cabelo nítido demais.
+- **Herdado do clipe de origem** (conferido no original): barba fundida na testa, cabelo que surge de repente, mancha no nariz, fundo que muda e luvas em bloco durante a subida da máscara. Não foi visto fantasma novo do RIFE.
+- **Cor:** a primeira saída saiu em BT.601 sem etiqueta. O script agora grava BT.709 etiquetado; os quatro MP4 já gerados foram convertidos sem gerar de novo (diferença em U e V contra a origem menor que 0,3; a luz fica cerca de 2 níveis abaixo).
+
+A fazer, se a A8 pedir: dosar o realce (misturar o resultado com o lanczos antes do RIFE) nos closes, e medir se ampliar 2x e completar com lanczos vale pelo tempo poupado.

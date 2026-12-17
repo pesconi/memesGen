@@ -26,7 +26,7 @@ Rumo (D5, 2026-12-17): estúdio local de vídeos curtos com qualidade profission
 | A5 | Revelação da máscara (primeiro e último quadro) | A3 | — | Opus | feita (2026-12-17), pela alternativa do corte seco; trecho antes do corte refeito no mesmo dia; usuário assiste a `cenas/a5/corte_7201_6401b.mp4`, sem bloquear |
 | A6 | Conferência automática dos quadros | A4 | — | Sonnet | a fazer |
 | I1 | Porteiro automático (antiga 2.3) | 2.1 | aceite: ver os dois sinais em renders reais do youtubeGen | Opus | feita, aceite pendente (2026-12-17) |
-| A7 | Acabamento: ampliar, suavizar, voz, música, efeitos, legenda, cor | A4 | D6; D7 para a voz Chatterbox | Sonnet (A7a, A7c, A7d), Opus (A7b) | a fazer (A7d feita) |
+| A7 | Acabamento: ampliar, suavizar, voz, música, efeitos, legenda, cor | A4 | D6; D7 para a voz Chatterbox | Sonnet (A7a, A7c, A7d), Opus (A7b) | a fazer (A7a e A7d feitas) |
 | A8 | Vídeo de Natal completo, 20–30 s | A5, A6, A7, I1 | **aceite da fase: o usuário diria que pagaria** | Opus | a fazer |
 | B1 | Registro de consentimento (antiga 2.2) | 2.1 | revisar o rascunho do termo (não bloqueia) | Sonnet | feita (2026-12-17) |
 | B2 | Rosto real nos quadros-chave (antiga 3.1) | A8, B1 | aprovar a semelhança | Opus | a fazer |
@@ -204,6 +204,7 @@ Medir tempo e RAM livre mínima de cada variação.
 ### Entrega A7 — Acabamento
 Dividida em quatro, cada uma provada sozinha sobre clipes da A4 e da A5.
 - **A7a (Sonnet):** ampliação com SeedVR2 3B e suavização com RIFE (itens 1 e 2 da D6).
+  - **Feita em 2026-12-17** (`node scripts/acabamento-a7a.ts <clipe> --cortes <quadros>`): 1080x1920 a 48 qps (e 24 qps), sem tremor novo visto. Custa 5 a 7 minutos de placa por segundo de vídeo (cerca de 3 h para os 28 s da A8). Ressalva: no close depois do corte da A5 a pele fica exagerada. Detalhes em [testes-qualidade.md](testes-qualidade.md), etapa A7a.
   - Aceite: vertical em 1080x1920, sem tremor novo, tempo medido.
   - O RelayVSR só entra se o SeedVR2 reprovar.
 - **A7b (Opus):** voz em pt-BR. Primeiro a fala nativa do LTX-2.5, que não precisa de download. O Chatterbox multilíngue só com a D7 (custom node).
@@ -283,6 +284,7 @@ O plano anterior era uma fábrica de memes. As entregas abaixo foram feitas e co
 
 - **2026-12-17, A4 fechada com regra nova (D9):** fala em até 3 seeds por cena; o 3 de 3 com fala não foi atingido.
 - **2026-12-17, A5 refeita:** trecho antes do corte da revelação da máscara regerado com a cabeça do tio na altura certa; clipe `cenas/a5/corte_7201_6401b.mp4`.
+- **2026-12-17, A7a:** ampliação com SeedVR2 3B e RIFE 2x para 1080x1920 (`scripts/acabamento-a7a.ts`); o usuário aprovou o clipe da A4; A7 segue a fazer pelas outras partes.
 - **2026-12-17, A7d:** legendas, cor, mixagem a -14 LUFS e aviso de IA no ffmpeg (`scripts/acabamento.ts`); A7 segue a fazer pelas outras partes.
 
 #### Entrega 1.1 — Conectar o Claude ao ComfyUI
