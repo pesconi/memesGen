@@ -24,7 +24,7 @@ Rumo (D5, 2026-12-17): estúdio local de vídeos curtos com qualidade profission
 | A3 | Personagens iguais em todas as cenas | A2 | — | Opus | feita (2026-12-17); usuário olha `quadros/a3/folha-a3.jpg`, sem bloquear |
 | A4 | Tomada realista estável, com fala | A3 | D9 (encerrada) | Opus | fechada com regra nova (2026-12-17); **3 de 3 com fala não atingido** (2 de 3); calada 3 de 3 |
 | A5 | Revelação da máscara (primeiro e último quadro) | A3 | — | Opus | feita (2026-12-17), pela alternativa do corte seco; trecho antes do corte refeito no mesmo dia; usuário assiste a `cenas/a5/corte_7201_6401b.mp4`, sem bloquear |
-| A6 | Conferência automática dos quadros | A4 | — | Sonnet | a fazer |
+| A6 | Conferência automática dos quadros | A4 | — | Sonnet | **parcial** (2026-12-17): pega legenda e parte das mudanças de objeto; **rosto e boca não**, precisam de outro revisor |
 | I1 | Porteiro automático (antiga 2.3) | 2.1 | aceite: ver os dois sinais em renders reais do youtubeGen | Opus | feita, aceite pendente (2026-12-17) |
 | A7 | Acabamento: ampliar, suavizar, voz, música, efeitos, legenda, cor | A4 | D6; D7 para a voz Chatterbox | Sonnet (A7a, A7c, A7d), Opus (A7b) | a fazer (A7a e A7d feitas) |
 | A8 | Vídeo de Natal completo, 20–30 s | A5, A6, A7, I1 | **aceite da fase: o usuário diria que pagaria** | Opus | a fazer |
@@ -196,6 +196,15 @@ Medir tempo e RAM livre mínima de cada variação.
 - acerta os clipes rotulados da A4 (lista de bons e ruins na etapa A4 de `docs/testes-qualidade.md`);
 - `npm test` passa.
 
+**Resultado (2026-12-17): aceite atingido só em parte.** `node scripts/conferir.ts [--objeto "..."] <clipe.mp4>` confere texto na imagem, mãos e um objeto (não separa personagem certo), grava JSON em `cenas/conferencia/` e leva ~1 min por clipe (~1 min 45 s com objeto). **Rosto e boca ficaram fora do veredito:** o Qwen3-VL 4B não viu a troca de rosto nem separou boca boa de ruim. Todo veredito traz `precisaOutroRevisor: ["rosto","boca"]`, então "aprovado" não quer dizer que a fala saiu boa; na D9, esses dois critérios ficam para uma sessão do Claude olhando recortes (como na A4) e para o olhar do usuário. A regra das 3 seeds é a função `peneirar` (`src/conferencia.ts`), testada mas ainda não ligada à geração: fica para a A8.
+
+| Aceite | Resultado |
+|---|---|
+| nos clipes do TQ4B, aponta o laço que muda | em parte: 1 dos 3 (mais o 3003 original) |
+| em 5 clipes bons, no máximo 1 alarme falso | atingido no que é conferido: 0 em 5 |
+| acerta os clipes rotulados da A4 | **não**: 2 de 2 legendas; 0 de 6 de rosto e boca |
+| `npm test` passa | sim |
+
 ### Entrega I1 — Porteiro automático (antiga 2.3)
 **Modelo:** Opus.
 **Fazer e aceite:** os da antiga 2.3 (seção 6, Histórico e planos antigos). Vem antes da A8, porque a A8 é a primeira geração longa em lote.
@@ -282,6 +291,7 @@ Se ele não disser, a sessão registra o motivo e o maestro abre uma ficha: corr
 
 O plano anterior era uma fábrica de memes. As entregas abaixo foram feitas e continuam valendo. Os testes de qualidade TQ1 a TQ4B estão em [testes-qualidade.md](testes-qualidade.md): Pipo, texto composto, seed 3003 e a deriva do laço da caixa.
 
+- **2026-12-17, A6:** conferência com Qwen3-VL 4B (`scripts/conferir.ts`) para texto na imagem, mãos e objeto; rosto e boca precisam de outro revisor.
 - **2026-12-17, A4 fechada com regra nova (D9):** fala em até 3 seeds por cena; o 3 de 3 com fala não foi atingido.
 - **2026-12-17, A5 refeita:** trecho antes do corte da revelação da máscara regerado com a cabeça do tio na altura certa; clipe `cenas/a5/corte_7201_6401b.mp4`.
 - **2026-12-17, A7a:** ampliação com SeedVR2 3B e RIFE 2x para 1080x1920 (`scripts/acabamento-a7a.ts`); o usuário aprovou o clipe da A4; A7 segue a fazer pelas outras partes.

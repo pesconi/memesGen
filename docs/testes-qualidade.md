@@ -263,3 +263,46 @@ Os totais incluem carregar os modelos a cada bloco e eventual espera. Na prátic
 - **Cor:** a primeira saída saiu em BT.601 sem etiqueta. O script agora grava BT.709 etiquetado; os quatro MP4 já gerados foram convertidos sem gerar de novo (diferença em U e V contra a origem menor que 0,3; a luz fica cerca de 2 níveis abaixo).
 
 A fazer, se a A8 pedir: dosar o realce (misturar o resultado com o lanczos antes do RIFE) nos closes, e medir se ampliar 2x e completar com lanczos vale pelo tempo poupado.
+
+## Etapa A6 — conferência automática com Qwen3-VL 4B (2026-12-17)
+
+`llm_qwen3vl_text_gen` com `qwen3vl_4b_int8_convrot`, um nó `TextGenerateV2` por pergunta, resposta gulosa de sim ou não. Script: `scripts/conferir.ts`; respostas brutas em `cenas/conferencia/*.json` (fora do Git); `--rejulgar` refaz o veredito sem placa.
+
+### Rosto e boca: o 4B não serve
+
+| Tentativa | Clipe (rótulo) | Perguntas | Tempo | Rosto | Boca |
+|---|---|---|---|---|---|
+| 1: cada quadro a 8 q/s, rosto contra o quadro inicial | `c3_s4101` (bom) | ~76 | 554 s | 0 defeitos | 0 defeitos |
+| 2: mosaicos 4x2 (1 s por pergunta) | `c3_s4101` (bom) | ~17 | 201 s | 0 de 4 | **1 de 4: alarme falso** |
+| 2 | `c3_s4103` (ruim: boca) | ~17 | 202 s | 0 de 4 | 1 de 4, no mosaico com os dentes deformados |
+| 2 | `c6_s4101` (ruim: rosto) | ~17 | 208 s | **0 de 4: não viu** (sobrancelhas e testa mudam, visível no próprio mosaico) | 1 de 4 |
+
+- Bom e ruins recebem o mesmo "um mosaico com defeito" na boca: não há limiar que separe. O critério não foi ajustado para passar.
+- A tentativa 1 nunca rodou num clipe ruim (interrompida por ser lenta demais): não há prova de que quadro a quadro também falhe, só de que custa ~9 min por clipe.
+- `c3_s4103` era do grupo de avaliação e passou para o de ajuste. Os demais clipes de rosto e boca não foram rodados, para não gastar a placa.
+- Ficam como registro atrás de `--rosto-boca`, fora do veredito.
+
+### Texto na imagem, mãos e objeto
+
+4 instantes por clipe. Legenda e mãos: uma resposta ruim reprova. Objeto, comparado ao quadro inicial: duas seguidas.
+
+| Clipe | Grupo | Legenda (respostas com texto) | Objeto (respostas "mudou") | Tempo |
+|---|---|---|---|---|
+| `b_s4101` (legenda) | ajuste | 3 de 4: **reprovou** | – | 57 s |
+| `c5_s4102` (legenda) | avaliação | 4 de 4: **reprovou** | – | 57 s |
+| `c1_s4101`, `c3_s4101` (bons) | ajuste | 0 | peru: 0 | 103 s |
+| `c1_s4102`, `c1_s4103`, `c6_s4102` (bons) | avaliação | 0 | peru: 0 | 103 s |
+| `tq3-3-seed3003` (laço muda) | avaliação | 0 | laço: 3 de 4, **reprovou** | 103 s |
+| `tq4b-bc-2s-entreabre` (laço muda, nota 3) | avaliação | 0 | laço: 3 de 4, **reprovou** | 103 s |
+| `tq4b-a-texto-laco` (laço muda, nota 2) | avaliação | 0 | laço: 1 de 4, **passou** | 103 s |
+| `tq4b-c-laco-na-tampa` (laço muda, nota 2) | avaliação | 0 | laço: 0 de 4, **passou** | 104 s |
+
+- **Legenda:** 2 de 2 defeitos, 0 alarmes falsos nos 9 clipes sem legenda.
+- **Objeto:** pegou 2 de 4 laços que mudam e deixou passar os outros 2, um deles com a tampa sumindo. O peru parado não deu alarme (5 de 5), mas não há clipe bom com objeto **em movimento**: nos dois reprovados a tampa se mexe, e não dá para dizer se ele viu a forma mudar ou só a posição.
+- **Mãos:** nenhum alarme nos 11 clipes; sem exemplo rotulado de mão deformada, **não está provado** que ele pegue.
+- **Amostra pequena** e 4 instantes: defeito de menos de 1 s pode cair entre eles.
+
+### Melhor caminho (A6)
+1. Usar a conferência como primeira peneira, barata (~1 min): legenda sempre; `--objeto` para objeto que deve ficar parado.
+2. Rosto e boca: recortes a 8 q/s olhados por uma sessão do Claude, como na A4, e o olhar do usuário no fim.
+3. Um modelo de visão maior ou um detector de rosto exigiriam download ou custom node: não testado, precisa de ok.

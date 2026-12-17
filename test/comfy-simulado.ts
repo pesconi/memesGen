@@ -1,7 +1,7 @@
 import { createServer, type Server } from 'node:http';
 
 const GB = 1024 ** 3;
-interface Job { id: string; fimEm: number; modo: 'ok' | 'erro' | 'erro_gpu'; interrompido: boolean }
+interface Job { id: string; saida?: Record<string, unknown>; fimEm: number; modo: 'ok' | 'erro' | 'erro_gpu'; interrompido: boolean }
 
 /** ComfyUI de mentira: mesma forma de resposta que o real, sem GPU, sem modelos, sem vídeo. */
 export class ComfySimulado {
@@ -16,6 +16,7 @@ export class ComfySimulado {
   jobs = new Map<string, Job>();
   envios: string[] = [];       // todo prompt_id recebido (para provar que não há duplicata)
   maxSimultaneos = 0;
+  saidas?: (workflow: any) => Record<string, unknown>; // saída própria por fluxo (conferência)
   interrupts = 0;
   frees = 0;
 
@@ -51,7 +52,7 @@ export class ComfySimulado {
       const id: string = b.prompt_id;
       this.envios.push(id);
       const tinha = this.rodando().length;
-      this.jobs.set(id, { id, fimEm: Date.now() + this.duracaoMs, modo: this.modo, interrompido: false });
+      this.jobs.set(id, { id, saida: this.saidas?.(b.prompt), fimEm: Date.now() + this.duracaoMs, modo: this.modo, interrompido: false });
       this.maxSimultaneos = Math.max(this.maxSimultaneos, tinha + 1);
       return j(200, { prompt_id: id });
     }
@@ -61,7 +62,7 @@ export class ComfySimulado {
       const job = this.jobs.get(id);
       if (!job || Date.now() < job.fimEm && !job.interrompido) return j(200, {});
       if (job.interrompido) return j(200, {});
-      if (job.modo === 'ok') return j(200, { [id]: { status: { status_str: 'success', completed: true }, outputs: { 75: { video: [{ filename: `${id}.mp4` }] } } } });
+      if (job.modo === 'ok') return j(200, { [id]: { status: { status_str: 'success', completed: true }, outputs: job.saida ?? { 75: { video: [{ filename: `${id}.mp4` }] } } } });
       const msg = job.modo === 'erro_gpu' ? 'HIP error: unspecified launch failure' : 'erro de teste';
       return j(200, { [id]: { status: { status_str: 'error', completed: false, messages: [['execution_error', { exception_message: msg }]] }, outputs: {} } });
     }
