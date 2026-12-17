@@ -2,7 +2,7 @@
 
 ## Pendentes
 
-### DECISÃO D6 — Downloads de modelos da fase A
+### DECISÃO D6 — Downloads de modelos da fase A (respondida em 2026-12-17: opção A)
 
 **O que você está aprovando:** quais modelos gratuitos baixar para o vídeo de Natal (fase A). Todos vêm de repositórios oficiais no Hugging Face e rodam no ComfyUI que já está instalado. Nada é pago. A voz em português depende de um custom node e fica para uma pergunta à parte (D7).
 
@@ -57,6 +57,8 @@ As licenças não verificadas (ACE-Step, RIFE) não impedem o uso próprio. Prec
 
 **Responda:** "D6 A", "D6 B" ou "D6 C". Se escolher A ou B e quiser o item 5, faça login no Hugging Face e aceite o termo do LTX-2.5.
 
+**Resposta (2026-12-17):** opção A. Palavras do usuário: "Vai baixando o necessário para executar." Itens 1 e 2 baixados no mesmo dia, com o SHA-256 igual ao publicado no Hugging Face, e já visíveis no ComfyUI. Itens 3, 4 e 5: cada um só é baixado quando a entrega que o usa mostrar que precisa, sem nova pergunta. O item 5 continua exigindo que o usuário entre no Hugging Face e aceite o termo, se o acesso ainda não existir. O item 6 não é baixado. Custom nodes seguem fora (D7).
+
 ### DECISÃO D8 — Teste de fala realista em pt-BR (encerrada: aceita em 2026-12-17)
 
 **O que você está aprovando:** um teste curto que prova se o PC consegue fazer vídeo realista com uma pessoa inventada falando português com a boca sincronizada, no nível do vídeo de novela que você mandou. Etapa 1: gerar 2 retratos e 4 clipes de 4 s com o que já está instalado, sem download, ~30 min de máquina. Etapa 2, só se a fala da etapa 1 falhar: baixar modelos gratuitos de voz e de sincronia labial (~20 GB no total) e gerar mais 1 ou 2 clipes, ~1 h de máquina. Nada é pago.
@@ -93,6 +95,7 @@ As licenças não verificadas (ACE-Step, RIFE) não impedem o uso próprio. Prec
 
 | Data | Assunto | Decisão | Quem decidiu |
 |---|---|---|---|
+| 2026-12-17 | D6 — downloads da fase A | Opção A ("Vai baixando o necessário para executar."): RIFE v4.26 e SeedVR2 3B baixados (~4 GB); música, efeitos e plano B da deriva só quando a entrega provar que precisa; custom nodes fora | usuário |
 | 2026-12-17 | D8 — fala realista em pt-BR | Opção A; teste aceito ("Sim, serve"): a fala sai do LTX-2.5 com a imagem, sem download; opção B dispensada por ora | usuário |
 | 2026-12-17 | D5 — novo rumo | **Estúdio de vídeos curtos em 4 fases** (A provar a qualidade com um vídeo de Natal; B pessoas reais com consentimento; C institucional; D produto). Qualidade profissional, personalização, baixo custo. Palavras do usuário: "Aprovo o rumo e vamos executar até queimar o ultimo token." Mantém D1, D2 e D4; suspende D3 | usuário |
 | 2026-12-17 | D1 — geração noturna | Opção C: memes sem fotos de pessoas reais rodam sozinhos de 0h às 7h (só sobras do youtubeGen); com pessoas exigem ok do usuário; nada é publicado sozinho | usuário |
