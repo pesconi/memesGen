@@ -13,7 +13,7 @@ const SERVICO = resolve(import.meta.dirname, '../src/servico.ts');
 
 function subir(banco: string, comfyUrl: string, porta: number): ChildProcess {
   return spawn(process.execPath, ['--disable-warning=ExperimentalWarning', SERVICO], {
-    env: { ...process.env, FILA_DB: banco, FILA_PORTA: String(porta), COMFY_URL: comfyUrl, FILA_POLL_MS: '20' },
+    env: { ...process.env, FILA_DB: banco, FILA_PORTA: String(porta), COMFY_URL: comfyUrl, FILA_POLL_MS: '20', FILA_PORTEIRO: 'basico' },
     stdio: 'ignore',
   });
 }

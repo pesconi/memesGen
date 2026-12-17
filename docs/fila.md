@@ -34,7 +34,7 @@ As cenas de um pedido rodam em ordem.
 - **Para ceder (pausar/cancelar):** interrompe, espera até 30 s a fila parar (senão `matar`, se houver),
   libera memória e espera até 5 s a RAM voltar (35 s de reserva).
 - **Portão básico** antes de cada cena: RAM livre ≥ 12 GB, VRAM livre ≥ 20 GB, fila do ComfyUI vazia.
-  O porteiro completo (regra de ouro, youtubeGen) é a entrega 2.3.
+  `npm start` usa o porteiro automático da I1 ([porteiro.md](porteiro.md)); o básico só com `FILA_PORTEIRO=basico`.
 
 ## API (só em 127.0.0.1; recusa Origin e Host não locais, contra páginas da web)
 `GET /estado`, `GET /pedidos`, `GET /pedidos/:id`, `POST /pedidos` (`enviar:true` opcional),

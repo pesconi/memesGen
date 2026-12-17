@@ -4,7 +4,9 @@ import { dirname, resolve } from 'node:path';
 import { abrirBanco, transacao, type Db } from './db.ts';
 import { Fila } from './fila.ts';
 import { HttpComfy, type ComfyClient } from './comfy.ts';
-import { Trabalhador, type Opcoes } from './trabalhador.ts';
+import { Trabalhador, type Opcoes, type Portao } from './trabalhador.ts';
+import { autorizar, Porteiro } from './porteiro.ts';
+import { enderecoDoYoutubeGen, YoutubeGenPg } from './youtubegen.ts';
 
 const BATIDA_MS = 5000;
 const VELHA_MS = 20_000;
@@ -43,12 +45,12 @@ export function api(fila: Fila, trab: Trabalhador): Server {
       if (req.method === 'POST' && p[0] === 'pedidos' && p.length === 1) {
         if (!Array.isArray(corpo.cenas)) return enviar(400, { erro: 'cenas é obrigatório' });
         const id = fila.criarPedido(String(corpo.titulo ?? 'sem título'), corpo.cenas, { prioridade: corpo.prioridade, versaoRoteiro: corpo.versaoRoteiro });
-        if (corpo.enviar) fila.enviar(id);
+        if (corpo.enviar) { fila.enviar(id); autorizar(fila, id); }
         return enviar(201, { id });
       }
       if (req.method === 'POST' && p[0] === 'pedidos' && p.length === 3) {
         const id = Number(p[1]);
-        if (p[2] === 'enviar') fila.enviar(id);
+        if (p[2] === 'enviar') { fila.enviar(id); autorizar(fila, id); } // enviar = o usuário autoriza esta versão do roteiro
         else if (p[2] === 'pausar') fila.pausar(id, !!corpo.interromper);
         else if (p[2] === 'retomar') fila.retomar(id);
         else if (p[2] === 'cancelar') fila.cancelar(id);
@@ -63,12 +65,19 @@ export function api(fila: Fila, trab: Trabalhador): Server {
 
 export interface Servico { fechar(): Promise<void>; porta: number; fila: Fila; trabalhador: Trabalhador }
 
-export async function iniciar(cfg: { banco: string; comfy?: ComfyClient; porta?: number; opcoes?: Partial<Opcoes> }): Promise<Servico> {
+export interface ConfigServico {
+  banco: string; comfy?: ComfyClient; porta?: number; opcoes?: Partial<Opcoes>;
+  /** Monta o portão com a fila aberta (o porteiro real precisa dela). Sem isso, o portão básico da 2.1. */
+  portao?: (fila: Fila) => { portao: Portao; fechar?: () => void };
+}
+
+export async function iniciar(cfg: ConfigServico): Promise<Servico> {
   mkdirSync(dirname(resolve(cfg.banco)), { recursive: true });
   const db = abrirBanco(cfg.banco);
   assumirServico(db);
   const fila = new Fila(db);
-  const trab = new Trabalhador(fila, cfg.comfy ?? new HttpComfy(process.env.COMFY_URL ?? 'http://127.0.0.1:8188'), cfg.opcoes);
+  const pt = cfg.portao?.(fila);
+  const trab = new Trabalhador(fila, cfg.comfy ?? new HttpComfy(process.env.COMFY_URL ?? 'http://127.0.0.1:8188'), cfg.opcoes, pt?.portao);
   const srv = api(fila, trab);
   await new Promise<void>((ok, erro) => { srv.once('error', erro); srv.listen(cfg.porta ?? 8790, '127.0.0.1', ok); }); // só o próprio PC
   const porta = (srv.address() as { port: number }).port;
@@ -79,9 +88,23 @@ export async function iniciar(cfg: { banco: string; comfy?: ComfyClient; porta?:
     async fechar() {
       trab.encerrar(); clearInterval(bat);
       await laco; srv.close(); srv.closeAllConnections?.();
+      pt?.fechar?.();
       db.prepare('DELETE FROM servico WHERE pid = ?').run(process.pid);
       db.close();
     },
+  };
+}
+
+/**
+ * O serviço de verdade usa o porteiro da I1, lendo o banco do youtubeGen (pasta em YOUTUBEGEN_DIR).
+ * FILA_PORTEIRO=basico volta ao portão da 2.1 sem o youtubeGen: só para os testes de queda do serviço.
+ */
+function portaoDoAmbiente(): ConfigServico['portao'] {
+  if (process.env.FILA_PORTEIRO === 'basico') { console.warn('aviso: porteiro básico, sem olhar o youtubeGen (só para teste)'); return undefined; }
+  const pasta = process.env.YOUTUBEGEN_DIR ?? 'C:\\Projects\\youtubeGen';
+  return (fila) => {
+    const p = new Porteiro(fila, new YoutubeGenPg(() => enderecoDoYoutubeGen(pasta)));
+    return { portao: p.portao(), fechar: () => p.fechar() };
   };
 }
 
@@ -90,6 +113,7 @@ if (process.argv[1] && resolve(process.argv[1]) === resolve(import.meta.filename
     banco: process.env.FILA_DB ?? 'data/fila.db',
     porta: Number(process.env.FILA_PORTA ?? 8790),
     opcoes: process.env.FILA_POLL_MS ? { pollMs: Number(process.env.FILA_POLL_MS), ociosoMs: Number(process.env.FILA_POLL_MS) } : undefined,
+    portao: portaoDoAmbiente(),
   });
   console.log(`fila ouvindo em 127.0.0.1:${s.porta}`);
   const sair = () => { s.fechar().finally(() => process.exit(0)); };

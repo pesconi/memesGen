@@ -1,7 +1,18 @@
 import type { ComfyClient } from './comfy.ts';
 import type { Cena, Fila, Tentativa } from './fila.ts';
 
-export interface Portao { (comfy: ComfyClient): Promise<{ ok: boolean; motivo?: string }> }
+export interface RespostaPortao { ok: boolean; motivo?: string }
+/**
+ * Decide se a próxima cena pode começar. `cena` é a que vai começar (o porteiro da I1 usa para a autorização).
+ * Opcionais: `reconferir` (logo depois de enviar), `vigiar` (a cada consulta durante a geração: devolve o motivo
+ * para ceder o PC, ou null) e `minRamParaCeder` (RAM livre que o ceder espera devolver).
+ */
+export interface Portao {
+  (comfy: ComfyClient, cena?: Cena): Promise<RespostaPortao>;
+  reconferir?: (comfy: ComfyClient) => Promise<RespostaPortao>;
+  vigiar?: () => Promise<string | null>;
+  minRamParaCeder?: () => number;
+}
 
 export interface Opcoes {
   pollMs: number;            // intervalo da consulta durante a geração
@@ -24,7 +35,7 @@ export const PADRAO: Opcoes = {
 
 const ERRO_GPU = /HIP|unspecified launch failure|out of memory|CUDA|Aborted/i;
 
-/** Portão mínimo da 2.1 (RAM, memória de vídeo, fila do ComfyUI vazia). O porteiro completo é a 2.3. */
+/** Portão mínimo da 2.1 (RAM, memória de vídeo, fila do ComfyUI vazia). O porteiro completo é src/porteiro.ts (I1). */
 export function portaoBasico(o: Pick<Opcoes, 'minRamGB' | 'minVramGB' | 'dormir'>): Portao {
   return async (comfy) => {
     let est;
@@ -79,8 +90,9 @@ export class Trabalhador {
       await this.executar(orfa, t, true);
       return 'executou';
     }
-    if (!this.fila.proximaCena()) { this.ultimoMotivo = ''; return 'ocioso'; }
-    const p = await this.portao(this.comfy);
+    const proxima = this.fila.proximaCena();
+    if (!proxima) { this.ultimoMotivo = ''; return 'ocioso'; }
+    const p = await this.portao(this.comfy, proxima);
     if (!p.ok) { this.ultimoMotivo = p.motivo ?? 'bloqueado'; return 'bloqueado'; }
     const r = this.fila.iniciarTentativa();
     if (!r) return 'ocioso';
@@ -108,7 +120,8 @@ export class Trabalhador {
         fila.log('envio_incerto', cena.pedido_id, cena.id, String(e));
       }
       // As perguntas de RAM e vídeo valem de novo logo depois de enviar (um render pode ter começado nesse intervalo).
-      const p = await this.portao(this.comfy).catch(() => ({ ok: false, motivo: 'portão falhou' }));
+      const reconferir = this.portao.reconferir ?? ((c: ComfyClient) => this.portao(c, cena));
+      const p = await reconferir(this.comfy).catch(() => ({ ok: false, motivo: 'portão falhou' }));
       if (!p.ok && !/fila do ComfyUI/.test(p.motivo ?? '')) {
         await this.ceder();
         fila.concluirTentativa(cena.id, 'interrompida', 'cedeu o PC: ' + p.motivo);
@@ -123,6 +136,14 @@ export class Trabalhador {
         await this.ceder();
         fila.concluirTentativa(cena.id, 'interrompida', ped.estado === 'cancelada' ? 'pedido cancelado' : 'pedido pausado com interrupção');
         return 'interrompida';
+      }
+      if (this.portao.vigiar) {
+        const motivo = await this.portao.vigiar().catch(() => null);
+        if (motivo) {
+          await this.ceder();
+          fila.concluirTentativa(cena.id, 'interrompida', 'cedeu o PC: ' + motivo);
+          return 'interrompida';
+        }
       }
       let c;
       try { c = await this.comfy.consultar(tent.prompt_id); falhasSeguidas = 0; }
@@ -170,7 +191,8 @@ export class Trabalhador {
     await this.comfy.liberar().catch(() => {});
     const lim2 = Date.now() + this.o.tempoLiberarMs;
     while (Date.now() < lim2) {
-      try { if ((await this.comfy.estado()).ramLivreGB >= this.o.minRamGB) break; } catch { /* ignora */ }
+      const minRam = this.portao.minRamParaCeder?.() ?? this.o.minRamGB;
+      try { if ((await this.comfy.estado()).ramLivreGB >= minRam) break; } catch { /* ignora */ }
       await this.o.dormir(Math.min(this.o.pollMs, 250));
     }
   }

@@ -25,7 +25,7 @@ Rumo (D5, 2026-12-17): estúdio local de vídeos curtos com qualidade profission
 | A4 | Tomada realista estável, com fala | A3 | D6 só para o plano B | Opus | a fazer |
 | A5 | Revelação da máscara (primeiro e último quadro) | A3 | — | Opus | a fazer |
 | A6 | Conferência automática dos quadros | A4 | — | Sonnet | a fazer |
-| I1 | Porteiro automático (antiga 2.3) | 2.1 | — | Opus | a fazer |
+| I1 | Porteiro automático (antiga 2.3) | 2.1 | aceite: ver os dois sinais em renders reais do youtubeGen | Opus | feita, aceite pendente (2026-12-17) |
 | A7 | Acabamento: ampliar, suavizar, voz, música, efeitos, legenda, cor | A4 | D6; D7 para a voz Chatterbox | Sonnet (A7a, A7c, A7d), Opus (A7b) | a fazer |
 | A8 | Vídeo de Natal completo, 20–30 s | A5, A6, A7, I1 | **aceite da fase: o usuário diria que pagaria** | Opus | a fazer |
 | B1 | Registro de consentimento (antiga 2.2) | 2.1 | revisar o rascunho do termo (não bloqueia) | Sonnet | feita (2026-12-17) |
@@ -188,6 +188,7 @@ Medir tempo e RAM livre mínima de cada variação.
 ### Entrega I1 — Porteiro automático (antiga 2.3)
 **Modelo:** Opus.
 **Fazer e aceite:** os da antiga 2.3 (seção 6, Histórico e planos antigos). Vem antes da A8, porque a A8 é a primeira geração longa em lote.
+**Resultado (2026-12-17):** `src/porteiro.ts` (as seis perguntas, motivo de cada espera no histórico, vigia durante a geração que faz a cena ceder o PC), `src/youtubegen.ts` (os dois sinais, horário e mínimo de RAM do youtubeGen) e `src/pg.ts` (cliente Postgres próprio, só local, só SCRAM, sessão e SQL só de leitura); ligado em `npm start`; descrição em `docs/porteiro.md`. 14 testes em `test/porteiro.test.ts` com um Postgres simulado. **Aceite pendente:** o banco do youtubeGen estava desligado; falta ver os dois sinais com `npm run porteiro:vigiar` durante renders reais de cena 1, exportação e Short (um deles à espera de memória). A pergunta 1 liga no registro de consentimento na fase B.
 
 ### Entrega A7 — Acabamento
 Dividida em quatro, cada uma provada sozinha sobre clipes da A4 e da A5.
@@ -301,6 +302,7 @@ O plano anterior era uma fábrica de memes. As entregas abaixo foram feitas e co
 **Resultado (B1, 2026-12-17):** feita como Entrega B1; ver a seção da B1 e `docs/consentimento.md`.
 
 #### Antiga 2.3 — Porteiro
+**Resultado (I1, 2026-12-17):** feita como Entrega I1, com o aceite em renders reais pendente; ver a seção da I1 e `docs/porteiro.md`.
 **Fazer:** as seis perguntas da seção 3, com o motivo de cada espera registrado em linguagem simples; leitura dos dois sinais do youtubeGen, do horário e do mínimo de RAM em vigor nele.
 **Aceite:** testes de cada "não", de linha esquecida, da virada da meia-noite e do banco indisponível; **os dois sinais são vistos em renders reais do youtubeGen (cena 1, exportação e Short)**, inclusive com um deles parado à espera de memória; nada foi escrito no banco nem no código dele.
 
