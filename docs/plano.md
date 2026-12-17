@@ -28,7 +28,7 @@ Rumo (D5, 2026-12-17): estúdio local de vídeos curtos com qualidade profission
 | I1 | Porteiro automático (antiga 2.3) | 2.1 | — | Opus | a fazer |
 | A7 | Acabamento: ampliar, suavizar, voz, música, efeitos, legenda, cor | A4 | D6; D7 para a voz Chatterbox | Sonnet (A7a, A7c, A7d), Opus (A7b) | a fazer |
 | A8 | Vídeo de Natal completo, 20–30 s | A5, A6, A7, I1 | **aceite da fase: o usuário diria que pagaria** | Opus | a fazer |
-| B1 | Registro de consentimento (antiga 2.2) | 2.1 | — | Sonnet | a fazer |
+| B1 | Registro de consentimento (antiga 2.2) | 2.1 | revisar o rascunho do termo (não bloqueia) | Sonnet | feita (2026-12-17) |
 | B2 | Rosto real nos quadros-chave (antiga 3.1) | A8, B1 | aprovar a semelhança | Opus | a fazer |
 | B3 | Voz clonada com autorização | B1, A7b | D7 | Opus | a fazer |
 | B4 | Dança a partir de foto | B1 | ficha de download (Wan Animate 2 ou SCAIL-2) | Opus | a fazer |
@@ -217,6 +217,7 @@ Se ele não disser, a sessão registra o motivo e o maestro abre uma ficha: corr
 ### Entrega B1 — Registro de consentimento (antiga 2.2)
 **Modelo:** Sonnet.
 **Fazer e aceite:** os da antiga 2.2 (seção 6), mais a autorização separada de uso de voz.
+**Resultado (2026-12-17):** `src/consentimento.ts` (banco próprio, sem mexer no esquema da fila), 8 testes em `test/consentimento.test.ts`, descrição e rascunho do termo em `docs/consentimento.md`. Imagem e voz são consentimentos separados; registra finalidade, usos, IA externa, data, validade (teto 2 anos), prova e revogação; `revogar` apaga arquivos e cenas e lista pedidos e vídeos; `apagarPessoa` cumpre o art. 17 do RGPD; `exportar` e `aVencer`. **Pendente do usuário (não bloqueia):** revisar o texto do termo, de preferência com um jurista, e decidir o prazo para retirar vídeos já publicados. A fila e o porteiro das B2/B3 devem chamar `podeUsar` antes de usar qualquer foto ou voz.
 
 ### Entrega B2 — Rosto real nos quadros-chave (antiga 3.1)
 **Modelo:** Opus.
@@ -296,6 +297,8 @@ O plano anterior era uma fábrica de memes. As entregas abaixo foram feitas e co
 #### Antiga 2.2 — Autorização por pessoa e foto
 **Fazer:** registro da seção 4, com cadastro, consulta, validade e revogação; modelo simples de termo em português, marcado como pendente de revisão jurídica.
 **Aceite:** testes provam o bloqueio de foto sem registro, vencida, revogada, trocada por outro arquivo, de menor sem responsável ou com uso não permitido; a revogação apaga os arquivos.
+
+**Resultado (B1, 2026-12-17):** feita como Entrega B1; ver a seção da B1 e `docs/consentimento.md`.
 
 #### Antiga 2.3 — Porteiro
 **Fazer:** as seis perguntas da seção 3, com o motivo de cada espera registrado em linguagem simples; leitura dos dois sinais do youtubeGen, do horário e do mínimo de RAM em vigor nele.
