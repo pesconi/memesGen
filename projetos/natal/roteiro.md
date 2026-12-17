@@ -87,6 +87,7 @@ Em cada cena: o prompt do quadro-chave (FLUX3 Klein, entrega A2/A3), o prompt de
 - **Quadro final:** `Medium shot of [Tio Zeca] standing just inside the living room by the open veranda door, waist up, same framing, same light and same background as the masked shot, holding the empty rubber Santa mask with attached white beard and red hat low in his right gloved hand, panting, relieved grin. [ESTILO]`
 - **Movimento (LTX-2.5 primeiro e último quadro):** `Static camera. The man slowly pulls the rubber Santa mask up over his head in one continuous motion and lowers it, revealing his sweaty face. Same suit, same background throughout. Sound of stretching rubber and a relieved breath. No music.`
 - **Fala:** nenhuma.
+- **Escolhido (A5, 2026-12-17):** `cenas/a5/corte_6301_6401.mp4`, 4,67 s, pelo plano B (corte seco em 2,17 s).
 - **Plano B (A5):** se o gesto derreter o rosto, corte seco: clipe i2v do Noel começando a puxar a máscara (2 s) e clipe i2v do quadro final com o tio já sem máscara (2 s).
 
 ### Cena 7, médio-close, 4 s
@@ -155,6 +156,7 @@ Feitos em 2026-12-17 por edição com o FLUX 3 Klein destilado (`ReferenceMultiL
 | q5 | `a3/q5.png` (3101) | q5_s1502 + Lurdes | passa |
 | q6a | `a3/q6a.png` (3101) | **editada da q6b** + máscara da q3 | passa: mesmo cenário, luz, terno e corpo da q6b; mãos na borda da máscara |
 | q6b | `a3/q6b.png` (3101) | q6b_s1662 + Zeca + máscara da q3 | passa: rosto do Zeca, máscara vazia na mão |
+| q6m | `a3/q6m.png` (5102) | editada da q6b + q6a (entrega A5) | passa com ressalva: quadro do meio da revelação, máscara erguida; cabeça do tio um pouco baixa |
 | q7 | `a3/q7.png` (3101) | **recorte da q6b** (`a3/q7_recorte.png`, 440×782 ampliado) + passe de edição com o Zeca | passa: mesmo fundo e rosto da q6b, mais nítido |
 | q8 | `a3/q8.png` (3101) | q8_s1802 + Lurdes, Márcia, Roberto | passa com ressalva: Márcia ganhou brincos e o rosto é o da base; Roberto agora é o mesmo (antes tinha outra pele) |
 

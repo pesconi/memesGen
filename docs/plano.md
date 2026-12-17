@@ -6,7 +6,7 @@ Rumo (D5, 2026-12-17): estúdio local de vídeos curtos com qualidade profission
 
 ## 1. Painel
 
-**Próximas: A4, tomada realista estável com fala, e A5, revelação da máscara (as duas em Opus; dependem só da A3 e podem rodar em paralelo, uma geração por vez no PC).** A1, A2 e A3 feitas em 2026-12-17: roteiro em `projetos/natal/roteiro.md` (8 tomadas, 28 s), quadros t2i em `projetos/natal/quadros/` e os quadros finais com personagens iguais em `projetos/natal/quadros/a3/` (tabela na seção 8 do roteiro). As entregas A4 a A6 não precisam baixar nada. **Decisão pendente:** D6 (downloads da fase A). Ela só trava a A7 e está em `docs/decisoes.md`. Infraestrutura pronta: `/meme` (1.3), fila SQLite (2.1, `npm test` com 50 testes) e os testes de qualidade TQ1 a TQ4B.
+**Próxima: A4, tomada realista estável com fala (Opus).** A5, revelação da máscara, feita em 2026-12-17 com corte seco (resultado na seção da entrega). A1, A2 e A3 feitas em 2026-12-17: roteiro em `projetos/natal/roteiro.md` (8 tomadas, 28 s), quadros t2i em `projetos/natal/quadros/` e os quadros finais com personagens iguais em `projetos/natal/quadros/a3/` (tabela na seção 8 do roteiro). As entregas A4 a A6 não precisam baixar nada. **Decisão pendente:** D6 (downloads da fase A). Ela só trava a A7 e está em `docs/decisoes.md`. Infraestrutura pronta: `/meme` (1.3), fila SQLite (2.1, `npm test` com 50 testes) e os testes de qualidade TQ1 a TQ4B.
 
 **Novo foco (usuário, 2026-12-17):** vídeo realista. A linha do personagem bonequinho (Pipo) e da deriva do laço foi abandonada a pedido do usuário. Análise do vídeo de referência e teste mínimo proposto em `docs/referencia-realista.md`. D8 encerrada: no teste de 2026-12-17 o LTX-2.5 gerou 4 clipes de 4 s com fala em pt-BR, rosto estável e boca no tempo da voz, e o usuário ouviu e aprovou ("Sim, serve"). A fala sai do próprio LTX-2.5, sem download; a opção B (Chatterbox + InfiniteTalk) fica dispensada por ora (seção 5 de `docs/referencia-realista.md`).
 
@@ -23,7 +23,7 @@ Rumo (D5, 2026-12-17): estúdio local de vídeos curtos com qualidade profission
 | A2 | Quadros-chave de cada cena | A1 | — | Sonnet | feita (2026-12-17); usuário olha as imagens, sem bloquear |
 | A3 | Personagens iguais em todas as cenas | A2 | — | Opus | feita (2026-12-17); usuário olha `quadros/a3/folha-a3.jpg`, sem bloquear |
 | A4 | Tomada realista estável, com fala | A3 | D6 só para o plano B | Opus | a fazer |
-| A5 | Revelação da máscara (primeiro e último quadro) | A3 | — | Opus | a fazer |
+| A5 | Revelação da máscara (primeiro e último quadro) | A3 | — | Opus | feita (2026-12-17), pela alternativa do corte seco; usuário assiste a `cenas/a5/corte_6301_6401.mp4`, sem bloquear |
 | A6 | Conferência automática dos quadros | A4 | — | Sonnet | a fazer |
 | I1 | Porteiro automático (antiga 2.3) | 2.1 | aceite: ver os dois sinais em renders reais do youtubeGen | Opus | feita, aceite pendente (2026-12-17) |
 | A7 | Acabamento: ampliar, suavizar, voz, música, efeitos, legenda, cor | A4 | D6; D7 para a voz Chatterbox | Sonnet (A7a, A7c, A7d), Opus (A7b) | a fazer |
@@ -180,6 +180,8 @@ Medir tempo e RAM livre mínima de cada variação.
 **Modelo:** Opus.
 **Fazer:** `video_ltx2_5_flf2v` (primeiro e último quadro, já roda), cena 6 do roteiro, com o par da A3 (q6a e q6b): Noel mascarado no primeiro quadro e o tio sem máscara no último. Duas seeds; prompt descrevendo o gesto de tirar a máscara devagar.
 **Aceite:** o gesto é contínuo, sem o rosto se derreter de um para o outro, na avaliação da sessão quadro a quadro. Se falhar, testar a alternativa: corte seco no meio do gesto com dois clipes I2V.
+
+**Resultado (2026-12-17):** aceite cumprido pela alternativa. Clipe escolhido: `cenas/a5/corte_6301_6401.mp4` (4,67 s, 384x704, fora do Git): a máscara sobe inteira até acima da cabeça e o rosto do tio aparece; corte seco em 2,17 s para o tio já com a máscara na mão. Em tomada única nenhuma das 4 tentativas passou: só com primeiro e último quadro a máscara se desfaz ou volta ao rosto; com um quadro do meio (`a3/q6m.png`) ela fica inteira, mas o rosto do tio muda na descida. Revisão independente (Fable): gesto contínuo até o corte, nenhum rosto derrete, publicável como meme. Ressalvas: a cabeça do tio surge baixa demais em relação à máscara (1,0 a 1,5 s), a máscara parece rígida e muda um pouco no corte, um olho fica meio fechado por ~1,5 s. Como refazer: `scripts/revelacao-a5.ts` e a etapa A5 de `docs/testes-qualidade.md`.
 
 ### Entrega A6 — Conferência automática com Qwen3-VL 4B
 **Modelo:** Sonnet.

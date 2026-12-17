@@ -121,3 +121,26 @@ Porteiro: todas as gerações passaram por `scripts/porteiro.ps1` (RAM livre ~15
 2. **Editar a composição pronta** em vez de gerar do zero: 1ª imagem = quadro da cena (define enquadramento, pose, luz e cenário), demais = referências; o texto diz "replace the woman… with the woman from the second image" e "keep framing, pose, background… unchanged". A resolução sai da 1ª imagem (`megapixels` 0,7979 → 688×1216).
 3. **Pares que precisam do mesmo cenário saem um do outro:** gere o quadro "depois" (q6b) e edite-o para o "antes" (q6a). Recorte de câmera (q7) é crop real do quadro maior + um passe de edição com a referência.
 4. **Limite:** em plano de grupo com 3 referências, rosto pequeno herda a base; um segundo passe só para aquela pessoa quase não muda. Para rosto grande, use o quadro de close.
+
+## Etapa A5 — revelação da máscara (2026-12-17)
+
+LTX-2.5 22B distilled int8, um estágio, 384x704, 24 qps, quadros-guia por `LTXVAddGuide`, `node scripts/revelacao-a5.ts <tarefa> <seed>`. Porteiro LIBERADO antes de cada clipe. Som gerado, mas não avaliado de ouvido.
+
+| Data | Etapa | Texto/seed | Tempo | Rosto | Movimento | Som | Observação |
+|---|---|---|---|---|---|---|---|
+| 2026-12-17 | A5 `flf` | q6a → q6b, 4 s, 6101 | 229 s | muda de idade e cabelo (~2,8–3,3 s) | contínuo | não avaliado | A máscara vira um tufo de algodão sem gorro (1,2–2,4 s) e reaparece inteira. Reprovada. |
+| 2026-12-17 | A5 `flf` | idem, 6202 | 225 s | – | volta atrás | não avaliado | A máscara sobe, volta ao rosto e atravessa a cabeça. Reprovada. |
+| 2026-12-17 | A5 `meio` | q6a → q6m (2 s) → q6b, 5 s, 6301 | 286 s | troca suave de identidade (~3,4–3,6 s) | contínuo | não avaliado | Máscara inteira na subida; borrão na descida. **Os primeiros 2,17 s entram na montagem.** |
+| 2026-12-17 | A5 `meio` | idem, 6302 | 287 s | duas pessoas diferentes | dupla revelação | não avaliado | Na descida a máscara volta à cabeça (3,2–3,8 s). Reprovada. |
+| 2026-12-17 | A5 `depois` | i2v da q6b, 3 s, 6401 | 191 s | estável, igual à q6b | só reação | não avaliado | Um olho meio fechado por ~1,5 s. **Os primeiros 2,5 s entram na montagem.** |
+| 2026-12-17 | A5 montagem | 6301 (52 quadros) + 6401 (60 quadros) | – | não derrete | contínuo até o corte | não avaliado | **Escolhida:** `corte_6301_6401.mp4`, 4,67 s. Ressalvas: cabeça do tio baixa demais ao surgir, máscara rígida e um pouco diferente depois do corte. |
+
+Quadro do meio `q6m` (FLUX3 Klein, `scripts/quadros-a3.ts`, seeds 5101 e 5102; ficou a 5102): q6b editada com a máscara erguida acima da cabeça.
+
+### Melhor caminho (A5)
+1. **Objeto que sai do corpo precisa de um quadro do meio.** Só com início e fim, o modelo inventa o caminho e desfaz o objeto. Com a q6m em 2 s, a máscara ficou inteira nas duas seeds.
+2. **Cortar logo depois da revelação.** Nas duas tomadas com quadro do meio, o problema grave vem na descida da máscara, quando o modelo leva o rosto até o quadro final. Subida + corte + reação resolve.
+3. **Aproximar o segundo plano** (recorte `320:586:0:60` ampliado para 384x704), para o corte parecer troca de câmera e não pulo.
+4. **A melhorar:** refazer a q6m com a cabeça do tio na mesma altura da cabeça do Noel na q6a, e não encolhida sob a máscara.
+
+Montagem (ffmpeg, caminhos absolutos): vídeo `trim=end_frame=52` do 6301; `trim=end_frame=60,crop=320:586:0:60,scale=384:704` do 6401; `concat`, com fade de áudio de 0,06 s no corte.
