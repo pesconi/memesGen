@@ -23,7 +23,7 @@ Rumo (D5, 2026-12-17): estúdio local de vídeos curtos com qualidade profission
 | A2 | Quadros-chave de cada cena | A1 | — | Sonnet | feita (2026-12-17); usuário olha as imagens, sem bloquear |
 | A3 | Personagens iguais em todas as cenas | A2 | — | Opus | feita (2026-12-17); usuário olha `quadros/a3/folha-a3.jpg`, sem bloquear |
 | A4 | Tomada realista estável, com fala | A3 | D6 só para o plano B | Opus | a fazer |
-| A5 | Revelação da máscara (primeiro e último quadro) | A3 | — | Opus | feita (2026-12-17), pela alternativa do corte seco; usuário assiste a `cenas/a5/corte_6301_6401.mp4`, sem bloquear |
+| A5 | Revelação da máscara (primeiro e último quadro) | A3 | — | Opus | feita (2026-12-17), pela alternativa do corte seco; trecho antes do corte refeito no mesmo dia; usuário assiste a `cenas/a5/corte_7201_6401b.mp4`, sem bloquear |
 | A6 | Conferência automática dos quadros | A4 | — | Sonnet | a fazer |
 | I1 | Porteiro automático (antiga 2.3) | 2.1 | aceite: ver os dois sinais em renders reais do youtubeGen | Opus | feita, aceite pendente (2026-12-17) |
 | A7 | Acabamento: ampliar, suavizar, voz, música, efeitos, legenda, cor | A4 | D6; D7 para a voz Chatterbox | Sonnet (A7a, A7c, A7d), Opus (A7b) | a fazer |
@@ -183,6 +183,8 @@ Medir tempo e RAM livre mínima de cada variação.
 
 **Resultado (2026-12-17):** aceite cumprido pela alternativa. Clipe escolhido: `cenas/a5/corte_6301_6401.mp4` (4,67 s, 384x704, fora do Git): a máscara sobe inteira até acima da cabeça e o rosto do tio aparece; corte seco em 2,17 s para o tio já com a máscara na mão. Em tomada única nenhuma das 4 tentativas passou: só com primeiro e último quadro a máscara se desfaz ou volta ao rosto; com um quadro do meio (`a3/q6m.png`) ela fica inteira, mas o rosto do tio muda na descida. Revisão independente (Fable): gesto contínuo até o corte, nenhum rosto derrete, publicável como meme. Ressalvas: a cabeça do tio surge baixa demais em relação à máscara (1,0 a 1,5 s), a máscara parece rígida e muda um pouco no corte, um olho fica meio fechado por ~1,5 s. Como refazer: `scripts/revelacao-a5.ts` e a etapa A5 de `docs/testes-qualidade.md`.
 
+**Refeita (2026-12-17, pedido do usuário "Refazer agora"):** clipe escolhido agora: `cenas/a5/corte_7201_6401b.mp4` (3,96 s, 384x704, corte em 2,5 s; o anterior continua na pasta). Causa do defeito: não havia espaço acima da cabeça para a máscara erguida, e o modelo encolhia e baixava o tio. O quadro desceu 230 px (mais parede em cima) e a imagem do meio foi refeita com a cabeça do tio no tamanho e na altura da q6b. Trecho depois do corte: o mesmo clipe 6401, a partir do ponto em que os dois olhos estão abertos. Revisão às cegas (Fable) entre o antigo e o novo: o novo é "melhor, com clareza", cabeça de tamanho plausível e a mesma pessoa dos dois lados do corte, publicável com ressalva; o antigo, não publicável. Ressalvas do novo: a máscara sai rápido (0,25 a 0,7 s), com o rosto borrado por 3 a 4 quadros; pescoço curto com os braços erguidos; pose parada até o corte; a máscara na mão é menor e tem outra cara depois do corte; olhos apertados na reação.
+
 ### Entrega A6 — Conferência automática com Qwen3-VL 4B
 **Modelo:** Sonnet.
 **Fazer:** um script que extrai 6 quadros por clipe com o ffmpeg e pergunta ao Qwen3-VL 4B local (`llm_qwen3vl_text_gen`, trocando o slot para `qwen3vl_4b_int8_convrot`, já instalado) uma lista de sim ou não por cena: personagem certo? objeto igual ao do quadro inicial? texto na imagem? mãos ou rosto deformados? A saída é JSON. A cena que falha é refeita até 2 vezes e depois vai para a revisão humana. Testes com `node:test` simulando o ComfyUI.
@@ -274,6 +276,8 @@ Se ele não disser, a sessão registra o motivo e o maestro abre uma ficha: corr
 ## 6. Histórico e planos antigos
 
 O plano anterior era uma fábrica de memes. As entregas abaixo foram feitas e continuam valendo. Os testes de qualidade TQ1 a TQ4B estão em [testes-qualidade.md](testes-qualidade.md): Pipo, texto composto, seed 3003 e a deriva do laço da caixa.
+
+- **2026-12-17, A5 refeita:** trecho antes do corte da revelação da máscara regerado com a cabeça do tio na altura certa; clipe `cenas/a5/corte_7201_6401b.mp4`.
 
 #### Entrega 1.1 — Conectar o Claude ao ComfyUI
 **Fazer:** ler https://docs.comfy.org/agent-tools/mcp; instalar `comfy-cli` e `comfy-mcp` com versões fixas num ambiente Python isolado; apontar para a instalação existente, sem criar outra; registrar no Claude Code com `COMFY_BIN` e `COMFY_LOCAL_URL`. **Usar `http://127.0.0.1:8188`**, conferindo antes: o pedido original dizia 8000, que hoje recusa conexão. Não configurar `COMFY_API_KEY`, Comfy Cloud nem `COMFY_MCP_ASSUME_CONSENT`. Bloquear no projeto `partner_generate`, `generate_image` e `auth_login`; exigir ok para `install_node`, `update_comfyui`, `switch_comfyui_version`, `stop_comfyui` e `restart_comfyui`. Criar o CLAUDE.md com as quatro regras do usuário: custom nodes só com ok; uma geração por vez; fotos só de adultos, ou menores com autorização do responsável, que aceitaram participar; personagens originais, sem copiar marcas.

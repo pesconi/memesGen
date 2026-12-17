@@ -134,6 +134,11 @@ LTX-2.5 22B distilled int8, um estágio, 384x704, 24 qps, quadros-guia por `LTXV
 | 2026-12-17 | A5 `meio` | idem, 6302 | 287 s | duas pessoas diferentes | dupla revelação | não avaliado | Na descida a máscara volta à cabeça (3,2–3,8 s). Reprovada. |
 | 2026-12-17 | A5 `depois` | i2v da q6b, 3 s, 6401 | 191 s | estável, igual à q6b | só reação | não avaliado | Um olho meio fechado por ~1,5 s. **Os primeiros 2,5 s entram na montagem.** |
 | 2026-12-17 | A5 montagem | 6301 (52 quadros) + 6401 (60 quadros) | – | não derrete | contínuo até o corte | não avaliado | **Escolhida:** `corte_6301_6401.mp4`, 4,67 s. Ressalvas: cabeça do tio baixa demais ao surgir, máscara rígida e um pouco diferente depois do corte. |
+| 2026-12-17 | A5 `subida` (refeita) | q6a_alto → q6m_alto (2 s e fim), 3 s, 7201 | 194 s | estável, cabeça na altura certa; borrado por 3–4 quadros (0,42–0,54 s) | contínuo, rápido (0,25–0,7 s) | não avaliado | Máscara inteira o tempo todo. **Os primeiros 2,5 s entram na montagem.** RAM mínima 6,9 GB. |
+| 2026-12-17 | A5 `subida` | idem, 7202 | 196 s | cabeça abaixa e levanta, natural | o mais vivo | não avaliado | O vermelho do gorro some no borrão (~0,5–0,75 s). Reserva. |
+| 2026-12-17 | A5 `subida` | idem, 7203 | 195 s | fantasma por ~3 quadros (~0,6–0,7 s) | contínuo | não avaliado | Pior que a 7201. |
+| 2026-12-17 | A5 `depois` | i2v da q6b, 3 s, 6402 | 195 s | olha para baixo, olhos fechados | só reação | não avaliado | Pior que a 6401. |
+| 2026-12-17 | A5 montagem 2 | 7201 (60 quadros) + 6401 (quadros 38 a 72) | – | mesma pessoa | contínuo até o corte | não avaliado | **Escolhida:** `corte_7201_6401b.mp4`, 3,96 s. Começar o 6401 no quadro 38 pula o olho meio fechado. |
 
 Quadro do meio `q6m` (FLUX3 Klein, `scripts/quadros-a3.ts`, seeds 5101 e 5102; ficou a 5102): q6b editada com a máscara erguida acima da cabeça.
 
@@ -141,6 +146,14 @@ Quadro do meio `q6m` (FLUX3 Klein, `scripts/quadros-a3.ts`, seeds 5101 e 5102; f
 1. **Objeto que sai do corpo precisa de um quadro do meio.** Só com início e fim, o modelo inventa o caminho e desfaz o objeto. Com a q6m em 2 s, a máscara ficou inteira nas duas seeds.
 2. **Cortar logo depois da revelação.** Nas duas tomadas com quadro do meio, o problema grave vem na descida da máscara, quando o modelo leva o rosto até o quadro final. Subida + corte + reação resolve.
 3. **Aproximar o segundo plano** (recorte `320:586:0:60` ampliado para 384x704), para o corte parecer troca de câmera e não pulo.
-4. **A melhorar:** refazer a q6m com a cabeça do tio na mesma altura da cabeça do Noel na q6a, e não encolhida sob a máscara.
+4. **Deixar espaço no quadro para o gesto.** Na q6m a cabeça encolheu porque a máscara erguida não cabia acima dela. Com 230 px a mais de parede em cima, a edição acertou cabeça, altura e pescoço nas duas seeds (7101 e 7102; ficou a 7102).
+5. **Terminar o clipe no quadro do meio.** Com a mesma imagem em 2 s e no fim, não há descida da máscara para dar errado, e o clipe fica em 3 s (194 s de geração em vez de 286 s).
+6. **A melhorar:** gesto mais lento (por exemplo, um quadro-guia com a máscara a meio caminho em 1 s) e a máscara na mão igual à erguida (refazer a q6b e o `depois`).
 
 Montagem (ffmpeg, caminhos absolutos): vídeo `trim=end_frame=52` do 6301; `trim=end_frame=60,crop=320:586:0:60,scale=384:704` do 6401; `concat`, com fade de áudio de 0,06 s no corte.
+
+Refeita, em ordem (tudo em `cenas/a5/`; os quadros `*_alto` são 688x1216):
+1. `q6a_faixa.png`: q6a com `crop=688:986:0:0,pad=688:1216:0:230:color=gray`; depois `node scripts/revelacao-a5.ts topo 7001` preenche a faixa.
+2. `q6a_alto.png` e `q6b_alto.png`: q6a e q6b deslocadas do mesmo jeito, com o topo de `topo_s7001.png` por cima (emenda suave entre y 236 e 256). Assim as duas têm o mesmo fundo.
+3. `node scripts/revelacao-a5.ts q6m_alto 7102`, copiada para `q6m_alto.png`; depois `node scripts/revelacao-a5.ts subida 7201`.
+4. Montagem: `trim=end_frame=60` do 7201; `trim=start_frame=38:end_frame=73,crop=320:586:0:60,scale=384:704` do 6401; `concat`, com o mesmo fade.
