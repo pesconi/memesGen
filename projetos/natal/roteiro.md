@@ -141,3 +141,21 @@ Gerados em 2026-12-17 com `image_flux3_klein_distilled_t2i`, 688×1216, `18.swit
 | q8 | 1802 | `q8_s1802.png` | os três rindo à mesa, comida inteira à vista |
 
 Limites que a A3 deve corrigir: o fundo e a mesa da q6a e da q6b não são o mesmo cenário, e as roupas e rostos variam um pouco entre as seeds (o Zeca da q6b/q7 tem cabelo grisalho e o Noel da q6a não mostra o rosto). A q7 é imagem nova, não recorte. Truque do tamanho: `19.megapixels`=0.7979 dá 688×1216 (a unidade é 1024×1024 pixels; 0.8366 dava 704×1248).
+
+## 8. Quadros da A3 (personagens iguais)
+
+Feitos em 2026-12-17 por edição com o FLUX 3 Klein destilado (`ReferenceMultiLatent`, 688×1216, 16 passos), via `scripts/quadros-a3.ts`. Arquivos em `projetos/natal/quadros/a3/` (fora do Git). Primeiro, uma referência por personagem (retrato de frente, fundo cinza), tirada do melhor quadro da A2: `ref_lurdes.png` (de q2), `ref_marcia.png` (de q4), `ref_roberto.png` (de q1), `ref_zeca.png` (de q7, já com o terno). Depois, cada quadro da A2 foi editado com a própria composição como 1ª imagem e as referências como as seguintes. Folhas de comparação: `a3/folha-a2.jpg` e `a3/folha-a3.jpg`.
+
+| Quadro | Arquivo final | Base | Conferência |
+|---|---|---|---|
+| q1 | `a3/q1.png` (seed 3101) | q1_s1101 + Lurdes, Márcia, Roberto | passa; Márcia com cabelo, blusa e colar iguais, rosto parecido mas herdado da base |
+| q2 | `a3/q2.png` (3101) | q2_s1203 + Lurdes | passa |
+| q3 | `a3/q3.png` (3101) | q3_s1302 | passa: mesmo terno e máscara de borracha da q6a |
+| q4 | `a3/q4.png` (3101) | q4_s1402 + Márcia | passa |
+| q5 | `a3/q5.png` (3101) | q5_s1502 + Lurdes | passa |
+| q6a | `a3/q6a.png` (3101) | **editada da q6b** + máscara da q3 | passa: mesmo cenário, luz, terno e corpo da q6b; mãos na borda da máscara |
+| q6b | `a3/q6b.png` (3101) | q6b_s1662 + Zeca + máscara da q3 | passa: rosto do Zeca, máscara vazia na mão |
+| q7 | `a3/q7.png` (3101) | **recorte da q6b** (`a3/q7_recorte.png`, 440×782 ampliado) + passe de edição com o Zeca | passa: mesmo fundo e rosto da q6b, mais nítido |
+| q8 | `a3/q8.png` (3101) | q8_s1802 + Lurdes, Márcia, Roberto | passa com ressalva: Márcia ganhou brincos e o rosto é o da base; Roberto agora é o mesmo (antes tinha outra pele) |
+
+9 de 9 passam (q1 e q8 com ressalva na Márcia). O segundo passe só na Márcia (`q1m`, `q8m`) quase não muda o rosto pequeno no plano de grupo; para a A4, a cena da Márcia falando é a q4 (rosto grande, igual à referência).

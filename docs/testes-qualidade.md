@@ -101,3 +101,23 @@ Nenhuma passou. Ordem para o usuário assistir: **bc, c, a** (e o 3003 original 
 - **Imagem fisicamente coerente ajuda:** com a fita cruzando a caixa toda, a tampa não pode abrir sem desfazer o laço, e o modelo mexe no laço. Com a fita só na tampa (c), a tampa subiu de verdade pela 1ª vez. Mas o modelo tende a voltar à "caixa de presente típica" (fita no corpo, caixa fechada).
 - **Clipe mais curto** não foge da janela de 0,6 a 1,2 s; ajudou porque a ação enxuta terminou com a tampa parada (laço estável depois disso).
 - **Próximos testes sugeridos (1 por geração, nova sessão):** (1) imagem (c), 3 s, texto pedindo a tampa subir *muito devagar* e só alguns centímetros ao longo do clipe inteiro (tira o movimento rápido); (2) o melhor texto em 0,6 MP (etapa 6 antecipada), para o laço ter o dobro de pixels; (3) alternativa de roteiro: não animar a abertura e cortar para uma imagem inicial já aberta, com a tampa e o mesmo laço encostados (como a `tq1-f`, mas repetindo o laço de (c)).
+
+## Etapa A3 — personagens iguais (2026-12-17)
+
+Comparação: t2i puro da A2 (mesmas frases fixas, seed por quadro) contra edição com referências (`image_flux3_klein_distilled_image_edit`, montado à mão em `scripts/quadros-a3.ts`, sem o ampliador de prompt nem o layout). Resultado e arquivo por quadro na seção 8 de `projetos/natal/roteiro.md`.
+
+| Data | Etapa | Texto/seed | Tempo | Rosto | Movimento | Som | Observação |
+|---|---|---|---|---|---|---|---|
+| 2026-12-17 | A3 ref | 4 retratos (`ref_*`), 1 imagem de entrada, seed 3001 | 16–18 s | igual ao quadro de origem | – | – | Rosto, cabelo e roupa mantidos; fundo cinza liso. Márcia manteve a cara de susto da q4 (não atrapalha). |
+| 2026-12-17 | A3 cena | q2, q4, q5 (base + 1 ref), seed 3101 | 26 s | igual à ref | – | – | Expressão e pose da base mantidas; rosto e roupa da ref. |
+| 2026-12-17 | A3 grupo | q1, q8 (base + 3 refs), seeds 3101 e 3102 | 54–96 s | Lurdes e Roberto iguais; Márcia parecida | – | – | As duas seeds dão quase o mesmo: a base manda. Roberto da q8 corrigido (antes outro tom de pele). |
+| 2026-12-17 | A3 par | q6b (base + Zeca + máscara da q3), depois q6a editada da q6b | 40 s + 28 s | igual | – | – | Mesmo cenário e luz nas duas, o que a A2 não tinha. Pronto para o primeiro e último quadro da A5. |
+| 2026-12-17 | A3 recorte | q7 = recorte de q6b ampliado (lanczos) + passe de edição com ref | 26 s | igual | – | – | O passe tira a moleza do recorte sem mudar o rosto. |
+
+Porteiro: todas as gerações passaram por `scripts/porteiro.ps1` (RAM livre ~15,6 GB) e pelo vigia do youtubeGen. O banco do youtubeGen estava desligado (ECONNREFUSED); decisão técnica: sem banco o youtubeGen não renderiza (`docs/porteiro.md`) e o `porteiro.ps1` confirma que não há ffmpeg/postgres dele, então liberado. Qualquer outra resposta do vigia que não seja "livre" bloqueia.
+
+### Melhor caminho (A3)
+1. **Uma referência por personagem**, editada a partir do melhor quadro t2i: "same person… chest-up, plain light grey background… keep the exact same face, hair and clothes". Rápido (16 s) e estável.
+2. **Editar a composição pronta** em vez de gerar do zero: 1ª imagem = quadro da cena (define enquadramento, pose, luz e cenário), demais = referências; o texto diz "replace the woman… with the woman from the second image" e "keep framing, pose, background… unchanged". A resolução sai da 1ª imagem (`megapixels` 0,7979 → 688×1216).
+3. **Pares que precisam do mesmo cenário saem um do outro:** gere o quadro "depois" (q6b) e edite-o para o "antes" (q6a). Recorte de câmera (q7) é crop real do quadro maior + um passe de edição com a referência.
+4. **Limite:** em plano de grupo com 3 referências, rosto pequeno herda a base; um segundo passe só para aquela pessoa quase não muda. Para rosto grande, use o quadro de close.

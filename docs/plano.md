@@ -6,7 +6,7 @@ Rumo (D5, 2026-12-17): estúdio local de vídeos curtos com qualidade profission
 
 ## 1. Painel
 
-**Próxima: A3, personagens iguais em todas as cenas (Opus).** A1 e A2 feitas em 2026-12-17: roteiro em `projetos/natal/roteiro.md` (8 tomadas, 28 s) e 27 quadros 688×1216 em `projetos/natal/quadros/` (9 escolhidos, tabela na seção 7 do roteiro). As entregas A2 a A6 não precisam baixar nada. **Decisão pendente:** D6 (downloads da fase A). Ela só trava a A7 e está em `docs/decisoes.md`. Infraestrutura pronta: `/meme` (1.3), fila SQLite (2.1, `npm test` com 50 testes) e os testes de qualidade TQ1 a TQ4B.
+**Próximas: A4, tomada realista estável com fala, e A5, revelação da máscara (as duas em Opus; dependem só da A3 e podem rodar em paralelo, uma geração por vez no PC).** A1, A2 e A3 feitas em 2026-12-17: roteiro em `projetos/natal/roteiro.md` (8 tomadas, 28 s), quadros t2i em `projetos/natal/quadros/` e os quadros finais com personagens iguais em `projetos/natal/quadros/a3/` (tabela na seção 8 do roteiro). As entregas A4 a A6 não precisam baixar nada. **Decisão pendente:** D6 (downloads da fase A). Ela só trava a A7 e está em `docs/decisoes.md`. Infraestrutura pronta: `/meme` (1.3), fila SQLite (2.1, `npm test` com 50 testes) e os testes de qualidade TQ1 a TQ4B.
 
 **Novo foco (usuário, 2026-12-17):** vídeo realista. A linha do personagem bonequinho (Pipo) e da deriva do laço foi abandonada a pedido do usuário. Análise do vídeo de referência e teste mínimo proposto em `docs/referencia-realista.md`. D8 encerrada: no teste de 2026-12-17 o LTX-2.5 gerou 4 clipes de 4 s com fala em pt-BR, rosto estável e boca no tempo da voz, e o usuário ouviu e aprovou ("Sim, serve"). A fala sai do próprio LTX-2.5, sem download; a opção B (Chatterbox + InfiniteTalk) fica dispensada por ora (seção 5 de `docs/referencia-realista.md`).
 
@@ -21,7 +21,7 @@ Rumo (D5, 2026-12-17): estúdio local de vídeos curtos com qualidade profission
 |---|---|---|---|---|---|
 | A1 | Roteiro e cenas do vídeo de Natal | — | — | Opus | feita (2026-12-17); usuário lê o roteiro, sem bloquear |
 | A2 | Quadros-chave de cada cena | A1 | — | Sonnet | feita (2026-12-17); usuário olha as imagens, sem bloquear |
-| A3 | Personagens iguais em todas as cenas | A2 | — | Opus | a fazer |
+| A3 | Personagens iguais em todas as cenas | A2 | — | Opus | feita (2026-12-17); usuário olha `quadros/a3/folha-a3.jpg`, sem bloquear |
 | A4 | Tomada realista estável, com fala | A3 | D6 só para o plano B | Opus | a fazer |
 | A5 | Revelação da máscara (primeiro e último quadro) | A3 | — | Opus | a fazer |
 | A6 | Conferência automática dos quadros | A4 | — | Sonnet | a fazer |
@@ -159,6 +159,8 @@ Três seeds por cena; escolher a melhor.
 - gerar o par da máscara: Noel mascarado e o tio sem máscara, mesma roupa e mesmo cenário.
 
 **Aceite:** cada personagem fica reconhecível em todas as cenas, com rosto, roupa e cor iguais. A sessão confere e anota quadro por quadro. Ao menos 80% dos quadros passam e os outros são refeitos. Registrar o melhor caminho em `docs/testes-qualidade.md`.
+
+**Resultado da A3 (2026-12-17):** edição com referências no FLUX 3 Klein destilado (`scripts/quadros-a3.ts`, sem download). Quatro retratos de referência (Lurdes, Márcia, Roberto, Zeca de Noel) e os 9 quadros refeitos a partir da composição da A2: 9 de 9 passam na conferência quadro a quadro (q1 e q8 com ressalva: no plano de grupo o rosto pequeno da Márcia fica parecido, não idêntico). Par da máscara no mesmo cenário (q6a editada da q6b) e q7 como recorte real da q6b. Arquivos finais em `projetos/natal/quadros/a3/q1.png` … `q8.png` (seção 8 do roteiro); melhor caminho em `docs/testes-qualidade.md`, etapa A3.
 
 ### Entrega A4 — Movimento sem deriva
 **Modelo:** Opus.
@@ -340,4 +342,4 @@ O plano anterior era uma fábrica de memes. As entregas abaixo foram feitas e co
 
 ## 7. Prompt da próxima sessão
 
-> Execute a entrega A3 de docs/plano.md (personagens iguais em todas as cenas do vídeo de Natal), modelo Opus. Leia antes `.claude/sessao.md`, o painel, a entrega A3, `projetos/natal/roteiro.md` (seções 2, 5 e 7, com as seeds escolhidas da A2) e as lições do TQ1 em `docs/testes-qualidade.md`. Os 27 quadros da A2 estão em `projetos/natal/quadros/` (fora do Git; 688×1216 com `19.megapixels`=0.7979). Estilo realista: pessoas inventadas e adultas. Gere só imagens (FLUX3 Klein, local), uma por vez, com `scripts/porteiro.ps1` antes de cada geração. Sem gastos; sem COMFY_API_KEY nem Comfy Cloud; não instale custom nodes; não altere C:\Projects\youtubeGen. Ao terminar, atualize o painel, faça commit em main e push fast-forward.
+> Execute a entrega A4 de docs/plano.md (tomada realista estável, com fala em pt-BR pelo LTX-2.5), modelo Opus. Leia antes `.claude/sessao.md`, o painel, a entrega A4, `docs/referencia-realista.md` (seção 5), a seção 8 de `projetos/natal/roteiro.md` e as etapas TQ4B e A3 de `docs/testes-qualidade.md`. Use como imagem inicial `projetos/natal/quadros/a3/q2.png` (Dona Lurdes, cena 2; fora do Git, 688×1216). Pessoas inventadas e adultas. Gere uma coisa por vez, com o porteiro (`scripts/porteiro.ps1` e `npm run porteiro:vigiar -- --uma-vez`) antes de cada geração. Sem gastos; sem COMFY_API_KEY nem Comfy Cloud; não instale custom nodes; não altere C:\Projects\youtubeGen. Ao terminar, atualize o painel, faça commit em main e push fast-forward. A A5 (revelação da máscara, com `quadros/a3/q6a.png` e `q6b.png`) pode rodar em outra sessão ao mesmo tempo, mas o PC só gera uma coisa por vez: espere a fila do ComfyUI esvaziar.
