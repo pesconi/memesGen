@@ -47,6 +47,8 @@ const VARIACOES: Record<string, Variacao> = {
   c6: { ...BASE, quadro: 'q2close.png', prompt: `${INICIO_CLOSE} Locked-off static camera on a tripod. She looks straight at the camera the whole time and, deadpan and restrained, ${FALA} ${CONTIDA} ${DENTES} ${FIM_SEM_TEXTO}` },
   // (a)+(c) 0,6 MP em tomadas de 2 s, uma frase por tomada: metade da duração para compensar o dobro de pixels na memória
   c7: { quadro: 'q2close.png', mp: 0.6, segundos: 2, prompt: `${INICIO_CLOSE} Locked-off static camera on a tripod. She looks straight at the camera the whole time and, deadpan and restrained, says clearly in Brazilian Portuguese: "Cadê o Zeca?" ${CONTIDA} ${DENTES} ${FIM_SEM_TEXTO}` },
+  // c3 com uma frase só em 2 s: testa se o defeito vem da segunda frase
+  c8: { ...BASE, segundos: 2, prompt: `${INICIO} Static camera. She looks straight at the camera the whole time and, deadpan and restrained, says clearly in Brazilian Portuguese: "Cadê o Zeca?" ${CONTIDA} ${FIM}` },
 };
 
 const dormir = (ms: number) => new Promise((r) => setTimeout(r, ms));

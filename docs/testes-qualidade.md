@@ -180,6 +180,9 @@ Refeita, em ordem (tudo em `cenas/a5/`; os quadros `*_alto` são 688x1216):
 | 2026-12-17 | A4 c6 | idem, 4102 | 287 s | 17,7 / 7,1 | igual (4) | leve | 0–1,20 e 1,89–3,26 s | Aprovada com ressalva. |
 | 2026-12-17 | A4 c6 | idem, 4103 | 281 s | 18,0 / 7,2 | igual (3) | leve | 0–1,04 e 1,81–3,47 s | Aprovada com ressalva: dentes somem e voltam. |
 | 2026-12-17 | A4 c7 | 0,60 MP, 2 s, só "Cadê o Zeca?", 4103 | 289 s | 17,9 / **6,5** | o mais fiel (4) | leve | 0,34–1,30 s | Imagem aprovada, mas **reprovada pela RAM**. Uma seed só. |
+| 2026-12-17 | A4 c8 | c3 com uma frase só ("Cadê o Zeca?"), 2 s, 4101 | 154 s | 17,4 / 7,1 | pele alisa e volta (2) | fixo | 0,41–1,39 s | Reprovada: boca vira um buraco sem dentes. |
+| 2026-12-17 | A4 c8 | idem, 4102 | 157 s | 17,7 / 8,1 | parece outra senhora (2) | câmera aproxima e inclina | 1,04–1,75 s | Reprovada; brinco também muda. |
+| 2026-12-17 | A4 c8 | idem, 4103 | 159 s | 17,1 / 7,5 | pele alisa no fim (3) | câmera aproxima de leve | 1,07 s até o fim | Aprovada com ressalva; 1 s parada antes da fala, e o fim da frase pode estar cortado. |
 
 ### Taxa de acerto
 
@@ -189,27 +192,29 @@ Refeita, em ordem (tudo em `cenas/a5/`; os quadros `*_alto` são 688x1216):
 | c2, só fala | sim | não | não | 1 de 3 |
 | c3, fala contida, plano médio | sim | sim | não | 2 de 3 |
 | c6, fala contida, quadro fechado, sem citar texto | não | sim | sim | 2 de 3 |
+| c8, c3 com uma frase só, 2 s | não | não | sim | 1 de 3 |
 
-A amostra é pequena: 2 de 3 não distingue a c3 da c6. Nenhuma seed passa em todas, então não há "seed boa" para reaproveitar.
+A amostra é pequena: 2 de 3 não distingue a c3 da c6, nem prova que a c8 seja pior que elas. Nenhuma seed passa em todas, então não há "seed boa" para reaproveitar.
 
 ### Melhor caminho (A4)
 **Regra:** a combinação que mantém rosto e objetos iguais em 3 de 3 seeds é a **tomada calada de 2 s, 0,30 MP, câmera fixa, com o quadro inicial já na pose**. **Com fala, nenhuma combinação garante isso.** A melhor receita acerta 2 de 3, então cada fala usa até 3 seeds, parando na primeira aprovada; se as 3 falharem, vai à revisão humana (D9).
 
 1. **Receita da fala:** 0,30 MP, 4 s, câmera fixa, quadro inicial já olhando para a câmera, "deadpan and restrained", voz baixa, boca pequena, cabeça parada (`c3`). A atuação contida foi o que mais ajudou; a expressão forte troca o rosto.
 2. **Mudança de olhar vira corte seco** (c1 + fala), não animação. O modelo ignora "olha para a cadeira e volta". Os cortes foram considerados aceitáveis nas três seeds.
-3. **Legenda falsa:** apareceu em 2 de 11 clipes com fala que traziam "No text, no subtitles" no prompt. Sem a menção, em 0 de 4. É indício, não prova.
+3. **Legenda falsa:** apareceu em 2 de 14 clipes com fala que traziam "No text, no subtitles" no prompt. Sem a menção, em 0 de 4. É indício, não prova.
 4. **0,60 MP é o que melhora mais a imagem,** mas não cabe na regra dos 8 GB nem em 2 s (6,5 GB). O 0,30 MP também chega a 7,0–8,8 GB. Não houve travamento do PC.
 5. **Conferir o rosto em recorte grande** (300 px ou mais, 8 quadros por segundo). Em folhas pequenas esta sessão aprovou dois clipes que a revisão reprovou com razão.
-6. **Próxima opção técnica, não testada:** o caminho DFR (item 5 da D6), que exige o acesso ao repositório Lightricks/LTX-2.5.
+6. **Partir a fala em tomadas de 2 s não ajudou** (c8, 1 de 3). A hipótese era que o defeito piorasse na segunda frase; ele apareceu já na única frase, junto com a fala. A fala também começou até 1 s depois do início, o que aperta a frase em 2 s. Manter 4 s.
+7. **Próxima opção técnica, não testada:** o caminho DFR (item 5 da D6), que exige o acesso ao repositório Lightricks/LTX-2.5.
 
 ### Defeitos típicos, para a conferência automática (A6)
 - **Boca e dentes:** boca aberta sem dentes, massa rosada ou escura, dentes que somem, voltam ou mudam de cor. Pior nos primeiros 0,3 s e nas vogais abertas.
-- **Rosto que vira outra pessoa:** pele alisa, rugas da testa mudam de desenho, sobrancelhas engrossam, olhos ficam maiores. Aparece ao levantar a sobrancelha, quase sempre na segunda frase, e dura 1 s ou mais.
+- **Rosto que vira outra pessoa:** pele alisa, rugas da testa mudam de desenho, sobrancelhas engrossam, olhos ficam maiores. Aparece enquanto ela fala, em qualquer frase, muitas vezes ao levantar a sobrancelha, e dura 0,5 s ou mais.
 - **Legenda queimada** na parte de baixo da imagem, com o texto da fala.
 - **Objetos pequenos:** brinco que vira bolota, peru que muda de forma (só na c2 4102).
 - **Câmera que avança sozinha,** mesmo com "static camera".
 - **Alarme falso a evitar:** piscada e borrão de um único quadro são normais.
 
-Clipes rotulados para calibrar a A6, em `cenas/a4/` (fora do Git). Bons: `c1_s4101`, `c1_s4102`, `c1_s4103`, `c3_s4101`, `c6_s4102`. Ruins: `c2_s4102` e `c6_s4101` (rosto), `c2_s4103` e `c3_s4103` (boca), `b_s4101` e `c5_s4102` (legenda).
+Clipes rotulados para calibrar a A6, em `cenas/a4/` (fora do Git). Bons: `c1_s4101`, `c1_s4102`, `c1_s4103`, `c3_s4101`, `c6_s4102`. Ruins: `c2_s4102`, `c6_s4101` e `c8_s4102` (rosto), `c2_s4103`, `c3_s4103` e `c8_s4101` (boca), `b_s4101` e `c5_s4102` (legenda).
 
 Montagem (ffmpeg): `c1` com `trim=end_frame=24,crop=336:616:24:60,scale=384:704` + `c3` inteiro, `concat`, com 0,05 s de entrada no áudio da fala. Resultado: `cenas/a4/corte_s4101.mp4`, 5,04 s.
