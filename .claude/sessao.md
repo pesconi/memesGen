@@ -19,10 +19,10 @@ processo mudar.
 - Entrega: `sed -n '/^### Entrega X.Y/,/^### /p' docs/plano.md`
 - Validação: `npm test` na raiz (Node 24, sem dependências; ~7 s, 28 testes, não usa GPU); aceites de vídeo seguem em cada entrega
 - Custo: nenhuma chamada paga; sem COMFY_API_KEY, Comfy Cloud ou nodes de parceiros; qualquer gasto vira ficha
-- Contexto: fábrica local de memes em vídeo com ComfyUI (RX 7900 XTX). O youtubeGen, em C:\Projects\youtubeGen, tem prioridade total no PC e é somente leitura para este projeto.
+- Contexto: estúdio local de vídeos curtos com qualidade profissional e baixo custo (rumo D5, 2026-12-17; fases A a D em docs/plano.md), com ComfyUI (RX 7900 XTX). O youtubeGen, em C:\Projects\youtubeGen, tem prioridade total no PC e é somente leitura para este projeto.
 - Concluída quando: commit da entrega em origin/main e painel apontando a entrega seguinte
 - Decisões: docs/decisoes.md (pendentes em: seção "Pendentes")
-- Modelo de entrega: claude-sonnet-5-5 para especificação fechada; claude-opus-5-5 para 2.3, 2.4 e 3.1
+- Modelo de entrega: claude-sonnet-5-5 para especificação fechada; claude-opus-5-5 para A1, A3, A4, A5, A7b, A8, I1, I2, B2, B3, B4, C1, D.2 e D.3 (o painel do plano indica o modelo de cada entrega)
 - Revisor: fable
-- Qualidade: gerar vídeo só com autorização expressa do usuário ou, depois da 2.5, na janela noturna; uma geração por vez; custom nodes só com ok
+- Qualidade: gerar imagem ou vídeo só nas entregas do plano aprovadas pela D5 (fase A, com `scripts/porteiro.ps1` antes de cada geração) ou com autorização expressa; janela noturna só depois da I3; uma geração por vez; custom nodes só com ok
 - Canal: celular, fichas autossuficientes

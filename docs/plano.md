@@ -1,26 +1,41 @@
-# Plano da fábrica de memes
+# Plano do estúdio de vídeos curtos
 
-Base: [viabilidade.md](viabilidade.md). Decisões: [decisoes.md](decisoes.md).
+Base: [viabilidade.md](viabilidade.md). Decisões: [decisoes.md](decisoes.md). Lições de qualidade: [testes-qualidade.md](testes-qualidade.md).
+
+Rumo (D5, 2026-12-17): estúdio local de vídeos curtos com qualidade profissional, personalização e baixo custo. Exemplos do usuário: Papai Noel visita a ceia, todos ficam pasmos, ele tira a máscara e é o tio Carlos desejando feliz Natal; amigos da faculdade dançando a partir de uma foto; vídeo institucional de empresa. Quatro fases: **A** provar a qualidade; **B** pessoas reais com consentimento; **C** institucional; **D** produto.
 
 ## 1. Painel
 
-**Próxima: 2.2 — registro de autorização por pessoa e foto.** 2.1 concluída em 2026-12-17 (fila SQLite em `src/`, `npm test` com 28 testes passando, matar o serviço no meio não perde nem duplica cena; desenho em `docs/fila.md`; sem aceite humano pendente). 1.3 concluída em 2026-12-17 (aceite pendente: assistir `prontos/2026-12-17-zinco-delivery.mp4`, 3 cenas, 15 s, 1080x1920, com som, e conferir imagem e som; ffmpeg 9.1 Gyan instalado via winget; ver Resultado da 1.3). Antes: 1.2 concluída em 2026-12-16: 6 tempos completos, mediana 6 min 42 s (sem ficha de RAM); cancelar leva até 23 s e liberar memória até 4 s; tabelas em `docs/viabilidade.md` seção 3.1. Aceites pendentes da 1.2: abrir os clipes de teste e conferir imagem e som; D4 respondida e testada: decodificador leve reprovado (RAM a 0,2 GB, PC travou uma vez), fica o padrão. 1.1 concluída em 2026-12-16 (Claude conectado ao ComfyUI 0.49.1 em 127.0.0.1:8188; aceite pendente: aprovar o servidor comfy-mcp no próximo Claude Code aberto neste projeto). Nenhuma decisão pendente impede as entregas 1.2 a 2.4.
+**Próxima: A1, roteiro e lista de cenas do vídeo de Natal (Opus).** As entregas A1 a A6 não precisam baixar nada. **Decisão pendente:** D6 (downloads da fase A). Ela só trava a A7 e está em `docs/decisoes.md`. Infraestrutura pronta: `/meme` (1.3), fila SQLite (2.1, `npm test` com 28 testes) e os testes de qualidade TQ1 a TQ4B.
 
-| Entrega | O que o usuário ganha | Depende de | Decisão do usuário | Estado |
-|---|---|---|---|---|
-| 1.1 | Claude conectado ao ComfyUI local | — | — | concluída (aceite: aprovar o comfy-mcp) |
-| 1.2 | Clipe de teste e tempos confiáveis | 1.1 | D4 (decodificador leve testado e reprovado); RAM não precisa comprar | concluída (aceite: ver clipes; D4) |
-| 1.3 | Comando `/meme`, da ideia ao vídeo pronto | 1.2 | — | concluída (aceite pendente) |
-| 2.1 | Fila que sobrevive a reinício | 1.3 | — | concluída 2026-12-17 |
-| 2.2 | Registro de autorização por pessoa e foto | 2.1 | — | a fazer |
-| 2.3 | Porteiro: regra de ouro e leitura do youtubeGen | 2.2 | — | a fazer |
-| 2.4 | Geração que cede o PC ao youtubeGen | 2.3 | — | a fazer |
-| 2.5 | Primeira noite automática | 2.4 | D1 (regra da noite) | a fazer |
-| 3.1 | Mesmo rosto em todas as cenas | 1.3 | D2 orienta os modelos; aprovar a semelhança | a fazer |
-| 3.2 | Música, voz e legendas | 1.3 | — | a fazer |
-| 4.1 | Painel local para pedir e aprovar | 2.5, 3.1 | — | a fazer |
-| 4.2 | Roteiro automático, sem abrir o Claude Code | 4.1 | D3 (roteirista) | a fazer |
-| 4.3 | Atendimento a clientes | 4.1, 4.2 | D2 (uso ou venda) | a fazer |
+**Descoberta do replano:** o fluxo `workflows/ltx_i2v.json` já usa dois estágios (meia resolução, ampliador latente x2, segundo amostrador). A deriva do laço (TQ4B) aconteceu com isso ligado. A hipótese principal da A4 passa a ser resolução final maior (0,6 MP), movimento mais lento ou corte entre estados prontos. O DFR com IC-LoRA fica como plano B.
+
+**Aceites antigos ainda pendentes (usuário):**
+- aprovar o servidor comfy-mcp no Claude Code (1.1);
+- assistir aos clipes da 1.2;
+- assistir a `prontos/2026-12-17-zinco-delivery.mp4` (1.3).
+
+| Entrega | O que o usuário ganha | Depende de | Decisão | Modelo da sessão | Estado |
+|---|---|---|---|---|---|
+| A1 | Roteiro e cenas do vídeo de Natal | — | — | Opus | a fazer |
+| A2 | Quadros-chave de cada cena | A1 | — | Sonnet | a fazer |
+| A3 | Personagens iguais em todas as cenas | A2 | — | Opus | a fazer |
+| A4 | Movimento sem deriva no meio do clipe | A3 | D6 só para o plano B | Opus | a fazer |
+| A5 | Revelação da máscara (primeiro e último quadro) | A3 | — | Opus | a fazer |
+| A6 | Conferência automática dos quadros | A4 | — | Sonnet | a fazer |
+| I1 | Porteiro automático (antiga 2.3) | 2.1 | — | Opus | a fazer |
+| A7 | Acabamento: ampliar, suavizar, voz, música, efeitos, legenda, cor | A4 | D6; D7 para a voz Chatterbox | Sonnet (A7a, A7c, A7d), Opus (A7b) | a fazer |
+| A8 | Vídeo de Natal completo, 20–30 s | A5, A6, A7, I1 | **aceite da fase: o usuário diria que pagaria** | Opus | a fazer |
+| B1 | Registro de consentimento (antiga 2.2) | 2.1 | — | Sonnet | a fazer |
+| B2 | Rosto real nos quadros-chave (antiga 3.1) | A8, B1 | aprovar a semelhança | Opus | a fazer |
+| B3 | Voz clonada com autorização | B1, A7b | D7 | Opus | a fazer |
+| B4 | Dança a partir de foto | B1 | ficha de download (Wan Animate 2 ou SCAIL-2) | Opus | a fazer |
+| I2 | Geração que cede o PC (antiga 2.4) | I1 | — | Opus | a fazer |
+| I3 | Noite automática (antiga 2.5) | I2 | D1 | Sonnet | a fazer |
+| C1 | Vídeo institucional piloto | A8 | — | Opus | a fazer |
+| D.1 | Modelos de pedido (templates) | A8, C1 | — | Sonnet | a fazer |
+| D.2 | Fluxo do pedido à entrega, painel local | D.1, B1 | — | Opus | a fazer |
+| D.3 | Preço e venda | D.2 | rever a D2 numa ficha; licenças lidas | Opus | a fazer |
 
 ## 2. Como o sistema vai funcionar
 
@@ -92,7 +107,163 @@ Cada registro guarda: apelido da pessoa, adulto ou menor, responsável (se menor
 
 ## 5. Entregas
 
-### Entrega 1.1 — Conectar o Claude ao ComfyUI
+Regras de todas as entregas: uma geração por vez; `scripts/porteiro.ps1` antes de cada geração até a I1 existir; `free_memory` entre gerações; só personagens inventados na fase A; nada pago; custom node ou download só com ficha aprovada. Pasta de trabalho: `projetos/<nome>/`, ignorada pelo Git, exceto o roteiro e as notas em texto.
+
+### Fase A — Provar a qualidade (vídeo de Natal, 20–30 s, personagens inventados)
+
+### Entrega A1 — Roteiro e lista de cenas
+**Modelo:** Opus.
+**Fazer:** a própria sessão escreve, sem API (D3 suspensa), seguindo o `/meme`. Tema: Papai Noel inventado chega à ceia de uma família inventada, todos ficam pasmos, ele tira a máscara e é o "tio" (personagem original) desejando feliz Natal. Gravar `projetos/natal/roteiro.md` com 6 a 10 cenas. Cada cena tem:
+- duração;
+- tipo de plano (geral, médio, close);
+- ação única e lenta (lição TQ4B);
+- quadro inicial e, se houver, quadro final;
+- fala, som e música.
+
+Gravar também a ficha visual de cada personagem, a frase fixa que vai repetida em todo prompt (lição TQ1).
+**Aceite:**
+- soma de 20 a 30 s;
+- cada cena tem uma ação só e cabe num clipe de até 5 s;
+- nenhuma marca, logo ou texto na imagem;
+- o roteiro vai commitado e o usuário o lê (sem bloquear a A2).
+
+### Entrega A2 — Quadros-chave no FLUX3 Klein
+**Modelo:** Sonnet.
+**Fazer:** uma imagem inicial por cena com `image_flux3_klein_distilled_t2i`, aplicando as lições do TQ1:
+- `18.switch`=false;
+- mesma frase do personagem em todas as imagens;
+- objetos descritos pela forma;
+- "no text, no letters, no logos";
+- sem close extremo;
+- uma imagem por estado do objeto.
+
+Três seeds por cena; escolher a melhor.
+**Aceite:**
+- uma imagem por cena em `projetos/natal/quadros/`;
+- tabela no roteiro com a seed escolhida;
+- nenhuma imagem com texto;
+- cerca de 8 s por imagem, conferido.
+
+### Entrega A3 — Personagens consistentes
+**Modelo:** Opus.
+**Fazer:** com `image_flux3_klein_distilled_image_edit`, que já roda sem download:
+- gerar uma imagem de referência de cada personagem;
+- refazer os quadros-chave da A2 editando a partir dela (roupa, rosto, cores);
+- comparar com o t2i puro da A2;
+- gerar o par da máscara: Noel mascarado e o tio sem máscara, mesma roupa e mesmo cenário.
+
+**Aceite:** cada personagem fica reconhecível em todas as cenas, com rosto, roupa e cor iguais. A sessão confere e anota quadro por quadro. Ao menos 80% dos quadros passam e os outros são refeitos. Registrar o melhor caminho em `docs/testes-qualidade.md`.
+
+### Entrega A4 — Movimento sem deriva
+**Modelo:** Opus.
+**Fazer:** atacar a deriva do TQ4B (objeto que muda no meio do clipe). O fluxo atual já tem dois estágios com o ampliador x2. Testar uma variável por vez, sobre a mesma cena:
+- (a) resolução final de 0,30 MP para 0,6 MP no mesmo fluxo;
+- (b) prompt de movimento lento;
+- (c) cortar entre dois quadros-chave prontos em vez de animar a mudança;
+- (d) só se a D6 liberar o item 5: o caminho DFR (`video_ltx2_5_dfr_i2v`, com os codificadores de texto int8 já instalados).
+
+Medir tempo e RAM livre mínima de cada variação.
+**Aceite:**
+- uma regra escrita: qual combinação mantém o objeto igual em 3 de 3 seeds;
+- tempo por clipe e RAM mínima registrados em `docs/testes-qualidade.md`;
+- nenhum travamento do PC. Se 0,6 MP baixar a RAM livre de 8 GB, a variação é reprovada.
+
+### Entrega A5 — Revelação da máscara
+**Modelo:** Opus.
+**Fazer:** `video_ltx2_5_flf2v` (primeiro e último quadro, já roda), com o par da A3: Noel mascarado no primeiro quadro e o tio sem máscara no último. Duas seeds; prompt descrevendo o gesto de tirar a máscara devagar.
+**Aceite:** o gesto é contínuo, sem o rosto se derreter de um para o outro, na avaliação da sessão quadro a quadro. Se falhar, testar a alternativa: corte seco no meio do gesto com dois clipes I2V.
+
+### Entrega A6 — Conferência automática com Qwen3-VL 4B
+**Modelo:** Sonnet.
+**Fazer:** um script que extrai 6 quadros por clipe com o ffmpeg e pergunta ao Qwen3-VL 4B local (`llm_qwen3vl_text_gen`, trocando o slot para `qwen3vl_4b_int8_convrot`, já instalado) uma lista de sim ou não por cena: personagem certo? objeto igual ao do quadro inicial? texto na imagem? mãos ou rosto deformados? A saída é JSON. A cena que falha é refeita até 2 vezes e depois vai para a revisão humana. Testes com `node:test` simulando o ComfyUI.
+**Aceite:**
+- nos clipes do TQ4B, aponta o laço que muda;
+- em 5 clipes bons, no máximo 1 alarme falso;
+- `npm test` passa.
+
+### Entrega I1 — Porteiro automático (antiga 2.3)
+**Modelo:** Opus.
+**Fazer e aceite:** os da antiga 2.3 (seção 6, Histórico e planos antigos). Vem antes da A8, porque a A8 é a primeira geração longa em lote.
+
+### Entrega A7 — Acabamento
+Dividida em quatro, cada uma provada sozinha sobre clipes da A4 e da A5.
+- **A7a (Sonnet):** ampliação com SeedVR2 3B e suavização com RIFE (itens 1 e 2 da D6).
+  - Aceite: vertical em 1080x1920, sem tremor novo, tempo medido.
+  - O RelayVSR só entra se o SeedVR2 reprovar.
+- **A7b (Opus):** voz em pt-BR. Primeiro a fala nativa do LTX-2.5, que não precisa de download. O Chatterbox multilíngue só com a D7 (custom node).
+  - Aceite: a frase "Feliz Natal, família!" inteligível e com sotaque brasileiro, na avaliação do usuário.
+- **A7c (Sonnet):** trilha original no ACE-Step 1.5 e efeitos (sinos, passos, "ohh" da família) no Stable Audio 3 (itens 3 e 4 da D6).
+  - Aceite: trilha de 30 s e 3 efeitos;
+  - licença de cada um anotada.
+- **A7d (Sonnet):** legendas, cor, mixagem e volume uniforme no ffmpeg, e o aviso de IA.
+  - Aceite: legenda legível no celular;
+  - volume de -14 LUFS ±1.
+
+### Entrega A8 — Vídeo de Natal completo
+**Modelo:** Opus.
+**Fazer:** gerar todas as cenas do roteiro pela fila (2.1), com o porteiro (I1), a conferência (A6) e o acabamento (A7). Juntar em `prontos/natal.mp4`.
+**Aceite da fase A:**
+- 20 a 30 s, vertical, com voz, música e legendas;
+- **o usuário assiste e diz que pagaria por ele.**
+
+Se ele não disser, a sessão registra o motivo e o maestro abre uma ficha: corrigir a cena fraca ou mudar o caminho. Depois da fase A vêm a ficha de venda (rever a D2) e a I2.
+
+### Fase B — Pessoas reais com consentimento
+
+### Entrega B1 — Registro de consentimento (antiga 2.2)
+**Modelo:** Sonnet.
+**Fazer e aceite:** os da antiga 2.2 (seção 6), mais a autorização separada de uso de voz.
+
+### Entrega B2 — Rosto real nos quadros-chave (antiga 3.1)
+**Modelo:** Opus.
+**Fazer:** com fotos de um adulto que autorizou (B1), pôr o rosto dele nos quadros-chave com a edição do FLUX3 Klein (o caminho da A3) e comparar com a foto direta como primeiro quadro. Ler a licença do FLUX3 com o acesso do usuário.
+**Aceite:** 12 cenas; o usuário marca "parece" ou "não parece"; aprovado com 9 ou mais em 12.
+
+### Entrega B3 — Voz clonada com autorização
+**Modelo:** Opus.
+**Fazer:** só com a D7 aprovada e a autorização de voz registrada na B1: clonar a voz do participante (Chatterbox VC) para uma fala curta.
+**Aceite:**
+- a pessoa ouve e aprova;
+- sem autorização, o sistema recusa (teste automático).
+
+### Entrega B4 — Dança a partir de foto
+**Modelo:** Opus.
+**Fazer:** primeiro uma ficha de download (Wan Animate 2 ou SCAIL-2: tamanho, licença, custom node e RAM). Depois, um clipe de 5 s de um adulto que autorizou, dançando.
+**Aceite:** o rosto se mantém e o corpo não se deforma; a pessoa aprova.
+
+### Fase C — Institucional
+
+### Entrega C1 — Vídeo institucional piloto
+**Modelo:** Opus.
+**Fazer:** empresa fictícia com marca inventada; 30 a 60 s; locução, trilha, cenas de produto e equipe com personagens inventados; reaproveitar a fase A.
+**Aceite:** o usuário diria que pagaria; o tempo total de produção é medido.
+
+### Fase D — Produto
+
+### Entrega D.1 — Modelos de pedido
+**Modelo:** Sonnet.
+**Fazer:** transformar o Natal e o institucional em modelos com parâmetros: nomes, fotos autorizadas, falas, música.
+**Aceite:** um segundo vídeo de Natal com outros nomes sai só trocando os parâmetros.
+
+### Entrega D.2 — Do pedido à entrega
+**Modelo:** Opus.
+**Fazer:** o painel local da antiga 4.1 mais o fluxo da antiga 4.3: coleta de fotos e autorização, aprovação do cliente, prazos de exclusão e entrega.
+**Aceite:** um pedido completo sem terminal; revisão de segurança dos envios.
+
+### Entrega D.3 — Preço e venda
+**Modelo:** Opus.
+**Fazer:** uma ficha para rever a D2, com:
+- o custo por vídeo (tempo de PC e energia);
+- a licença de cada modelo usado (tabela da D6);
+- o termo de autorização revisado por advogado.
+
+**Aceite:** a decisão do usuário registrada; nenhuma venda antes dela.
+
+## 6. Histórico e planos antigos
+
+O plano anterior era uma fábrica de memes. As entregas abaixo foram feitas e continuam valendo. Os testes de qualidade TQ1 a TQ4B estão em [testes-qualidade.md](testes-qualidade.md): Pipo, texto composto, seed 3003 e a deriva do laço da caixa.
+
+#### Entrega 1.1 — Conectar o Claude ao ComfyUI
 **Fazer:** ler https://docs.comfy.org/agent-tools/mcp; instalar `comfy-cli` e `comfy-mcp` com versões fixas num ambiente Python isolado; apontar para a instalação existente, sem criar outra; registrar no Claude Code com `COMFY_BIN` e `COMFY_LOCAL_URL`. **Usar `http://127.0.0.1:8188`**, conferindo antes: o pedido original dizia 8000, que hoje recusa conexão. Não configurar `COMFY_API_KEY`, Comfy Cloud nem `COMFY_MCP_ASSUME_CONSENT`. Bloquear no projeto `partner_generate`, `generate_image` e `auth_login`; exigir ok para `install_node`, `update_comfyui`, `switch_comfyui_version`, `stop_comfyui` e `restart_comfyui`. Criar o CLAUDE.md com as quatro regras do usuário: custom nodes só com ok; uma geração por vez; fotos só de adultos, ou menores com autorização do responsável, que aceitaram participar; personagens originais, sem copiar marcas.
 **Aceite:** `server_info` mostra o ComfyUI 0.49.x no endereço certo; nenhuma segunda instalação; ferramentas pagas recusadas; telemetria do agente do Comfy conferida e relatada.
 **Usuário:** abrir uma nova sessão do Claude Code quando avisado.
@@ -100,58 +271,62 @@ Cada registro guarda: apelido da pessoa, adulto ou menor, responsável (se menor
 **Resultado da 1.1 (2026-12-16):** porta real 8188 (8000 recusa conexão). `comfy-cli` 1.32.0 e `comfy-mcp` 0.13.0 fixados no venv `.venv/` (ignorado pelo git); `comfy-cli` detectou sozinho a instalação do ComfyUI Desktop (`inst-1797377380582`), sem segunda instalação. `.mcp.json` define `COMFY_BIN`, `COMFY_LOCAL_URL=http://127.0.0.1:8188`, `DO_NOT_TRACK` e `COMFY_NO_TELEMETRY`; sem `COMFY_API_KEY`, Comfy Cloud ou `COMFY_MCP_ASSUME_CONSENT`. `server_info` (conferido pelo maestro via cliente stdio): `server.running=true`, url 8188, ComfyUI 0.49.1. Telemetria: o `comfy-mcp` não tem telemetria própria (log de falhas só local e opcional); o `comfy-cli` só envia analytics com opt-in e foi desligado (`comfy tracking disable`); uploads ao Comfy Cloud não ocorrem aqui. A telemetria do agente embutido no ComfyUI Desktop não foi examinada.
 **Pendente (não feito):** o usuário não autorizou `.claude/settings.json`, então as ferramentas `partner_generate`, `generate_image` e `auth_login` NÃO estão bloqueadas, e `install_node`, `update_comfyui`, `switch_comfyui_version`, `stop_comfyui` e `restart_comfyui` dependem só dos pedidos de confirmação do próprio comfy-mcp (que falha fechado). Sem `COMFY_API_KEY` as ferramentas pagas não têm como cobrar. Decidir o bloqueio formal antes da 1.2. Aceite do usuário: aprovar o servidor comfy-mcp no próximo Claude Code aberto neste projeto.
 
-### Entrega 1.2 — Clipe de teste e tempos confiáveis
+#### Entrega 1.2 — Clipe de teste e tempos confiáveis
 **Fazer:** com o usuário ciente e o youtubeGen parado, gerar pelo MCP o modelo "LTX-2.5 Image to Video": 0,30 megapixel, 5 s, `prompt_enhance` desligado, com imagem que não seja de pessoa real. Depois, uma de cada vez: repetir com programas pesados fechados, testar o decodificador leve (pedir ok antes de baixar) e um clipe vertical. Registrar RAM, memória de vídeo, disco e tempo por etapa. Medir quanto o ComfyUI demora a cancelar e a soltar memória em cada etapa, e a RAM livre do PC com ele vazio e fechado.
 **Aceite:** um clipe com som toca corretamente; tabela com ao menos 5 medições em docs/viabilidade.md; mínimos de memória e tempo de cancelamento definidos. Mediana acima de 20 minutos depois dos ajustes gera ficha sobre RAM.
 
-### Entrega 1.3 — Comando /meme
+#### Entrega 1.3 — Comando /meme
 **Fazer:** instalar o `ffmpeg`; criar `fotos/`, `musicas/`, `cenas/` e `prontos/`, ignoradas pelo Git; criar `/meme`, que recebe a ideia, escreve as cenas, **mostra antes de gerar e espera o ok**, gera uma por vez e junta tudo em `prontos/`. Até a 2.2, o comando pergunta pela autorização de cada foto de pessoa. Até a 2.5, nada roda sem o usuário presente.
 **Aceite:** um meme de 3 cenas em `prontos/`, vertical, com som; sem o ok, nada é enviado ao ComfyUI; uma falha no meio não perde as cenas prontas.
 
 **Resultado da 1.3 (2026-12-17):** `/meme` em `.claude/commands/meme.md`; peças em `scripts/` (`porteiro.ps1`, `ultimo-quadro.ps1`, `juntar.ps1`) e `workflows/ltx_i2v.json`; pastas `fotos/ musicas/ cenas/ prontos/` ignoradas pelo Git. Teste: meme de 3 cenas (personagem original "Zinco, ciborgue de neon"), 15,1 s, 1080x1920, com áudio, cada cena parte do último quadro da anterior. Sem o ok nada vai ao ComfyUI (simulação: histórico igual antes e depois). Falha no meio provada na prática: o ComfyUI morreu na cena 3 (erro de GPU AMD `unspecified launch failure` na decodificação final, 3ª geração seguida); as cenas 1 e 2 ficaram; relancei o servidor e refiz só a cena 3. Entre cenas é preciso `free_memory` e ~6 s para a RAM voltar acima de 12 GB. Cada cena ~6 min. Instalado: ffmpeg (Gyan.FFmpeg, winget). Nenhum custom node, modelo ou gasto.
 
-### Entrega 2.1 — Fila durável
+#### Entrega 2.1 — Fila durável
 **Fazer:** serviço e banco SQLite com pedidos, cenas, tentativas e histórico; estados rascunho, aguardando, gerando, pausada, pronta, falhou e cancelada; limite de 2 tentativas por cena; testes automáticos com um ComfyUI simulado.
 **Aceite:** matar o serviço no meio e reabrir não perde nem duplica cena; nunca há duas em geração; comandos de teste no perfil de sessão.
 **Resultado (2026-12-17):** feito em Node 24 + TypeScript sem dependências; ver `docs/fila.md`. `npm test`: 28 testes, incluindo matar o processo com SIGKILL no meio da geração. Pendências para a 2.4: confirmar `prompt_id` do cliente no ComfyUI real e reinício a cada 2 cenas.
 
-### Entrega 2.2 — Autorização por pessoa e foto
+
+### Planos antigos ainda referenciados (2.2 a 4.3)
+
+#### Antiga 2.2 — Autorização por pessoa e foto
 **Fazer:** registro da seção 4, com cadastro, consulta, validade e revogação; modelo simples de termo em português, marcado como pendente de revisão jurídica.
 **Aceite:** testes provam o bloqueio de foto sem registro, vencida, revogada, trocada por outro arquivo, de menor sem responsável ou com uso não permitido; a revogação apaga os arquivos.
 
-### Entrega 2.3 — Porteiro
+#### Antiga 2.3 — Porteiro
 **Fazer:** as seis perguntas da seção 3, com o motivo de cada espera registrado em linguagem simples; leitura dos dois sinais do youtubeGen, do horário e do mínimo de RAM em vigor nele.
 **Aceite:** testes de cada "não", de linha esquecida, da virada da meia-noite e do banco indisponível; **os dois sinais são vistos em renders reais do youtubeGen (cena 1, exportação e Short)**, inclusive com um deles parado à espera de memória; nada foi escrito no banco nem no código dele.
 
-### Entrega 2.4 — Geração que cede o PC
+#### Antiga 2.4 — Geração que cede o PC
 **Fazer:** executor que fala com a API do ComfyUI, vigia de 2 em 2 segundos e liberação de memória. O serviço abre e encerra o próprio processo do ComfyUI, usando a instalação existente. Passar o `/meme` para a fila e bloquear a geração direta pelo MCP.
 **Aceite:** com uma cena em cada etapa (preparo, cálculo, finalização), cada tipo de render do youtubeGen (cena 1, exportação e Short) começa em até 2 minutos e termina sem erro de memória; o mesmo vale para um render iniciado no instante em que a cena é enviada; a cena volta à fila e termina depois. Se não passar, a geração noturna não é liberada.
 
-### Entrega 2.5 — Primeira noite automática
+#### Antiga 2.5 — Primeira noite automática
 **Fazer:** ligar a janela noturna conforme a decisão D1, das 0h às 7h por padrão e configurável à parte da janela do youtubeGen; início junto com o Windows; resumo da manhã com feitos, pausas e falhas.
 **Aceite:** 3 noites seguidas, com ao menos um render de cada tipo do youtubeGen no período, sem nenhum cancelado ou atrasado mais de 2 minutos pelos memes. O atraso é medido no registro: hora em que o youtubeGen pediu, hora em que a memória foi solta e hora em que o render começou; nada gerado fora das regras.
 
-### Entrega 3.1 — Mesmo rosto em todas as cenas
+#### Antiga 3.1 — Mesmo rosto em todas as cenas
 **Fazer:** com fotos de um adulto que autorizou, comparar três caminhos, com preferência a modelos que permitem venda (baixar modelo novo só com ok): foto direta como primeiro quadro; imagem inicial por cena com modelo de licença Apache 2.0; imagem inicial com o FLUX.3 Klein já baixado. Ler a licença do FLUX.3 com o acesso do usuário.
 **Quando:** pode vir logo depois da 1.3, com o usuário presente; responde cedo à maior dúvida do projeto. Começar com 4 cenas por caminho e descartar os piores: as 36 cenas completas levariam mais de 8 horas.
 **Aceite:** 12 cenas no caminho escolhido; o usuário marca "parece" ou "não parece". Aprovado com 9 ou mais em 12. Se não passar, ficha sobre mudar o produto (por exemplo, personagens originais).
 
-### Entrega 3.2 — Música, voz e legendas
+#### Antiga 3.2 — Música, voz e legendas
 **Fazer:** testar fala em português no LTX-2.5 e música no ACE-Step 1.5; legendas, volume uniforme e ampliação vertical no ffmpeg; aviso de IA.
 **Aceite:** um meme final com música original, legenda legível no celular e volume constante; licença de cada música anotada.
 
-### Entrega 4.1 — Painel local
+#### Antiga 4.1 — Painel local
 **Fazer:** página em `127.0.0.1` para enviar fotos, descrever, ver e editar o roteiro, autorizar, acompanhar a fila, rever cenas e refazer uma só.
 **Aceite:** um pedido completo sem usar o terminal; a tela mostra por que uma cena espera; revisão de segurança dos envios de arquivo.
 
-### Entrega 4.2 — Roteiro automático
+#### Antiga 4.2 — Roteiro automático
 **Fazer:** roteirista por API com fornecedor trocável, resposta em formato validado, teto de gasto mensal e só texto por padrão.
 **Aceite:** 10 ideias viram roteiros válidos; o teto interrompe chamadas; custo por roteiro informado.
 
-### Entrega 4.3 — Atendimento a clientes
+#### Antiga 4.3 — Atendimento a clientes
 **Fazer:** só se a D2 permitir: coleta de fotos e autorização, aprovação do cliente, prazos de exclusão e entrega.
 **Aceite:** termo revisado por advogado; licenças de todos os modelos lidas e aceitas; um cliente piloto do pedido à exclusão das fotos.
 
-## 6. Prompt da próxima sessão
 
-> Execute a entrega 2.2 de docs/plano.md (registro de autorização por pessoa e foto). Leia antes `.claude/sessao.md`, o painel, a entrega e a seção 4 do plano; a fila está em `src/` e `docs/fila.md` (`npm test` valida, Node 24 sem dependências). Fotos de pessoas: só de adultos ou de menores com autorização do responsável, que aceitaram participar. Sem gastos; não gere vídeo; não instale custom nodes; sem COMFY_API_KEY nem Comfy Cloud; não altere C:\Projects\youtubeGen. Ao terminar, atualize o painel, faça commit em main e push fast-forward.
+## 7. Prompt da próxima sessão
+
+> Execute a entrega A1 de docs/plano.md (roteiro e lista de cenas do vídeo de Natal), modelo Opus. Leia antes `.claude/sessao.md`, o painel, a entrega A1, `docs/testes-qualidade.md` e `.claude/commands/meme.md`. Só personagens inventados, sem marcas. Não gere imagem nem vídeo nesta entrega. Sem gastos; sem COMFY_API_KEY nem Comfy Cloud; não instale custom nodes; não altere C:\Projects\youtubeGen. Ao terminar, atualize o painel, faça commit em main e push fast-forward.

@@ -2,15 +2,69 @@
 
 ## Pendentes
 
-Nenhuma decisão pendente. D1 a D4 respondidas em 2026-12-17 (ver tabela abaixo; as fichas completas estão no histórico do Git, commit 8bd30b6 e seguintes).
+### DECISÃO D6 — Downloads de modelos da fase A
+
+**O que você está aprovando:** quais modelos gratuitos baixar para o vídeo de Natal (fase A). Todos vêm de repositórios oficiais no Hugging Face e rodam no ComfyUI que já está instalado. Nada é pago. A voz em português depende de um custom node e fica para uma pergunta à parte (D7).
+
+**Por que agora:** as entregas A1 a A6 (roteiro, quadros-chave, personagens, movimento, revelação da máscara, conferência automática) rodam **sem baixar nada**. O acabamento (A7) precisa destes modelos. Com a resposta agora, a A7 não para quando chegar a vez dela.
+
+**Contexto que você precisa saber:**
+- Espaço livre no disco C: 1,3 TB (fato: `df`, 2026-12-17). Mesmo baixando tudo (cerca de 45 GB), sobra muito.
+- O que já roda sem download (fato: `local_check` do comfy-mcp). Isso inclui a edição de imagem com o FLUX3 Klein (`image_flux3_klein_distilled_image_edit`), primeiro e último quadro no LTX-2.5 (`video_ltx2_5_flf2v`) e o Qwen3-VL 4B (no modelo `llm_qwen3vl_text_gen`, trocando o 8B pelo 4B já instalado).
+- Descoberta: o fluxo de vídeo que usamos desde a 1.2 (`workflows/ltx_i2v.json`) **já trabalha em dois estágios**, com o ampliador x2 entre eles (fato: nós 371 e 348 ativos). A ideia de que "o segundo estágio nunca foi usado" estava errada, e a deriva do laço da caixa (TQ4B) aconteceu com ele ligado. A A4 vai testar primeiro uma resolução final maior (0,6 MP) e movimento mais lento, sem baixar nada. O caminho DFR do LTX-2.5 (item 5 da tabela) fica como plano B.
+- O repositório Lightricks/LTX-2.5 tem acesso condicionado (fato: API do HF, `gated: auto`). Para baixar o item 5 é preciso estar logado numa conta do Hugging Face e aceitar o termo. Essa parte é sua. O tamanho desses dois arquivos não pôde ser lido sem login (não verificado; inferência nossa: 0,5 a 2 GB no total, pelo ampliador espacial irmão, que tem 1,0 GB).
+- Uso comercial: hoje vale a D2 (uso próprio, sem vender). A tabela anota a licença para a ficha de venda da fase D.
+
+| # | Para quê (entrega) | Arquivos | GB | Licença (uso comercial?) | Modelo do ComfyUI |
+|---|---|---|---|---|---|
+| 1 | Suavizar movimento, RIFE (A7) | `rife_v4.26.safetensors` | 0,02 | RIFE: MIT, permite (inferência nossa; o repositório Comfy-Org/frame_interpolation não declara licença) | `utility_video_frame_interpolation` |
+| 2 | Ampliar e limpar o vídeo, SeedVR2 3B (A7) | `seedvr2_3b_int8_convrot` + `seedvr2_ema_vae_fp16` | 3,96 | Apache-2.0, permite (fato: HF, Comfy-Org e ByteDance-Seed) | `utility_seedvr2_3b_int8_upscale_video` |
+| 3 | Música original, ACE-Step 1.5 XL turbo (A7) | `acestep_v1.5_xl_turbo_bf16` + `ace_1.5_vae` + `qwen_0.6b_ace15` + `qwen_4b_ace15` | 19,88 | não verificado (o HF não declara; inferência nossa: MIT ou Apache-2.0, como o ACE-Step 1) | `audio_ace_step1_5_xl_turbo` |
+| 4 | Efeitos sonoros, Stable Audio 3 Medium (A7) | `stable_audio_3_medium` + `t5gemma_b_b_ul2` (+ opcional `qwen3.5_2b_bf16`, 4,55, que só melhora o texto do pedido) | 10,41 (+4,55) | Stability AI Community License (fato: HF); permite venda com limite de faturamento anual (não verificado: ler o termo) | `audio_stable_audio_3_medium` |
+| 5 | Plano B contra a deriva, LTX-2.5 DFR (A4) | `ltx-2.5-22b-ic-lora-pixel-spatial-upscaler-x2-1.0` + `ltx-2.5-latent-temporal-upscaler-x2-bf16-1.0` | não verificado (~0,5 a 2) | LTX-2.x Community License (fato: HF); a mesma do LTX-2.5 que já usamos; venda com condições (não verificado: ler o termo) | `video_ltx2_5_dfr_i2v` |
+| 6 | Alternativa ao SeedVR2, RelayVSR x2 | `relayvsr_x2_lightx2v_int8_convrot` + `relayvsr_flash_vae_x2_fp32` | 5,29 | Apache-2.0, permite (fato: HF) | `utility_relayvsr_video_x2_upscale` |
+
+- Custom node: nenhum dos itens 1 a 6 precisa (fato: `local_check`). A voz pt-BR com Chatterbox (`audio-chatterbox_tts_multilingual`) **precisa do custom node** `FL_ChatterboxMultilingualTTS` (fato). O pacote parece ser o ComfyUI_Fill-ChatterBox (não verificado). O modelo Chatterbox é MIT (fato: HF ResembleAI/chatterbox). Isso vira a ficha D7 quando chegar a vez da voz. Até lá, a A7 testa a fala nativa do LTX-2.5, que não precisa de nada.
+- RAM: a máquina tem 32 GB e o ACE-Step XL soma cerca de 20 GB com dois codificadores de texto. Pode não caber junto com o resto (inferência nossa). Ele roda sozinho, com `free_memory` antes, e só se o porteiro deixar.
+
+**Opções:**
+- **A) Mínimo (recomendado):** aprovar agora só os itens 1 e 2 (RIFE e SeedVR2, cerca de 4 GB). Os itens 3, 4 e 5 ficam aprovados "se a entrega provar que precisa", e o maestro baixa um de cada vez na entrega que usa. O item 6 não é baixado.
+  - Ganho: o mínimo de disco e de risco. Cada download tem motivo medido.
+  - Riscos: a A7 pode precisar de um segundo download depois (chance média, impacto baixo: alguns minutos).
+  - Custo: zero em dinheiro.
+  - Dá para voltar atrás? Sim, é só apagar os arquivos.
+- **B) Tudo da fase A agora:** os itens 1 a 5, cerca de 35 GB (40 com o opcional do item 4).
+  - Ganho: nada para depois.
+  - Riscos: baixar o que talvez não se use (chance média, impacto baixo).
+  - Custo: zero em dinheiro, uns 40 GB de disco.
+  - Dá para voltar atrás? Sim.
+- **C) Nada por enquanto:** as entregas A1 a A6 seguem e a A7 para nesta ficha.
+  - Ganho: nenhum download.
+  - Riscos: a fase A atrasa (chance alta, impacto médio).
+  - Custo: zero.
+  - Dá para voltar atrás? Sim.
+
+**Recomendação:** A. As entregas A1 a A6 não dependem desta ficha. Os downloads maiores (música, efeitos, DFR) só se pagam se o teste mostrar necessidade.
+
+**Segunda opinião (fable):** concorda com a opção A, e as contas de tamanho fecham. Três ressalvas:
+1. O SeedVR2 pode pesar na RAM, e a D4 já travou o PC. O primeiro teste deve ser um clipe de 3 s, com a guarda de RAM ligada (vale para a A7a).
+2. A D4 baixou um arquivo do mesmo repositório condicionado. Vale conferir se o login e o termo já existem.
+3. Repositórios da Stability costumam exigir aceite; conferir o item 4 antes de baixar. Conferido pelo maestro: Comfy-Org/stable-audio-3 não é condicionado (fato: API do HF, `gated: false`).
+
+As licenças não verificadas (ACE-Step, RIFE) não impedem o uso próprio. Precisam ser lidas antes de qualquer venda.
+
+**Se você não responder:** as entregas A1 a A6 seguem normalmente. Nada é baixado, e a A7 espera esta resposta.
+
+**Responda:** "D6 A", "D6 B" ou "D6 C". Se escolher A ou B e quiser o item 5, faça login no Hugging Face e aceite o termo do LTX-2.5.
 
 ## Decididas
 
 | Data | Assunto | Decisão | Quem decidiu |
 |---|---|---|---|
+| 2026-12-17 | D5 — novo rumo | **Estúdio de vídeos curtos em 4 fases** (A provar a qualidade com um vídeo de Natal; B pessoas reais com consentimento; C institucional; D produto). Qualidade profissional, personalização, baixo custo. Palavras do usuário: "Aprovo o rumo e vamos executar até queimar o ultimo token." Mantém D1, D2 e D4; suspende D3 | usuário |
 | 2026-12-17 | D1 — geração noturna | Opção C: memes sem fotos de pessoas reais rodam sozinhos de 0h às 7h (só sobras do youtubeGen); com pessoas exigem ok do usuário; nada é publicado sozinho | usuário |
 | 2026-12-17 | D2 — uso próprio ou venda | Opção A: uso próprio e de conhecidos que autorizaram, sem cobrar; venda só após provar qualidade, conferir licenças e revisar o termo com advogado; preferir modelos que permitem venda | usuário |
-| 2026-12-17 | D3 — roteirista | Opção B: API da OpenAI desde já. Pendente antes de ativar (entrega 4.2): teto mensal em US$ e criação da chave pelo usuário (nunca colada no chat; guardada em arquivo local fora do Git) | usuário |
+| 2026-12-17 | D3 — roteirista | **Suspensa pela D5 (2026-12-17):** o roteiro passa a ser escrito pela própria sessão do Claude Code, sem custo de API, a partir do `/meme`. Antes: opção B, API da OpenAI desde já. Pendente antes de ativar (entrega 4.2): teto mensal em US$ e criação da chave pelo usuário (nunca colada no chat; guardada em arquivo local fora do Git) | usuário |
 | 2026-12-17 | D4 — decodificador leve | Opção A: pode baixar `ltx-2.5-video-vae-conv-bf16.safetensors` (1,35 GB) do repositório oficial Lightricks/LTX-2.5 para testar 1 clipe de 5 s; nada mais é baixado | usuário |
 | 2026-12-17 | D4 — resultado do teste | Decodificador leve **reprovado**: 2 tentativas, a RAM livre caiu a 0,2–0,4 GB e na 1ª o PC travou; manter `ltx-2.5-video-vae-bf16`. Não repetir. Ver `docs/viabilidade.md` 3.1 | técnica — maestro |
 | 2026-12-16 | Prioridade no PC | youtubeGen sempre tem prioridade; memes só com autorização expressa ou de noite | usuário (pedido original) |
@@ -25,4 +79,6 @@ Nenhuma decisão pendente. D1 a D4 respondidas em 2026-12-17 (ver tabela abaixo;
 ## Decisões que podem surgir
 
 - **Comprar RAM:** só com as medições da entrega 1.2.
-- **Mudar o produto:** só se a semelhança do rosto reprovar na entrega 3.1.
+- **Mudar o produto:** só se a semelhança do rosto reprovar na entrega B2.
+- **D7 — custom node de voz (Chatterbox):** quando a A7 chegar à voz pt-BR.
+- **Venda (rever a D2):** ficha depois da fase A, com as licenças da D6 lidas.
