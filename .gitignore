@@ -11,3 +11,8 @@ prontos/*
 !musicas/.gitkeep
 !cenas/.gitkeep
 !prontos/.gitkeep
+node_modules/
+data/
+*.db
+*.db-wal
+*.db-shm

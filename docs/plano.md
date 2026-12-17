@@ -4,14 +4,14 @@ Base: [viabilidade.md](viabilidade.md). Decisões: [decisoes.md](decisoes.md).
 
 ## 1. Painel
 
-**Próxima: 2.1 — fila que sobrevive a reinício.** 1.3 concluída em 2026-12-17 (aceite pendente: assistir `prontos/2026-12-17-zinco-delivery.mp4`, 3 cenas, 15 s, 1080x1920, com som, e conferir imagem e som; ffmpeg 9.1 Gyan instalado via winget; ver Resultado da 1.3). Antes: 1.2 concluída em 2026-12-16: 6 tempos completos, mediana 6 min 42 s (sem ficha de RAM); cancelar leva até 23 s e liberar memória até 4 s; tabelas em `docs/viabilidade.md` seção 3.1. Aceites pendentes da 1.2: abrir os clipes de teste e conferir imagem e som; responder a ficha D4 (baixar o decodificador leve, 1,35 GB; opcional). 1.1 concluída em 2026-12-16 (Claude conectado ao ComfyUI 0.49.1 em 127.0.0.1:8188; aceite pendente: aprovar o servidor comfy-mcp no próximo Claude Code aberto neste projeto). Nenhuma decisão pendente impede as entregas 1.2 a 2.4.
+**Próxima: 2.2 — registro de autorização por pessoa e foto.** 2.1 concluída em 2026-12-17 (fila SQLite em `src/`, `npm test` com 28 testes passando, matar o serviço no meio não perde nem duplica cena; desenho em `docs/fila.md`; sem aceite humano pendente). 1.3 concluída em 2026-12-17 (aceite pendente: assistir `prontos/2026-12-17-zinco-delivery.mp4`, 3 cenas, 15 s, 1080x1920, com som, e conferir imagem e som; ffmpeg 9.1 Gyan instalado via winget; ver Resultado da 1.3). Antes: 1.2 concluída em 2026-12-16: 6 tempos completos, mediana 6 min 42 s (sem ficha de RAM); cancelar leva até 23 s e liberar memória até 4 s; tabelas em `docs/viabilidade.md` seção 3.1. Aceites pendentes da 1.2: abrir os clipes de teste e conferir imagem e som; responder a ficha D4 (baixar o decodificador leve, 1,35 GB; opcional). 1.1 concluída em 2026-12-16 (Claude conectado ao ComfyUI 0.49.1 em 127.0.0.1:8188; aceite pendente: aprovar o servidor comfy-mcp no próximo Claude Code aberto neste projeto). Nenhuma decisão pendente impede as entregas 1.2 a 2.4.
 
 | Entrega | O que o usuário ganha | Depende de | Decisão do usuário | Estado |
 |---|---|---|---|---|
 | 1.1 | Claude conectado ao ComfyUI local | — | — | concluída (aceite: aprovar o comfy-mcp) |
 | 1.2 | Clipe de teste e tempos confiáveis | 1.1 | D4 (opcional: baixar decodificador leve); RAM não precisa comprar | concluída (aceite: ver clipes; D4) |
 | 1.3 | Comando `/meme`, da ideia ao vídeo pronto | 1.2 | — | concluída (aceite pendente) |
-| 2.1 | Fila que sobrevive a reinício | 1.3 | — | a fazer |
+| 2.1 | Fila que sobrevive a reinício | 1.3 | — | concluída 2026-12-17 |
 | 2.2 | Registro de autorização por pessoa e foto | 2.1 | — | a fazer |
 | 2.3 | Porteiro: regra de ouro e leitura do youtubeGen | 2.2 | — | a fazer |
 | 2.4 | Geração que cede o PC ao youtubeGen | 2.3 | — | a fazer |
@@ -113,6 +113,7 @@ Cada registro guarda: apelido da pessoa, adulto ou menor, responsável (se menor
 ### Entrega 2.1 — Fila durável
 **Fazer:** serviço e banco SQLite com pedidos, cenas, tentativas e histórico; estados rascunho, aguardando, gerando, pausada, pronta, falhou e cancelada; limite de 2 tentativas por cena; testes automáticos com um ComfyUI simulado.
 **Aceite:** matar o serviço no meio e reabrir não perde nem duplica cena; nunca há duas em geração; comandos de teste no perfil de sessão.
+**Resultado (2026-12-17):** feito em Node 24 + TypeScript sem dependências; ver `docs/fila.md`. `npm test`: 28 testes, incluindo matar o processo com SIGKILL no meio da geração. Pendências para a 2.4: confirmar `prompt_id` do cliente no ComfyUI real e reinício a cada 2 cenas.
 
 ### Entrega 2.2 — Autorização por pessoa e foto
 **Fazer:** registro da seção 4, com cadastro, consulta, validade e revogação; modelo simples de termo em português, marcado como pendente de revisão jurídica.
@@ -153,4 +154,4 @@ Cada registro guarda: apelido da pessoa, adulto ou menor, responsável (se menor
 
 ## 6. Prompt da próxima sessão
 
-> Execute a entrega 2.1 de docs/plano.md (fila durável; o `/meme` e a falha de GPU na 3ª geração seguida estão no Resultado da 1.3). Leia antes `.claude/sessao.md`, o painel e a entrega, e `docs/viabilidade.md` seção 3.1 (mínimos: 12 GB de RAM livres para iniciar; reservar 35 s para cancelar e liberar; tolerar falhas isoladas de consulta ao ComfyUI). O ComfyUI responde em http://127.0.0.1:8188; o comfy-mcp precisa estar aprovado no Claude Code. Só gere vídeo com o usuário ciente e o youtubeGen parado; uma geração por vez; não instale custom nodes nem baixe modelos sem ok; sem COMFY_API_KEY nem Comfy Cloud; não altere C:\Projects\youtubeGen. Ao terminar, atualize o painel, faça commit em main e push fast-forward.
+> Execute a entrega 2.2 de docs/plano.md (registro de autorização por pessoa e foto). Leia antes `.claude/sessao.md`, o painel, a entrega e a seção 4 do plano; a fila está em `src/` e `docs/fila.md` (`npm test` valida, Node 24 sem dependências). Fotos de pessoas: só de adultos ou de menores com autorização do responsável, que aceitaram participar. Sem gastos; não gere vídeo; não instale custom nodes; sem COMFY_API_KEY nem Comfy Cloud; não altere C:\Projects\youtubeGen. Ao terminar, atualize o painel, faça commit em main e push fast-forward.

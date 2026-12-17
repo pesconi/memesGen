@@ -17,7 +17,7 @@ processo mudar.
 ## Maestro
 - Plano: docs/plano.md; painel: `sed -n '/^## 1. Painel/,/^## 2\./p' docs/plano.md`
 - Entrega: `sed -n '/^### Entrega X.Y/,/^### /p' docs/plano.md`
-- Validação: até a 1.3, os aceites da própria entrega; a 2.1 cria os comandos de teste e atualiza este campo
+- Validação: `npm test` na raiz (Node 24, sem dependências; ~7 s, 28 testes, não usa GPU); aceites de vídeo seguem em cada entrega
 - Custo: nenhuma chamada paga; sem COMFY_API_KEY, Comfy Cloud ou nodes de parceiros; qualquer gasto vira ficha
 - Contexto: fábrica local de memes em vídeo com ComfyUI (RX 7900 XTX). O youtubeGen, em C:\Projects\youtubeGen, tem prioridade total no PC e é somente leitura para este projeto.
 - Concluída quando: commit da entrega em origin/main e painel apontando a entrega seguinte

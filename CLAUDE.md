@@ -9,6 +9,10 @@ Fábrica local de memes em vídeo controlando o ComfyUI Desktop (RX 7900 XTX 24 
 - Fotos de pessoas: só de adultos, ou de menores com autorização do responsável, e que aceitaram participar.
 - Personagens originais, sem copiar marcas.
 
+## Código
+
+Node 24 + TypeScript direto, **sem dependências npm** (`node:sqlite`, `node:test`). `npm test` valida; `npm start` sobe a fila (`docs/fila.md`). Banco em `data/`, fora do Git.
+
 ## Ambiente
 
 - ComfyUI usa a instalação existente do ComfyUI Desktop; não criar outra.
