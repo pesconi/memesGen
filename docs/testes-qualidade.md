@@ -193,7 +193,7 @@ Refeita, em ordem (tudo em `cenas/a5/`; os quadros `*_alto` são 688x1216):
 A amostra é pequena: 2 de 3 não distingue a c3 da c6. Nenhuma seed passa em todas, então não há "seed boa" para reaproveitar.
 
 ### Melhor caminho (A4)
-**Regra:** a combinação que mantém rosto e objetos iguais em 3 de 3 seeds é a **tomada calada de 2 s, 0,30 MP, câmera fixa, com o quadro inicial já na pose**. **Com fala, nenhuma combinação garante isso.** A melhor receita acerta 2 de 3, então cada fala precisa de mais de uma seed e de conferência.
+**Regra:** a combinação que mantém rosto e objetos iguais em 3 de 3 seeds é a **tomada calada de 2 s, 0,30 MP, câmera fixa, com o quadro inicial já na pose**. **Com fala, nenhuma combinação garante isso.** A melhor receita acerta 2 de 3, então cada fala usa até 3 seeds, parando na primeira aprovada; se as 3 falharem, vai à revisão humana (D9).
 
 1. **Receita da fala:** 0,30 MP, 4 s, câmera fixa, quadro inicial já olhando para a câmera, "deadpan and restrained", voz baixa, boca pequena, cabeça parada (`c3`). A atuação contida foi o que mais ajudou; a expressão forte troca o rosto.
 2. **Mudança de olhar vira corte seco** (c1 + fala), não animação. O modelo ignora "olha para a cadeira e volta". Os cortes foram considerados aceitáveis nas três seeds.

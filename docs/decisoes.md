@@ -2,7 +2,9 @@
 
 ## Pendentes
 
-### DECISÃO D9 — Como tratar as tomadas com fala, que acertam 2 em cada 3
+Nenhuma ficha aberta. As fichas abaixo estão respondidas ou encerradas.
+
+### DECISÃO D9 — Como tratar as tomadas com fala, que acertam 2 em cada 3 (encerrada: decisão técnica do maestro em 2026-12-17, opção A)
 
 **O que você está aprovando:** a forma de produzir as cenas em que um personagem fala. Na opção recomendada, o padrão passa a ser: gerar até 3 versões de cada fala, descartar as defeituosas e usar a melhor, em vez de exigir que toda versão saia boa.
 
@@ -10,21 +12,22 @@
 
 **Contexto que você precisa saber** (medido em 2026-12-17, salvo quando indicado):
 - Cena testada: Dona Lurdes, pessoa inventada, diz "Cadê o Zeca? Vai perder a ceia de novo!".
-- Tomada calada: 3 de 3 boas. Tomada com fala: as duas melhores receitas deram 2 de 3 cada uma, sempre com pequenas ressalvas.
+- Tomada calada: 3 de 3 boas. Tomada com fala: as duas melhores receitas deram 2 de 3 cada uma. Nenhuma foi aprovada sem ressalva. A taxa vem de uma só frase e de um só personagem; com outros pode ser diferente.
 - Defeitos das versões ruins: boca ou dentes que se deformam, ou o rosto parece o de outra pessoa por cerca de 1 segundo. Algumas receitas descartadas também escreveram legenda falsa na imagem.
 - Cada tomada de 4 s leva cerca de 5 minutos de máquina. Três versões levam cerca de 15.
-- Dobrar a resolução deixa o rosto mais fiel, mas a memória livre cai a 5,5–6,5 GB, abaixo do limite de segurança de 8 GB. O PC não travou em nenhum teste.
+- Dobrar a resolução deixa o rosto mais fiel, mas a memória livre cai a 5,5–6,5 GB, abaixo do limite de segurança de 8 GB. Na resolução normal, as duas melhores receitas também deixam só 7,1 a 8,5 GB livres: há pouca folga. O PC não travou em nenhum teste.
 - Os vereditos são de um revisor automático que olhou quadros parados. Ninguém ouviu o som destes clipes.
 
 **Opções:**
 - **A) Gerar até 3 versões e ficar com a melhor (recomendada).**
   - Ganho: usa o que já funciona; a A6 serve justamente para descartar as ruins.
-  - Riscos: as 3 saírem ruins (chance baixa: ~4% pela taxa medida, em amostra pequena; aí a cena é refeita ou vai para a sua revisão); a conferência automática deixar passar um defeito (chance média; você vê o vídeo antes de publicar).
+  - Riscos: as 3 saírem ruins (~4% por cena, se cada tentativa for independente da outra; nas 6 falas do vídeo, ~20% de chance de isso acontecer em pelo menos uma; aí a cena vai para a revisão humana); a conferência automática deixar passar um defeito (chance média; você vê o vídeo antes de publicar).
   - Custo: nenhum dinheiro; até 3 vezes mais tempo de máquina nas falas. Dá para voltar atrás facilmente.
 - **B) Testar antes o DFR,** outro modo de gerar do mesmo modelo, que pode reduzir a deformação.
   - Ganho: possível melhora na taxa; não há garantia.
   - Riscos: não ajudar (chance média) ou pesar mais na memória (chance média; o teste para se a RAM cair demais).
   - Custo: um download gratuito e cerca de 1 hora de máquina (inferência nossa). Se o acesso for negado, você precisa entrar no Hugging Face e aceitar o termo do LTX-2.5.
+- **Reservas, se uma fala falhar nas 3:** pôr a voz fora de quadro ou sobre uma tomada calada, que passou em 3 de 3.
 - **C) Baixar o limite de memória para 6 GB e gerar falas de 2 s em resolução dobrada.**
   - Ganho: o rosto mais fiel dos testes, mas só com 1 clipe.
   - Riscos: deixar o PC lento ou travar (chance média, impacto alto).
@@ -32,13 +35,11 @@
 
 **Recomendação:** A. A taxa atual já permite um vídeo bom com seleção, sem download nem risco para o PC. O DFR fica guardado para o caso de a seleção não bastar.
 
-**Segunda opinião:** ainda não rodada sobre esta ficha; rodar antes de apresentar.
-
-**Se você não responder:** a A4 fica aberta. Nada mais é gerado com fala.
+**Segunda opinião:** dois agentes independentes (Fable e Opus), chamados pelo maestro, confirmaram a opção A e pediram as correções já feitas acima.
 
 **Para ver antes de decidir:** o melhor clipe é `cenas/a4/corte_s4101.mp4` (5 s). Exemplos de defeito: `cenas/a4/c6_s4101.mp4` (rosto) e `cenas/a4/c3_s4103.mp4` (boca).
 
-**Responda:** "D9 A", "D9 B", "D9 C" ou "explica melhor".
+**Decisão (2026-12-17): opção A. Quem decidiu: maestro, verificada por 2 agentes. Não é resposta do usuário.** Regra: cada fala é gerada em até 3 seeds, parando na primeira aprovada; se as 3 falharem, vai à revisão humana. Motivo: a A6 já previa refazer até 2 vezes (rumo D5), dá para voltar atrás e não há gasto. O DFR fica de reserva (D6, item 5). A opção C está descartada: mexe no limite de RAM, e só o usuário poderia liberar. D9 encerrada.
 
 ### DECISÃO D6 — Downloads de modelos da fase A (respondida em 2026-12-17: opção A)
 
@@ -133,6 +134,7 @@ As licenças não verificadas (ACE-Step, RIFE) não impedem o uso próprio. Prec
 
 | Data | Assunto | Decisão | Quem decidiu |
 |---|---|---|---|
+| 2026-12-17 | D9 — tomadas com fala | Opção A: até 3 seeds por fala, parando na primeira aprovada; se as 3 falharem, revisão humana. DFR de reserva; opção C (baixar o limite de RAM) descartada | técnica — maestro, verificada por 2 agentes |
 | 2026-12-17 | D6 — downloads da fase A | Opção A ("Vai baixando o necessário para executar."): RIFE v4.26 e SeedVR2 3B baixados (~4 GB); música, efeitos e plano B da deriva só quando a entrega provar que precisa; custom nodes fora | usuário |
 | 2026-12-17 | D8 — fala realista em pt-BR | Opção A; teste aceito ("Sim, serve"): a fala sai do LTX-2.5 com a imagem, sem download; opção B dispensada por ora | usuário |
 | 2026-12-17 | D5 — novo rumo | **Estúdio de vídeos curtos em 4 fases** (A provar a qualidade com um vídeo de Natal; B pessoas reais com consentimento; C institucional; D produto). Qualidade profissional, personalização, baixo custo. Palavras do usuário: "Aprovo o rumo e vamos executar até queimar o ultimo token." Mantém D1, D2 e D4; suspende D3 | usuário |

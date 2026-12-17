@@ -87,7 +87,7 @@ Em cada cena: o prompt do quadro-chave (FLUX3 Klein, entrega A2/A3), o prompt de
 - **Quadro final:** `Medium shot of [Tio Zeca] standing just inside the living room by the open veranda door, waist up, same framing, same light and same background as the masked shot, holding the empty rubber Santa mask with attached white beard and red hat low in his right gloved hand, panting, relieved grin. [ESTILO]`
 - **Movimento (LTX-2.5 primeiro e último quadro):** `Static camera. The man slowly pulls the rubber Santa mask up over his head in one continuous motion and lowers it, revealing his sweaty face. Same suit, same background throughout. Sound of stretching rubber and a relieved breath. No music.`
 - **Fala:** nenhuma.
-- **Escolhido (A5, 2026-12-17):** `cenas/a5/corte_6301_6401.mp4`, 4,67 s, pelo plano B (corte seco em 2,17 s).
+- **Escolhido (A5, 2026-12-17):** `cenas/a5/corte_7201_6401b.mp4`, 3,96 s, pelo plano B (corte seco em 2,5 s), refeito no commit e8782d5.
 - **Plano B (A5):** se o gesto derreter o rosto, corte seco: clipe i2v do Noel começando a puxar a máscara (2 s) e clipe i2v do quadro final com o tio já sem máscara (2 s).
 
 ### Cena 7, médio-close, 4 s
