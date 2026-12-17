@@ -4,12 +4,12 @@ Base: [viabilidade.md](viabilidade.md). Decisões: [decisoes.md](decisoes.md).
 
 ## 1. Painel
 
-**Próxima: 2.2 — registro de autorização por pessoa e foto.** 2.1 concluída em 2026-12-17 (fila SQLite em `src/`, `npm test` com 28 testes passando, matar o serviço no meio não perde nem duplica cena; desenho em `docs/fila.md`; sem aceite humano pendente). 1.3 concluída em 2026-12-17 (aceite pendente: assistir `prontos/2026-12-17-zinco-delivery.mp4`, 3 cenas, 15 s, 1080x1920, com som, e conferir imagem e som; ffmpeg 9.1 Gyan instalado via winget; ver Resultado da 1.3). Antes: 1.2 concluída em 2026-12-16: 6 tempos completos, mediana 6 min 42 s (sem ficha de RAM); cancelar leva até 23 s e liberar memória até 4 s; tabelas em `docs/viabilidade.md` seção 3.1. Aceites pendentes da 1.2: abrir os clipes de teste e conferir imagem e som; responder a ficha D4 (baixar o decodificador leve, 1,35 GB; opcional). 1.1 concluída em 2026-12-16 (Claude conectado ao ComfyUI 0.49.1 em 127.0.0.1:8188; aceite pendente: aprovar o servidor comfy-mcp no próximo Claude Code aberto neste projeto). Nenhuma decisão pendente impede as entregas 1.2 a 2.4.
+**Próxima: 2.2 — registro de autorização por pessoa e foto.** 2.1 concluída em 2026-12-17 (fila SQLite em `src/`, `npm test` com 28 testes passando, matar o serviço no meio não perde nem duplica cena; desenho em `docs/fila.md`; sem aceite humano pendente). 1.3 concluída em 2026-12-17 (aceite pendente: assistir `prontos/2026-12-17-zinco-delivery.mp4`, 3 cenas, 15 s, 1080x1920, com som, e conferir imagem e som; ffmpeg 9.1 Gyan instalado via winget; ver Resultado da 1.3). Antes: 1.2 concluída em 2026-12-16: 6 tempos completos, mediana 6 min 42 s (sem ficha de RAM); cancelar leva até 23 s e liberar memória até 4 s; tabelas em `docs/viabilidade.md` seção 3.1. Aceites pendentes da 1.2: abrir os clipes de teste e conferir imagem e som; D4 respondida e testada: decodificador leve reprovado (RAM a 0,2 GB, PC travou uma vez), fica o padrão. 1.1 concluída em 2026-12-16 (Claude conectado ao ComfyUI 0.49.1 em 127.0.0.1:8188; aceite pendente: aprovar o servidor comfy-mcp no próximo Claude Code aberto neste projeto). Nenhuma decisão pendente impede as entregas 1.2 a 2.4.
 
 | Entrega | O que o usuário ganha | Depende de | Decisão do usuário | Estado |
 |---|---|---|---|---|
 | 1.1 | Claude conectado ao ComfyUI local | — | — | concluída (aceite: aprovar o comfy-mcp) |
-| 1.2 | Clipe de teste e tempos confiáveis | 1.1 | D4 (opcional: baixar decodificador leve); RAM não precisa comprar | concluída (aceite: ver clipes; D4) |
+| 1.2 | Clipe de teste e tempos confiáveis | 1.1 | D4 (decodificador leve testado e reprovado); RAM não precisa comprar | concluída (aceite: ver clipes; D4) |
 | 1.3 | Comando `/meme`, da ideia ao vídeo pronto | 1.2 | — | concluída (aceite pendente) |
 | 2.1 | Fila que sobrevive a reinício | 1.3 | — | concluída 2026-12-17 |
 | 2.2 | Registro de autorização por pessoa e foto | 2.1 | — | a fazer |

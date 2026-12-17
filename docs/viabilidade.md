@@ -61,6 +61,15 @@ Pontos que importam [medido]:
 - **Leitura do estado falha de vez em quando:** durante a finalização, por 15 a 20 s, o `/system_stats` voltou vazio e a ferramenta de espera do comfy-mcp respondeu `server_not_running` duas vezes, com o ComfyUI vivo e a geração terminando bem. O futuro controlador da fila não pode tratar uma falha de consulta como servidor morto: precisa de várias falhas seguidas e conferir a porta e o histórico.
 - **O som existe:** os três MP4 têm faixa de áudio AAC (conferido pela estrutura do arquivo). Que o som toque certo e o vídeo pareça bom só se vê abrindo: ver "Aceite pendente" na entrega 1.2.
 
+**Teste do decodificador leve (D4, 2026-12-17)** [medido]: mesmo fluxo, 16:9, 0,30 MP, 5 s, `prompt_enhance` desligado, seed 333, imagem do ciborgue fictício; **só o `video_vae` trocado** por `ltx-2.5-video-vae-conv-bf16.safetensors` (1.452.269.922 bytes, conferido). youtubeGen parado nas duas tentativas.
+
+| Tentativa | RAM livre no início | RAM livre mínima | Resultado |
+|---|---|---|---|
+| 1 (08:56) | 13,4 GB | 0,42 GB (aos ~3 min) | **o PC travou**; usuário reiniciou o ComfyUI |
+| 2 (10:53) | 17,2 GB | 0,20 GB (aos ~3 min 15 s) | interrompida por mim (guarda: RAM < 0,7 GB), `/free` devolveu a RAM em segundos (12,9 GB) |
+
+Comparação com a 1.2 (mediana 6 min 42 s; RAM mínima de 1,9 a 3,5 GB, sem travar): nenhuma tentativa chegou ao fim, então **não há tempo total, nem tempo de finalização, nem imagem para comparar**. O consumo de RAM piorou muito: com o decodificador padrão o mínimo foi ≥ 1,9 GB; com o leve, 0,2 a 0,4 GB e queda do computador. **Decisão: manter o decodificador padrão; não repetir o teste** (risco de travar o PC; o youtubeGen não pode ser prejudicado). A causa não foi investigada [inferência: a decodificação com o `-conv` usa mais RAM neste ComfyUI]. O arquivo `-conv` (1,35 GB) fica na pasta de modelos sem uso; o usuário pode apagá-lo.
+
 **Cancelar e liberar memória** (`POST /interrupt`, depois `POST /free` com `unload_models` e `free_memory`) [medido]:
 
 | Cancelado em | Fase | Tempo até parar | RAM livre depois de liberar | Vídeo livre depois de liberar |
@@ -78,7 +87,7 @@ Fora de geração, liberar leva 2,6 s (RAM livre de 6,9 para 13,4 GB; vídeo de 
 
 **Não feito na 1.2:**
 - "Fechar programas pesados e medir de novo": o PC já tinha 14 GB livres e a geração ficou em 6 min; não fechei programas do usuário. O teste só faria sentido se a mediana subisse.
-- **Decodificador leve** (`ltx-2.5-video-vae-conv-bf16.safetensors`, 1,35 GB, de `Lightricks/LTX-2.5`): exige baixar um modelo, então espera o ok do usuário. Ficha **D4** em `docs/decisoes.md`. Como o tempo já é de 6 min, o ganho esperado é pequeno.
+- **Decodificador leve** (`ltx-2.5-video-vae-conv-bf16.safetensors`, 1,35 GB, de `Lightricks/LTX-2.5`): testado depois (D4, ver acima): **reprovado**, derrubou a RAM livre a 0,2–0,4 GB e travou o PC uma vez.
 
 **Capacidade em 7 horas de noite, se o youtubeGen não usar o PC:**
 
