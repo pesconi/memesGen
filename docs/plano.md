@@ -8,7 +8,9 @@ Rumo (D5, 2026-12-17): estúdio local de vídeos curtos com qualidade profission
 
 **Próxima: A1, roteiro e lista de cenas do vídeo de Natal (Opus).** As entregas A1 a A6 não precisam baixar nada. **Decisão pendente:** D6 (downloads da fase A). Ela só trava a A7 e está em `docs/decisoes.md`. Infraestrutura pronta: `/meme` (1.3), fila SQLite (2.1, `npm test` com 28 testes) e os testes de qualidade TQ1 a TQ4B.
 
-**Descoberta do replano:** o fluxo `workflows/ltx_i2v.json` já usa dois estágios (meia resolução, ampliador latente x2, segundo amostrador). A deriva do laço (TQ4B) aconteceu com isso ligado. A hipótese principal da A4 passa a ser resolução final maior (0,6 MP), movimento mais lento ou corte entre estados prontos. O DFR com IC-LoRA fica como plano B.
+**Novo foco (usuário, 2026-12-17):** vídeo realista. A linha do personagem bonequinho (Pipo) e da deriva do laço foi abandonada a pedido do usuário. Análise do vídeo de referência e teste mínimo proposto em `docs/referencia-realista.md`. Decisão pendente: D8 (teste de fala realista em pt-BR).
+
+**Descoberta do replano:** o fluxo `workflows/ltx_i2v.json` já usa dois estágios (meia resolução, ampliador latente x2, segundo amostrador). A deriva do TQ4B aconteceu com isso ligado; na A4 vale para tomadas realistas (resolução maior, movimento lento, tomadas curtas). O DFR com IC-LoRA fica como plano B.
 
 **Aceites antigos ainda pendentes (usuário):**
 - aprovar o servidor comfy-mcp no Claude Code (1.1);
@@ -20,7 +22,7 @@ Rumo (D5, 2026-12-17): estúdio local de vídeos curtos com qualidade profission
 | A1 | Roteiro e cenas do vídeo de Natal | — | — | Opus | a fazer |
 | A2 | Quadros-chave de cada cena | A1 | — | Sonnet | a fazer |
 | A3 | Personagens iguais em todas as cenas | A2 | — | Opus | a fazer |
-| A4 | Movimento sem deriva no meio do clipe | A3 | D6 só para o plano B | Opus | a fazer |
+| A4 | Tomada realista estável, com fala | A3 | D8 (teste); D6 só para o plano B | Opus | a fazer |
 | A5 | Revelação da máscara (primeiro e último quadro) | A3 | — | Opus | a fazer |
 | A6 | Conferência automática dos quadros | A4 | — | Sonnet | a fazer |
 | I1 | Porteiro automático (antiga 2.3) | 2.1 | — | Opus | a fazer |
@@ -156,7 +158,7 @@ Três seeds por cena; escolher a melhor.
 
 ### Entrega A4 — Movimento sem deriva
 **Modelo:** Opus.
-**Fazer:** atacar a deriva do TQ4B (objeto que muda no meio do clipe). O fluxo atual já tem dois estágios com o ampliador x2. Testar uma variável por vez, sobre a mesma cena:
+**Fazer:** tomada realista de pessoa inventada (close ou plano médio, 2 a 5 s, câmera fixa ou leve), sem deriva de rosto nem de objetos e, se a D8 liberar, com fala em pt-BR sincronizada (`docs/referencia-realista.md`, seção 4). A linha do laço do Pipo foi abandonada. O fluxo atual já tem dois estágios com o ampliador x2. Testar uma variável por vez, sobre a mesma cena:
 - (a) resolução final de 0,30 MP para 0,6 MP no mesmo fluxo;
 - (b) prompt de movimento lento;
 - (c) cortar entre dois quadros-chave prontos em vez de animar a mudança;
@@ -164,7 +166,7 @@ Três seeds por cena; escolher a melhor.
 
 Medir tempo e RAM livre mínima de cada variação.
 **Aceite:**
-- uma regra escrita: qual combinação mantém o objeto igual em 3 de 3 seeds;
+- uma regra escrita: qual combinação mantém rosto e objetos iguais em 3 de 3 seeds;
 - tempo por clipe e RAM mínima registrados em `docs/testes-qualidade.md`;
 - nenhum travamento do PC. Se 0,6 MP baixar a RAM livre de 8 GB, a variação é reprovada.
 

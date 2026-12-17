@@ -57,6 +57,34 @@ As licenças não verificadas (ACE-Step, RIFE) não impedem o uso próprio. Prec
 
 **Responda:** "D6 A", "D6 B" ou "D6 C". Se escolher A ou B e quiser o item 5, faça login no Hugging Face e aceite o termo do LTX-2.5.
 
+### DECISÃO D8 — Teste de fala realista em pt-BR
+
+**O que você está aprovando:** um teste curto que prova se o PC consegue fazer vídeo realista com uma pessoa inventada falando português com a boca sincronizada, no nível do vídeo de novela que você mandou. Etapa 1: gerar 2 retratos e 4 clipes de 4 s com o que já está instalado, sem download, ~30 min de máquina. Etapa 2, só se a fala da etapa 1 falhar: baixar modelos gratuitos de voz e de sincronia labial (~20 GB no total) e gerar mais 1 ou 2 clipes, ~1 h de máquina. Nada é pago.
+
+**Por que agora:** você mudou o foco para vídeo realista. A análise do seu exemplo mostrou que imagem, luz e câmera estão ao nosso alcance. O que decide se o caminho vale é a fala em português sincronizada, e isso só um teste mostra. Pela regra do projeto, gerar vídeo fora das entregas aprovadas precisa do seu ok.
+
+**Contexto que você precisa saber:**
+- Seu exemplo: 3 min, 720×1280, 40 tomadas de ~4,5 s, câmera quase parada, diálogo com boca sincronizada, sem legenda. A ferramenta usada não aparece no vídeo.
+- Hoje o PC faz ~73 s de máquina por segundo de vídeo, em resolução baixa (0,30 MP). Um episódio de 3 min levaria uma noite inteira de máquina.
+- O modelo de vídeo instalado (LTX-2.5) já gera som e fala junto com a imagem, mas ninguém testou português nele. Se ele falar bem, não precisa baixar nada.
+- Plano B da fala: voz Chatterbox (licença MIT, precisa de custom node, por isso pede o seu ok, igual à D7) + InfiniteTalk sobre o Wan 2.1 14B (Apache 2.0, uso comercial livre). Na placa AMD ele é bem mais lento: ~5 a 15 min por segundo de vídeo [estimativa].
+- Regras mantidas: pessoa inventada e adulta, uma geração por vez, porteiro antes de cada geração.
+
+**Opções:**
+- **A) Só a etapa 1 agora (recomendado):** ~30 min de máquina, sem download. Se a fala falhar, volto com o plano B já medido para você aprovar.
+- **B) Etapas 1 e 2 já aprovadas:** a etapa 2 roda sozinha se a 1 falhar. Baixa ~20 GB e instala o custom node do Chatterbox.
+- **C) Não testar agora:** a fase A segue sem fala sincronizada, só com narração e música.
+
+**Riscos:** A: nenhum além de ~30 min de PC ocupado. B: 20 GB de disco e um custom node novo no ComfyUI (pode pedir atualização de dependências). C: o foco realista fica sem resposta.
+
+**Recomendação:** A. Ela custa pouco e responde a pergunta principal sem instalar nada.
+
+**Segunda opinião:** não foi rodada nesta sessão, por causa do limite semanal do plano Claude em 96%. Rodar antes de apresentar.
+
+**Se você não responder:** nada é gerado nem baixado; as entregas A1 a A3 seguem.
+
+**Responda:** "D8 A", "D8 B" ou "D8 C".
+
 ## Decididas
 
 | Data | Assunto | Decisão | Quem decidiu |
