@@ -16,3 +16,5 @@ data/
 *.db
 *.db-wal
 *.db-shm
+projetos/natal/quadros/*
+!projetos/natal/quadros/.gitkeep

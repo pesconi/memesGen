@@ -123,3 +123,21 @@ Referências de personagem para a A3: Dona Lurdes, Márcia, Roberto, e um só ho
 - Nenhuma marca, logo ou texto: roupas lisas, comida sem embalagem, `no text, no letters, no logos, no watermark` em todo quadro. ✔
 - Personagens inventados e adultos, família brasileira. ✔
 - Falta o usuário ler (não bloqueia a A2).
+
+## 7. Quadros da A2 (seeds escolhidas)
+
+Gerados em 2026-12-17 com `image_flux3_klein_distilled_t2i`, 688×1216, `18.switch`=false, via `scripts/quadros-natal.ts` (monta os 9 prompts a partir das frases fixas). Três seeds por quadro (27 imagens, todas em `projetos/natal/quadros/`, fora do Git, nome `qN_sSEED.png`). Tempo medido: 9 a 10 s por imagem (a primeira, com o modelo carregando, 19 s). Nenhuma imagem com texto, letra ou logo visível.
+
+| Quadro | Seed escolhida | Arquivo | Por quê |
+|---|---|---|---|
+| q1 | 1101 | `q1_s1101.png` | plano geral, cadeira vazia com prato à vista, rabanada na mesa |
+| q2 | 1203 | `q2_s1203.png` | Lurdes com a sobrancelha desconfiada pedida |
+| q3 | 1302 | `q3_s1302.png` | Noel mascarado de frente na porta, dos joelhos para cima |
+| q4 | 1402 | `q4_s1402.png` | Márcia com o susto mais claro |
+| q5 | 1502 | `q5_s1502.png` | Lurdes olhando o Noel, outro ângulo da q2 |
+| q6a | 1652 | `q6a_s1652.png` | Noel mascarado, mãos na barba, corpo inteiro |
+| q6b | 1662 | `q6b_s1662.png` | tio Zeca sorrindo, máscara na mão, mesma roupa (par da A3) |
+| q7 | 1702 | `q7_s1702.png` | tio Zeca rindo, rosto grande |
+| q8 | 1802 | `q8_s1802.png` | os três rindo à mesa, comida inteira à vista |
+
+Limites que a A3 deve corrigir: o fundo e a mesa da q6a e da q6b não são o mesmo cenário, e as roupas e rostos variam um pouco entre as seeds (o Zeca da q6b/q7 tem cabelo grisalho e o Noel da q6a não mostra o rosto). A q7 é imagem nova, não recorte. Truque do tamanho: `19.megapixels`=0.7979 dá 688×1216 (a unidade é 1024×1024 pixels; 0.8366 dava 704×1248).

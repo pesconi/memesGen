@@ -6,7 +6,7 @@ Rumo (D5, 2026-12-17): estúdio local de vídeos curtos com qualidade profission
 
 ## 1. Painel
 
-**Próxima: A2, quadros-chave de cada cena (Sonnet).** A1 feita em 2026-12-17: roteiro realista em `projetos/natal/roteiro.md`, 8 tomadas, 28 s, com fala em pt-BR. As entregas A2 a A6 não precisam baixar nada. **Decisão pendente:** D6 (downloads da fase A). Ela só trava a A7 e está em `docs/decisoes.md`. Infraestrutura pronta: `/meme` (1.3), fila SQLite (2.1, `npm test` com 28 testes) e os testes de qualidade TQ1 a TQ4B.
+**Próxima: A3, personagens iguais em todas as cenas (Opus).** A1 e A2 feitas em 2026-12-17: roteiro em `projetos/natal/roteiro.md` (8 tomadas, 28 s) e 27 quadros 688×1216 em `projetos/natal/quadros/` (9 escolhidos, tabela na seção 7 do roteiro). As entregas A2 a A6 não precisam baixar nada. **Decisão pendente:** D6 (downloads da fase A). Ela só trava a A7 e está em `docs/decisoes.md`. Infraestrutura pronta: `/meme` (1.3), fila SQLite (2.1, `npm test` com 50 testes) e os testes de qualidade TQ1 a TQ4B.
 
 **Novo foco (usuário, 2026-12-17):** vídeo realista. A linha do personagem bonequinho (Pipo) e da deriva do laço foi abandonada a pedido do usuário. Análise do vídeo de referência e teste mínimo proposto em `docs/referencia-realista.md`. D8 encerrada: no teste de 2026-12-17 o LTX-2.5 gerou 4 clipes de 4 s com fala em pt-BR, rosto estável e boca no tempo da voz, e o usuário ouviu e aprovou ("Sim, serve"). A fala sai do próprio LTX-2.5, sem download; a opção B (Chatterbox + InfiniteTalk) fica dispensada por ora (seção 5 de `docs/referencia-realista.md`).
 
@@ -20,7 +20,7 @@ Rumo (D5, 2026-12-17): estúdio local de vídeos curtos com qualidade profission
 | Entrega | O que o usuário ganha | Depende de | Decisão | Modelo da sessão | Estado |
 |---|---|---|---|---|---|
 | A1 | Roteiro e cenas do vídeo de Natal | — | — | Opus | feita (2026-12-17); usuário lê o roteiro, sem bloquear |
-| A2 | Quadros-chave de cada cena | A1 | — | Sonnet | a fazer |
+| A2 | Quadros-chave de cada cena | A1 | — | Sonnet | feita (2026-12-17); usuário olha as imagens, sem bloquear |
 | A3 | Personagens iguais em todas as cenas | A2 | — | Opus | a fazer |
 | A4 | Tomada realista estável, com fala | A3 | D6 só para o plano B | Opus | a fazer |
 | A5 | Revelação da máscara (primeiro e último quadro) | A3 | — | Opus | a fazer |
@@ -147,6 +147,8 @@ Três seeds por cena; escolher a melhor.
 - tabela no roteiro com a seed escolhida;
 - nenhuma imagem com texto;
 - cerca de 8 s por imagem, conferido.
+
+**Resultado (2026-12-17):** 27 imagens (9 quadros × 3 seeds) em `projetos/natal/quadros/`, 9 a 10 s cada, sem texto visível; seeds escolhidas na seção 7 do roteiro. Script `scripts/quadros-natal.ts`. Limites para a A3: fundo e mesa da q6a e da q6b diferem; rostos variam entre seeds.
 
 ### Entrega A3 — Personagens consistentes
 **Modelo:** Opus.
@@ -338,4 +340,4 @@ O plano anterior era uma fábrica de memes. As entregas abaixo foram feitas e co
 
 ## 7. Prompt da próxima sessão
 
-> Execute a entrega A2 de docs/plano.md (quadros-chave de cada cena do vídeo de Natal), modelo Sonnet. Leia antes `.claude/sessao.md`, o painel, a entrega A2, `projetos/natal/roteiro.md` (seções 2, 4 e 5) e as lições do TQ1 em `docs/testes-qualidade.md`. Estilo realista: pessoas inventadas e adultas, com aparência de foto. Gere só imagens (FLUX3 Klein, local), uma por vez, com `scripts/porteiro.ps1` antes de cada geração. Sem gastos; sem COMFY_API_KEY nem Comfy Cloud; não instale custom nodes; não altere C:\Projects\youtubeGen. Ao terminar, atualize o painel, faça commit em main e push fast-forward.
+> Execute a entrega A3 de docs/plano.md (personagens iguais em todas as cenas do vídeo de Natal), modelo Opus. Leia antes `.claude/sessao.md`, o painel, a entrega A3, `projetos/natal/roteiro.md` (seções 2, 5 e 7, com as seeds escolhidas da A2) e as lições do TQ1 em `docs/testes-qualidade.md`. Os 27 quadros da A2 estão em `projetos/natal/quadros/` (fora do Git; 688×1216 com `19.megapixels`=0.7979). Estilo realista: pessoas inventadas e adultas. Gere só imagens (FLUX3 Klein, local), uma por vez, com `scripts/porteiro.ps1` antes de cada geração. Sem gastos; sem COMFY_API_KEY nem Comfy Cloud; não instale custom nodes; não altere C:\Projects\youtubeGen. Ao terminar, atualize o painel, faça commit em main e push fast-forward.
