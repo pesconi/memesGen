@@ -6,9 +6,9 @@ Rumo (D5, 2026-12-17): estúdio local de vídeos curtos com qualidade profission
 
 ## 1. Painel
 
-**Próxima: A1, roteiro e lista de cenas do vídeo de Natal (Opus).** As entregas A1 a A6 não precisam baixar nada. **Decisão pendente:** D6 (downloads da fase A). Ela só trava a A7 e está em `docs/decisoes.md`. Infraestrutura pronta: `/meme` (1.3), fila SQLite (2.1, `npm test` com 28 testes) e os testes de qualidade TQ1 a TQ4B.
+**Próxima: A2, quadros-chave de cada cena (Sonnet).** A1 feita em 2026-12-17: roteiro realista em `projetos/natal/roteiro.md`, 8 tomadas, 28 s, com fala em pt-BR. As entregas A2 a A6 não precisam baixar nada. **Decisão pendente:** D6 (downloads da fase A). Ela só trava a A7 e está em `docs/decisoes.md`. Infraestrutura pronta: `/meme` (1.3), fila SQLite (2.1, `npm test` com 28 testes) e os testes de qualidade TQ1 a TQ4B.
 
-**Novo foco (usuário, 2026-12-17):** vídeo realista. A linha do personagem bonequinho (Pipo) e da deriva do laço foi abandonada a pedido do usuário. Análise do vídeo de referência e teste mínimo proposto em `docs/referencia-realista.md`. D8 respondida (opção A, fala em pt-BR) e etapa 1 do teste feita em 2026-12-17: 4 clipes de 4 s no LTX-2.5, rosto estável e boca no tempo da voz; falta o usuário ouvir e dizer se a frase se entende (resultado na seção 5 de `docs/referencia-realista.md`; se não se entender, vem a opção B).
+**Novo foco (usuário, 2026-12-17):** vídeo realista. A linha do personagem bonequinho (Pipo) e da deriva do laço foi abandonada a pedido do usuário. Análise do vídeo de referência e teste mínimo proposto em `docs/referencia-realista.md`. D8 encerrada: no teste de 2026-12-17 o LTX-2.5 gerou 4 clipes de 4 s com fala em pt-BR, rosto estável e boca no tempo da voz, e o usuário ouviu e aprovou ("Sim, serve"). A fala sai do próprio LTX-2.5, sem download; a opção B (Chatterbox + InfiniteTalk) fica dispensada por ora (seção 5 de `docs/referencia-realista.md`).
 
 **Descoberta do replano:** o fluxo `workflows/ltx_i2v.json` já usa dois estágios (meia resolução, ampliador latente x2, segundo amostrador). A deriva do TQ4B aconteceu com isso ligado; na A4 vale para tomadas realistas (resolução maior, movimento lento, tomadas curtas). O DFR com IC-LoRA fica como plano B.
 
@@ -19,10 +19,10 @@ Rumo (D5, 2026-12-17): estúdio local de vídeos curtos com qualidade profission
 
 | Entrega | O que o usuário ganha | Depende de | Decisão | Modelo da sessão | Estado |
 |---|---|---|---|---|---|
-| A1 | Roteiro e cenas do vídeo de Natal | — | — | Opus | a fazer |
+| A1 | Roteiro e cenas do vídeo de Natal | — | — | Opus | feita (2026-12-17); usuário lê o roteiro, sem bloquear |
 | A2 | Quadros-chave de cada cena | A1 | — | Sonnet | a fazer |
 | A3 | Personagens iguais em todas as cenas | A2 | — | Opus | a fazer |
-| A4 | Tomada realista estável, com fala | A3 | D8 (teste); D6 só para o plano B | Opus | a fazer |
+| A4 | Tomada realista estável, com fala | A3 | D6 só para o plano B | Opus | a fazer |
 | A5 | Revelação da máscara (primeiro e último quadro) | A3 | — | Opus | a fazer |
 | A6 | Conferência automática dos quadros | A4 | — | Sonnet | a fazer |
 | I1 | Porteiro automático (antiga 2.3) | 2.1 | — | Opus | a fazer |
@@ -129,9 +129,11 @@ Gravar também a ficha visual de cada personagem, a frase fixa que vai repetida 
 - nenhuma marca, logo ou texto na imagem;
 - o roteiro vai commitado e o usuário o lê (sem bloquear a A2).
 
+**Resultado da A1 (2026-12-17):** `projetos/natal/roteiro.md`, no estilo realista da referência. Família brasileira inventada (Dona Lurdes, Márcia, Roberto) e o tio Zeca, que chega de Papai Noel com máscara de borracha. 8 tomadas de 3 a 4 s, 28 s, câmera parada ou aproximação lenta. Falas curtas em pt-BR (1,2 a 2,8 s) ditas por quem está em quadro e geradas pelo LTX-2.5 com a imagem. Cada cena tem prompt de quadro-chave, prompt de movimento e fala; frases fixas de estilo, cenário e de cada personagem. A revelação (cena 6) vai pelo primeiro e último quadro da A5, com corte seco de plano B. Música e efeitos ficam para a A7.
+
 ### Entrega A2 — Quadros-chave no FLUX3 Klein
 **Modelo:** Sonnet.
-**Fazer:** uma imagem inicial por cena com `image_flux3_klein_distilled_t2i`, aplicando as lições do TQ1:
+**Fazer:** uma imagem inicial por cena com `image_flux3_klein_distilled_t2i`, a 688×1216 (9:16), usando os prompts da seção 4 de `projetos/natal/roteiro.md` com as frases fixas da seção 2 coladas por inteiro (lista de quadros na seção 5, incluindo o par q6a/q6b). Aplicar as lições do TQ1:
 - `18.switch`=false;
 - mesma frase do personagem em todas as imagens;
 - objetos descritos pela forma;
@@ -158,7 +160,7 @@ Três seeds por cena; escolher a melhor.
 
 ### Entrega A4 — Movimento sem deriva
 **Modelo:** Opus.
-**Fazer:** tomada realista de pessoa inventada (close ou plano médio, 2 a 5 s, câmera fixa ou leve), sem deriva de rosto nem de objetos e, se a D8 liberar, com fala em pt-BR sincronizada (`docs/referencia-realista.md`, seção 4). A linha do laço do Pipo foi abandonada. O fluxo atual já tem dois estágios com o ampliador x2. Testar uma variável por vez, sobre a mesma cena:
+**Fazer:** tomada realista de pessoa inventada (close ou plano médio, 2 a 5 s, câmera fixa ou leve), sem deriva de rosto nem de objetos com fala em pt-BR sincronizada gerada pelo próprio LTX-2.5 (D8 aceita; `docs/referencia-realista.md`, seção 5). A linha do laço do Pipo foi abandonada. O fluxo atual já tem dois estágios com o ampliador x2. Testar uma variável por vez, sobre a mesma cena (cena 2 do roteiro, Dona Lurdes falando, a partir do quadro da A3):
 - (a) resolução final de 0,30 MP para 0,6 MP no mesmo fluxo;
 - (b) prompt de movimento lento;
 - (c) cortar entre dois quadros-chave prontos em vez de animar a mudança;
@@ -172,7 +174,7 @@ Medir tempo e RAM livre mínima de cada variação.
 
 ### Entrega A5 — Revelação da máscara
 **Modelo:** Opus.
-**Fazer:** `video_ltx2_5_flf2v` (primeiro e último quadro, já roda), com o par da A3: Noel mascarado no primeiro quadro e o tio sem máscara no último. Duas seeds; prompt descrevendo o gesto de tirar a máscara devagar.
+**Fazer:** `video_ltx2_5_flf2v` (primeiro e último quadro, já roda), cena 6 do roteiro, com o par da A3 (q6a e q6b): Noel mascarado no primeiro quadro e o tio sem máscara no último. Duas seeds; prompt descrevendo o gesto de tirar a máscara devagar.
 **Aceite:** o gesto é contínuo, sem o rosto se derreter de um para o outro, na avaliação da sessão quadro a quadro. Se falhar, testar a alternativa: corte seco no meio do gesto com dois clipes I2V.
 
 ### Entrega A6 — Conferência automática com Qwen3-VL 4B
@@ -331,4 +333,4 @@ O plano anterior era uma fábrica de memes. As entregas abaixo foram feitas e co
 
 ## 7. Prompt da próxima sessão
 
-> Execute a entrega A1 de docs/plano.md (roteiro e lista de cenas do vídeo de Natal), modelo Opus. Leia antes `.claude/sessao.md`, o painel, a entrega A1, `docs/testes-qualidade.md` e `.claude/commands/meme.md`. Só personagens inventados, sem marcas. Não gere imagem nem vídeo nesta entrega. Sem gastos; sem COMFY_API_KEY nem Comfy Cloud; não instale custom nodes; não altere C:\Projects\youtubeGen. Ao terminar, atualize o painel, faça commit em main e push fast-forward.
+> Execute a entrega A2 de docs/plano.md (quadros-chave de cada cena do vídeo de Natal), modelo Sonnet. Leia antes `.claude/sessao.md`, o painel, a entrega A2, `projetos/natal/roteiro.md` (seções 2, 4 e 5) e as lições do TQ1 em `docs/testes-qualidade.md`. Estilo realista: pessoas inventadas e adultas, com aparência de foto. Gere só imagens (FLUX3 Klein, local), uma por vez, com `scripts/porteiro.ps1` antes de cada geração. Sem gastos; sem COMFY_API_KEY nem Comfy Cloud; não instale custom nodes; não altere C:\Projects\youtubeGen. Ao terminar, atualize o painel, faça commit em main e push fast-forward.

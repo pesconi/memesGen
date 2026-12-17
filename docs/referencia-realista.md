@@ -89,6 +89,4 @@ Avaliação feita por quadros (3 a 4 por segundo) e pelo áudio medido. Não ouv
 - O 0,6 MP não compensa para cenas de fala de 4 s. Melhor gerar a 0,30 MP e, se for preciso, ampliar depois.
 - A opção B (Chatterbox + InfiniteTalk, com download e custom node) **só será necessária se o usuário, ao ouvir, não entender a frase ou achar o sotaque ruim**. Se a fala estiver clara, o LTX sozinho resolve a fala com rosto, e a D6 fica para quando houver voz fixa de personagem.
 
-**Aceite pendente (usuário):**
-- Assistir aos 4 clipes em `C:\Projects\memesGen\cenas\rr\` (`rr_clipe_1_00001_.mp4` a `rr_clipe_4_00001_.mp4`).
-- Para cada clipe, responder: a frase dá para entender? A boca está em sincronia?
+**Aceite do usuário (2026-12-17):** ele ouviu os 4 clipes em `C:\Projects\memesGen\cenas\rr\` e respondeu "Sim, serve". A fala em pt-BR pelo LTX-2.5 está aprovada para produção: retrato FLUX3 Klein → LTX-2.5 i2v a 0,30 MP, com a fala no prompt ("says clearly in Brazilian Portuguese: «…»"), uma frase curta por tomada. A opção B (Chatterbox + InfiniteTalk) fica dispensada por ora.
