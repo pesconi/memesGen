@@ -8,7 +8,7 @@ Rumo (D5, 2026-12-17): estúdio local de vídeos curtos com qualidade profission
 
 **Próxima: A1, roteiro e lista de cenas do vídeo de Natal (Opus).** As entregas A1 a A6 não precisam baixar nada. **Decisão pendente:** D6 (downloads da fase A). Ela só trava a A7 e está em `docs/decisoes.md`. Infraestrutura pronta: `/meme` (1.3), fila SQLite (2.1, `npm test` com 28 testes) e os testes de qualidade TQ1 a TQ4B.
 
-**Novo foco (usuário, 2026-12-17):** vídeo realista. A linha do personagem bonequinho (Pipo) e da deriva do laço foi abandonada a pedido do usuário. Análise do vídeo de referência e teste mínimo proposto em `docs/referencia-realista.md`. Decisão pendente: D8 (teste de fala realista em pt-BR).
+**Novo foco (usuário, 2026-12-17):** vídeo realista. A linha do personagem bonequinho (Pipo) e da deriva do laço foi abandonada a pedido do usuário. Análise do vídeo de referência e teste mínimo proposto em `docs/referencia-realista.md`. D8 respondida (opção A, fala em pt-BR) e etapa 1 do teste feita em 2026-12-17: 4 clipes de 4 s no LTX-2.5, rosto estável e boca no tempo da voz; falta o usuário ouvir e dizer se a frase se entende (resultado na seção 5 de `docs/referencia-realista.md`; se não se entender, vem a opção B).
 
 **Descoberta do replano:** o fluxo `workflows/ltx_i2v.json` já usa dois estágios (meia resolução, ampliador latente x2, segundo amostrador). A deriva do TQ4B aconteceu com isso ligado; na A4 vale para tomadas realistas (resolução maior, movimento lento, tomadas curtas). O DFR com IC-LoRA fica como plano B.
 

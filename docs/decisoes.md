@@ -85,6 +85,8 @@ As licenças não verificadas (ACE-Step, RIFE) não impedem o uso próprio. Prec
 
 **Responda:** "D8 A", "D8 B" ou "D8 C".
 
+**Resposta (2026-12-17):** opção A, fala em português do Brasil. Palavras do usuário, repassadas pelo maestro: "Sim, português do BR". Autoriza gerar os 2 retratos e os 4 clipes da etapa 1, sem download.
+
 ## Decididas
 
 | Data | Assunto | Decisão | Quem decidiu |

@@ -54,3 +54,41 @@ Objetivo: uma tomada de 4 s, 9:16, com uma pessoa inventada (adulta) em close, f
   - Tempo: ~30 a 60 min para 4 s [estimativa].
   - Tamanhos a confirmar pelo `search_models` antes de baixar.
 - Registro em `docs/testes-qualidade.md`, na mesma tabela, com tempo e RAM mínima.
+
+## 5. Resultado do teste, etapa 1 (2026-12-17, D8 opção A)
+
+Feito sem baixar nada e sem custom node novo, um clipe por vez. Antes de cada clipe o porteiro deu LIBERADO, e um guarda de RAM interrompia a geração abaixo de 0,8 GB livres.
+
+- **Retratos (FLUX3 Klein, 688×1216):**
+  - `rr_retrato_a`: mulher brasileira inventada, ~38 anos, cozinha à noite, seed 5101, 17,8 s.
+  - `rr_retrato_b`: homem brasileiro inventado, ~42 anos, varanda, seed 5202, 8,2 s.
+  - Os dois parecem fotografia: pele com textura, luz coerente, nenhum defeito visível.
+  - Os 4 clipes usaram o retrato a.
+- **Clipes:**
+  - Workflow `workflows/ltx_i2v.json`, LTX-2.5 22B distilled int8, i2v, 4 s, 24 fps, 9:16, áudio nativo, `prompt_enhance` desligado.
+  - Prompt: close-up, olhando para a câmera, "says clearly in Brazilian Portuguese: «Eu não acredito que você fez isso comigo de novo.»", câmera parada, sem música.
+
+| Clipe | Seed | Resolução | Tempo | RAM livre mín. | Fala (sem silêncio) | Volume médio/pico |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 7101 | 0,30 MP (384×704) | ~4 min 50 s | 7,1 GB | 0,63–3,73 s | -20,1 / -3,6 dB |
+| 2 | 7202 | 0,30 MP | ~4 min 50 s | 7,6 GB | 0,37–3,42 s | -20,3 / -5,6 dB |
+| 3 | 7303 | 0,30 MP | ~4 min 50 s | 7,7 GB | 0,27–3,69 s | -20,0 / -6,9 dB |
+| 4 | 7404 | 0,60 MP (576×1024) | ~10 min | 6,0 GB | 0,98 s até o fim | -23,4 / -7,4 dB |
+
+Avaliação feita por quadros (3 a 4 por segundo) e pelo áudio medido. Não ouvi os clipes: esta sessão não tem como escutar e não há transcritor local instalado.
+
+- **Rosto estável e realista:** sim, nos 4. Rosto, cabelo, brincos, roupa e cozinha continuam iguais ao retrato do começo ao fim. Não aparece deformação nem troca de identidade. Mãos não entram no quadro.
+- **Boca acompanha a fala:** provável. A boca se move só no trecho com voz e fecha nos silêncios do começo e do fim. As formas variam (aberta, dentes, lábios em "o" e "u"), como numa fala. A sincronia sílaba por sílaba só dá para confirmar assistindo.
+- **Fala inteligível em pt-BR:** não confirmado. A duração bate com a frase (13 sílabas em ~3,1 s, ritmo normal de fala). Se as palavras saíram em português claro ou viraram "quase português", só ouvindo.
+- **Expressão:** mágoa e indignação, coerentes com a frase. Nos clipes 1 e 4 a atuação fica um pouco exagerada, com caretas.
+- **Clipe 4 (0,6 MP):** mais nítido, mas a fala começa tarde (0,98 s) e vai até o último quadro, então a frase pode ter sido cortada. Custa o dobro do tempo e a RAM chegou mais perto do limite.
+
+**Veredito provisório:**
+- A imagem passou: rosto realista e estável, boca mexendo no tempo da voz.
+- A 0,30 MP o clipe de 4 s sai em menos de 5 min, o que serve para produzir.
+- O 0,6 MP não compensa para cenas de fala de 4 s. Melhor gerar a 0,30 MP e, se for preciso, ampliar depois.
+- A opção B (Chatterbox + InfiniteTalk, com download e custom node) **só será necessária se o usuário, ao ouvir, não entender a frase ou achar o sotaque ruim**. Se a fala estiver clara, o LTX sozinho resolve a fala com rosto, e a D6 fica para quando houver voz fixa de personagem.
+
+**Aceite pendente (usuário):**
+- Assistir aos 4 clipes em `C:\Projects\memesGen\cenas\rr\` (`rr_clipe_1_00001_.mp4` a `rr_clipe_4_00001_.mp4`).
+- Para cada clipe, responder: a frase dá para entender? A boca está em sincronia?
