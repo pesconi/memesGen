@@ -31,8 +31,8 @@ export interface Producao {
 
 export const PRODUCOES: Record<string, Producao> = {
   qualidade: { livro: 'cenas/qualidade/gastos.jsonl', teto: TETO_USD, video: true },
-  // Vídeo-prova de Natal: 21 US$ no total. Quadros: 3,92. Etapa atual, 2 US$: variantes de quadro e só os clipes 14 e 13.
-  prova: { livro: 'cenas/prova/gastos.jsonl', teto: 21, tetoEtapa: 5.92, video: ['14', '13'] },
+  // Vídeo-prova de Natal: 21 US$ no total. Acima de 17, avisar antes. Quadros aprovados pelo dono: todos os planos liberados.
+  prova: { livro: 'cenas/prova/gastos.jsonl', teto: 21, tetoEtapa: 17, video: true },
 };
 
 /** Lança erro se a chamada passar do teto da produção ou do limite da etapa. `reservado` = chamadas em curso. */
@@ -58,7 +58,7 @@ export function exigirVideoLiberado(p: Producao, saida: string): void {
   if (existsSync(saida)) throw new Error(`${saida} já existe; repetir um clipe é decisão à parte`);
 }
 
-interface Pedido { img: string; prompt: string; seg: number; audio: boolean; guia?: string; fim?: string }
+interface Pedido { img: string; prompt: string; seg: number; audio: boolean; guia?: string; fim?: string; voz?: string }
 interface Modelo {
   servico: Servico;
   endpoint: string;
@@ -66,6 +66,8 @@ interface Modelo {
   usdPorSeg: { audio: number; mudo: number };
   duracoes: number[];
   precisaGuia?: boolean;
+  /** Exige voz criada com `criar-voz` (o prompt cita @Voice1). */
+  precisaVoz?: boolean;
   /** Aceita quadro final fixo. */
   aceitaFim?: boolean;
   corpo: (p: Pedido) => Record<string, unknown>;
@@ -82,6 +84,12 @@ export const MODELOS: Record<string, Modelo> = {
     servico: 'fal', endpoint: 'kling/v4/image-to-video',
     usdPorSeg: { audio: 0.157, mudo: 0.157 }, duracoes: [3, 4, 5, 6, 7, 8, 9, 10], aceitaFim: true,
     corpo: (p) => ({ start_image_url: p.img, ...(p.fim && { end_image_url: p.fim }), prompt: p.prompt, duration: p.seg, resolution: '720p' }),
+  },
+  kling4voz: {
+    // Mesmo preço do kling4 quando não há vídeo de referência; mantém a voz do personagem de um clipe para o outro
+    servico: 'fal', endpoint: 'kling/v4/reference-to-video',
+    usdPorSeg: { audio: 0.157, mudo: 0.157 }, duracoes: [3, 4, 5, 6, 7, 8, 9, 10], aceitaFim: true, precisaVoz: true,
+    corpo: (p) => ({ start_image_url: p.img, ...(p.fim && { end_image_url: p.fim }), voice_ids: [p.voz], prompt: p.prompt, duration: p.seg, resolution: '720p', aspect_ratio: '9:16' }),
   },
   veo31fast: {
     servico: 'fal', endpoint: 'fal-ai/veo3.1/fast/image-to-video',
@@ -259,11 +267,12 @@ async function executar(m: Modelo, p: Pedido, saida: string, aoEnviar: () => voi
   return res.id ?? '';
 }
 
-export async function gerar(prod: Producao, nome: string, imagem: string, saida: string, seg: number, prompt: string, audio: boolean, guia?: string, fim?: string) {
+export async function gerar(prod: Producao, nome: string, imagem: string, saida: string, seg: number, prompt: string, audio: boolean, guia?: string, fim?: string, voz?: string) {
   exigirVideoLiberado(prod, saida);
   const m = MODELOS[nome];
   if (!m) throw new Error(`modelo desconhecido: ${nome} (use: ${Object.keys(MODELOS).join(', ')})`);
   if (fim && !m.aceitaFim) throw new Error(`${nome} não aceita quadro final`);
+  if (m.precisaVoz && !voz) throw new Error(`${nome} precisa de uma voz criada com criar-voz`);
   if (m.precisaGuia) {
     if (!guia) throw new Error(`${nome} precisa de --guia <video.mp4>`);
     seg = Math.ceil(duracaoVideo(guia));
@@ -273,10 +282,10 @@ export async function gerar(prod: Producao, nome: string, imagem: string, saida:
   const antes = exigirVerba(prod, usd);
   chave(CHAVE[m.servico]); // falha cedo, sem registrar gasto
   const inicio = Date.now();
-  const registro = { quando: new Date().toISOString(), modelo: nome, endpoint: m.endpoint, imagem, guia, fim, saida, seg, audio, usd, prompt };
+  const registro = { quando: new Date().toISOString(), modelo: nome, endpoint: m.endpoint, imagem, guia, fim, voz, saida, seg, audio, usd, prompt };
   let enviado = false;
   try {
-    const id = await executar(m, { img: dataUri(imagem), prompt, seg, audio, guia: guia && dataUri(guia), fim: fim && dataUri(fim) }, saida, () => {
+    const id = await executar(m, { img: dataUri(imagem), prompt, seg, audio, guia: guia && dataUri(guia), fim: fim && dataUri(fim), voz }, saida, () => {
       enviado = true;
       console.log(`enviado ${nome} (${usd} US$ estimado)`);
     });
@@ -288,6 +297,24 @@ export async function gerar(prod: Producao, nome: string, imagem: string, saida:
     appendFileSync(prod.livro, JSON.stringify({ ...registro, erro: (e as Error).message.slice(0, 300), cobrado: enviado }) + '\n');
     throw e;
   }
+}
+
+/**
+ * Cria no Kling uma voz fixa a partir de 5 a 30 s de fala limpa. Só para personagem inventado, com áudio gerado
+ * pelo próprio modelo: nunca com a voz de pessoa real. A página não publica preço; o livro guarda 0,05 US$.
+ */
+export async function criarVoz(prod: Producao, audio: string): Promise<string> {
+  const usd = 0.05;
+  exigirVerba(prod, usd);
+  const h = cabecalhos('fal', chave(CHAVE.fal));
+  const voice_url = `data:audio/wav;base64,${readFileSync(audio).toString('base64')}`;
+  const sub = await pedir('https://queue.fal.run/fal-ai/kling-video/create-voice', h, { method: 'POST', body: JSON.stringify({ voice_url }) });
+  appendFileSync(prod.livro, JSON.stringify({ quando: new Date().toISOString(), modelo: 'kling-voz', audio, usd, request: sub.request_id, cobrado: true }) + '\n');
+  for (const inicio = Date.now(); (await pedir(sub.status_url, h)).status !== 'COMPLETED';) {
+    if (Date.now() - inicio > 5 * 60_000) throw new Error('a criação da voz passou de 5 min');
+    await dormir(2000);
+  }
+  return (await pedir(sub.response_url, h)).voice_id as string;
 }
 
 async function voz(prod: Producao, voiceId: string, saida: string, texto: string) {

@@ -4,6 +4,7 @@ import { mkdtempSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { CLIPES, PLANOS, TODOS, cartaoFinal, pedidoQuadro } from '../scripts/quadros-prova.ts';
+import { CORTES, TEMPOS, quadrosDoPlano } from '../scripts/montagem-prova.ts';
 
 test('o cartão usa o nome do pedido nos dois idiomas, e o exemplo quando não há pedido', () => {
   const d = mkdtempSync(join(tmpdir(), 'prova-'));
@@ -33,5 +34,16 @@ test('todo clipe parte de um quadro do roteiro e dura o bastante para a montagem
       assert.equal(c.fim, id);
       assert.match(c.prompt, /does not speak/);
     } else assert.ok(c.seg >= p.fim - p.ini, id);
+  }
+});
+
+test('a montagem cobre todos os planos, soma a duração do roteiro e só usa fala dentro do trecho', () => {
+  assert.deepEqual(Object.keys(CORTES).sort(), PLANOS.map((p) => p.id).sort());
+  assert.equal(PLANOS.reduce((s, p) => s + quadrosDoPlano(p), 0), Math.round(TEMPOS.total * 24));
+  for (const p of PLANOS) {
+    const c = CORTES[p.id]!;
+    assert.equal(Boolean(p.fala), Boolean(c.fala), `plano ${p.id}`);
+    if (p.refs.includes('cliente')) assert.ok(!c.fala, 'cliente não fala');
+    if (c.fala) assert.ok(c.fala[0] >= (c.de ?? 0) && c.fala[1] > c.fala[0], p.id);
   }
 });

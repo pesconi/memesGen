@@ -9,12 +9,13 @@
 //   node scripts/quadros-prova.ts quadros 1 1F 2 ...      quadros iniciais e finais (F); sem lista = todos
 //   node scripts/quadros-prova.ts animatic [esbocos|quadros]
 //   node scripts/quadros-prova.ts clipes                  clipes que faltam e custo de cada um (não gera)
+//   node scripts/quadros-prova.ts voz <fala.wav>          fixa a voz do Papai Noel a partir de um clipe aprovado
 //   node scripts/quadros-prova.ts clipe 4                 gera UM clipe pago, se o dono já o liberou
 //   node scripts/quadros-prova.ts contato                 folha de contato numerada
 // Para refazer um quadro, mude o nome do antigo (ex.: 5.v1.png) e rode de novo: o que existe não é pago outra vez.
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
-import { MODELOS, PRODUCOES, custoEstimado, gerar, lote, type PedidoImagem } from './video-pago.ts';
+import { MODELOS, PRODUCOES, criarVoz, custoEstimado, gerar, lote, type PedidoImagem } from './video-pago.ts';
 
 const BASE = 'cenas/prova';
 const Q = `${BASE}/quadros`;
@@ -43,7 +44,7 @@ const RECORTES: Record<string, string> = {
  * escuros e quentes. Só cor, na montagem: o rosto não passa por outro modelo.
  */
 const COR_CLIENTE = ',eq=brightness=-0.05:contrast=1.06:saturation=0.92,colorbalance=rm=0.04:bm=-0.07:bh=-0.05';
-const corDe = (id: string) => (PLANOS.find((p) => p.id === id.replace(/F$/, ''))!.refs.includes('cliente') ? COR_CLIENTE : '');
+export const corDe = (id: string) => (PLANOS.find((p) => p.id === id.replace(/F$/, ''))!.refs.includes('cliente') ? COR_CLIENTE : '');
 
 type Ref = 'noel' | 'cozinha' | 'porta' | 'janela' | 'pano' | 'surpresa' | 'cetico' | 'serio' | 'cliente' | 'lurdes' | 'marcia';
 /** Papel de cada referência, dito no prompt na mesma ordem em que os arquivos são enviados. */
@@ -210,12 +211,12 @@ interface Clipe {
 
 // Receita aprovada no plano 14: Seedream das fotos originais, mesma imagem no início e no fim, um movimento pequeno.
 const MUDO = (pron: 'He' | 'She', pos: 'His' | 'Her') => `${pron} does not speak. ${pos} lips do not move the whole time. No dialogue, no voice. ${pos} identity, age and facial features stay the same; only the described small movement happens, then ${pron.toLowerCase()} rests in the same position. The background does not change.`;
-const VOZ = 'Natural lip sync. His voice is a deep, warm, slightly gravelly baritone of a man in his late sixties, soft-spoken and gentle. Voice only: no music, no background sound.';
+const VOZ = 'Natural lip sync. He speaks with the voice of @Voice1: a deep, warm, slightly gravelly baritone of a man in his late sixties, soft-spoken and gentle. Voice only: no music, no background sound.';
 
 /** Clipes do Kling 4 (pt-BR). Planos sem clipe (6, 7b, 10) são imagem com movimento na montagem; o 17 sai do fim do 15b. */
 export const CLIPES: Record<string, Clipe> = {
   1: { seg: 3, fim: '1F', prompt: 'Static camera. Santa sneaks one slow exaggerated tiptoe step to the left, balancing the sack, then suddenly freezes mid-step, pulls his arm in and only his eyes turn to the far left. No speech, no music.' },
-  2: { seg: 3, fim: '2', prompt: `Static camera. The man stands still, startled, staring to the right, and blinks once quickly. ${MUDO('He', 'His')}` },
+  2: { seg: 3, fim: '2', prompt: `Static camera. The man is frozen in silent surprise, staring to the right: only his eyes make a tiny movement and he breathes. His mouth keeps exactly the same slightly parted shape from the first to the last frame, jaw completely still. ${MUDO('He', 'His')}` },
   3: { seg: 3, fim: '3F', prompt: `Static camera. Santa slowly turns his eyes and head a little to the left, forces a weak nervous smile and lets out a hesitant, breathy Santa laugh, almost a question: "Ho… ho…?" ${VOZ}` },
   4: { seg: 3, fim: '4', prompt: `Static camera. Serious and unsmiling, the man gives one small firm nod of his chin toward the right, as if pointing at a chair. ${MUDO('He', 'His')}` },
   5: { seg: 4, prompt: `Static camera. Santa looks to the left and says softly in Brazilian Portuguese, apologetic: "Eu só vim deixar um presentinho…" His arms and the sack do not move. ${VOZ}` },
@@ -228,7 +229,7 @@ export const CLIPES: Record<string, Clipe> = {
   14: { seg: 3, fim: '14', prompt: `Static camera. The man keeps the small warm closed-lip smile, breathes calmly, blinks once and gives one tiny nod. ${MUDO('He', 'His')}` },
   '15a': { seg: 3, fim: '15a', prompt: `Static camera. The woman stands frozen in disbelief, looking to the right, and blinks once quickly. ${MUDO('She', 'Her')}` },
   '15b': { seg: 3, fim: '17', prompt: 'Static camera. The woman stares to the right in amazement for one second, then her face slowly relaxes into a small amused closed-lip smile. She does not speak. Her lips stay closed the whole time. No dialogue, no voice. Her identity, age and facial features stay the same. The background does not change.' },
-  16: { seg: 4, prompt: `Static camera. Santa looks to the left and, while nodding his chin toward the empty chair, says warmly in Brazilian Portuguese, like friendly advice: "Senta aí, que daqui ninguém sai sem comer." His hands stay flat on the table; the plates do not move. ${VOZ}` },
+  16: { seg: 4, prompt: `Static camera. Santa looks to the left and, while nodding his chin toward the empty chair, says warmly in Brazilian Portuguese, like friendly advice: "Senta aí, que daquí ninguém sai sem comer." His hands stay flat on the table; the plates do not move. ${VOZ}` },
   18: { seg: 3, fim: '18', prompt: `Static camera. The man in the foreground keeps the small closed-lip smile, looking to the right, and blinks once slowly. In the blurred background, Santa and the two women barely move. ${MUDO('He', 'His')}` },
 };
 
@@ -343,7 +344,13 @@ if (import.meta.main) {
   else if (cmd === 'clipe') {
     const c = CLIPES[a[0]!];
     if (!c) throw new Error(`plano sem clipe: ${a[0]}`);
-    await gerar(prod, 'kling4', `${Q}/${a[0]}.png`, `${BASE}/clipes/${a[0]}.mp4`, c.seg, c.prompt, true, undefined, c.fim && `${Q}/${c.fim}.png`);
+    const fala = c.prompt.includes('@Voice1');
+    const voz = fala ? (JSON.parse(readFileSync(`${BASE}/voz-noel.json`, 'utf8')) as { id: string }).id : undefined;
+    await gerar(prod, fala ? 'kling4voz' : 'kling4', `${Q}/${a[0]}.png`, `${BASE}/clipes/${a[0]}.mp4`, c.seg, c.prompt, true, undefined, c.fim && `${Q}/${c.fim}.png`, voz);
+  } else if (cmd === 'voz') {
+    // Voz do Papai Noel (inventada pelo Kling no plano 13, aprovada pelo dono), fixa para os outros planos com fala.
+    if (existsSync(`${BASE}/voz-noel.json`)) throw new Error('a voz já foi criada');
+    writeFileSync(`${BASE}/voz-noel.json`, JSON.stringify({ id: await criarVoz(prod, a[0]!) }));
   } else if (cmd === 'contato') contato(a[0], a.length > 1 ? a.slice(1) : undefined);
   else console.log('uso: esbocos | folhas | quadros [ids] [--modelo m] | animatic [esbocos|quadros] | contato [saida ids...]');
 }

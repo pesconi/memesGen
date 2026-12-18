@@ -396,6 +396,8 @@ A sobra não desconta o tempo do dono, os anúncios, os impostos sobre o lucro n
 
 **Rosto real em vídeo (2026-12-18):** 1 clipe, 1 tentativa, 0,47 US$ (Kling 4, 720p, 3 s). A própria pessoa confirmou a semelhança em movimento. A boca ficou fechada em todos os quadros conferidos e o rosto voltou à pose inicial; os olhos ficaram fechados por cerca de 1 s, trecho que a montagem corta. **Receita padrão para plano de cliente parado:** quadro do Seedream 4.5 feito das fotos originais, a mesma imagem no início e no fim, um só movimento pequeno, boca fechada. É uma pessoa e um clipe: falta confirmar com outros rostos e com movimento maior.
 
-**Falta provar:** um plano de grupo em vídeo e a receita do rosto com outras pessoas. A próxima prova é o vídeo completo de ponta a ponta, com valor novo que o dono ainda vai definir; o teto deste teste está encerrado.
+**Vídeo completo (2026-12-18):** 34,6 s, 16 clipes em 17 gerações, 6 planos do cliente sem boca mexendo nos quadros conferidos. A voz do personagem ficou igual entre clipes com a voz fixa do Kling 4. Detalhes em `projetos/natal/prova-quadros.md`.
+
+**Falta provar:** a receita do rosto com outras pessoas e um plano de grupo com os rostos de frente. A próxima prova é o vídeo completo de ponta a ponta, com valor novo que o dono ainda vai definir; o teto deste teste está encerrado.
 
 Ferramenta: `scripts/video-pago.ts` (Runway, fal.ai, Gemini e ElevenLabs; teto de gasto; chaves só em `.env.local`).

@@ -43,6 +43,16 @@ Uma tentativa por clipe. Semelhança, sotaque e emoção são do dono. Para as v
 - O nome da família no cartão vem de `cenas/prova/pedido.json` (`{"familia": "..."}`), fora do Git. Sem o arquivo, sai o exemplo "Silva". Textos em português e inglês em `cartaoFinal`.
 - Os prompts em pt-BR dos clipes estão em `CLIPES` (`scripts/quadros-prova.ts`). `clipes` lista o que falta e o custo, sem gerar: 14 clipes, 46 s, **7,22 US$** numa passagem. `clipe <id>` gera um só, e apenas se o plano estiver liberado em `PRODUCOES.prova`.
 
+## Quarta rodada (2026-12-18): todos os clipes e a primeira versão montada
+
+- **Quadros escolhidos:** plano 2 = D, plano 12 = J, plano 4 = L. Na J, o pano estava no ombro errado e havia uma pessoa ao fundo: o Nano Banana 2 mudou só ombro e fundo (0,08 US$), e os pixels originais do rosto e do cabelo voltaram por cima, alinhados (99,7% idênticos na área do rosto).
+- **16 clipes, 17 gerações.** A única repetida foi a do 16: "daqui" saiu "dachi" (chiado de 0,12 s no lugar do "k"). O pedido passou a escrever "daquí". **Não pôr dica de pronúncia no pedido:** o modelo leu a dica em voz alta no fim do clipe; a montagem corta antes.
+- **Mesma voz em todas as falas:** o `kling/v4/reference-to-video` aceita voz fixa (`voice_id`) pelo mesmo preço por segundo, com quadro inicial e final. A voz foi criada da fala sintética do clipe 13 (`quadros-prova.ts voz`), nunca de pessoa real. Altura mediana: 102 Hz no 13; 96 a 106 nos outros quatro planos com frase.
+- **Conferência da fala:** dois transcritores. Quando discordaram, o som da consoante decidiu. A transcrição da mistura final bate com o roteiro.
+- **Montagem:** `node scripts/montagem-prova.ts` (cerca de 1 min, sem placa de vídeo). Trechos em `CORTES`, sons em `scripts/som-prova.ts`. 34,6 s, 1080x1920, -14,7 LUFS.
+- **Origem do som:** trilha original do estúdio gerada com o ACE-Step 1.5 (licença MIT, `docs/audio.md`), 100 bpm, com os cortes da parte cômica na batida e o acorde final no cartão. Violão, pizzicato, sinos, grilos, clique, cadeira, louça e relógio são sintetizados por código próprio, sem amostras.
+- **Gasto:** 13,92 de 21 US$, contando quadros, testes e variantes. Só os 16 clipes: 8,48, mais 0,63 da repetição.
+
 ## Rosto do cliente: regras que funcionaram
 
 - Sempre a partir das fotos originais, nunca de um quadro já gerado. Para início e fim do mesmo plano, a mesma semente e o texto inteiro, não edição.
