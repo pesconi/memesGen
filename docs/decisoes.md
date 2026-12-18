@@ -2,6 +2,306 @@
 
 ## Pendentes
 
+### Natal em combos: 6 decisões novas (C1 a C6), escritas em 2026-12-18
+
+**De onde vêm:** hoje você corrigiu o rumo: o produto de Natal é o vídeo do Pai Natal, vendido em combos a partir de cerca de 20 €, com 3 modelos de vídeo, Instagram, landing page (página de venda) e anúncio; se converter, sobe-se o sistema para a nuvem no mesmo dia. Isso muda três decisões de ontem (venda só a conhecidos, um produto só a 69 €, sem anúncio nem site). Continuam valendo: faturar pela sua empresa com IVA de 23 % (N2) e as regras das fotos de pessoas (N4).
+
+**Os 3 modelos** (o detalhe fica em `venda/natal/combos/`, que entra no commit seguinte a este):
+1. **"O Pai Natal é o tio"**: a comédia da ceia, em que o Pai Natal tira a máscara e é o tio. É o vídeo que está sendo montado agora.
+2. **"Foto de família ganha vida"** (ideia sua de hoje): o cliente manda a foto da família; cada pessoa "sai" da foto e dança uns segundos, com o nome; no fim todos voltam à pose e o vídeo termina na própria foto, em cartão de Boas Festas. Usa fotos de pessoas: segue as regras N4.
+3. **"Recado do Pai Natal"**: o Pai Natal, na oficina, fala para quem recebe e deixa um recado à família. Não usa foto de ninguém.
+
+**Responda primeiro as três que travam tudo:** C1 (vender a desconhecidos), C2 (preços) e C3 (como o cliente paga). As outras três podem esperar até sábado: C4 (anúncio), C5 (nuvem), C6 (plano do Claude). Pode responder só com as letras: "C1 A, C2 A, C3 A".
+
+**A conta que vale para todas as fichas: placa de vídeo e o seu tempo.**
+- Os dois vídeos que faltam (modelos 2 e 3) **ainda não existem**: custam cerca de 6 a 7 horas de placa, entre hoje e sábado. O sotaque de Portugal no modelo 3 nunca foi testado.
+- De domingo a quarta, o PC dá cerca de 4 horas vendáveis de placa por dia: **16 horas no total** (cenário prudente do plano de operação).
+- Vagas que cabem nessas 16 horas: **8** "o Pai Natal diz o nome" (cerca de 4 h 30), **3** "Foto de família ganha vida" (cerca de 6 h), e **1** vídeo grande, que é o pacote completo **ou** um Dança (cerca de 5 h).
+- Os vídeos prontos com o nome da família não gastam placa: não têm limite de vagas, mas cada um custa 3 a 5 minutos seus. Vinte por dia são mais de uma hora e meia.
+- Datas: pedidos com fotos fecham na segunda, 21, às 12h, e são entregues até quarta, 23, às 22h. Os vídeos prontos vendem-se até quinta, 24, às 18h. Dia 25 não há entregas. No dia 26 a página passa a "encerrado".
+
+**O que o maestro assume sem ficha, salvo ordem sua:** o Dança da primeira encomenda mantém a vaga do vídeo grande; o modelo 1 não é refeito em português de Portugal neste Natal; quem pedir o dinheiro de volta antes de receber o vídeo, ou por defeito nosso, recebe-o; o domínio e o alojamento da página são os que a empresa já tiver.
+
+**O que só você faz, se disser sim a tudo** (cerca de 2 horas, entre hoje e sábado): criar a conta de pagamento e os links; criar o perfil de Instagram e a conta de anúncios; registar a empresa no livro de reclamações eletrónico; publicar a landing page; criar a conta na nuvem e pôr 10 dólares. Nenhuma sessão cria conta, publica ou gasta.
+
+---
+
+### DECISÃO C1 — Vender a desconhecidos, com anúncio, sem advogado: o que pode ser aberto ao público já
+
+**O que você está aprovando:** a partir de sábado, 19, a venda fica aberta ao público em Portugal (Instagram, landing page e anúncio), mas só para o que **não usa foto de ninguém**: os vídeos prontos do Pai Natal (modelos 1 e 3) com o nome da família, a frase no cartão final e o Pai Natal a dizer o nome. Tudo o que usa fotos de pessoas ("Foto de família ganha vida", o rosto de um familiar no vídeo, o pacote completo) continua **só para conhecidos seus e indicações diretas**, como ontem (N1), com vagas contadas, só adultos, autorização de cada pessoa e pagamento depois da prévia (N4); um desconhecido que peça um vídeo com fotos entra na lista de janeiro. **Os portões de ontem continuam, adaptados:** nenhum vídeo é publicado ou vendido sem você o ter visto e aprovado, e sem as licenças do que entra nele estarem em ordem. Antes do primeiro anúncio: a landing page mostra quem vende (empresa, NIF, morada, e-mail), o preço total com IVA, o prazo, e a caixa em que o cliente pede o início imediato e reconhece que perde o direito de desistir em 14 dias; a empresa regista-se no livro de reclamações eletrónico. O advogado revê tudo em janeiro.
+
+**Por que agora:** a decisão de ontem (N1) só permitia vender a conhecidos, sem anúncio. Sem trocar essa regra, não há Instagram, landing page nem anúncio.
+
+**Contexto que você precisa saber:**
+- **O risco grande deste negócio é a foto de uma pessoa que não autorizou.** Os vídeos prontos não têm esse risco: os personagens são inventados e o cliente só fornece um nome. Por isso a divisão: o que é seguro abre a todos; o que tem fotos fica na sua mão.
+- **Direito de desistir em 14 dias** (fato: lei das vendas à distância, DL 24/2014, artigo 17.º, lido hoje). Para conteúdo digital, o direito só deixa de existir se o cliente der consentimento expresso para começar já, reconhecer que perde o direito, e receber uma confirmação por e-mail. Se faltar uma destas três coisas, ele pode desistir em 14 dias **sem pagar nada**. A página de pagamento tem de ter essa caixa.
+- **Botão de compra:** a lei exige que o botão diga "encomenda com obrigação de pagar" ou equivalente ("Comprar e pagar"); sem isso o cliente não fica obrigado (artigo 5.º, fato).
+- **Quem vende tem de estar identificado** na página: nome da empresa, morada, e-mail, NIF e registo (DL 7/2004, artigo 10.º, fato). A coima prevista vai de 2 500 a 50 000 €, mais um terço para empresas.
+- **Livro de reclamações eletrónico:** obrigatório para quem vende online, com link visível na página (DL 156/2005, fato). A falta é uma infração grave, com coima. A nossa pesquisa leu na lei um aviso prévio de 90 dias antes da coima (artigo 9.º-A); o revisor não o confirmou: trate como não confirmado e registe já. O registo faz-se no portal oficial; o custo atual não foi confirmado. **Você ainda não disse se a empresa já tem.**
+- **Aviso de IA:** desde 2 de agosto de 2026 a regra europeia obriga a dizer que o vídeo é feito com IA (artigo 50 do Regulamento de IA, fato). Os nossos vídeos já levam o aviso; a página e o anúncio também vão levar.
+- **Publicidade e crianças:** a lei proíbe anúncio que incite a criança a comprar ou a pressionar os pais (Código da Publicidade, artigo 14.º, fato). O anúncio é dirigido a adultos e fala com os pais. Crianças nunca aparecem nos vídeos; no máximo, o Pai Natal diz o primeiro nome.
+- **Licenças, o que falta de si** (fato: leitura das licenças feita ontem, `docs/operacao.md`): aceitar os termos dos dois modelos no Hugging Face (5 minutos), e **registar o uso comercial na Stability AI**, porque os efeitos de som do modelo 1 (sinos, passos, o "ohh") foram feitos com o programa dela. O registo é grátis abaixo de 1 milhão de dólares de receita. Sem o registo, o modelo 1 sai sem esses efeitos.
+- **Porque as fotos ficam só para conhecidos:** a autorização por escrito e por áudio prova pouco quando não se conhece ninguém da foto: não dá para saber se a voz é da pessoa nem se é maior de idade. Entre conhecidos, você sabe quem são.
+- **Nome de criança:** o primeiro nome de uma criança, dito ou escrito no vídeo, é um dado pessoal dela, dado pelos pais. Guardamos só o necessário para fazer o vídeo e a fatura.
+- **A página não usa cookies nem ferramentas de seguimento**, por isso não precisa de aviso de cookies.
+- **O que continua sem resposta de advogado:** se as condições curtas aguentam uma reclamação de um desconhecido, e o texto de autorização das fotos. Isto é leitura nossa da lei, não parecer jurídico.
+- **O que já existe:** a página de condições e a política de privacidade do kit de venda (escritas para o Dança) são adaptadas aos combos.
+
+**Opções:**
+- **A) Abrir ao público só o que não usa fotos; o que usa fotos fica só para conhecidos e indicações, com vagas (recomendada).**
+  - Ganho: anúncio e venda já, com o risco mais grave fora da parte aberta. Os vídeos prontos não gastam placa de vídeo: podem vender-se até ao dia 24.
+  - Riscos: um desconhecido pedir o dinheiro de volta ou reclamar (chance média com volume; impacto baixo: devolvem-se cerca de 20 €). Uma falha formal na página dar coima (chance baixa em 6 dias; impacto médio a alto). Um nome ofensivo ou de marca pedido para o cartão (chance baixa; recusa-se e devolve-se). O modelo da foto de família aparecer no anúncio e não poder ser comprado por quem o vê (chance alta; impacto médio: vai para a lista de janeiro).
+  - Custo: 0 € agora (livro de reclamações a confirmar). Dá para voltar atrás? Sim: desliga-se o anúncio e a página.
+- **B) Como a A, mas os vídeos com fotos também para desconhecidos, por conversa direta consigo (sem compra direta na página).**
+  - Ganho: o modelo da foto de família, que é o mais partilhável e foi ideia sua, vende-se a quem vem do anúncio; as 3 vagas enchem mais depressa.
+  - Riscos: autorização falsa ou de menor que você não consegue conferir (chance baixa a média; impacto alto: apagar, devolver, possível queixa); mais conversas do que vagas (chance média; impacto baixo).
+  - Custo: 0 €. Dá para voltar atrás? Não para o que já foi entregue.
+- **D) Abrir tudo, com compra direta na página também para os vídeos com fotos.**
+  - Riscos: fotos de desconhecidos, com crianças ou com gente que não autorizou, a chegar sem controlo (chance alta, impacto alto); mais pedidos do que o PC entrega (chance média, impacto alto: atraso no Natal não tem conserto). Não recomendada.
+- **C) Manter a regra de ontem: só conhecidos, sem anúncio.**
+  - Ganho: nenhum risco novo.
+  - Riscos: não se testa se o produto converte, que é o que você pediu hoje (certo).
+  - Custo: a venda do Natal. Dá para voltar atrás? Sim.
+
+**Recomendação:** A. O que se abre a todos não tem fotos de ninguém. Com 3 vagas, conhecidos e indicações chegam para as encher; a B é defensável se quiser o modelo da foto à venda para quem vem do anúncio.
+**Segunda opinião (Fable, revisão às cegas):** concorda com a divisão, e apontou que a primeira versão abria as fotos a desconhecidos "por conversa direta" sem o dizer, e largava em silêncio os portões de ontem. Já corrigido: as fotos a desconhecidos passaram a ser a opção B, e os portões estão no texto. Lembrou também o registo na Stability e que o aviso de 90 dias não está confirmado.
+**Se você não responder:** a página, os textos e os vídeos ficam prontos, mas nada é publicado nem anunciado.
+
+**Responda:** A, B, C ou D; e diga se a empresa já tem livro de reclamações eletrónico.
+
+---
+
+### DECISÃO C2 — Tabela de preços dos combos
+
+**O que você está aprovando:** os preços abaixo, todos com IVA de 23 % incluído.
+
+| O que o cliente compra | Preço | Usa fotos de pessoas? |
+|---|---|---|
+| **Base: vídeo pronto do Pai Natal** (modelo 1 ou 3, à escolha), com "Feliz Natal, Família [nome]" no cartão final. Sem mais nenhuma mudança | **19,90 €** | não |
+| Os dois vídeos prontos, com o mesmo nome | +10 € | não |
+| Frase sua no cartão final (até 60 letras) | +4 € | não |
+| O Pai Natal **diz** o nome da família ou de uma pessoa (modelo 3) | +12 € | não |
+| **Foto de família ganha vida** (modelo 2), com 2 adultos, nome de cada um e cartão final | **29 €** | **sim** |
+| Cada adulto a mais na foto (máximo 6; com 6 fica 69 €, o preço do Dança) | +10 € | **sim** |
+| Uma cena nova de 4 segundos, escrita para a família | +35 € | só se tiver rostos |
+| O rosto de um adulto da família no "tio" do modelo 1 (**fechado** até um teste aprovado por si) | +25 € | **sim** |
+| **Pacote completo:** roteiro próprio com 2 revisões, quadros aprovados antes de filmar, até 4 rostos adultos, 25 a 30 segundos | **119 €** | **sim** |
+
+**Prazos e vagas:** vídeo pronto, no mesmo dia, sem limite. "Diz o nome", 24 horas, 8 vagas. Foto de família, até 23/12, 3 vagas. Cena nova e pacote completo: 1 vaga no total, a mesma do Dança.
+
+Não se vende neste Natal: voz imitada de uma pessoa (não está pronta), vídeos com crianças a aparecer, música conhecida.
+
+**Por que agora:** a landing page, o link de pagamento e o anúncio precisam dos preços. Ontem só havia um preço (o Dança a 69 €).
+
+**Contexto que você precisa saber:**
+- **O que o cliente da base recebe:** um dos dois vídeos prontos, igual para todos, com o nome da família no cartão final, enviado por e-mail no mesmo dia. Pôr o nome é montagem, feita em 2 minutos sem a placa de vídeo. Por isso a base pode vender-se até ao dia 24, sem limite de vagas.
+- **Quanto sobra da base:** 19,90 € são 16,18 € sem IVA. Menos cerca de 0,55 € da taxa de pagamento, ficam cerca de 15,60 € por venda, por 3 a 5 minutos seus. A placa não é usada.
+- **Os extras sem fotos** (frase, segundo vídeo) também não usam a placa: são quase só margem. "O Pai Natal diz o nome" gasta 25 a 40 minutos de placa (estimativa) e rende 9,76 € sem IVA.
+- **"Foto de família ganha vida"** gasta cerca de 1 h a 1 h 30 de placa com 2 pessoas e 2 h 20 a 3 h 30 com 6, mais 45 a 75 minutos seus (autorizações, conferir rostos duas vezes). Sem IVA, rende 16 a 24 € por hora de placa com 2 pessoas (23,58 €) e 16 a 24 € com 6 (56,10 €). Com 6 pessoas é, na prática, o Dança: por isso o mesmo preço, 69 €. A estimativa de placa do Dança era 4 horas; a daqui é mais baixa porque cada pessoa aparece 3 segundos em vez de 4. Nenhum vídeo destes foi feito ainda: são estimativas.
+- **Ele não cabe em 20 €:** com fotos de pessoas há sempre o seu tempo (autorizações e conferência). A 20 € sobrariam cerca de 16 € por mais de uma hora sua e mais de uma hora de placa.
+- **O pacote completo** é o antigo "Surpresa" (59 € no plano comercial), que custa cerca de 5 horas de placa e 2 h 30 suas. A 119 € (96,75 € sem IVA) rende cerca de 19 € por hora de placa. **Atenção:** um rosto real a falar nunca foi testado, e ontem a fala ficou fora da venda porque acerta 2 em cada 3 tentativas. No pacote completo, as pessoas reais aparecem sem falar, salvo teste aprovado por si; o mesmo vale para "o rosto no tio", que por isso está fechado.
+- **Preços de referência:** não conferimos hoje os preços de outros vendedores de "vídeo do Pai Natal". Memória não verificada: os serviços grandes cobram entre 5 e 15 € por um vídeo com nome e foto da criança, feito por modelo fixo, e há versões grátis. A nossa base custa mais, e a diferença tem de se ver na qualidade.
+- **O sotaque do modelo 3 não está provado:** o gerador só foi testado em português do Brasil. Se não sair em português de Portugal, o modelo 3 é vendido em versão brasileira, para os brasileiros em Portugal.
+- **O modelo 1 é falado em português do Brasil** (família brasileira inventada). Serve já para os brasileiros em Portugal; para o público português funciona com legendas, mas não é "em português de Portugal".
+- **O Dança a 69 €** (primeira encomenda) continua a existir por conversa direta; não entra nesta tabela.
+
+**Opções:**
+- **A) A tabela acima (recomendada).**
+  - Ganho: entrada a 19,90 € sem gastar placa; cada extra paga o que custa.
+  - Riscos: 19,90 € ser caro para um vídeo igual para todos (chance média; impacto médio: baixa-se o preço num minuto). Muitos extras confundirem o cliente (chance média; a página mostra só 3 escolhas e o resto fica em "quero mais"). Estimativas de placa erradas em até 50 % (chance média; os extras com placa têm vagas contadas, e são poucas). Os modelos 2 e 3 não ficarem prontos ou bons a tempo (chance média; vende-se só o que existir e estiver aprovado).
+  - Custo: 0 €. Dá para voltar atrás? Sim, para o que ainda não foi vendido.
+- **B) Base a 9,90 €, extras iguais.**
+  - Ganho: mais vendas por impulso; mais gente a enviar o vídeo (cada envio mostra a marca).
+  - Riscos: sobram cerca de 7,60 € por venda; qualquer anúncio que custe mais do que isso por venda dá prejuízo (chance alta).
+  - Custo: 0 €. Dá para voltar atrás? Subir o preço depois é mais difícil do que baixar.
+- **D) Só a parte de cima da tabela neste Natal:** base, dois vídeos, frase e "diz o nome"; tudo o que usa fotos fica "sob consulta", sem preço publicado.
+  - Ganho: tabela curta; a placa fica quase toda livre; nenhuma promessa sobre vídeos que ainda não existem.
+  - Riscos: o modelo da foto de família, que é ideia sua e o mais partilhável, não tem preço à vista (chance certa; impacto médio).
+  - Custo: 0 €. Dá para voltar atrás? Sim.
+- **C) "Foto de família ganha vida" a 19,90 € com 2 adultos (tudo a partir de 20 €).**
+  - Ganho: a mensagem "tudo desde 19,90 €" é mais simples, e é o modelo mais pessoal.
+  - Riscos: o seu tempo passa a ser o limite, a cerca de 16 € por pedido (chance alta; impacto médio: poucas vagas esgotam e o resto fica à espera).
+  - Custo: 0 €. Pode combinar: "A, mas a foto de família a 24,90 €".
+
+**Recomendação:** A, com as vagas do quadro acima. A base barata é a que não custa placa; o que custa placa e o seu tempo tem preço próprio e poucas vagas.
+**Segunda opinião (Fable, revisão às cegas):** concorda com a base a 19,90 € e **discorda de publicar a tabela inteira neste Natal**: prefere a opção D, porque ninguém tinha somado a placa e os modelos 2 e 3 ainda não existem. Já corrigido a partir da revisão: vagas somadas contra as 16 horas do PC; contas por hora todas sem IVA; a foto de família com 6 pessoas alinhada com o Dança (69 €); saíram o "expresso" (não fazia sentido com entrega no mesmo dia) e a música à parte; aviso de que rosto real a falar não foi testado.
+**Se você não responder:** a página fica pronta com a tabela A, sem ser publicada.
+
+**Responda:** A, B, C ou D, ou uma letra com ajuste de preço.
+
+---
+
+### DECISÃO C3 — Como o cliente paga online
+
+**O que você está aprovando:** a empresa abre uma conta Stripe (serviço de pagamentos online) e cria links de pagamento, um por produto da tabela. O cliente carrega no botão da landing page, paga por MB WAY, Multibanco ou cartão, escreve o nome da família num campo do próprio pagamento e marca a caixa das condições. A fatura sai do programa de faturação da empresa, como hoje. Os vídeos com fotos continuam a ser pagos só depois da prévia aprovada, por link enviado por si ou por transferência. Se a conta Stripe não ficar ativa até sábado, a página vende por pedido: o cliente escreve por WhatsApp ou e-mail e paga por transferência para a conta da empresa. **Condição: os links só são ligados depois de o contabilista confirmar que a empresa pode faturar "produção de vídeo personalizado"** (decisão N2); até lá, a página só recebe pedidos por mensagem e nada é cobrado.
+
+**Custo:** nenhuma mensalidade. Por venda de 19,90 €: cerca de 0,55 € (MB WAY ou cartão europeu) ou 0,84 € (Multibanco).
+
+**Por que agora:** ontem decidiu-se "transferência para a conta da empresa", que serve para 2 a 4 clientes conhecidos. Com anúncio e vídeos de 20 €, ninguém faz uma transferência à mão; e a lei pede uma caixa de aceitação que a transferência não tem.
+
+**Contexto que você precisa saber:**
+- **Stripe, lido hoje nas páginas oficiais:** MB WAY e cartões europeus custam 1,5 % + 0,25 €; Multibanco 2,95 % + 0,25 €. Os links de pagamento aceitam MB WAY (desde outubro de 2025) e Multibanco, têm caixa de aceitação das condições, campo de texto (até 255 letras) e limite de número de vendas. Não é preciso programar nada.
+- **Quando o dinheiro chega:** o primeiro pagamento à conta bancária demora 7 a 14 dias depois da primeira venda; depois, 3 dias úteis. O dinheiro deste Natal chega em janeiro.
+- **O que não se conseguiu confirmar:** quanto tempo o Stripe leva a verificar uma empresa nova. Pode pedir a certidão da empresa e o seu documento. É o motivo do plano de reserva (transferência).
+- **Devoluções de cartão:** se um cliente contestar o pagamento no banco, o Stripe cobra cerca de 20 € pela disputa, e mais 20 € se você a contestar (valores do nosso plano comercial e de uma página europeia do Stripe, não da portuguesa). MB WAY e Multibanco não têm esse risco.
+- **Muda uma coisa de ontem:** na decisão N2 o cliente pagava depois de aprovar a prévia e a fatura tinha até 5 dias úteis depois da entrega. Com pagamento no ato, **a fatura é devida no dia em que o dinheiro entra**, incluindo nos dias 24 e 25. Por isso a condição do contabilista acima.
+- **A confirmação por e-mail que a lei pede** (da frase em que o cliente abdica dos 14 dias) fica a seu cargo: vai no e-mail de entrega do vídeo, com texto pronto. No plano de reserva, por mensagem, o cliente escreve a frase antes de pagar.
+- **Um link por produto não soma extras:** a frase no cartão e o segundo vídeo pedem-se por mensagem e pagam-se num link avulso.
+- **IfthenPay** (empresa portuguesa): MB WAY a 0,7 % + 0,07 € e Multibanco a 1,5 % + 0,20 €, sem mensalidade, com link de pagamento. É mais barata, mas o prazo de adesão e os documentos não foram confirmados, e não vimos se o link tem caixa de condições e campo de texto.
+- **MB WAY pelo banco da empresa:** existe (pede-se ao gestor de conta), mas não confirmamos se dá link de pagamento sem programação nem em quanto tempo.
+- **Fatura:** com pagamento no ato, a fatura é devida na data do recebimento, segundo a Ordem dos Contabilistas, e sai do programa certificado da empresa. Com muitas vendas pequenas isto é trabalho: confirme com o contabilista se pode faturar em lote no fim do dia ou ligar o programa ao Stripe.
+- **Dados de pagamento:** nenhuma sessão vê nem digita dados da conta. Você cria a conta e os links e cola os endereços dos links num ficheiro da página.
+
+**Opções:**
+- **A) Stripe com links de pagamento; transferência como reserva se a conta não ativar a tempo (recomendada).**
+  - Ganho: MB WAY, Multibanco e cartão num só link; a caixa das condições e o nome da família já vêm com o pagamento.
+  - Riscos: a verificação não ficar pronta até sábado (chance média; vende-se por pedido e transferência). Disputa de cartão a 20 € numa venda de 20 € (chance baixa). Faturar à mão dezenas de vendas, também em 24 e 25 (chance média se converter; impacto: horas suas). O contabilista não responder a tempo e os links ficarem desligados (chance média; vende-se por mensagem).
+  - Custo: 0,55 a 0,84 € por venda de 19,90 €. Dá para voltar atrás? Sim: desativam-se os links.
+- **B) IfthenPay (ou Eupago, outra empresa portuguesa do mesmo tipo) com link de pagamento.**
+  - Ganho: MB WAY a cerca de 0,21 € por venda; empresa portuguesa; sem disputas de cartão.
+  - Riscos: adesão não ficar pronta antes do Natal (chance desconhecida, não confirmada); o link pode não ter a caixa das condições (não confirmado).
+  - Custo: cerca de 0,21 € por venda em MB WAY. Dá para voltar atrás? Sim.
+- **C) Só transferência para a conta da empresa, combinada por mensagem.**
+  - Ganho: nenhuma conta nova; começa hoje.
+  - Riscos: muito menos vendas a partir de anúncio (chance alta); a aceitação das condições fica em mensagens, mais fraca como prova (chance média).
+  - Custo: 0 €. Dá para voltar atrás? Sim.
+
+**Recomendação:** A, com a condição do contabilista, e pedir já a adesão à IfthenPay para janeiro, se quiser pagar menos por MB WAY. Pergunte ao contabilista se o programa de faturação se liga ao Stripe.
+**Segunda opinião (Fable, revisão às cegas):** concorda com A, **condicionada** ao contabilista e à faturação resolvida. Apontou que cobrar no ato colidia com a decisão N2 (fatura no dia, antes de o contabilista responder) e que a confirmação por e-mail não tinha dono. As duas coisas já estão na ficha.
+**Se você não responder:** a página fica preparada para os links, com o botão a abrir o WhatsApp ou o e-mail enquanto não houver link.
+
+**Responda:** A, B ou C.
+
+---
+
+### DECISÃO C4 — Teste de anúncio pago em Portugal: quanto gastar e que número decide "converteu"
+
+**O que você está aprovando:** um teste de anúncio no Instagram e no Facebook, só em Portugal, de domingo, 20, a terça, 22 de dezembro, com 20 € por dia e **60 € no total, que é também o limite de gasto posto na conta**. O modelo 1, que é falado em português do Brasil, vai para os brasileiros em Portugal; o modelo 3 vai para o público português, **só se existir e estiver aprovado em português de Portugal**; se não, o teste corre só com o modelo 1 e o resultado vale só para esse público. O anúncio leva à landing page. **Converteu** = ao chegar a 60 € gastos, pelo menos 6 pedidos pagos vindos do anúncio (até 10 € de anúncio por pedido). **Sinal amarelo** = 3 a 5 pedidos. **Não converteu** = 0 a 2. **Parar antes** só se, com 30 € gastos, a página tiver menos de 30 visitas vindas do anúncio (o vídeo não puxa). O perfil de Instagram usa o nome provisório "Postal Vivo".
+
+**Por que agora:** é o teste que você pediu ("anunciar e ver se converte"). Sem um número combinado antes, qualquer resultado parece bom ou mau conforme a vontade.
+
+**Contexto que você precisa saber:**
+- **A conta honesta:** as referências públicas que achámos (blogs de empresas de anúncios, sem dados só de Portugal nem só de dezembro) dão cerca de 0,20 a 0,60 € por clique e 1,2 a 1,75 % dos visitantes a comprar. Com 60 €, isso são 100 a 300 visitas e **1 a 5 compras**. O mais provável é o teste ficar **abaixo** dos 6 pedidos. Um vídeo de 20 € dificilmente paga anúncio sozinho; o que o faz valer é o cliente comprar extras e, sobretudo, **cada vídeo enviado à família ser visto por outras famílias**, de graça.
+- **Porque 10 € por pedido:** a base deixa cerca de 15,60 € depois do IVA e da taxa. Com 10 € de anúncio sobram 5,60 €, mais os extras. Acima de 15 € por pedido, cada venda da base dá prejuízo.
+- **Esta é a semana mais cara do ano para anunciar**, e o teste salta as condições que o nosso plano comercial punha antes de qualquer anúncio pago (depoimentos de clientes e termos revistos por advogado). É uma escolha consciente da sua correção de hoje; fica dita.
+- **Sem ferramenta de seguimento na página**, a Meta só consegue otimizar para cliques, não para compras. As compras contam-se no painel de pagamentos, pela marca que o link leva.
+- **Prazos da Meta** (dona do Instagram e do Facebook): a maioria dos anúncios é revista em 24 horas; mudar o vídeo ou o público recomeça a revisão (fato: página de ajuda da Meta). Contas de anúncio novas costumam ter um limite inicial de cerca de 25 a 50 dólares por dia (fonte de terceiros, não confirmada). Não confirmamos se um perfil criado hoje pode anunciar logo.
+- **Aviso de IA:** a Meta põe o rótulo de IA em anúncios feitos com IA; nós dizemos também no texto.
+- **IVA do anúncio:** a Meta fatura da Irlanda sem IVA, e a empresa liquida e deduz o IVA ela mesma (o contabilista trata; não é custo).
+- **O anúncio não se liga se:** a página não tiver os dados da empresa e a caixa das condições (decisão C1); não houver forma de pagar (C3); o vídeo do modelo 1 não estiver aprovado por si.
+- **Medição:** cada link do anúncio leva uma marca para a página, e o pedido pago regista de onde veio. Assim sabe-se o que veio do anúncio e o que veio de partilhas.
+- **O nome "Postal Vivo" não foi conferido:** não sabemos se o nome de utilizador está livre nem se há marca registada. É provisório; o nome definitivo continua para janeiro (ficha antiga do nome do estúdio).
+
+**Opções:**
+- **A) 60 € em 3 dias, com as regras acima (recomendada).**
+  - Ganho: um número real de custo por pedido antes do Natal, com perda máxima de 60 €.
+  - Riscos: gastar os 60 € e vender 2 ou 3 (chance alta; impacto baixo: é o custo de saber). A conta nova ficar presa na revisão e o teste começar tarde (chance média). O anúncio trazer pedidos com fotos acima das vagas (chance baixa: a página mostra as vagas e o que está esgotado).
+  - Custo: 60 €. Dá para voltar atrás? Desliga-se a qualquer hora.
+- **B) 150 € em 3 dias (50 € por dia).**
+  - Ganho: resultado mais fiável (mais compras para contar).
+  - Riscos: o mesmo custo por pedido alto, com perda maior (chance alta, impacto médio); conta nova pode nem deixar gastar 50 € por dia.
+  - Custo: 150 €. Dá para voltar atrás? Desliga-se.
+- **D) 60 € só para brasileiros em Portugal, com o anúncio a abrir uma conversa no WhatsApp em vez da página.**
+  - Ganho: o vídeo está na língua certa para o público; a conversa permite vender extras; era o formato do plano comercial.
+  - Riscos: cada conversa gasta o seu tempo (chance alta; impacto médio); não testa a página nem o público português.
+  - Custo: 60 €. Dá para voltar atrás? Desliga-se.
+- **C) Sem anúncio pago: só Instagram, partilhas e mensagens suas.**
+  - Ganho: 0 € de risco; mede-se quanto as partilhas trazem sozinhas.
+  - Riscos: perfil novo sem seguidores quase não é visto antes do Natal (chance alta); fica sem resposta se o anúncio converte.
+  - Custo: 0 €. Dá para voltar atrás? Sim.
+
+**Recomendação:** A. Pequeno, com o número combinado antes, e sabendo que o resultado mais provável é o sinal amarelo: o que se compra são dados para janeiro.
+**Segunda opinião (Fable, revisão às cegas):** concorda com um teste pequeno e **discordou das regras da primeira versão**, que eram incoerentes: dobrar o orçamento passava do teto, parar com zero pedidos aos 30 € era ruído, e o vídeo em português do Brasil ia para o público português. Já corrigido: teto igual ao orçamento, sem regra de dobrar, parar só por falta de visitas, e cada vídeo no seu público. Mantém a reserva de que a meta de 6 pedidos está acima do esperado: fica assim de propósito, porque é o número em que o anúncio se paga.
+**Se você não responder:** os anúncios ficam escritos; nada é gasto.
+
+**Responda:** A, B, C ou D; e, à parte, diga se aceita "Postal Vivo" como nome provisório ou qual prefere.
+
+---
+
+### DECISÃO C5 — Alugar uma placa de vídeo na nuvem: quando, quanto e com que dados
+
+**O que você está aprovando:** (1) até sábado, você cria uma conta no RunPod (serviço que aluga computadores com placa de vídeo à hora) e põe 10 dólares, **com a recarga automática desligada**; o ensaio corre no domingo, ou antes se houver 3 pedidos pagos de "diz o nome": uma sessão sobe o nosso sistema para um centro de dados na União Europeia e mede o tempo e o custo de um vídeo. A sessão gasta só o saldo que você carregou. Isto **abre uma exceção à regra do projeto** "usar só a instalação do programa de geração que já existe no PC, e nada de nuvem": vale só para esta máquina alugada. (2) Um teto de 50 dólares até dia 24. (3) Na nuvem só se processa o que **não tem fotos de clientes**: os vídeos de demonstração e o extra "o Pai Natal diz o nome". As fotos de pessoas continuam só no seu PC, como prometido. (4) A regra de quando alugar: quando houver mais de 6 pedidos de "diz o nome" à espera, ou quando o PC estiver ocupado com fotos de clientes e houver trabalho sem fotos parado há mais de 4 horas.
+
+**Por que agora:** você disse "se converter, no mesmo dia achamos um servidor online". Para isso funcionar num dia, a conta e o ensaio têm de existir antes. O nosso sistema nunca correu numa placa de outra marca (o PC usa AMD; a nuvem usa NVIDIA).
+
+**Contexto que você precisa saber:**
+- **Preços lidos hoje na página do RunPod** (por hora, em dólares, sem imposto): placa de 24 GB de memória, 0,89; de 32 GB, 1,39; de 48 GB, 1,09; de 96 GB, 2,69. Guardar os programas e modelos num disco de 100 GB custa cerca de 9 dólares por mês (os dois modelos maiores somam 37 GB; com o ampliador, a música e o sistema passa dos 60, e o resto é folga). Recarga mínima: 10 dólares, por cartão.
+- **Custo por vídeo (estimativa, não medida):** se a nuvem for 2 a 3 vezes mais rápida que o PC, um vídeo de 25 segundos custa 1,50 a 6 dólares conforme a placa, e um "diz o nome" 0,20 a 0,60. O ensaio dá o número verdadeiro.
+- **Os vídeos prontos não precisam de nuvem:** pôr o nome no cartão não usa placa. Se o que converter for a base, vende-se sem limite só com o PC. A nuvem só faz falta para os extras que geram vídeo.
+- **Privacidade:** as regras de fotos que aprovou (N4) prometem "processado no nosso computador" e "nada vai a IA externa". Mandar fotos de clientes para a nuvem muda essa promessa, o texto de autorização e a política de privacidade, e devia passar por advogado. O RunPod publica um contrato de tratamento de dados e tem centros na União Europeia, mas esse contrato menciona subcontratantes nos Estados Unidos (fato: lido hoje; os relatórios de certificação não foram vistos).
+- **Segunda escolha:** a Verda (empresa finlandesa, centros na Finlândia e na Alemanha) é mais cara nas mesmas placas (por exemplo, 1,96 contra 1,09 na de 48 GB). Fica como plano B se o RunPod não tiver placa livre na Europa.
+- **Para que serve de facto:** com as fotos a ficarem no PC, a nuvem só adianta o "diz o nome" e os vídeos de demonstração. E no "diz o nome" o limite também é você a ouvir cada um. É um seguro para o caso de converter, não um aumento grande de capacidade.
+- **Riscos técnicos conhecidos:** as placas mais novas pedem versões recentes dos programas, e há relatos de falta de memória no gerador de vídeo em placas de 24 a 32 GB. Por isso o ensaio usa a de 48 GB.
+- **Quem faz o quê:** você cria a conta, põe o saldo e guarda a chave num ficheiro fora do projeto; a sessão usa a chave, sobe o sistema e **desliga a máquina no fim** (máquina ligada gasta mesmo parada). Passos e tempos em `venda/natal/combos/04-nuvem.md`.
+
+**Opções:**
+- **A) Conta e 10 dólares até sábado, ensaio no domingo ou ao primeiro sinal de venda, teto de 50 até dia 24, só trabalho sem fotos de clientes (recomendada).**
+  - Ganho: no dia em que converter, a nuvem já está provada; a promessa de privacidade não muda.
+  - Riscos: o sistema não correr igual na outra placa e o ensaio gastar os 10 dólares sem vídeo (chance média; impacto baixo). Esquecer a máquina ligada (chance baixa: a sessão desliga, a recarga automática fica desligada e o saldo é o teto). O ensaio roubar atenção nos dias mais cheios (chance média; por isso não é no sábado). A fila de vídeos com fotos crescer e a nuvem não poder ajudar (chance média; fecham-se as vagas).
+  - Custo: 10 dólares agora, até 50. Dá para voltar atrás? Sim: apaga-se a máquina e o disco.
+- **B) Como a A, e também fotos de clientes na nuvem, com texto de autorização novo.**
+  - Ganho: a capacidade dos vídeos com fotos deixa de depender do PC.
+  - Riscos: fotos de pessoas num serviço de terceiros com subcontratantes nos Estados Unidos, sem revisão de advogado (chance média de problema, impacto alto); muda o que aprovou ontem.
+  - Custo: igual. Dá para voltar atrás? Não para as fotos já enviadas.
+- **C) Sem nuvem neste Natal: quando o PC encher, fecham-se as vagas.**
+  - Ganho: 0 € e nenhuma conta nova.
+  - Riscos: se converter, perde-se a procura dos extras com vídeo (chance média; impacto médio).
+  - Custo: 0 €. Dá para voltar atrás? Sim, mas sem ensaio o "mesmo dia" vira dois dias.
+
+**Recomendação:** A. O ensaio custa pouco e é o que torna verdadeiro o "no mesmo dia"; as fotos dos clientes ficam onde prometeu.
+**Segunda opinião (Fable, revisão às cegas):** concorda com A no conteúdo e **discordou do ensaio no sábado**, o dia mais cheio. Já corrigido: passou para domingo ou para o primeiro sinal de venda. Apontou ainda, e já está na ficha: que isto abre exceção a uma regra do projeto, que a recarga automática tem de ficar desligada, e que a nuvem só serve ao extra menos provado.
+**Se você não responder:** nada é alugado; o roteiro fica escrito.
+
+**Responda:** A, B ou C.
+
+---
+
+### DECISÃO C6 — O contrato do plano pessoal do Claude diz "sem uso comercial": o que fazer
+
+**O que você está aprovando:** passar o trabalho deste projeto da assinatura pessoal do Claude para um plano de empresa (plano Team, com 2 lugares, o mínimo; um deles "premium", com 5 vezes o uso do normal), em nome da sua empresa, antes de o anúncio ligar. A conta pessoal deixa de ser usada para este negócio.
+
+**Custo:** um lugar premium (125 dólares) e um normal (25): **150 dólares por mês**, sem imposto, lidos hoje. Com dois lugares normais seriam 50, mas o uso provavelmente não chegava. A diferença para o que paga hoje depende do seu plano atual, que não sabemos: os planos pessoais custam 20, 100 ou 200 dólares por mês.
+
+**Por que agora:** a leitura das licenças de ontem deixou este ponto como "incerto". Hoje lemos a frase exata do contrato. Com as vendas a conhecidos a questão já existia; com anúncio e venda ao público, deixa de poder ficar por decidir.
+
+**Contexto que você precisa saber:**
+- **O que o contrato diz** (fato: termos de consumo da Anthropic, versão europeia, em vigor desde 8 de outubro de 2025, secção 11, lida hoje): "You agree that you will not use our Services for any commercial or business purposes". Em português: você concorda em não usar os serviços para fins comerciais ou de negócio. Vale para os planos pessoais (Free, Pro, Max e Ultra).
+- **O que não é certo:** a frase está dentro da secção sobre limites de responsabilidade, e uma página de ajuda da Anthropic fala em usar estes planos "at work and at home" (no trabalho e em casa). Não achámos texto que diga o que acontece a quem usa o plano pessoal num negócio. Dá para perguntar por escrito à Anthropic; a resposta dificilmente chega antes do Natal.
+- **O que isso significa na prática (interpretação nossa):** o projeto inteiro (roteiros, código, estas fichas) é feito com o Claude numa conta pessoal. Se a conta for limitada ou encerrada por uso contrário ao contrato, a produção para. Além disso, a conta pessoal não tem a proteção de propriedade intelectual que os termos de empresa dão.
+- **O que os termos de empresa dão** (fato: termos comerciais, de 17 de junho de 2025): valem para o plano Team, o Enterprise e a API (acesso pago pelo uso); as saídas pertencem ao cliente; a Anthropic não treina modelos com o conteúdo; há defesa em caso de queixa de propriedade intelectual, com exceções.
+- **O plano Team** (fato: página de preços): de 2 a 150 lugares; inclui o Claude Code (a ferramenta que estamos a usar) já no lugar normal; o lugar premium tem 5 vezes o uso do normal.
+- **O que não sabemos:** quanto uso tem cada lugar comparado com o seu plano atual. O projeto já chegou a 96 % do limite semanal. Se o lugar premium tiver menos uso do que o plano de hoje, a produção abranda a meio do Sprint (os dias até ao Natal).
+- **Vender os vídeos não é proibido** pela política de uso do Claude: o que ela proíbe é revender o acesso ao Claude e fazer passar pessoas reais por outras. O problema é só o tipo de plano.
+- **As fotos de clientes nunca vão ao Claude**, em nenhum plano (regra N4). Isso não muda.
+- **A mudança:** criar a organização e pagar são minutos. Passar o trabalho não é: há várias sessões abertas, que terminam o que estão a fazer na conta atual, e as seguintes abrem na conta nova. Contar com uma a duas horas de atrito.
+- **Conflito de interesse, dito às claras:** quem escreve e quem reviu esta ficha é o Claude, e a recomendação é pagar um plano mais caro do Claude. Pese isso.
+
+**Opções:**
+- **A) Ficar no plano pessoal até dia 24 e mudar em janeiro.**
+  - Ganho: 0 € agora; nenhuma mudança a meio do Sprint.
+  - Riscos: vender ao público contra a letra do contrato da ferramenta (chance alta de ser assim, pela frase lida); a conta ser limitada (chance baixa, mas desconhecida; impacto alto: tudo para).
+  - Custo: 0 €. Dá para voltar atrás? Sim, mas o uso já feito fica feito.
+- **B) Plano Team com 2 lugares, um premium, antes de o anúncio ligar no domingo (recomendada).**
+  - Ganho: o negócio fica dentro do contrato; as saídas são da empresa.
+  - Riscos: o uso do lugar premium ser menor do que o do plano atual e a produção abrandar (chance desconhecida; impacto médio a alto nesta semana). Perder uma ou duas horas na mudança (chance média).
+  - Custo: 150 dólares por mês. Dá para voltar atrás? Sim: cancela-se no mês seguinte.
+- **D) Mudar para o plano Team entre 26 e 30 de dezembro, e perguntar já por escrito à Anthropic.**
+  - Ganho: nenhuma mudança a meio do Sprint; a dúvida fica registada e com data para acabar.
+  - Riscos: os mesmos da A, durante 6 dias (chance baixa, impacto alto).
+  - Custo: 0 € agora, 150 dólares por mês a partir de dia 26. Dá para voltar atrás? Sim.
+- **C) Usar a API, paga pelo uso, em vez de um plano.**
+  - Ganho: termos de empresa sem lugares mínimos.
+  - Riscos: custo imprevisível e provavelmente bem acima de 150 dólares por mês com o uso atual (chance alta; não calculado).
+  - Custo: variável. Dá para voltar atrás? Sim.
+
+**Recomendação:** B. A frase do contrato é direta e o uso de negócio tem um plano próprio; fazê-lo antes de anunciar ao público é o caminho limpo. A D é a alternativa razoável se não quiser mexer em nada até ao Natal.
+**Segunda opinião (Fable, revisão às cegas):** concorda na direção e **discorda da urgência e da certeza**: prefere a opção D (mudar entre 26 e 30 de dezembro e perguntar à Anthropic), porque quem chegou a 96 % do limite pode não caber no plano novo e a mudança a meio do Sprint não são "minutos". A partir da revisão a ficha deixou de dizer "certo", passou a propor um lugar premium, ganhou a opção D e o aviso de conflito de interesse.
+**Se você não responder:** o trabalho continua na conta atual, e o ponto fica marcado como risco aberto em cada relato.
+
+**Responda:** A, B, C ou D; e diga que plano pessoal tem hoje.
+
+---
+
 ### Sprint de Natal: 5 decisões (respondidas em 2026-12-18, todas na opção recomendada)
 
 **Estado:** N1 a N5 respondidas com a opção A; a resposta está no fim de cada ficha e na tabela "Decididas". **Três perguntas continuam abertas:** se a primeira encomenda (do amigo) é cobrada; se você quer pedir às 6 pessoas dela a autorização para mostrar o vídeo em privado; e se a empresa já tem livro de reclamações eletrônico.
