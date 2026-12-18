@@ -10,11 +10,11 @@ Rumo (D5, 2026-12-17): estúdio local de vídeos curtos com qualidade profission
 
 **Onde estamos:**
 - A primeira encomenda (6 pessoas dançando, de um amigo do dono) está sendo terminada noutra sessão. É a única prova de qualidade do Dança e a primeira medida de tempo de um vídeo inteiro.
-- **5 decisões do dono, para hoje** (fichas N1 a N5, no topo de `docs/decisoes.md`): começar a cobrar já; faturar pela empresa que ele já tem; vender só o Dança a 69 €, com 2 vagas firmes e 2 condicionais até 23/12; regras para fotos de pessoas reais; vender sem marca nova, por mensagem direta. Sem a primeira, nada é oferecido com preço.
+- **As 5 decisões do dono foram respondidas em 2026-12-18, todas na opção recomendada** (fichas N1 a N5, em `docs/decisoes.md`): cobrar já, com os dois portões; faturar pela empresa que ele já tem (sócio único, IVA de 23 %); só o Dança a 69 €, com 2 vagas firmes e 2 condicionais até 23/12; regras para fotos de pessoas reais; sem marca nova, por mensagem direta. **Três perguntas continuam abertas:** se a primeira encomenda é cobrada; se ele pede às 6 pessoas dela a autorização para mostrar o vídeo em privado; se a empresa tem livro de reclamações eletrônico.
 - **Portão de sábado, 19, às 20h:** a oferta só sai com a primeira encomenda pronta, cronometrada e aprovada como prova de qualidade, as licenças lidas (S1) e a pasta de clientes protegida (S3). Se falhar, o Natal vira vídeos grátis para conhecidos.
 - **Próximas entregas:** S1 (licenças) e S2 (kit de venda em texto) podem ser abertas já; a S3 (produção repetível do Dança) abre quando a primeira encomenda liberar a placa.
 
-**O que só o dono faz hoje:** assistir à primeira encomenda; responder N1 a N5; mandar a mensagem ao contabilista da empresa; entrar no Hugging Face para a S1 ler as licenças.
+**O que só o dono faz hoje:** assistir à primeira encomenda; responder às três perguntas abertas; mandar a mensagem ao contabilista da empresa (ele espera resposta no mesmo dia, mas é perto do Natal: se demorar, a cobrança espera); entrar no Hugging Face para a S1 ler as licenças.
 
 **Fica para janeiro:** advogado, objeto social da empresa, nome e site, meios de pagamento automáticos, agenda e página do pedido, anúncio, menores, vídeos com fala, produção na nuvem (lista na seção do Sprint).
 
@@ -302,7 +302,8 @@ O dono disse em 2026-12-18: "se der certo depois subimos isso pra nuvem e deixam
 - **Onde está o tempo:** mais da metade de um vídeo é a ampliação final (5 a 7 minutos por segundo de vídeo). É a primeira etapa a mandar para fora, porque não depende de conferência humana.
 - **O que muda de verdade:** a privacidade. Hoje a promessa é "processado no nosso computador". Na nuvem, as fotos das pessoas vão para um servidor de terceiros: muda o texto da autorização, pede contrato de tratamento de dados e região na União Europeia, e passa pelo advogado.
 - **O que não se sabe:** custo por vídeo, se o fluxo roda igual numa placa de outra marca (o PC usa AMD), e quanto o gargalo passa a ser a pessoa que confere os rostos.
-- **Quando:** ficha própria de dinheiro, depois do balanço (S5), se houver fila que o PC não atende.
+- **Pesquisa do maestro (2026-12-18, preços a reconferir antes de usar):** RunPod Secure Cloud, região na União Europeia, com placa RTX PRO 6000 a cerca de 2,69 dólares por hora: um Dança sairia por cerca de 4 a 6 € e levaria 1 h a 1 h 30, em vez de 4 h. Plano B: Verda (Finlândia). O Comfy Cloud fica fora: fica nos Estados Unidos, sem contrato de tratamento de dados, e limita cada execução a 30 minutos.
+- **Quando:** gatilho proposto: mais de 6 a 7 pedidos pagos por entregar. É ficha própria, de dinheiro e de privacidade. Um ensaio de cerca de 10 € espera o ok do dono; nada foi gasto.
 
 ### Fase A — Provar a qualidade (vídeo de Natal, 20–30 s, personagens inventados)
 

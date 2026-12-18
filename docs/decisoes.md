@@ -2,7 +2,9 @@
 
 ## Pendentes
 
-### Sprint de Natal: 5 decisões para responder HOJE (sexta, 18 de dezembro)
+### Sprint de Natal: 5 decisões (respondidas em 2026-12-18, todas na opção recomendada)
+
+**Estado:** N1 a N5 respondidas com a opção A; a resposta está no fim de cada ficha e na tabela "Decididas". **Três perguntas continuam abertas:** se a primeira encomenda (do amigo) é cobrada; se você quer pedir às 6 pessoas dela a autorização para mostrar o vídeo em privado; e se a empresa já tem livro de reclamações eletrônico.
 
 Em 2026-12-18 você decidiu que os vídeos personalizados são o produto principal e que a meta é faturar ainda neste Natal. As fichas antigas (F1 a F19) foram escritas para vender só em janeiro. Estas 5 fichas novas (N1 a N5) juntam o que delas é preciso para vender **nesta semana**. A tabela "O que acontece com cada ficha antiga", logo depois das cinco fichas, mostra qual ficha nova resolve cada antiga e o que fica para janeiro. Pode responder só com as letras, por exemplo: "N1 A, N2 A, N3 A, N4 A, N5 A".
 
@@ -57,6 +59,8 @@ Em 2026-12-18 você decidiu que os vídeos personalizados são o produto princip
 
 **Responda:** A, B ou C; e diga se a primeira encomenda é cobrada.
 
+**Resposta (2026-12-18): opção A.** Palavras do usuário, repassadas pelo maestro: "N1 a N5 vamos com o recomendado, o contabilista deve me responder no dia, lembrando que estamos proximos ao natal." Valem as quatro condições da ficha, incluindo os dois portões antes de qualquer oferta. Ainda sem resposta: se a primeira encomenda é cobrada.
+
 ---
 
 ### DECISÃO N2 — Como receber o dinheiro dentro da lei, já nesta semana: pela sua empresa
@@ -107,6 +111,8 @@ Em 2026-12-18 você decidiu que os vídeos personalizados são o produto princip
 
 **Resposta (2026-12-18): opção A**, pela empresa. Palavras do usuário: "N2 - só eu de sócio e a empresa tem que cobrar o IVA, tenho como faturar e demanda alta não é problema". Ou seja: sócio único; IVA de 23 % (69 € = 56,10 € + 12,90 € de IVA); já há programa de faturação. Ainda sem resposta: se o contabilista responde nesta semana e se há livro de reclamações eletrônico. "Demanda alta não é problema" pesa na N3 (vagas): o maestro está pesquisando máquinas na nuvem para aumentar a capacidade, se a demanda justificar.
 
+**Acréscimo (2026-12-18):** o dono disse que "o contabilista deve me responder no dia", lembrando que é perto do Natal. Continua tratado como risco: se a resposta demorar, a cobrança espera, e valem as datas-limite da opção A (fatura em até 5 dias úteis depois da entrega; comunicação às Finanças em até 15 dias). Ainda sem resposta: se a empresa tem livro de reclamações eletrônico.
+
 ---
 
 ### DECISÃO N3 — O que vender no Natal, por quanto, quantas vagas e como cobrar
@@ -151,6 +157,8 @@ Em 2026-12-18 você decidiu que os vídeos personalizados são o produto princip
 
 **Responda:** A, B, C, "A + D", ou uma letra com ajuste (preço, número de vagas).
 
+**Resposta (2026-12-18): opção A.** Palavras do usuário, repassadas pelo maestro: "N1 a N5 vamos com o recomendado, o contabilista deve me responder no dia, lembrando que estamos proximos ao natal." Dança a 69 € com IVA incluído; 2 vagas firmes e 2 condicionais pelo tempo medido da primeira encomenda; pagamento depois da prévia; reserva de janeiro sem pagamento. Na resposta da ficha N2 ele disse também que "demanda alta não é problema": mais vagas dependem do tempo medido e, se houver fila, da ficha da nuvem.
+
 ---
 
 ### DECISÃO N4 — Regras para fotos de pessoas reais neste Natal
@@ -193,6 +201,8 @@ Em 2026-12-18 você decidiu que os vídeos personalizados são o produto princip
 
 **Responda:** A, B ou C (pode combinar, por exemplo "A, mas com C").
 
+**Resposta (2026-12-18): opção A.** Palavras do usuário, repassadas pelo maestro: "N1 a N5 vamos com o recomendado, o contabilista deve me responder no dia, lembrando que estamos proximos ao natal." Valem as cinco regras. Ainda em aberto: como a primeira encomenda é conferida antes da entrega, e a mensagem às 6 pessoas dela.
+
 ---
 
 ### DECISÃO N5 — Com que nome e por onde vender neste Natal
@@ -229,6 +239,8 @@ Em 2026-12-18 você decidiu que os vídeos personalizados são o produto princip
 **Se você não responder:** a mensagem de oferta e a página de condições ficam prontas, sem nome de estúdio, à espera do seu envio.
 
 **Responda:** A, B ou C; e diga se quer pedir às 6 pessoas da primeira encomenda a autorização para mostrar o vídeo em privado.
+
+**Resposta (2026-12-18): opção A.** Palavras do usuário, repassadas pelo maestro: "N1 a N5 vamos com o recomendado, o contabilista deve me responder no dia, lembrando que estamos proximos ao natal." Ainda sem resposta: se ele quer pedir às 6 pessoas da primeira encomenda a autorização para mostrar o vídeo em privado.
 
 ---
 
@@ -728,6 +740,11 @@ As licenças não verificadas (ACE-Step, RIFE) não impedem o uso próprio. Prec
 
 | Data | Assunto | Decisão | Quem decidiu |
 |---|---|---|---|
+| 2026-12-18 | N1 — começar a cobrar já (revê a D2) | Opção A: cobrar neste Natal só o Dança, só adultos, só por indicação direta, sem anúncio; oferta só depois das licenças lidas e da primeira encomenda pronta, cronometrada e aprovada até sábado, 19, às 20h; página de condições aceita por escrito; advogado em janeiro. "N1 a N5 vamos com o recomendado" | usuário |
+| 2026-12-18 | N2 — como receber | Opção A: faturar pela Lda. do usuário (sócio único; IVA de 23 %; já tem programa de faturação); transferência para a conta da empresa; mensagem ao contabilista hoje ("deve me responder no dia"); fatura em até 5 dias úteis depois da entrega; atividade de vídeo comunicada em até 15 dias; objeto social em janeiro, com ok | usuário |
+| 2026-12-18 | N3 — oferta do Natal | Opção A: Dança a 69 € com IVA; 2 vagas firmes e 2 condicionais pelo tempo medido; entrada até segunda, 21, às 12h; entrega até quarta, 23, às 22h; paga depois da prévia; reserva de janeiro sem pagamento | usuário |
+| 2026-12-18 | N4 — fotos de pessoas reais no Sprint | Opção A: só adultos; autorização escrita e áudio de cada pessoa; o dono confere os rostos; nada de cliente vai a IA externa; pasta de clientes fora do alcance das sessões; tudo apagado em 30 dias | usuário |
+| 2026-12-18 | N5 — nome e canal | Opção A: sem marca nova, só mensagens diretas a conhecidos, sem anúncio nem site; nome do estúdio em janeiro | usuário |
 | 2026-12-18 | Foco do projeto | **O produto principal são os vídeos personalizados vendidos (fase E), com meta de faturar ainda neste Natal.** O PC e o trabalho do usuário ficam totalmente nesse foco; o que atrapalhar fica em pausa (a A8, montagem do vídeo de Natal de demonstração, sai da frente e só volta se servir de prova de venda). Se der certo, depois a produção sobe para a nuvem. Palavras do usuário: "esse é nosso principal produto, que pode dar retorno ainda para o natal, sendo assim o foco total do PC e do meu trabalho é em cima disso. pause qualquer outro processo que atrapalhar, se der certo depois subimos isso pra nuvem e deixamos gerando em algum servidor." Muda o rumo da F1 (vender agora, não só depois da fase A); os detalhes de cobrança e o caminho legal mínimo voltam em fichas | usuário |
 | 2026-12-18 | Prioridade no PC (inverte a de 2026-12-16) | **O memesGen tem prioridade total no PC.** Nada que exija memória roda sem permissão deste projeto. O youtubeGen continua somente leitura para nós, mas não bloqueia mais as gerações. Os limites de RAM (porteiro) continuam valendo para não travar o PC. Palavras do usuário: "o youtubeGen acaba de perder prioridade, prioridade do PC é total deste projeto, ninguém executa nada que exija memória sem a permissão deste projeto." e "youtubeGen é longo prazo, isso daqui é retorno imediato." Substitui a linha de 2026-12-16 e a parte "só sobras do youtubeGen" da D1. Pendente no código: porteiro e `src/youtubegen.ts` deixam de bloquear por causa do youtubeGen (entrega I2) | usuário |
 | 2026-12-17 | D9 — tomadas com fala | Opção A: até 3 seeds por fala, parando na primeira aprovada; se as 3 falharem, revisão humana. DFR de reserva; opção C (baixar o limite de RAM) descartada | técnica — maestro, verificada por 2 agentes |
