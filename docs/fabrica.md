@@ -1,0 +1,160 @@
+# A fábrica: do pedido ao filme, e como isso vira um aplicativo
+
+Escrito em 2026-12-18, com o vídeo-prova de Natal ainda em produção (tomada 1 pronta, tomadas 2 a 4 por gerar). Pedido do dono: registrar tudo o que foi feito para chegar ao vídeo e pensar como um cliente real fará o mesmo num aplicativo web. Nas palavras dele: "imagens foram mostradas como storyboard, eu fiz as escolhas, elas foram aprimoradas, mexi novamente no roteiro, fiz alterações para continuidade das cenas, esse tipo de edição que quero para essa nossa fábrica".
+
+Detalhes técnicos e medidas de cada rodada: `projetos/natal/prova-quadros.md`. Roteiro atual: `projetos/natal/roteiro-v4.md`. Visão de produto: `docs/visao-produto.md`.
+
+**Quem é "a pessoa" na tabela:** quem está no papel do cliente. O dono aprovou história e gastos; o cliente 1 julgou o próprio rosto.
+
+**Legenda:** *medido* = aconteceu nesta produção; *cálculo* = conta com preço publicado; *proposta* = ainda não existe.
+
+---
+
+## Parte 1. O que fizemos, na ordem em que aconteceu
+
+| # | Passo | O que a pessoa fez | O que mudou por causa dela | Gasto acumulado (US$, medido) |
+|---|---|---|---|---|
+| 1 | Roteiro escrito pelo estúdio (v3, 20 cenas) | leu o resumo | pediu mais custo/benefício: acertar a imagem antes de pagar vídeo | 0 |
+| 2 | Fotos de referência | mandou fotos e um vídeo curto | base do rosto | 0 |
+| 3 | **Teste do rosto:** as mesmas 3 expressões em 2 modelos de imagem | escolheu um: "parece realmente eu"; o outro "ficou parecendo outra pessoa" | define o modelo de imagem do pedido inteiro | 1,16 |
+| 4 | **Storyboard com qualidade final:** 23 quadros numerados e uma prévia animada com legendas | apontou 2 quadros que causavam "estranheza", sem saber explicar por quê | só esses voltaram | 3,92 |
+| 5 | **Variantes lado a lado** dos quadros apontados | mandou mais 6 fotos, com as expressões que faltavam, e escolheu por letra | 2 das 3 escolhas vieram das fotos novas | 5,75 (com o passo 6) |
+| 6 | **Dois clipes de teste**, os mais arriscados: o rosto em movimento e a fala | aprovou os dois: "sou eu, certeza" | libera o resto | incluído acima |
+| 7 | **Primeira versão completa** (35 s) | **rejeitou a montagem:** cortes marcados, sem continuidade | o problema era o roteiro, não as imagens | 13,92 |
+| 8 | **A pessoa reescreveu a história** com as palavras dela | contou o filme em um parágrafo | roteiro v4 | 13,92 |
+| 9 | Ensaio em modelo barato | não chegou a ver | o modelo ignorou o quadro inicial em 10 de 12 trechos; descartado | 15,88 |
+| 10 | **Continuidade:** a pessoa propôs primeiro e último quadro por cena, cenas de conexão e plano-sequência | deu o método | cadeia de 14 quadros, 4 tomadas longas, prévia de 45 s | 16,36 |
+| 11 | **Primeira tomada longa** (11 s), usada como teste | liberou o resto | saiu sem corte, em uma geração | 18,09 |
+| 12 | Tomadas 2 a 4, uma por vez, e montagem | em andamento | | máximo liberado: 28,09 |
+
+Fora desta conta: os testes de serviços feitos antes, cerca de 20,60 US$.
+
+### O que aprendemos
+
+1. **Errar em imagem é barato; errar em vídeo, não.** Uma imagem custa 0,04 a 0,08; uma tomada de 11 s custa 1,73.
+2. **As pessoas sabem apontar, não explicar.** "Não sei explicar o que falta neles." A resposta certa é mostrar opções com letras, nunca perguntar o motivo.
+3. **Só a própria pessoa julga o próprio rosto.** O estúdio errou o palpite sobre o quadro 2.
+4. **As fotos certas valem mais que ajustes de texto.** Pedir já no começo: frente, três quartos, sorriso, susto e sério.
+5. **Aprovar quadros não aprova a história.** Os 23 quadros agradaram e o filme foi rejeitado. A história precisa de aprovação própria, e a prévia em movimento precisa mostrar as passagens entre cenas, não só as cenas.
+6. **A pessoa conta a história melhor do que nós.** O parágrafo dela (passo 8) devia ter sido o passo 1.
+7. **Continuidade se desenha antes de gerar:** poucas tomadas longas, pessoas juntas no quadro, o último quadro de um trecho igual ao primeiro do seguinte, planta do cenário fixa.
+8. **Conferir a cadeia antes de pagar.** Mão a mais, bilhete que some, prato que esvazia e pessoa que muda de lugar já estavam nas imagens.
+9. **O rosto vem sempre das fotos originais,** nunca de uma imagem já gerada.
+10. **Consertar na montagem antes de gerar de novo.** A mão a mais saiu com uma aproximação de câmera, sem custo.
+11. **Alguém esperando sem saber é o maior atraso.** Aviso e lembrete fazem parte do produto. Saldo do fornecedor também: a produção parou por falta dele.
+
+---
+
+## Parte 2. O processo padrão (a ordem que devíamos ter seguido)
+
+Cada etapa tem um resultado que a pessoa vê, uma ação simples e uma trava: a seguinte não começa sem a anterior aprovada.
+
+| Etapa | A pessoa vê | A pessoa faz | Custo por pedido |
+|---|---|---|---|
+| **1. A história** | perguntas curtas e, no fim, a história em um parágrafo | conta com as palavras dela; corrige até dizer "é isso" | centavos (texto) |
+| **2. As pessoas** | lista das fotos que faltam, com exemplos | envia fotos e confirma a autorização de cada pessoa | zero |
+| **3. Você na cena** | o rosto de cada pessoa em 3 expressões, em 2 versões | escolhe "sou eu" | 0,24 por pessoa, com 6 imagens (cálculo) |
+| **4. O storyboard** | os quadros na ordem, numerados, com as falas embaixo | toca no quadro: aprovar, trocar ou comentar | 1 a 2 (cálculo) |
+| **5. A prévia animada** | o filme em imagens, com música, legendas e as passagens | aprova a história e o ritmo; pode mudar cena, fala ou ordem | zero |
+| **6. A primeira tomada** | alguns segundos do filme de verdade | confirma que se reconhece em movimento e aprova a voz | 1,73 (medido) |
+| **7. O filme** | o filme completo | aprova ou marca um momento para corrigir | 5,34 para as outras 3 tomadas (cálculo) |
+| **8. A entrega** | o arquivo e a data em que as fotos serão apagadas | baixa e compartilha | zero |
+
+**Custo de um pedido no método do plano-sequência (cálculo):** cerca de 9 US$ se tudo sair de primeira e perto de 12 a 13 com metade das tomadas repetida. Isso é **mais do que a conta feita para o nível Simples**, que supunha só 4 cenas curtas refeitas por cliente (cerca de 5 US$). Na história contínua, o cliente está em todas as tomadas, então todas são refeitas.
+
+**Como baixar sem perder a continuidade (proposta, não testada):** escrever cada modelo de filme com tomadas inteiras sem cliente, feitas uma vez e usadas em todos os pedidos, e emendar com as do cliente num quadro em que ele ainda não aparece.
+
+---
+
+## Parte 3. O aplicativo
+
+### 3.1 A ideia central: a Sala do Filme
+
+Cada pedido é uma página com link privado, feita para o celular. No topo, uma linha mostra as 8 etapas e **de quem é a vez: sua ou do estúdio**. Não há editor de vídeo nem caixa para escrever comandos de IA. A pessoa só faz quatro coisas:
+
+1. **Contar**, por texto ou áudio.
+2. **Escolher** entre opções com letras.
+3. **Apontar** um quadro, uma fala ou um segundo do filme e dizer "isto me incomoda", com explicação opcional.
+4. **Aprovar.**
+
+### 3.2 Como cada pedido de mudança é tratado
+
+| A pessoa diz | O sistema faz | Volta para |
+|---|---|---|
+| "Não sou eu" num quadro | 3 variantes a partir das fotos; se faltar expressão ou ângulo, pede a foto | etapa 4, só esse quadro |
+| "Algo está estranho" | variantes lado a lado, sem pedir motivo | etapa 4, só esse quadro |
+| "Quero outra fala" | troca o texto; avisa se a tomada já foi gerada | etapa 5, ou tomada refeita |
+| "Quero mudar a história" | nova versão do roteiro e lista do que muda e do que se aproveita | etapa 1 |
+| "Está cortado", "não flui" | revisa as passagens entre cenas, não as imagens | etapa 5 |
+| Comentário num segundo do filme | o estúdio tenta primeiro resolver na montagem | etapa 7 |
+
+**Regra de ouro:** antes de confirmar, a tela mostra o efeito da mudança: "isto refaz 2 quadros; o resto fica igual" ou "isto refaz uma tomada já pronta e usa 1 das suas mudanças". Mudar na imagem é leve; mudar depois do vídeo conta no limite do nível.
+
+### 3.3 O que existe por trás
+
+Um pedido é uma **árvore de peças com versões**:
+
+```
+pedido
+ ├─ história (v1, v2…)          texto aprovado pelo cliente
+ ├─ pessoas                     fotos, papel, autorização, rosto aprovado
+ ├─ cenário e planta            onde cada um fica, lado da câmera, objetos
+ ├─ cadeia de quadros           0a → 1a → 1b …  (cada quadro com versões)
+ ├─ tomadas                     quadros que usa, fala, voz, tentativas
+ └─ montagem                    som, legendas, cartão, versões do filme
+```
+
+- **Estado de cada peça:** na fila, gerando, em conferência do estúdio, esperando o cliente, aprovada, vencida.
+- **Dependência:** quando uma peça muda, só as que dependem dela ficam "vencidas". É isso que permite mexer no roteiro sem recomeçar.
+- **Nada aprovado é sobrescrito.** Toda versão fica guardada, com quem aprovou e quando.
+- **Livro de gastos por pedido,** com teto. O programa recusa a chamada que passaria dele. Antes de abrir uma tomada, confere também o saldo do fornecedor.
+- **Conferência antes do cliente:** lista fixa (mãos, dentes, objetos que somem, lugar das pessoas, luz, texto, emendas, fala transcrita). O que a máquina não garante vai para o dono.
+- **Painel do dono:** fila do que espera por ele, com aprovar, refazer e comentar. Continua valendo a regra de que ele vê todo vídeo antes do cliente.
+- **Avisos:** mensagem quando é a vez da pessoa, com até 3 lembretes.
+
+### 3.4 O que já temos e o que falta
+
+| Parte | Já existe | Falta |
+|---|---|---|
+| Gerar imagem e vídeo, com livro e teto | `scripts/video-pago.ts`, `quadros-prova.ts`, `tomadas-prova.ts` | tirar do código o que é só deste filme e ler de um arquivo de pedido |
+| Cadeia de quadros e emendas | `ensaio-prova.ts`, `emendas.ts` | o mesmo |
+| Prévia, som, legendas, cartão | `montagem-sequencia.ts`, `som-prova.ts`, `acabamento.ts` | o mesmo |
+| Fila e banco | `src/fila.ts`, `src/db.ts`, `src/servico.ts` | estados e versões de pedido; hoje a fila serve a geração no PC |
+| Autorização das pessoas | `src/consentimento.ts` | versão por página, uma confirmação por pessoa |
+| História a partir da conversa | feito à mão nesta conversa | uma API de IA contratada para uso comercial (a assinatura pessoal não serve: ficha C6) |
+| Sala do Filme e painel do dono | nada | tudo |
+| Pagamento | página de venda em rascunho; Stripe escolhida | conta, cobrança e retorno automático |
+| Hospedagem | nada | servidor pequeno para página, banco e montagem; o PC de casa não deve receber clientes |
+
+### 3.5 Cuidados que entram desde o primeiro dia
+
+- Fotos e filmes em área privada, com link que expira; nunca no Git nem em endereço público adivinhável.
+- Só adultos, com a confirmação de autorização de cada pessoa **antes** do envio da primeira foto a um fornecedor. A tela diz que as fotos vão para serviços externos de IA.
+- Apagar do nosso lado em 30 dias (regra N4) e pedir o apagamento no fornecedor. Não prometer o que o fornecedor não garante.
+- Rosto de pessoa real não ganha voz inventada (regra do dono). Só personagens falam.
+- Recusa de nudez, humilhação, famosos, marcas e uso da imagem de alguém contra a vontade dela, com conferência humana.
+- O texto do cliente é conteúdo, nunca ordem para o sistema: não muda preço, teto nem regra.
+- Aviso "Feito com IA" no filme.
+
+### 3.6 Em que ordem construir
+
+| Fase | O que fica pronto | O que prova |
+|---|---|---|
+| **1. Pedido em arquivo** | o filme de Natal roda a partir de um arquivo de pedido, sem nome nem cena fixos no código | que outra família pode ter o mesmo filme trocando só os dados |
+| **2. Sala do Filme, com link privado** | etapas 3 a 7 no celular: escolher por letra, apontar quadro, aprovar; o estúdio opera por trás | que um conhecido chega ao filme sem conversar com o dono |
+| **3. História e fotos pela página** | entrevista, fotos e autorizações sem ajuda | que o pedido nasce completo |
+| **4. Pagamento e abertura ao público** | cobrança, limites por nível, avisos e apagamento automáticos | que o dono só confere |
+
+Os **5 primeiros pedidos, de conhecidos**, passam pela fase 2. É neles que se medem o custo, o tempo do dono e as mudanças por pessoa. Antes da fase 4: contabilista, advogado, conta de pagamento e chaves próprias do projeto.
+
+### 3.7 Decisão que é do dono: quando o cliente paga
+
+A regra de hoje é "paga depois da prévia, sem sinal". A palavra "prévia" agora pode ser duas coisas com custos bem diferentes:
+
+| Opção | O que o estúdio arrisca por desistência | Para o cliente |
+|---|---|---|
+| **A. Paga depois de aprovar o storyboard e a prévia animada (recomendada)** | cerca de 1,50 a 2,50 US$ (cálculo) | já se viu na cena e já viu a história inteira |
+| B. Paga depois do filme pronto | cerca de 9 a 13 US$ (cálculo) | risco zero, mas cada desistência leva o lucro de outra venda |
+| C. Paga um sinal antes de começar | quase nada | mais difícil de convencer, porque a marca é nova |
+
+Não bloqueia as fases 1 e 2. Precisa estar decidida antes da fase 4 e, se for a A, a página de venda muda o texto de "prévia".
