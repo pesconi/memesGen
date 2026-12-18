@@ -38,6 +38,8 @@ export const deQuadros = (pasta: string, fps: number, filtros: string, quadros: 
 
 /** null = o youtubeGen não precisa do PC. Com o banco desligado, ainda exige nenhum processo dele na linha de comando. */
 function youtubeGenOcupado(): string | null {
+  // Regra do usuário (2026-12-18): o memesGen tem prioridade no PC; com MEMESGEN_PRIORIDADE=1 o youtubeGen não barra.
+  if (process.env.MEMESGEN_PRIORIDADE === '1') return null;
   const s = execFileSync('node', ['--disable-warning=ExperimentalWarning', 'scripts/porteiro-vigia.ts', '--uma-vez'], { encoding: 'utf8', timeout: 30_000 });
   if (/youtubeGen livre/.test(s)) return null;
   if (!/ECONNREFUSED/.test(s)) return s.trim();
