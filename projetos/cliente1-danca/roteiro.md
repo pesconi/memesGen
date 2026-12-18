@@ -1,6 +1,6 @@
 # Cliente 1: "O chamado" (dança, 30 s)
 
-Escrito em 2026-12-18. Substitui a versão rejeitada (`.claude/retomada/venda1.md`). **História aprovada pelo dono em 2026-12-18** ("Aprovo a história"). Só os rostos-mestre foram gerados (0,34 US$); o valor do storyboard e do filme **não** está autorizado. Textos dos quadros em `quadros.json`; conferência e custo em `node scripts/cliente1.ts`.
+Escrito em 2026-12-18. Substitui a versão rejeitada (`.claude/retomada/venda1.md`). **História aprovada pelo dono em 2026-12-18** ("Aprovo a história"). Só os rostos-mestre foram gerados (0,34 US$). O dono liberou depois **até 13 US$** ("Pode, até US$ 13", ao maestro) para teste dos rostos, storyboard e filme; nenhum vídeo antes de ele aprovar o storyboard. Textos dos quadros em `quadros.json`; conferência e custo em `node scripts/cliente1.ts`.
 
 ## Pedido (palavras do dono)
 
@@ -12,14 +12,14 @@ Seis adultos autorizados, aqui P1 a P6, da esquerda para a direita na foto. Ning
 
 ## A história
 
-Fim de tarde na cidade. No alto de um prédio há um terraço vazio. De lá sobe uma **coluna de luz dourada**: é o chamado. Ela acende e depois pulsa mais duas vezes. A cada vez, um clarão dourado passa por uma dupla, acende os emblemas, e os dois partem. Uma dupla corre, uma voa, uma some em faíscas. A câmera sobe pela cidade com elas, da rua até o terraço. Os seis chegam, o grave da música entra e eles dançam, cada um puxando no seu estilo, da direita para a esquerda da fila, como uma peça de dominó empurrando a outra. No fim a câmera se afasta, os seis fazem o mesmo passo e param na pose da foto.
+Fim de tarde na cidade. No alto de um prédio há um terraço vazio. De lá sobe uma **coluna de luz dourada**: é o chamado. Ela acende e depois pulsa mais duas vezes. A cada vez, um clarão dourado passa por uma dupla, acende os emblemas, e os dois partem. Uma dupla corre, uma voa, uma some em faíscas. A câmera sobe pela cidade com elas, da rua até o terraço. Cada dupla chega ao terraço e já sai dançando, cada um puxando no seu estilo, da direita para a esquerda da fila, como uma peça de dominó empurrando a outra. No fim a câmera se afasta, os seis fazem o mesmo passo e param na pose da foto.
 
 ## O caminho e o terraço
 
 ```
  A CIDADE, vista de lado                          O TERRAÇO, visto de cima
                           | coluna de luz              fundo: céu e cidade
-                     [ TERRAÇO ]                  - - corredor livre (P5 passa) - ->
+                     [ TERRAÇO ]                  - - - - corredor livre - - - - 
             [ VARANDA: P2 P6 ]                      P1   P2   P3   P4   P5   P6
         [ LAJE: P3 P4 ]                                    (coluna)
    [ RUA: P1 P5 ]== rampa sobe até o terraço ==>       chão livre, 3 m
@@ -29,7 +29,7 @@ Fim de tarde na cidade. No alto de um prédio há um terraço vazio. De lá sobe
 - **Viagem:** tudo anda da esquerda para a direita e para cima. O terraço está sempre no canto superior direito, apagado até 0,9 s, e fica maior a cada parada.
 - **Rampa:** uma rampa larga ao ar livre vai da rua até o terraço e passa ao lado da laje. É por ela que P1 e P5 correm. Ela chega ao terraço pela esquerda, fora do quadro.
 - **Terraço:** piso de concreto, sem grade visível, cidade ao fundo, como na foto. A coluna sai do chão entre os lugares de P3 e P4. Quando os dois pousam, um de cada lado, ela se apaga de vez e o chão fica limpo até o fim.
-- **Câmera no terraço:** vai para a direita atrás de P5 e do rastro de faíscas verdes, volta para a esquerda durante as danças e recua no fim. Nunca passa para trás da linha.
+- **Câmera no terraço:** começa na ponta direita da fila, desliza para a esquerda durante as danças e recua no fim. Nunca passa para trás da linha.
 - **Quem não está na vez** mantém um balanço leve desde que chega. Ninguém vira estátua na borda do quadro.
 - **Luz constante:** fim de tarde, céu azul-violeta com faixa quente no horizonte, atrás deles; luz suave da frente e da direita.
 
@@ -50,14 +50,14 @@ Música a 130 batidas por minuto: uma batida tem 0,46 s e um compasso, 1,85 s.
 | 8,3 a 9,2 | → 1f | **3º chamado:** clarão, emblemas acesos; faíscas azuis nas mãos de P2, verdes nas de P6; trocam um olhar só com os olhos | aproxima devagar |
 | 9,2 a 11,1 | → 2a | As faíscas crescem, envolvem as duas e enchem o quadro: **teleporte** | entra na nuvem de faíscas |
 | **Tomada 2, a chegada e as primeiras danças** | | | |
-| 11,1 a 12 | 2a → 2b | A nuvem se abre: **P2** já está no terraço e **P1** entra pela esquerda ao lado dela. As faíscas verdes saem em rastro para a direita | sai da nuvem olhando ao longo da fila |
-| 12 a 12,9 | 2b | **P5** passa num trote por trás da fila, de costas, junto com o rastro verde, e já deixou livre o lugar da coluna | segue P5 e o rastro para a direita |
-| 12,9 a 13,8 | → 2c | **P3 e P4** pousam, um de cada lado da coluna, que se apaga | passa por eles sem parar |
-| 13,8 a 14,8 | → 2d | **P5** chega ao lugar e se vira. O rastro verde se fecha ao lado dele: é **P6** | para nos dois |
-| 14,8 a 18,5 | 2d → 2e | **Entra o grave.** P6 puxa 4 batidas, P5 puxa 4 | parada; desliza nas 2 últimas batidas |
-| 18,5 a 22,15 | 2e → 3a | P4 puxa 4 batidas, P3 puxa 4 e **para na batida** | parada; desliza nas 2 últimas batidas |
+| 11,1 a 12 | 2a → | A nuvem se abre na ponta direita da fila: **P6** está no lugar dela. O rastro de faíscas azuis foge para a esquerda | sai da nuvem olhando ao longo da fila, para a esquerda |
+| 12 a 12,9 | → 2b | **P5** chega num trote, para ao lado de P6 e se vira. Na outra ponta, pequenos e desfocados, P1 já parou e as faíscas azuis se fecham em P2. No alto, P3 e P4 ainda voam, dois pontinhos em volta da coluna | parada |
+| 12,9 a 14,8 | → 2d | P5 e P6 entram no balanço; a música prende a respiração | parada, deriva leve |
+| 14,8 a 18,5 | 2d → 2e | **Entra o grave.** P6 puxa 4 batidas, P5 puxa 4. Nas 2 últimas, P3 e P4 descem | parada; desliza nas 2 últimas batidas |
+| 18,5 a 22,15 | 2e → 2f | **P3 e P4 pousam na batida**, a coluna se apaga e eles já saem dançando: P4 puxa 4, P3 puxa 4 e, na última, joga o braço para a esquerda, passando a vez | parada, deriva leve |
+| **Corte limpo na batida (22,15)** | | | |
 | **Tomada 3, o grupo** | | | |
-| 22,15 a 24 | 3a → 3b | P3 passa a vez: P2 puxa 4 batidas | termina o deslize até P1 e P2 |
+| 22,15 a 24 | 3a → 3b | No meio do gesto, P2 recebe a vez e puxa 4 batidas; P1 já balança ao lado | parada, deriva leve |
 | 24 a 25,85 | 3b | P1 puxa 4 batidas | parada; começa a recuar na última |
 | 25,85 a 27,7 | → 3c | **Os seis no mesmo passo**, um simples para o lado, já em movimento quando entram no quadro | recua em diagonal até ver os seis |
 | 27,7 a 29,1 | → 3d | Cada um termina na pose da foto | quase para |
@@ -65,22 +65,30 @@ Música a 130 batidas por minuto: uma batida tem 0,46 s e um compasso, 1,85 s.
 
 Tempo com cada grupo no quadro: uma ou duas pessoas em destaque, 25 s; os seis juntos, 4,2 s; nuvem sem ninguém, cerca de 0,7 s.
 
-### Tomada 2 folgada (pronta, recomendada; não é a versão aprovada)
+### A chegada
 
-A chegada acima põe quatro pessoas novas em destaque em 3,7 s. Aqui cada dupla chega **quando a câmera chega nela**, e o destaque nesses 3,7 s cai para duas. Mesmos lugares, estilos, ordem de dança, emendas e 30 s; tomadas 1 e 3 não mudam.
+P3 e P4 pousam depois de o grave entrar, e P1 e P2 chegam ao longe, desfocados: é a versão mais folgada, adotada em 2026-12-18 depois de o maestro informar o dono. A primeira versão punha quatro pessoas em destaque em 3,7 s. P3 e P4 ficam 11 s no ar; por isso aparecem como pontinhos em volta da coluna no 2b, e a coluna só se apaga quando eles pousam.
 
-| Tempo | Quadros | O que acontece | Câmera |
-|---|---|---|---|
-| 11,1 a 12 | 2a → | A nuvem se abre na ponta direita da fila: **P6** está no lugar dela. O rastro de faíscas azuis foge para a esquerda | sai da nuvem olhando ao longo da fila, para a esquerda |
-| 12 a 12,9 | → 2b | **P5** chega num trote, para ao lado de P6 e se vira. Na outra ponta, pequenos e desfocados, P1 já parou e as faíscas azuis se fecham em P2. No alto, P3 e P4 ainda voam, dois pontinhos em volta da coluna | parada |
-| 12,9 a 14,8 | → 2d | P5 e P6 entram no balanço; a música prende a respiração | parada, deriva leve |
-| 14,8 a 18,5 | 2d → 2e | **Entra o grave.** P6 puxa 4 batidas, P5 puxa 4. Nas 2 últimas, P3 e P4 descem | parada; desliza nas 2 últimas batidas |
-| 18,5 a 22,15 | 2e → 3a | **P3 e P4 pousam na batida**, a coluna se apaga e eles já saem dançando: P4 puxa 4, P3 puxa 4 e para na batida | parada; desliza nas 2 últimas batidas |
+## As trocas de tomada
 
-- **Ganha:** P5 já não passa atrás de ninguém, ninguém desce por cima de ninguém, há 1,9 s de folga antes do grave e um quadro a menos (o 2c sai). O risco da tomada cai de muito alto para **alto**.
-- **Perde:** P3 e P4 pousam depois de o grave entrar, e não antes. A chegada de P1 e P2 só se vê ao longe.
-- **Cuidado:** P3 e P4 ficam 11 s no ar; por isso aparecem como pontinhos em volta da coluna no 2b. A coluna fica acesa até 18,46 s e aparece na borda do 2d.
-- Conferência e custo: `node scripts/cliente1.ts --folgada` (0,04 US$ a menos por passagem). Textos: `pedidos --folgada`. Esta versão não passou pelo revisor.
+| | 1 → 2, aos 11,08 s | 2 → 3, aos 22,15 s |
+|---|---|---|
+| Como | o mesmo quadro nas duas: só faíscas, sem ninguém | **corte limpo na batida 13.1** |
+| Por que ali | o teleporte cobre a tela inteira | P3 joga o braço para a esquerda e P2 continua o gesto: o movimento atravessa o corte |
+| Rosto dos dois lados | nenhum | nenhum em comum: P3 e P4 antes, P2 e P1 depois |
+
+O dono rejeitou no Natal rostos que mudam e voltam numa emenda. Aqui **ninguém em destaque está dos dois lados de uma troca**, e `conferir` recusa o plano se isso mudar. A emenda antiga, com P3 congelado, saiu: era uma estátua no primeiro quadro da tomada 3.
+
+## Revisão com as queixas do dono no Natal
+
+| Queixa | O que mudou aqui |
+|---|---|
+| Pessoa parada como estátua | Cada tomada e cada lugar novo abre no meio de um movimento: passo (1a), balanço (1c), giro para a câmera com vento (1e), sacudindo faíscas (2b), pouso (2e), onda de braço (3a). Parada só na pose final, com capa e cabelo mexendo |
+| Mão ou braço sem corpo possível | Os textos dizem onde está cada mão em destaque e proíbem gente entrando pelas bordas. Nos quadros em dupla, conferir **4 mãos e 4 braços**; nos 3c e 3d, **12** |
+| Rosto que muda e volta | Trocas só entre pessoas diferentes ou dentro das faíscas |
+| Corte em momento ruim | Um corte só, na batida e no meio do gesto |
+
+**Pontos que exigem mais atenção no storyboard:** mãos cruzadas do P4 (1c), mãos no corrimão (1e), mãos do P1 no cinto (3a, 3b) e os doze braços do 3c. Falta juntar o que vier da auditoria do filme de Natal.
 
 ## As seis pessoas
 
@@ -114,7 +122,7 @@ Só existe uma foto, de 1271x715, com um ângulo e uma expressão por pessoa. Al
 
 ## Cadeia de quadros
 
-15 quadros. O 2a e o 3a são o **mesmo arquivo** no fim de uma tomada e no começo da seguinte.
+15 quadros. O 2a é o **mesmo arquivo** no fim da tomada 1 e no começo da 2. Entre o 2f e o 3a há o corte limpo.
 
 | Quadro | Segundo | Quem, em destaque | De passagem |
 |---|---|---|---|
@@ -124,11 +132,11 @@ Só existe uma foto, de 1271x715, com um ângulo e uma expressão por pessoa. Al
 | 1e | 7,38 | P2, P6 | P3 e P4 de costas, longe |
 | 1f | 9,23 | P2, P6 | |
 | **2a** | 11,08 | ninguém: faíscas | |
-| 2b | 12,00 | P1, P2 | P5 de costas |
-| 2c | 13,10 | P3, P4 | P5 de costas |
+| 2b | 12,92 | P5, P6 | P1 e P2 de costas, longe |
 | 2d | 14,77 | P5, P6 | |
 | 2e | 18,46 | P3, P4 | |
-| **3a** | 22,15 | P2, P3: um para, a outra começa | |
+| 2f | 22,15 | P3, P4 | |
+| 3a | 22,15 | P1, P2 | |
 | 3b | 24,00 | P1, P2 | |
 | 3c | 26,77 | os seis | |
 | 3d | 29,08 | os seis, na pose da foto | |
@@ -145,12 +153,10 @@ Texto pronto e referências de cada um: `node scripts/cliente1.ts pedidos`. O ro
 |---|---|---|
 | 1º, 2º e 3º chamado | 0,92 · 4,62 · 8,31 | 1.3 · 3.3 · 5.3 |
 | Corrida · voo · faíscas | 1,85 · 5,54 · 9,23 | 2.1 · 4.1 · 6.1 |
-| P2 surge e P1 entra · P5 passa | 11,08 · 12,00 | 7.1 · 7.3 |
-| P3 e P4 pousam, coluna apaga | 12,92 | 8.1 |
-| P5 se vira, P6 surge | 13,85 | 8.3 |
+| P6 surge · P5 chega e se vira | 11,08 · 12,92 | 7.1 · 8.1 |
 | **Grave: P6 puxa** · P5 puxa | **14,77** · 16,62 | 9.1 · 10.1 |
-| P4 puxa · P3 puxa | 18,46 · 20,31 | 11.1 · 12.1 |
-| P2 puxa · P1 puxa | 22,15 · 24,00 | 13.1 · 14.1 |
+| P3 e P4 pousam e P4 puxa · P3 puxa | 18,46 · 20,31 | 11.1 · 12.1 |
+| **Corte;** P2 puxa · P1 puxa | 22,15 · 24,00 | 13.1 · 14.1 |
 | Os seis no mesmo passo | 25,85 | 15.1 |
 | Pose final | 29,08 | 16.4 |
 
@@ -172,7 +178,11 @@ Descartados: Topaz (0,08 por imagem, sai do ar em 2027-01-16) e Clarity (redesen
 - **Feito em 2026-12-18**, com o ok do dono na própria sessão (até 2 US$). **Gasto: 0,34 US$**, pela conta do livro; a fatura da fal.ai não foi consultada. São 19 versões, 4 do P3 e 3 das outras, mais uma descartada: o recorte do P6 era estreito demais para o SeedVR2 (mínimo de 128 px) e foi refeito. O CodeFormer entrega 4,7 megapixels, cerca de 0,01 US$ por imagem.
 - **Folha:** `cenas/cliente1/para-ver/rostos-mestre.jpg`, letras A a S; a chave fica em `letras.json`, para a escolha ser às cegas.
 - **Medido no PC, sem abrir as imagens:** reduzidas ao tamanho da foto, as 13 restauradas coincidem com ela (0,993 a 0,997 de 1) no mesmo enquadramento. As 6 reconstruídas mudam o enquadramento e coincidem menos: 0,97 no P5, 0,86 no P4, 0,79 no P1, 0,69 no P2, 0,65 no P3 e 0,51 no P6. Isso mede a imagem, **não a semelhança**.
-- **Falta:** a escolha do dono, por letra.
+- **Escolha do dono:** A, D, G, K, N, Q. São as seis do CodeFormer, a rota que menos muda a foto. Estão em `cenas/cliente1/rosto-mestre/aprovado/` e entram sempre junto do recorte original.
+
+### Próximo passo: os seis já vestidos
+
+`node scripts/vestidos-cliente1.ts gerar` faz uma imagem por pessoa, com roupa, terraço e luz do filme (6 x 0,04 = **0,24 US$**, até 0,75 com repetições), e `folha` monta o retrato ao lado do resultado. **Ainda não gerado.** O terraço vazio (`cenario/terraco.png`) foi feito no PC a partir da foto, então a foto do grupo não sai daqui. Este teste substitui as 12 imagens da primeira linha da tabela de custo.
 - **Escolha:** por letra, pelo dono. Quem ficar sem versão boa usa só o recorte original e planos mais abertos.
 
 ## Riscos por tomada
@@ -180,16 +190,14 @@ Descartados: Topaz (0,08 por imagem, sai do ar em 2027-01-16) e Clarity (redesen
 | Tomada | Risco | Onde pode falhar | O que fazer |
 |---|---|---|---|
 | 1, o chamado (11 s) | alto | três lugares e três efeitos numa geração; o modelo pode cortar em vez de subir a câmera | se falhar, dividir no 1c ou no 1e, onde a câmera assenta |
-| 2, a chegada (11 s) | **muito alto** | quatro chegadas em 3,7 s; P5 pode sumir ou se duplicar; dança fora da batida | se falhar, separar a chegada (4 s) da dança (7 s) no 2d |
+| 2, a chegada (11 s) | alto | dança fora da batida; pouso de P3 e P4 com a câmera andando | se falhar, separar em dois clipes no 2e, com outro corte limpo na batida |
 | 3, o grupo (8 s) | **muito alto** | seis rostos pequenos no mesmo quadro; já houve rosto deformado com três | plano final quase igual à foto; rostos originais de volta no último quadro |
-
-A emenda 1 → 2 cai dentro das faíscas, sem rosto. A emenda 2 → 3 cai quando P3 para e a câmera está quase parada.
 
 ## Revisão da história
 
-Um revisor leu só este texto, sem imagens, e apontou 10 pontos. Todos corrigidos. Os graves: a câmera não tinha tempo de trocar de dupla e a ordem da dança ziguezagueava; havia ação demais e corpos sobrepostos na chegada; P5 apareceria de perfil, ângulo que não temos. Os outros: ninguém consegue olhar para a coluna atrás de si e ficar de frente; P6 sumia por 2 s; o anel no chão aparecia e sumia (foi retirado); faltava dizer o que faz quem não está na vez. **Fica em aberto:** a chegada continua sendo o trecho mais cheio do filme.
+Um revisor leu só uma versão anterior deste texto, sem imagens, e apontou 10 pontos. Todos corrigidos. Os graves: a câmera não tinha tempo de trocar de dupla e a ordem da dança ziguezagueava; havia ação demais e corpos sobrepostos na chegada; P5 apareceria de perfil, ângulo que não temos. Os outros: ninguém consegue olhar para a coluna atrás de si e ficar de frente; P6 sumia por 2 s; o anel no chão aparecia e sumia (foi retirado); faltava dizer o que faz quem não está na vez. A chegada mais folgada e o corte limpo vieram depois e **ainda não passaram por revisor**.
 
-## Custo (previsão; só os rostos-mestre têm valor liberado)
+## Custo (previsão; limite do dono: 13 US$ além dos 0,34)
 
 `node scripts/cliente1.ts`. Preços de `projetos/natal/prova-quadros.md` e do código: Seedream 0,04 e Nano Banana 2 0,08 por imagem; Kling 4 a 0,157 US$/s em 720p e 0,235 em 1080p.
 

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { comFolga, conferir, custo, type Plano } from '../scripts/cliente1.ts';
+import { conferir, custo, type Plano } from '../scripts/cliente1.ts';
 
 const ler = () => JSON.parse(readFileSync('projetos/cliente1-danca/quadros.json', 'utf8')) as Plano;
 
@@ -25,10 +25,8 @@ test('cliente 1: custo soma as etapas e cobra os 30 s de vídeo', () => {
   assert.ok(Math.abs(c.total - (c.rosto + c.storyboard + c.primeira + c.filme)) < 1e-9);
 });
 
-test('cliente 1: a tomada 2 folgada mantém a cadeia fechada, as emendas e os 30 s', () => {
-  const p = comFolga(ler());
-  assert.deepEqual(conferir(p), []);
-  assert.deepEqual(p.tomadas[1]!.quadros, ['2a', '2b', '2d', '2e', '3a']);
-  assert.equal(p.quadros.some((x) => x.id === '2c'), false);
-  assert.equal(p.tomadas.reduce((s, t) => s + t.segundosPagos, 0), 30);
+test('cliente 1: no corte limpo, recusa a mesma pessoa em destaque dos dois lados', () => {
+  const p = ler();
+  p.quadros.find((x) => x.id === '2f')!.pessoas = ['P2', 'P3'];
+  assert.match(conferir(p).join('\n'), /T3: a mesma pessoa dos dois lados do corte/);
 });
