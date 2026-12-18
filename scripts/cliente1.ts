@@ -1,133 +1,228 @@
-// Cliente 1 (dança, ~30 s): confere o plano dos clipes e calcula o custo. Não chama serviço nenhum nem gasta.
-//   node scripts/cliente1.ts            custo, e quantos clipes ainda dá para repetir dentro do limite do dono
+// Cliente 1 (dança, ~30 s): confere o plano dos clipes e dos cortes e calcula o custo. Não chama serviço nenhum nem gasta.
+//   node scripts/cliente1.ts            custo, cortes e quantos clipes ainda dá para repetir dentro do limite do dono
 //   node scripts/cliente1.ts pedidos    texto completo de cada quadro e de cada clipe
+//   node scripts/cliente1.ts auditoria  grava cenas/cliente1/auditoria/pedido.json, o pedido do auditor
 // Livro e teto próprios, fora do Git: cenas/cliente1/gastos.jsonl e cenas/cliente1/teto.json.
-import { readFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import type { PedidoAuditoria } from '../src/auditor.ts';
+import { gastoTotal } from './video-pago.ts';
 
-export interface Quadro { id: string; pessoas: string[]; refs: string[]; prompt: string;
+export const BASE = 'cenas/cliente1';
+/** Quadros do storyboard 2. O reprovado continua em quadros/, com os mesmos nomes: não misturar. */
+export const QUADROS = `${BASE}/quadros-v2`;
+export const PEDIDO_AUDITOR = `${BASE}/auditoria/pedido.json`;
+
+export interface Quadro { id: string; pessoas: string[]; prompt: string;
+  /** Fundo, em cenario/, sem extensão. */
+  lugar: string;
   /** Mãos que têm de aparecer; as outras saem pela borda de baixo. */
   maos: number;
-  enquadramento: 'perto' | 'inteiro';
+  enquadramento: 'parede' | 'medio' | 'impacto' | 'grupo';
   /** Pose final: a única em que ninguém precisa estar em movimento. */
   parado?: boolean }
-interface Pontas { primeiro: string | null; ultimo: string | null; segundosPagos: number }
-export interface Clipe extends Pontas {
-  id: string; de: number; ate: number; acao: string;
-  /** Por que o corte de saída não aparece: clarão, faísca ou gesto que continua. */
+/** O que se gera. Onde cada pedaço entra no filme está em `cortes`. */
+export interface Clipe {
+  id: string; acao: string; primeiro: string | null; ultimo: string | null; segundosPagos: number;
+  /** Como o plano termina e por que o corte funciona. */
   saida: string;
   movimento?: string;
   /** Por que este plano dispensa o último quadro; sem isso, os dois são obrigatórios. */
   fimLivre?: string;
   /** Feito na montagem, sem geração. */
   noPC?: boolean;
-  /** Duas gerações lado a lado, juntadas na montagem. */
-  metades?: Pontas[];
+  /** Clipe de dança: tem de render 2 ou 3 cortes. */
+  danca?: boolean;
+}
+/** Um pedaço do filme, em batidas da música (número inteiro: todo corte cai na batida). */
+export interface Corte {
+  /** Clipe, ou quadro parado do qual a montagem tira um detalhe sem rosto. */
+  fonte: string;
+  de: number;
+  /** null = até o fim do filme. */
+  ate: number | null;
+  /** geral = o quadro inteiro do clipe; medio = uma pessoa, da cintura para cima, com os braços; rosto = o quadro de parede. */
+  tamanho: 'geral' | 'medio' | 'rosto' | 'detalhe';
+  /** Segundo do clipe em que o pedaço começa (previsto; a montagem acerta com o clipe pronto). */
+  trecho?: number;
+  /** Uma das sete ligações de docs/direcao.md, seção 3. */
+  liga: string;
+  /** Quem o recorte mais fechado segue. */
+  foco?: string;
 }
 export interface Plano {
-  bpm: number; precos: Record<string, number>; comum: string; identidade: string; pessoas: Record<string, string>;
-  preparo: { id: string; modelo: string; imagens: number }[]; clipes: Clipe[]; quadros: Quadro[];
+  bpm: number; batidaDoGrave: number; fim: number; historia: string;
+  precos: Record<string, number>; comum: string; identidade: string; pessoas: Record<string, string>;
+  clipes: Clipe[]; cortes: Corte[]; quadros: Quadro[];
 }
 
-export const LIMITE_DONO = 13; // US$, além dos 0,34 dos retratos ("Pode, até US$ 13", 2026-12-18)
+export const LIMITE_DONO = 13; // US$ no filme inteiro, contando o que já foi gasto ("Pode, até US$ 13", 2026-12-18)
 const MAX_REFS = 10; // Seedream 4.5
-const PLANO_MINIMO = 2.5; // s; abaixo disso vira corte picado
-const pontas = (c: Clipe): Pontas[] => c.metades ?? [c];
+/** Segundo do filme em que cai a batida; null = o fim. */
+export const segundo = (p: Plano, batida: number | null) => (batida === null ? p.fim : batida * 60 / p.bpm);
+export const duracao = (p: Plano, c: Corte) => segundo(p, c.ate) - segundo(p, c.de);
 
-/** Problemas do plano pela lista 5.1 de docs/fabrica.md; vazio = pronto para o storyboard. */
+/** O fundo e, por pessoa, retrato aprovado, recorte original e figurino: sempre os mesmos arquivos. */
+export const refsDo = (x: Quadro) => [`cenario/${x.lugar}.png`, ...x.pessoas.flatMap((n) => {
+  const i = n.toLowerCase();
+  return [`rosto-mestre/aprovado/${i}.png`, `recortes/${i}-rosto.png`, `figurino/${i}.png`];
+})];
+
+/**
+ * Menor tempo de cada pedaço, em batidas (0,46 s): "segura" até o grave, "explode" depois (docs/direcao.md, seção 4).
+ * Substitui a regra antiga, que recusava qualquer plano abaixo de 2,5 s.
+ */
+const MINIMO = { segura: { geral: 2, medio: 3, rosto: 3, detalhe: 1 }, explode: { geral: 2, medio: 2, rosto: 2, detalhe: 1 } };
+
+/** Problemas do plano pela lista 5.1 de docs/fabrica.md e por docs/direcao.md; vazio = pronto para o storyboard. */
 export function conferir(p: Plano): string[] {
   const erros: string[] = [];
   const q = new Map(p.quadros.map((x) => [x.id, x]));
-  const batida = 60 / p.bpm;
+  const clipe = new Map(p.clipes.map((x) => [x.id, x]));
   const usados = new Set<string>();
   for (const x of p.quadros) {
-    if (x.refs.length > MAX_REFS) erros.push(`${x.id}: ${x.refs.length} referências (máximo ${MAX_REFS})`);
-    if (!(x.maos >= 1 && x.maos <= 2 * x.pessoas.length)) erros.push(`${x.id}: número de mãos visíveis impossível`);
-    for (const n of x.pessoas) {
-      const i = n.toLowerCase();
-      if (!x.prompt.includes(n)) erros.push(`${x.id}: ${n} não aparece no texto`);
-      for (const r of [`rosto-mestre/aprovado/${i}.png`, `recortes/${i}-rosto.png`, `figurino/${i}.png`]) if (!x.refs.includes(r)) erros.push(`${x.id}: falta ${r}`);
+    const refs = refsDo(x).length;
+    if (refs > MAX_REFS) erros.push(`${x.id}: ${refs} referências (máximo ${MAX_REFS})`);
+    if (!(x.maos >= 0 && x.maos <= 2 * x.pessoas.length)) erros.push(`${x.id}: número de mãos visíveis impossível`);
+    for (const n of x.pessoas) if (!x.prompt.includes(n)) erros.push(`${x.id}: ${n} não aparece no texto`);
+    if (/photo smile|smiling at the camera|open hand/i.test(x.prompt)) erros.push(`${x.id}: sorriso de foto ou mão aberta`);
+  }
+  for (const c of p.clipes) {
+    if (!c.saida) erros.push(`${c.id}: corte sem motivo`);
+    if (c.noPC) continue;
+    if (!c.movimento) erros.push(`${c.id}: sem texto de movimento`);
+    for (const id of [c.primeiro, c.ultimo]) {
+      if (id === null && c.fimLivre && c.primeiro) continue;
+      if (id && q.has(id)) usados.add(id);
+      else if (!id?.startsWith('cenario/')) erros.push(`${c.id}: quadro ${id} não existe`);
     }
   }
-  p.clipes.forEach((c, i) => {
-    if (c.ate - c.de < PLANO_MINIMO) erros.push(`${c.id}: plano de ${(c.ate - c.de).toFixed(2)} s, curto demais`);
-    if (!c.saida) erros.push(`${c.id}: corte sem motivo`);
-    if (Math.abs(c.de / batida - Math.round(c.de / batida)) * batida > 0.01) erros.push(`${c.id}: começa fora da batida`);
-    const antes = p.clipes[i - 1];
-    if (antes && antes.ate !== c.de) erros.push(`${c.id}: buraco de tempo antes dele`);
-    if (c.noPC) return;
-    for (const x of pontas(c)) {
-      if (x.segundosPagos < c.ate - c.de) erros.push(`${c.id}: paga ${x.segundosPagos} s para usar ${(c.ate - c.de).toFixed(2)}`);
-      for (const id of [x.primeiro, x.ultimo]) {
-        if (id === null && x === c && c.fimLivre && c.primeiro) continue;
-        if (id && q.has(id)) usados.add(id);
-        else if (!id?.startsWith('cenario/')) erros.push(`${c.id}: quadro ${id} não existe`);
-      }
+  p.cortes.forEach((c, i) => {
+    const nome = `corte ${i + 1} (${c.fonte})`, antes = p.cortes[i - 1], origem = clipe.get(c.fonte);
+    const explode = c.de >= p.batidaDoGrave;
+    if (c.de !== (antes ? antes.ate : 0)) erros.push(`${nome}: buraco de tempo antes dele`);
+    if (!Number.isInteger(c.de) || (c.ate === null ? i !== p.cortes.length - 1 : !Number.isInteger(c.ate))) erros.push(`${nome}: fora da batida`);
+    if (duracao(p, c) * p.bpm / 60 < MINIMO[explode ? 'explode' : 'segura'][c.tamanho] - 1e-6) erros.push(`${nome}: ${duracao(p, c).toFixed(2)} s, curto demais`);
+    if (!c.liga) erros.push(`${nome}: corte sem ligação`);
+    if (antes && antes.fonte === c.fonte && antes.tamanho === c.tamanho) erros.push(`${nome}: mesmo clipe e mesmo tamanho do anterior, vira pulo`);
+    if (c.tamanho === 'detalhe' ? !q.has(c.fonte) : !origem) erros.push(`${nome}: fonte não existe`);
+    if (origem && !origem.noPC) {
+      const seg = origem.segundosPagos, fim = (c.trecho ?? 0) + duracao(p, c);
+      if (fim > seg + 0.01) erros.push(`${nome}: usa até ${fim.toFixed(2)} s de um clipe de ${seg}`);
     }
   });
+  if (p.cortes.at(-1)?.ate !== null) erros.push('o último corte não vai até o fim do filme');
+  for (const c of p.clipes) {
+    const meus = p.cortes.filter((x) => x.fonte === c.id).sort((a, b) => (a.trecho ?? 0) - (b.trecho ?? 0));
+    if (!meus.length) erros.push(`${c.id}: clipe que nenhum corte usa`);
+    if (c.danca && (meus.length < 2 || meus.length > 3)) erros.push(`${c.id}: clipe de dança rende ${meus.length} cortes; o plano pede 2 ou 3`);
+    meus.slice(1).forEach((x, i) => { if ((meus[i]!.trecho ?? 0) + duracao(p, meus[i]!) > (x.trecho ?? 0) + 0.01) erros.push(`${c.id}: o mesmo instante aparece duas vezes`); });
+  }
+  const pausa = p.cortes.find((c) => c.ate === p.batidaDoGrave);
+  if (!pausa || !clipe.get(pausa.fonte)?.noPC) erros.push('falta a pausa antes do grave');
+  for (const n of Object.keys(p.pessoas)) {
+    const parede = p.quadros.find((x) => x.enquadramento === 'parede' && x.pessoas.join() === n);
+    if (!parede) erros.push(`${n}: sem quadro de parede`);
+    else if (!p.cortes.some((c) => c.tamanho === 'rosto' && clipe.get(c.fonte)?.primeiro === parede.id && duracao(p, c) >= 1)) erros.push(`${n}: quadro de parede por menos de 1 s`);
+  }
   for (const x of p.quadros) if (!usados.has(x.id)) erros.push(`${x.id}: quadro que nenhum clipe usa`);
   return erros;
 }
 
 export type Resolucao = 'kling4_720p' | 'kling4_1080p';
-export const custoClipe = (p: Plano, c: Clipe, r: Resolucao) => pontas(c).reduce((s, x) => s + x.segundosPagos * p.precos[r]!, 0);
+export const custoClipe = (p: Plano, c: Clipe, r: Resolucao) => (c.noPC ? 0 : c.segundosPagos * p.precos[r]!);
 
 export function custo(p: Plano, r: Resolucao) {
-  const preparo = p.preparo.reduce((s, x) => s + x.imagens * p.precos[x.modelo]!, 0);
   const quadros = p.quadros.length * p.precos.seedream45!;
   const video = p.clipes.reduce((s, c) => s + custoClipe(p, c, r), 0);
-  return { preparo, quadros, video, total: preparo + quadros + video };
+  return { quadros, video, total: quadros + video };
+}
+
+const LUGAR: Record<string, string> = {
+  'parede-rua': 'Lugar: rua vazia, escura e desfocada ao fundo', 'parede-laje': 'Lugar: laje de um prédio baixo, escura e desfocada ao fundo', 'parede-varanda': 'Lugar: varanda alta, com grade, escura e desfocada ao fundo',
+  ...Object.fromEntries(['centro', 'perto-esq', 'perto-dir', 'seis-esq', 'seis-dir'].map((x) => [`noite-${x}`, 'Lugar: o terraço, com a coluna de luz acesa'])),
+};
+
+/** O que o auditor recebe. Os caminhos são os mesmos arquivos que vão ao vídeo: a trava compara byte a byte. */
+export function pedidoAuditor(p: Plano): PedidoAuditoria {
+  const idDe = (x: string) => x.split('/').at(-1)!.replace(/\.png$/, '');
+  const cenarios = [...new Set(p.clipes.flatMap((x) => [x.primeiro, x.ultimo]).filter((x): x is string => !!x?.startsWith('cenario/')))];
+  const f = (x: number) => x.toFixed(2).replace('.', ',');
+  const uso = (c: Clipe) => p.cortes.filter((x) => x.fonte === c.id).map((x) => `${f(segundo(p, x.de))} a ${f(segundo(p, x.ate))} s, ${x.tamanho}${x.foco ? ` de ${x.foco}` : ''}${c.noPC ? '' : ` (de ${f(x.trecho ?? 0)} a ${f((x.trecho ?? 0) + duracao(p, x))} s do clipe)`}`).join('; ');
+  const planos = p.clipes.map((c) => {
+    const usado = p.cortes.filter((y) => y.fonte === c.id).reduce((s, y) => s + duracao(p, y), 0), segundos = c.segundosPagos || Math.round(usado * 100) / 100;
+    return {
+      id: c.id, segundos, ...(usado < segundos && { noFilme: Math.round(usado * 100) / 100 }), acao: c.acao, movimento: c.movimento ?? '',
+      saida: `${c.saida}. No filme: ${uso(c)}`,
+      quadros: [c.primeiro, c.ultimo].filter((y): y is string => !!y).map(idDe), ...(p.quadros.find((y) => y.id === c.ultimo)?.parado && { parado: true }),
+    };
+  });
+  const montagem = p.cortes.map((c, i) => `${i + 1}. ${f(segundo(p, c.de))} s: ${c.tamanho === 'detalhe' ? `detalhe parado tirado do quadro ${c.fonte}, que começa escuro e acende na batida, com luz e poeira da montagem` : `plano ${c.fonte}, ${c.tamanho}${c.foco ? ` de ${c.foco}` : ''}`} (${c.liga})`).join('\n');
+  return {
+    pedido: 'cliente1-danca-v2', comum: p.comum, pessoas: p.pessoas, alturaVideo: 1920, planos,
+    historia: `${p.historia}\n\nMontagem, corte a corte. O grave entra aos ${f(segundo(p, p.batidaDoGrave))} s. Os planos E, F e G são uma dança contínua cada um, e a montagem alterna pedaços deles de propósito; os tempos de cada plano são os do clipe gerado:\n${montagem}`,
+    quadros: [
+      ...p.quadros.map((x) => ({ id: x.id, arquivo: `${QUADROS}/${x.id.toLowerCase()}.png`, pessoas: x.pessoas, pedido: `${LUGAR[x.lugar]!}. ${x.prompt}` })),
+      ...cenarios.map((x) => ({ id: idDe(x), arquivo: `${BASE}/${x}`, pessoas: [], pedido: 'só faíscas de luz enchendo a tela, ninguém em cena' })),
+    ],
+  };
 }
 
 /**
  * Todo quadro é uma edição do mesmo fundo, para o céu e os prédios não mudarem entre o começo e o fim do plano.
  * Mas corpo certo vale mais que fundo igual: só com "mantenha o lugar", o modelo pôs as pessoas atrás da mureta.
  */
-const FUNDO = {
-  perto: 'Picture 1 is the view far behind the people: same camera, same sky, same buildings, same light. The people are in the foreground, in front of everything in it; their bodies go on down and are cut only by the bottom edge of the picture. No wall, floor or building covers any part of a body.',
-  inteiro: 'Picture 1 is the place: same camera, same sky, same buildings, same low stone wall, same paved floor, same light. The people are on the paved rooftop floor, well in FRONT of the low stone wall, between the wall and the camera: the wall is seen behind their legs, never over them, and nobody is on the wall or beyond it. Boots are fully visible on the paving, in the lower fifth of the picture, with soft contact shadows.',
+const SEM_CORTE = 'The people are in the foreground, in front of everything in it; their bodies go on down and are cut only by the bottom edge of the picture. No wall, floor or building covers any part of a body.';
+const NO_CHAO = 'Picture 1 is the place: same camera, same sky, same buildings, same column of light, same low stone wall, same paved floor. The people are on the paved rooftop floor, well in FRONT of the low stone wall, between the wall and the camera: the wall is seen behind them, never over them, and nobody is on the wall or beyond it. Both boots of each person are fully visible and flat on the paving, in the lowest tenth of the picture, with dark contact shadows.';
+const FUNDO: Record<Quadro['enquadramento'], string> = {
+  parede: `Picture 1 is the dark blurred place far behind the person: same sky, same dark shapes. Keep it dark, out of focus and immense. ${SEM_CORTE}`,
+  medio: `Picture 1 is the view far behind the people: same camera, same sky, same buildings, same column of light. ${SEM_CORTE}`,
+  impacto: NO_CHAO, grupo: NO_CHAO,
 };
 const CABECA = 'Every head is complete and bare inside the picture, with all of its hair, same hairline, length, texture and color as in that person\'s portrait.';
-
-const PERTO = 'The bottom edge of the picture cuts the bodies just below the chest; waist, legs and boots are out of the picture. Each head, hair included, is about one fifth of the picture height.';
-function enquadramento(x: Quadro): string {
-  if (x.enquadramento === 'inteiro') {
-    const onde = x.pessoas.length === 3 ? 'The three stand side by side on the same floor with small gaps between them, the one in the middle at the center of the picture' : 'The two are side by side, one at one third and the other at two thirds of the picture width';
-    return `One single continuous photograph, not a collage, no panels, no dividing lines. Full bodies, from the hair to the boots. ${onde}; nobody touches the left or right edge. Tops of the heads at about one quarter of the picture height.`;
-  }
-  if (x.pessoas.length === 1) return `Medium close-up of one single person standing one meter from the camera. This person appears only once; everything else in the picture is the empty place. ${PERTO}`;
-  return `Medium close-up of two people standing one meter from the camera, close together, one head at one third and the other at two thirds of the picture width, faces and raised arms complete inside the picture. ${PERTO}`;
-}
+const LUZ = 'The strongest light on each person comes from that person\'s own chest emblem, which glows warm gold whatever its metal or color: gold from below on chin, cheeks and collar, one side of the face brighter than the other, both eyes readable. A thin cold blue rim light separates hair and shoulders from the dark background. Skin color stays natural.';
+const UMA = 'One single continuous photograph, not a collage, no panels, no dividing lines.';
+const QUADRO: Record<Quadro['enquadramento'], string> = {
+  parede: 'Movie poster close-up of one single person, who appears only once. Camera at chest height looking slightly up. The head, hair included, is a bit more than one third of the picture height, with the eyes in the upper third; the picture is cut at the bottom just below the glowing chest emblem, which is complete and clearly visible.',
+  medio: `${UMA} Two people standing close together, the one on the right half a step behind, camera at waist height looking slightly up. Each head, hair included, is one sixth of the picture height, tops of the heads at about one eighth from the top, faces and raised arms complete inside the picture. The bottom edge of the picture cuts the legs at mid-thigh; knees and boots are out of the picture.`,
+  impacto: `${UMA} Full bodies, from the hair to the boots, camera very low, near the floor, looking up. The two are side by side and fill the width of the picture, almost touching, elbows complete inside it. Each head, hair included, is one eighth of the picture height; the tops of the heads are near the middle of the picture, with the sky and the column of light above them.`,
+  grupo: `${UMA} Full bodies, from the hair to the boots, camera at waist height. The three stand side by side on the same floor, shoulders almost touching, the one in the middle at the center of the picture; nobody touches the left or right edge. All three heads have the same size and height, tops of the heads at about one quarter of the picture height.`,
+};
 
 export function textoDoQuadro(p: Plano, x: Quadro): string {
-  const n = x.pessoas.length;
+  const n = x.pessoas.length, refs = refsDo(x);
   // Dizer de quem é cada imagem: sem isso, o modelo trocou lados e cabeças entre pessoas (storyboard v1)
-  const numero = (arq: string) => x.refs.indexOf(arq) + 1;
+  const numero = (arq: string) => refs.indexOf(arq) + 1;
   const quem = x.pessoas.map((i) => {
-    const n = i.toLowerCase();
-    return `${i} is ${p.pessoas[i]}; face and hair of ${i} come only from pictures ${numero(`rosto-mestre/aprovado/${n}.png`)} and ${numero(`recortes/${n}-rosto.png`)}, suit of ${i} only from picture ${numero(`figurino/${n}.png`)}.`;
+    const m = i.toLowerCase();
+    return `${i} is ${p.pessoas[i]}; face and hair of ${i} come only from pictures ${numero(`rosto-mestre/aprovado/${m}.png`)} and ${numero(`recortes/${m}-rosto.png`)}, suit of ${i} only from picture ${numero(`figurino/${m}.png`)}.`;
   }).join(' ');
-  const conta = n ? `Exactly ${n} ${n > 1 ? 'people' : 'person'} and exactly ${x.maos} ${x.maos > 1 ? 'hands' : 'hand'} visible in the whole picture.` : '';
-  const vivo = n && !x.parado ? 'Caught in the middle of a movement, never standing still like a statue.' : '';
-  return [n ? FUNDO[x.enquadramento] : '', n ? enquadramento(x) : '', x.prompt, vivo, quem, conta, n ? `${p.identidade} ${CABECA}` : '', n ? p.comum : 'Photorealistic, vertical 9:16, no text, no logos.'].filter(Boolean).join(' ');
+  const conta = `Exactly ${n} ${n > 1 ? 'people' : 'person'} and exactly ${x.maos || 'no'} ${x.maos === 1 ? 'hand' : 'hands'} visible in the whole picture.`;
+  const vivo = x.parado ? '' : 'Caught in the middle of a movement, never standing still like a statue, never a posed smile.';
+  return [FUNDO[x.enquadramento], QUADRO[x.enquadramento], x.prompt, LUZ, vivo, quem, conta, `${p.identidade} ${CABECA}`, p.comum].filter(Boolean).join(' ');
 }
 
+export const lerPlano = () => JSON.parse(readFileSync('projetos/cliente1-danca/quadros.json', 'utf8')) as Plano;
+
 if (import.meta.main) {
-  const p = JSON.parse(readFileSync('projetos/cliente1-danca/quadros.json', 'utf8')) as Plano;
+  const p = lerPlano();
   const erros = conferir(p);
   if (erros.length) { console.error(erros.join('\n')); process.exit(1); }
   if (process.argv[2] === 'pedidos') {
-    for (const x of p.quadros) console.log(`\n## ${x.id}\nrefs: ${x.refs.join(', ')}\n${textoDoQuadro(p, x)}`);
-    for (const c of p.clipes) if (!c.noPC) console.log(`\n## clipe ${c.id} (${c.de} a ${c.ate} s): ${pontas(c).map((x) => `${x.primeiro} → ${x.ultimo}, ${x.segundosPagos} s`).join(' + ')}\n${c.movimento}`);
+    for (const x of p.quadros) console.log(`\n## ${x.id}\nrefs: ${refsDo(x).join(', ')}\n${textoDoQuadro(p, x)}`);
+    for (const c of p.clipes) if (!c.noPC) console.log(`\n## clipe ${c.id}: ${c.primeiro} → ${c.ultimo}, ${c.segundosPagos} s\n${c.movimento}`);
+  } else if (process.argv[2] === 'auditoria') {
+    mkdirSync(`${BASE}/auditoria`, { recursive: true });
+    writeFileSync(PEDIDO_AUDITOR, JSON.stringify(pedidoAuditor(p), null, 1));
+    console.log(PEDIDO_AUDITOR);
   } else {
+    const livro = `${BASE}/gastos.jsonl`, gasto = existsSync(livro) ? gastoTotal(livro) : 0;
     for (const r of ['kling4_1080p', 'kling4_720p'] as const) {
       const c = custo(p, r);
-      const imagens = c.preparo + c.quadros;
-      // Reserva: metade das imagens repetida; o que sobra do limite paga clipes repetidos de preço médio
-      const medio = c.video / p.clipes.reduce((s, x) => s + (x.noPC ? 0 : pontas(x).length), 0);
-      const repeticoes = Math.floor((LIMITE_DONO - c.total - imagens / 2) / medio);
-      console.log(`${r}: preparo ${c.preparo.toFixed(2)} + quadros ${c.quadros.toFixed(2)} + vídeo ${c.video.toFixed(2)} = ${c.total.toFixed(2)} US$ numa passagem; metade repetida ${(c.total * 1.5).toFixed(2)}; no limite de ${LIMITE_DONO}, metade das imagens e ${repeticoes} clipes podem ser refeitos`);
+      console.log(`${r}: quadros ${c.quadros.toFixed(2)} + vídeo ${c.video.toFixed(2)} = ${c.total.toFixed(2)} US$; já gasto ${gasto.toFixed(2)}; sobra para refazer ${(LIMITE_DONO - gasto - c.total).toFixed(2)} dos ${LIMITE_DONO}`);
     }
-    console.log(p.clipes.map((c) => `  ${c.id} ${custoClipe(p, c, 'kling4_1080p').toFixed(2)}`).join(''));
-    console.log(`plano conferido: ${p.quadros.length} quadros, ${p.clipes.length} clipes`);
+    console.log(p.clipes.filter((c) => !c.noPC).map((c) => `  ${c.id} ${custoClipe(p, c, 'kling4_1080p').toFixed(2)}`).join(''));
+    const tempos = (a: Corte[]) => `${a.length} cortes, média ${(a.reduce((s, c) => s + duracao(p, c), 0) / a.length).toFixed(2)} s`;
+    console.log(`antes do grave: ${tempos(p.cortes.filter((c) => c.de < p.batidaDoGrave))}; depois: ${tempos(p.cortes.filter((c) => c.de >= p.batidaDoGrave && c.ate))}`);
+    console.log(`plano conferido: ${p.quadros.length} quadros, ${p.clipes.length} clipes, ${p.cortes.length} cortes`);
   }
 }

@@ -1,65 +1,119 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { mkdtempSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { test } from 'node:test';
-import { conferir, custo, LIMITE_DONO, textoDoQuadro, type Plano } from '../scripts/cliente1.ts';
+import { conferirPedido, exigirAuditoria, PORTAS, sha, shaPedido } from '../src/auditor.ts';
+import { conferir, custo, lerPlano as ler, LIMITE_DONO, pedidoAuditor, refsDo, segundo, textoDoQuadro } from '../scripts/cliente1.ts';
+import { envios, ORDEM, producao } from '../scripts/filme-cliente1.ts';
+import { quadrosDoCorte } from '../scripts/previa-cliente1.ts';
 import { custoEstimado, MODELOS } from '../scripts/video-pago.ts';
-import { quadrosDoPlano } from '../scripts/previa-cliente1.ts';
 
-const ler = () => JSON.parse(readFileSync('projetos/cliente1-danca/quadros.json', 'utf8')) as Plano;
+const texto = (id: string) => { const p = ler(); return textoDoQuadro(p, p.quadros.find((x) => x.id === id)!); };
 
-test('cliente 1: o plano passa na conferência e cabe no limite do dono', () => {
+test('cliente 1: o plano passa na conferência e, com o já gasto, cabe no limite do dono', () => {
   const p = ler();
   assert.deepEqual(conferir(p), []);
-  assert.ok(custo(p, 'kling4_1080p').total < LIMITE_DONO);
+  assert.ok(3.09 + custo(p, 'kling4_1080p').total < LIMITE_DONO);
 });
 
-test('cliente 1: recusa plano picado, corte sem motivo, fora da batida e rosto sem referência', () => {
+test('cliente 1: recusa corte curto demais, sem ligação, fora da batida, repetido e filme sem pausa', () => {
   const p = ler();
-  p.clipes[1]!.saida = '';
-  p.clipes[2]!.ate = 8;
-  p.clipes[3]!.de = 8;
-  p.quadros[0]!.refs = ['cenario/rua.png'];
+  const c = p.cortes;
+  c[0]!.liga = '';
+  c[2]!.ate = 8; // rosto de 1 batida antes do grave
+  c[15]!.de = 33.5;
+  c[16]!.tamanho = 'geral';
+  c[16]!.trecho = 0.5;
+  p.clipes.find((x) => x.id === 'S')!.noPC = false;
   const erros = conferir(p).join('\n');
-  assert.match(erros, /B: corte sem motivo/);
-  assert.match(erros, /C: plano de 1\.54 s/);
-  assert.match(erros, /D: começa fora da batida/);
-  assert.match(erros, /B1: falta recortes\/p1-rosto\.png/);
+  assert.match(erros, /corte 1 \(A\): corte sem ligação/);
+  assert.match(erros, /corte 3 \(P1\): 0\.46 s, curto demais/);
+  assert.match(erros, /corte 4 \(P3-parede\): buraco de tempo/);
+  assert.match(erros, /corte 16 \(E\): fora da batida/);
+  assert.match(erros, /corte 17 \(E\): mesmo clipe e mesmo tamanho/);
+  assert.match(erros, /E: o mesmo instante aparece duas vezes/);
+  assert.match(erros, /falta a pausa antes do grave/);
 });
 
-test('cliente 1: cada quadro diz quantas mãos aparecem, e só a pose final fica parada', () => {
+test('cliente 1: segura antes do grave e explode depois; cada clipe de dança rende 2 ou 3 cortes', () => {
   const p = ler();
-  const texto = (id: string) => textoDoQuadro(p, p.quadros.find((x) => x.id === id)!);
-  assert.match(texto('F2'), /Exactly 2 people and exactly 4 hands visible/);
-  assert.match(texto('H2e'), /Exactly 3 people and exactly 6 hands visible/);
+  assert.ok(Math.abs(segundo(p, p.batidaDoGrave) - 14.77) < 0.01);
+  p.cortes = p.cortes.filter((x) => !(x.fonte === 'F' && x.foco));
+  assert.match(conferir(p).join('\n'), /F: clipe de dança rende 1 cortes/);
+});
+
+test('cliente 1: cada um dos seis tem o seu quadro de parede, com luz do emblema e câmera baixa', () => {
+  const p = ler();
+  for (const n of Object.keys(p.pessoas)) {
+    const t = texto(`${n}-parede`);
+    assert.match(t, /Camera at chest height looking slightly up/);
+    assert.match(t, /own chest emblem, which glows/);
+    assert.match(t, /mouth|lips/);
+  }
+  p.quadros = p.quadros.filter((x) => x.id !== 'P6-parede');
+  assert.match(conferir(p).join('\n'), /P6: sem quadro de parede/);
+});
+
+test('cliente 1: pés na frente da mureta, mãos contadas, e só a pose final fica parada', () => {
+  for (const id of ['E1', 'H1e', 'H2e', 'H1d', 'H2d']) assert.match(texto(id), /in FRONT of the low stone wall/, id);
+  for (const id of ['P1-parede', 'F1', 'G1']) assert.match(texto(id), /cut only by the bottom edge/, id);
+  assert.match(texto('E1'), /Exactly 2 people and exactly 4 hands visible/);
+  assert.match(texto('P1-parede'), /Exactly 1 person and exactly no hands visible/);
   assert.match(texto('H1e'), /never standing still/);
   assert.doesNotMatch(texto('H2e'), /never standing still/);
+});
+
+test('cliente 1: o texto liga cada pessoa às suas próprias imagens', () => {
+  const q = ler().quadros.find((x) => x.id === 'H2e')!;
+  assert.equal(refsDo(q)[7], 'rosto-mestre/aprovado/p3.png');
+  assert.match(texto('H2e'), /face and hair of P3 come only from pictures 8 and 9, suit of P3 only from picture 10\./);
 });
 
 test('cliente 1: na prévia, todo corte cai a menos de um quadro da batida', () => {
   const p = ler();
   let soma = 0;
-  for (const c of p.clipes) {
-    soma += quadrosDoPlano(c) / 30;
-    assert.ok(Math.abs(soma - c.ate) < 1 / 30, c.id);
+  for (const c of p.cortes) {
+    soma += quadrosDoCorte(p, c) / 30;
+    assert.ok(Math.abs(soma - segundo(p, c.ate)) < 1 / 30, c.fonte);
   }
 });
 
 test('cliente 1: o envio em 1080p cobra o mesmo preço do plano', () => {
-  const p = ler();
   const m = MODELOS.kling4hd!;
-  assert.equal(custoEstimado(m, 1, false), p.precos.kling4_1080p);
+  assert.equal(custoEstimado(m, 1, false), ler().precos.kling4_1080p);
   assert.deepEqual(m.corpo({ img: 'a', fim: 'b', prompt: 'x', seg: 5, audio: false }), { start_image_url: 'a', end_image_url: 'b', prompt: 'x', duration: 5, resolution: '1080p' });
+  assert.ok(Math.abs(envios(ler()).reduce((s, e) => s + e.usd, 0) - custo(ler(), 'kling4_1080p').video) < 1e-9);
 });
 
-test('cliente 1: de corpo inteiro, todos pisam na frente da mureta; último quadro só falta com motivo', () => {
-  const p = ler();
-  for (const x of p.quadros) assert.match(textoDoQuadro(p, x), x.enquadramento === 'inteiro' ? /in FRONT of the low stone wall/ : /cut only by the bottom edge/, x.id);
-  delete p.clipes[1]!.fimLivre;
-  assert.match(conferir(p).join('\n'), /B: quadro null não existe/);
+test('cliente 1: o que vai ao vídeo é exatamente o que o auditor recebe', () => {
+  const p = ler(), pedido = pedidoAuditor(p);
+  conferirPedido(pedido);
+  const arquivos = new Map(pedido.quadros.map((q) => [q.id, q.arquivo]));
+  assert.deepEqual(envios(p).map((e) => e.id).sort(), [...ORDEM].sort());
+  for (const e of envios(p)) {
+    const plano = pedido.planos.find((x) => x.id === e.id)!;
+    assert.deepEqual([e.imagem, e.fim].filter(Boolean), plano.quadros.map((q) => arquivos.get(q)), e.id);
+    assert.equal(e.prompt, plano.movimento);
+    assert.equal(e.seg, plano.segundos);
+  }
 });
 
-test('cliente 1: o texto liga cada pessoa às suas próprias imagens', () => {
-  const p = ler();
-  const q = p.quadros.find((x) => x.id === 'H2e')!;
-  assert.match(textoDoQuadro(p, q), /face and hair of P3 come only from pictures 8 and 9, suit of P3 only from picture 10\./);
+test('cliente 1: a trava recusa um quadro trocado depois da auditoria', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'c1-')), p = pedidoAuditor(ler());
+  p.quadros.forEach((q, i) => { q.arquivo = join(dir, `${i}.png`); writeFileSync(q.arquivo, q.id); });
+  const aberta = { aberta: true, motivo: 'ok' }, [pedido, laudo] = [join(dir, 'pedido.json'), join(dir, 'laudo.json')];
+  writeFileSync(pedido, JSON.stringify(p));
+  writeFileSync(laudo, JSON.stringify({ pedidoSha: shaPedido(p), imagens: Object.fromEntries(p.quadros.map((q) => [q.id, sha(q.id)])), achados: [], portas: Object.fromEntries(PORTAS.map((x) => [x, aberta])) }));
+  const envio = { imagens: [p.quadros[0]!.arquivo], prompt: p.planos.find((x) => x.movimento)!.movimento };
+  assert.doesNotThrow(() => exigirAuditoria(pedido, laudo, envio));
+  writeFileSync(p.quadros[0]!.arquivo, 'reduzida no envio');
+  assert.throws(() => exigirAuditoria(pedido, laudo, envio), /mudou depois da auditoria/);
+});
+
+test('cliente 1: sem a frase do dono nenhum vídeo é liberado, e o teto nunca passa do limite', () => {
+  assert.deepEqual(producao({ teto: 99, videos: ['E'] }).video, []);
+  assert.equal(producao({ teto: 99, videos: ['E'], frase: 'pode' }).teto, LIMITE_DONO);
+  assert.equal(producao(null).teto, 0);
+  assert.ok(producao(null).auditoria?.laudo);
 });

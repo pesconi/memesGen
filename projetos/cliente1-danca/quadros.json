@@ -1,408 +1,74 @@
 {
  "aviso": "Plano sem gasto. Caminhos relativos a cenas/cliente1/ (fora do Git). Nada é enviado antes do ok do dono ao valor.",
- "duracaoPrevista": 30.2,
  "bpm": 130,
- "musica": {
-  "arquivo": "cenas/venda1/musica/funk_s9102.flac",
-  "inicio": 0
- },
- "precos": {
-  "seedream45": 0.04,
-  "nano2": 0.08,
-  "kling4_720p": 0.157,
-  "kling4_1080p": 0.235
- },
- "comum": "Photorealistic cinematic film still, vertical 9:16, natural skin with real texture, 50 mm lens, not a selfie. Dusk, deep violet-blue sky with a thin warm band on the horizon behind them, soft key light from the front right, same light in every frame. Generic invented city, no recognizable building. All people are adults. Everyone wears the gloves of the suit on both hands, no bare hands. No text, no letters, no logos, no weapons, no holsters, no pistol grips, no masks, no lightning bolts, no stars. Only the named people are in the picture; nobody else at the edges or in the background. Every visible hand belongs to an arm that is visible up to the shoulder; an arm that hangs down stays close to the body and leaves the picture only at the bottom edge. Anatomically correct hands with five fingers.",
- "identidade": "The face of each person comes only from that person's face photos: keep the same facial features, age, skin tone, hair and glasses; eyes at natural opening; head turned at most 30 degrees from the camera. The costume pictures define only the clothes. If a background or framing picture shows people, ignore their faces.",
- "pessoas": {
-  "P1": "the bearded man with short dark hair and black-framed glasses, dark armored suit with copper-orange accents, plain hollow bronze hexagon on the chest, brown utility belt with closed pouches, plain trousers without holsters",
-  "P2": "the woman with the teal-blue bob haircut with bangs and red lipstick, teal and black armored suit, long teal cape, plain teal drop-shaped emblem on the chest",
-  "P3": "the man with short styled dark hair and short beard, blue and gold armored suit, plain solid gold diamond on the chest, gold belt",
-  "P4": "the young man with a full head of thick curly black hair, clean-shaven, deep purple and black armored suit with gold trim, plain gold disc on the chest; no red, no silver",
-  "P5": "the man with short neat black hair, clean-shaven, dark blue and silver armored suit, one small plain silver plate high on the center of the chest",
-  "P6": "the woman with long wavy brown hair and black rectangular glasses, green and bronze armored suit, plain bronze leaf on the chest"
- },
- "preparo": [
-  {
-   "id": "vestidos",
-   "modelo": "seedream45",
-   "imagens": 6,
-   "nota": "teste dos seis rostos já vestidos; espera o ok do dono"
-  },
-  {
-   "id": "figurino",
-   "modelo": "seedream45",
-   "imagens": 6,
-   "nota": "um por pessoa, corpo inteiro sem cabeça, emblema novo; usado em todos os quadros"
-  },
-  {
-   "id": "cenario",
-   "modelo": "seedream45",
-   "imagens": 3,
-   "nota": "rua, laje e varanda vazias; terraço (inteiro, esquerda e direita) e faíscas feitos no PC"
-  }
- ],
+ "batidaDoGrave": 32,
+ "fim": 30.2,
+ "musica": {"arquivo":"cenas/venda1/musica/funk_s9102.flac","inicio":0},
+ "precos": {"seedream45":0.04,"kling4_720p":0.157,"kling4_1080p":0.235},
+ "historia": "Começo da noite na cidade. Num terraço vazio acende uma coluna de luz dourada: é o chamado. O pulso de luz viaja pela cidade e acende, um de cada vez, o emblema de seis heróis, cada um no seu lugar, olhando para a luz, que fica atrás da câmera. Cada um parte do seu jeito: P1 e P5 correndo, P3 e P4 voando, P2 e P6 sumindo em faíscas. A coluna se apaga, o som prende por meio segundo. No grave a coluna volta e eles chegam ao terraço como partiram: P3 e P4 pousam do voo, P1 e P5 entram na corrida, P2 e P6 saem das faíscas. Cada dupla já chega dançando funk, cada um no seu estilo. No fim os seis, lado a lado, baixam o punho e param na pose da foto, primeiro três, depois três, depois os seis juntos, com a coluna acesa atrás. Ninguém fala.",
+ "comum": "Photorealistic cinematic film still, vertical 9:16, shot on a full-frame cinema camera, 75 mm lens, shallow depth of field, tack sharp on the eyes. Early night, deep blue, more than half of the picture in shadow. Two light colors: warm gold and cold night blue; the only other color of light is that of small sparks, when the scene has them. Natural skin with pores, small marks, a little sweat and the person's own asymmetry, no beauty retouching. The suits are real worn objects: heavy fabric, seams, scratched metal, a little dust. Fine dust and sparks float at three depths: big and blurred in front, medium, and haze behind. Generic invented city, no recognizable building. All people are adults. Everyone wears the gloves of the suit on both hands, no bare hands. No text, no letters, no logos, no weapons, no holsters, no masks, no lightning, no stars. Only the named people are in the picture; nobody else at the edges or in the background. Every visible hand belongs to an arm that is visible up to the shoulder. Anatomically correct hands with five fingers.",
+ "identidade": "The face of each person comes only from that person's face photos: keep the same facial features, age, skin tone, hair and glasses; head turned at most 30 degrees from the camera, both eyes visible with a small catchlight. The costume pictures define only the clothes.",
+ "pessoas": {"P1":"the bearded man with short dark hair and black-framed glasses, dark armored suit with copper-orange accents, plain hollow bronze hexagon on the chest, brown utility belt with closed pouches, plain trousers without holsters","P2":"the woman with the teal-blue bob haircut with bangs and red lipstick, teal and black armored suit, long teal cape, plain teal drop-shaped emblem on the chest","P3":"the man with short styled dark hair and short beard, blue and gold armored suit, plain solid gold diamond on the chest, gold belt","P4":"the young man with a full head of thick curly black hair, clean-shaven, deep purple and black armored suit with gold trim, plain gold disc on the chest; no red, no silver","P5":"the man with short neat black hair, clean-shaven, dark blue and silver armored suit, one small plain silver plate high on the center of the chest","P6":"the woman with long wavy brown hair and black rectangular glasses, green and bronze armored suit, plain bronze leaf on the chest"},
  "clipes": [
-  {
-   "id": "A",
-   "de": 0,
-   "ate": 2.77,
-   "acao": "O terraço vazio; a coluna de luz acende e cresce até cobrir a tela",
-   "saida": "clarão cobre a tela, na batida",
-   "noPC": true,
-   "segundosPagos": 0,
-   "primeiro": null,
-   "ultimo": null
-  },
-  {
-   "id": "B",
-   "de": 2.77,
-   "ate": 6.46,
-   "acao": "P1 e P5 correm para a câmera e saem pela direita",
-   "saida": "clarão do 2º chamado, na batida, nascendo do lado da saída (direita)",
-   "segundosPagos": 4,
-   "primeiro": "B1",
-   "ultimo": null,
-   "movimento": "Locked camera. P1 and P5, already running, come toward the camera and leave the frame at the right edge before second 3, first P5, then P1, faces toward the camera as long as possible. They do not fade or dissolve. The street stays empty.",
-   "fimLivre": "o fundo do primeiro quadro não é idêntico ao da rua vazia; o corte vem no clarão"
-  },
-  {
-   "id": "C",
-   "de": 6.46,
-   "ate": 10.15,
-   "acao": "P3 e P4 decolam e saem por cima",
-   "saida": "clarão do 3º chamado, na batida, nascendo do lado da saída (alto)",
-   "segundosPagos": 4,
-   "primeiro": "C1",
-   "ultimo": null,
-   "movimento": "Locked camera. P3 and P4 push off at once and fly straight up, leaving the frame at the top edge together before second 3. They do not fade or dissolve. The rooftop stays empty.",
-   "fimLivre": "o fundo do primeiro quadro não é idêntico ao da laje vazia; o corte vem no clarão"
-  },
-  {
-   "id": "D",
-   "de": 10.15,
-   "ate": 13.85,
-   "acao": "As faíscas envolvem P2 e P6 até encher o quadro",
-   "saida": "as faíscas cobrem tudo; o clipe seguinte abre nas mesmas faíscas",
-   "segundosPagos": 4,
-   "primeiro": "D1",
-   "ultimo": "cenario/faiscas.png",
-   "movimento": "Locked camera. Blue sparks from P2 and green sparks from P6 grow, swirl around both and fill the whole frame until nobody is visible."
-  },
-  {
-   "id": "E",
-   "de": 13.85,
-   "ate": 18.46,
-   "acao": "P6 já dança sozinha quando as faíscas se abrem; P5 entra no passo e dançam juntos",
-   "saida": "gesto: os dois erguem a mão e olham para cima",
-   "segundosPagos": 5,
-   "primeiro": "E1",
-   "ultimo": "E2",
-   "movimento": "Locked camera. P6 dances alone for two seconds, swaying and snapping her fingers. Then P5 comes in from the left edge with a last running step that turns into sharp robot arm moves, and stops beside her. They dance side by side on a steady 130 bpm beat and end raising the right hand and looking up."
-  },
-  {
-   "id": "F",
-   "de": 18.46,
-   "ate": 23.08,
-   "acao": "P3 e P4 pousam na batida e já saem dançando",
-   "saida": "gesto: P3 aponta para o alto à esquerda, para onde o fundo anda",
-   "segundosPagos": 5,
-   "primeiro": "F1",
-   "ultimo": "F2",
-   "movimento": "Locked camera. P3 and P4 land together on the rooftop floor with a soft dip of the knees and go straight into the dance on a steady 130 bpm beat: P4 bounces opening and crossing his forearms, P3 does quick light passinho footwork with loose arms. Their feet stay on the floor in front of the low wall. It ends with P3 pointing to the upper left."
-  },
-  {
-   "id": "G",
-   "de": 23.08,
-   "ate": 27.69,
-   "acao": "P2 surge no meio da onda e P1 entra dançando; os dois dançam",
-   "saida": "gesto: os dois erguem um punho na batida",
-   "segundosPagos": 5,
-   "primeiro": "G1",
-   "ultimo": "G2",
-   "movimento": "Locked camera. P2 dances alone for two seconds, a flowing wave going from one arm to the other. Then P1 comes in from the left edge with a last running step that turns into popping shoulders and chest, and stops beside her. They dance side by side on a steady 130 bpm beat and end raising the right fist beside the head."
-  },
-  {
-   "id": "H",
-   "de": 27.69,
-   "ate": 30.2,
-   "acao": "Os seis baixam o punho juntos e param na pose da foto",
-   "saida": "fim",
-   "segundosPagos": 6,
-   "metades": [
-    {
-     "primeiro": "H1e",
-     "ultimo": "H2e",
-     "segundosPagos": 3
-    },
-    {
-     "primeiro": "H1d",
-     "ultimo": "H2d",
-     "segundosPagos": 3
-    }
-   ],
-   "primeiro": "H1e",
-   "ultimo": "H2e",
-   "movimento": "Locked camera. The three lower their raised fists at the same time and settle into the final pose, then stay almost still: only breathing, hair and cape moving in the wind."
-  }
+  {"id":"A","noPC":true,"segundosPagos":0,"primeiro":null,"ultimo":null,"acao":"O terraço vazio e escuro; a coluna de luz acende aos 0,9 s e cresce. Ninguém em cena","saida":"um anel de luz sai da coluna, varre a cidade inteira e cobre a tela: é o pulso que acende os emblemas"},
+  {"id":"P1","segundosPagos":3,"primeiro":"P1-parede","ultimo":null,"fimLivre":"sai de quadro cobrindo a câmera","acao":"P1 já está encarando a luz; arranca correndo e passa rente à câmera pela direita da tela","saida":"o ombro escuro dele cobre a tela inteira e o plano seguinte nasce de trás","movimento":"Locked low camera. The man keeps his eyes on the light just past the lens for one second, dust drifting, then bursts into a run straight at the camera and passes it close on the right side; before second 2 his dark shoulder fills the entire frame."},
+  {"id":"P3","segundosPagos":3,"primeiro":"P3-parede","ultimo":null,"fimLivre":"sai de quadro por cima","acao":"P3 já está encarando a luz; dispara para o alto e sai por cima, deixando um rastro dourado (da montagem)","saida":"ele some por cima e a poeira da decolagem, reforçada na montagem, cobre a tela","movimento":"Locked low camera. The man keeps his eyes on the light above the lens for one second, wind rising in his hair, then shoots straight up like a launch and leaves through the top edge in an instant. The rooftop behind stays empty, dust swirling."},
+  {"id":"P2","segundosPagos":3,"primeiro":"P2-parede","ultimo":"cenario/faiscas-azul.png","acao":"Faíscas azuis crescem em volta de P2 até encher a tela e ela some nelas","saida":"as faíscas azuis enchem a tela; delas nasce o plano seguinte","movimento":"Locked low camera. The woman holds her gaze, face clear, as blue sparks grow from her raised hand; only in the last second they burst around her and fill the whole frame until nobody is visible."},
+  {"id":"P5","segundosPagos":3,"primeiro":"P5-parede","ultimo":null,"fimLivre":"sai de quadro cobrindo a câmera","acao":"P5 já está encarando a luz; arranca correndo e passa rente à câmera pela direita da tela","saida":"o corpo escuro dele cobre a tela inteira e o plano seguinte nasce de trás","movimento":"Locked low camera. The man keeps his eyes on the light just past the lens for one second, then explodes into a sprint straight at the camera and passes it close on the right side; before second 2 his dark suit fills the entire frame."},
+  {"id":"P4","segundosPagos":3,"primeiro":"P4-parede","ultimo":null,"fimLivre":"sai de quadro por cima","acao":"P4 já está encarando a luz; dispara para o alto e sai por cima, deixando um rastro dourado (da montagem)","saida":"ele some por cima e a poeira da decolagem, reforçada na montagem, cobre a tela","movimento":"Locked low camera. The young man keeps his eyes on the light above the lens for one second, curls blown by the wind, then shoots straight up like a launch and leaves through the top edge in an instant. The rooftop behind stays empty, dust swirling."},
+  {"id":"P6","segundosPagos":3,"primeiro":"P6-parede","ultimo":"cenario/faiscas-verde.png","acao":"Faíscas verdes crescem em volta de P6 até encher a tela e ela some nelas","saida":"as faíscas verdes enchem a tela e as últimas continuam caindo no plano seguinte, já no terraço","movimento":"Locked low camera. The woman holds her gaze, face clear, as green sparks grow from her raised hand; only in the last second they burst around her and fill the whole frame until nobody is visible."},
+  {"id":"S","noPC":true,"segundosPagos":0,"primeiro":null,"ultimo":null,"acao":"O terraço vazio com a coluna já morrendo; no meio segundo final, quase silêncio: só as últimas faíscas caindo e os mesmos dois rastros dourados de P3 e P4, grossos, que descem do céu para o piso","saida":"os dois rastros tocam o piso um instante antes do corte; no grave a luz da coluna sobe de novo, sobre as botas"},
+  {"id":"E","danca":true,"segundosPagos":4,"primeiro":"E1","ultimo":null,"fimLivre":"a montagem corta no meio da dança","acao":"P3 e P4, já com as botas no chão no impacto do pouso, sobem do agachamento quicando e seguem no passinho","saida":"corte na batida, com os dois ainda dançando","movimento":"Locked low camera. The two men have just hit the ground: they spring up from the crouch on the beat and keep bouncing into quick light funk footwork on the spot at a steady 130 bpm, knees crossing, loose arms, each in his own style, always on the floor in front of the low wall. They never swap places."},
+  {"id":"F","danca":true,"segundosPagos":4,"primeiro":"F1","ultimo":null,"fimLivre":"a montagem corta no meio da dança","acao":"P1 e P5 surgem da poeira que encerra o trecho anterior, na última passada da corrida, e o impulso vira dança: P1 marca ombro e peito, P5 trava os braços como robô","saida":"corte na batida, com os dois ainda dançando","movimento":"Locked low camera. Already in the last stride of a run at the first frame, they land on their marks and the momentum becomes dance on the spot at a steady 130 bpm: the bearded man pops his shoulders and chest, the man in blue and silver snaps his forearms in sharp robot stops. They stay side by side and never swap places."},
+  {"id":"G","danca":true,"segundosPagos":4,"primeiro":"G1","ultimo":null,"fimLivre":"a montagem corta no meio da dança","acao":"P2 e P6, saindo das últimas faíscas, dançam: P2 numa onda de braços, P6 balançando o quadril","saida":"corte na batida, coberto pelas faíscas azuis de P2","movimento":"Locked low camera. The last sparks fly off them as they dance on the spot at a steady 130 bpm: the woman with teal hair sends a wave from one arm to the other, the woman with long brown hair sways her hips with one hand on her waist. They stay side by side and never swap places."},
+  {"id":"H1","segundosPagos":3,"primeiro":"H1e","ultimo":"H2e","acao":"P1, P2 e P3, lado a lado, baixam o punho e param na pose da foto","saida":"corte na batida para os outros três, no mesmo gesto e no mesmo terraço","movimento":"Locked camera. Within the first half second the three lower their raised fists together in one fast firm move; both hands of the bearded man land on his hips, both hands of the woman come low in front of her, the other man lets his arms rest at his sides. Then they hold the pose: only breathing, hair and cape moving in the wind."},
+  {"id":"H2","segundosPagos":3,"primeiro":"H1d","ultimo":"H2d","acao":"P4, P5 e P6, lado a lado, baixam o punho e param na pose da foto","saida":"corte na batida: o quadro abre e mostra os seis juntos","movimento":"Locked camera. Within the first half second the three lower their raised fists together in one fast firm move; the young man with curly hair folds his arms across his chest, the man in blue and silver closes both fists at his sides, the woman puts one hand on her hip. Then they hold the pose: only breathing and hair moving in the wind."},
+  {"id":"J","noPC":true,"segundosPagos":0,"primeiro":null,"ultimo":null,"acao":"Os seis de corpo inteiro, do cabelo às botas, lado a lado e ombro com ombro, já parados na pose da foto: a montagem junta o fim dos clipes H1 (à esquerda) e H2 (à direita), filmados no mesmo terraço, com a coluna de luz no meio, atrás da fila. Faíscas, vento e uma aproximação leve","saida":"fim, na última batida"}
+ ],
+ "cortes": [
+  {"fonte":"A","de":0,"ate":6,"tamanho":"geral","trecho":0,"liga":"abre o filme"},
+  {"fonte":"P1-parede","de":6,"ate":7,"tamanho":"detalhe","liga":"causa e efeito: o pulso da coluna acende o emblema de P1"},
+  {"fonte":"P1","de":7,"ate":10,"tamanho":"rosto","trecho":0.5,"liga":"parte e todo: do emblema ao rosto"},
+  {"fonte":"P3-parede","de":10,"ate":11,"tamanho":"detalhe","liga":"cobertura: o ombro de P1 enche a tela e dele nasce o emblema de P3 acendendo"},
+  {"fonte":"P3","de":11,"ate":14,"tamanho":"rosto","trecho":0.5,"liga":"parte e todo: do emblema ao rosto"},
+  {"fonte":"P2-parede","de":14,"ate":15,"tamanho":"detalhe","liga":"cobertura: a poeira da decolagem abre no emblema de P2 acendendo"},
+  {"fonte":"P2","de":15,"ate":18,"tamanho":"rosto","trecho":1.6,"liga":"parte e todo: do emblema ao rosto"},
+  {"fonte":"P5-parede","de":18,"ate":19,"tamanho":"detalhe","liga":"cobertura: as faíscas azuis abrem no emblema de P5 acendendo"},
+  {"fonte":"P5","de":19,"ate":22,"tamanho":"rosto","trecho":0.5,"liga":"parte e todo: do emblema ao rosto"},
+  {"fonte":"P4-parede","de":22,"ate":23,"tamanho":"detalhe","liga":"cobertura: o corpo escuro de P5 enche a tela e dele nasce o emblema de P4 acendendo"},
+  {"fonte":"P4","de":23,"ate":26,"tamanho":"rosto","trecho":0.5,"liga":"parte e todo: do emblema ao rosto"},
+  {"fonte":"P6-parede","de":26,"ate":27,"tamanho":"detalhe","liga":"cobertura: a poeira da decolagem abre no emblema de P6 acendendo"},
+  {"fonte":"P6","de":27,"ate":30,"tamanho":"rosto","trecho":1.6,"liga":"parte e todo: do emblema ao rosto"},
+  {"fonte":"S","de":30,"ate":32,"tamanho":"geral","trecho":0,"liga":"forma: as mesmas faíscas verdes continuam caindo no terraço vazio"},
+  {"fonte":"E1","de":32,"ate":33,"tamanho":"detalhe","liga":"causa e efeito: o grave é o baque das botas no piso, com a poeira do pouso"},
+  {"fonte":"E","de":33,"ate":36,"tamanho":"geral","trecho":0,"liga":"parte e todo: das botas aos dois que acabam de pousar, com a coluna de volta"},
+  {"fonte":"E","de":36,"ate":38,"tamanho":"medio","trecho":1.39,"liga":"mesmo movimento: aproxima de P4 no quique","foco":"P4"},
+  {"fonte":"F","de":38,"ate":41,"tamanho":"geral","trecho":0,"liga":"cobertura: a poeira do quique enche a tela e dela saem os dois na última passada"},
+  {"fonte":"F","de":41,"ate":43,"tamanho":"medio","trecho":1.39,"liga":"mesmo movimento: aproxima de P5 na travada do braço","foco":"P5"},
+  {"fonte":"G1","de":43,"ate":44,"tamanho":"detalhe","liga":"forma: do braço que trava à mão de P2 soltando faíscas"},
+  {"fonte":"G","de":44,"ate":47,"tamanho":"geral","trecho":0,"liga":"parte e todo: da mão à dupla que sai das faíscas"},
+  {"fonte":"G","de":47,"ate":49,"tamanho":"medio","trecho":1.39,"liga":"mesmo movimento: aproxima de P6 no balanço","foco":"P6"},
+  {"fonte":"P3-parede","de":49,"ate":50,"tamanho":"detalhe","liga":"forma e cor: o emblema dourado de P3 pulsa na batida"},
+  {"fonte":"E","de":50,"ate":53,"tamanho":"geral","trecho":2.4,"liga":"parte e todo: do emblema de P3 ao passinho dele com P4, de corpo inteiro"},
+  {"fonte":"F","de":53,"ate":56,"tamanho":"medio","trecho":2.4,"liga":"mesmo movimento: o balanço de P3 e P4 continua no ombro de P1","foco":"P1"},
+  {"fonte":"G","de":56,"ate":59,"tamanho":"medio","trecho":2.4,"liga":"mesmo movimento: do ombro de P1 à onda de braços de P2","foco":"P2"},
+  {"fonte":"H1","de":59,"ate":61,"tamanho":"geral","trecho":0.2,"liga":"cobertura: faíscas azuis da mão de P2, postas na montagem, enchem a tela inteira e, quando abrem, os três estão de punho no alto"},
+  {"fonte":"H2","de":61,"ate":63,"tamanho":"geral","trecho":0.2,"liga":"mesmo movimento: um gesto por trio, um em cada batida forte"},
+  {"fonte":"J","de":63,"ate":null,"tamanho":"geral","trecho":0,"liga":"parte e todo: dos trios aos seis"}
  ],
  "quadros": [
-  {
-   "id": "B1",
-   "pessoas": [
-    "P1",
-    "P5"
-   ],
-   "refs": [
-    "cenario/rua.png",
-    "rosto-mestre/aprovado/p1.png",
-    "recortes/p1-rosto.png",
-    "figurino/p1.png",
-    "rosto-mestre/aprovado/p5.png",
-    "recortes/p5-rosto.png",
-    "figurino/p5.png"
-   ],
-   "prompt": "P1 on the left and P5 on the right, side by side, start to run toward the camera: bodies leaning forward, elbows bent, both fists of each one at chest height, chest emblems glowing softly gold, excited closed-mouth smiles.",
-   "maos": 4,
-   "enquadramento": "perto"
-  },
-  {
-   "id": "C1",
-   "pessoas": [
-    "P3",
-    "P4"
-   ],
-   "refs": [
-    "cenario/laje.png",
-    "rosto-mestre/aprovado/p3.png",
-    "recortes/p3-rosto.png",
-    "figurino/p3.png",
-    "rosto-mestre/aprovado/p4.png",
-    "recortes/p4-rosto.png",
-    "figurino/p4.png"
-   ],
-   "prompt": "P3 on the left and P4 on the right dip down to jump, both forearms of each one raised in front of the body, fists at chest height, chest emblems glowing softly gold, hair moved by the wind, big smiles, plenty of sky above them.",
-   "maos": 4,
-   "enquadramento": "perto"
-  },
-  {
-   "id": "D1",
-   "pessoas": [
-    "P2",
-    "P6"
-   ],
-   "refs": [
-    "cenario/varanda.png",
-    "rosto-mestre/aprovado/p2.png",
-    "recortes/p2-rosto.png",
-    "figurino/p2.png",
-    "rosto-mestre/aprovado/p6.png",
-    "recortes/p6-rosto.png",
-    "figurino/p6.png"
-   ],
-   "prompt": "P2 on the left and P6 on the right raise both hands in front of the chest; small soft blue sparks around the hands of P2 and small soft green sparks around the hands of P6, chest emblems glowing softly gold, hair moved by the wind, knowing closed-mouth smiles.",
-   "maos": 4,
-   "enquadramento": "perto"
-  },
-  {
-   "id": "E1",
-   "pessoas": [
-    "P6"
-   ],
-   "refs": [
-    "cenario/perto-dir.png",
-    "rosto-mestre/aprovado/p6.png",
-    "recortes/p6-rosto.png",
-    "figurino/p6.png"
-   ],
-   "prompt": "P6 a little to the right of the center, swaying, one hand snapping fingers beside her head with the elbow bent, the other arm down, the last soft green sparks vanishing around her, closed-mouth smile. Chest emblems still glowing softly gold.",
-   "maos": 1,
-   "enquadramento": "perto"
-  },
-  {
-   "id": "E2",
-   "pessoas": [
-    "P5",
-    "P6"
-   ],
-   "refs": [
-    "cenario/perto-dir.png",
-    "rosto-mestre/aprovado/p5.png",
-    "recortes/p5-rosto.png",
-    "figurino/p5.png",
-    "rosto-mestre/aprovado/p6.png",
-    "recortes/p6-rosto.png",
-    "figurino/p6.png"
-   ],
-   "prompt": "P5, the man in the blue suit, stands on the LEFT side of the picture; P6, the woman in the green suit, stands on the RIGHT side of the picture. Both raise the right hand above the head at the same time, elbow bent, left arm down, eyes and chin slightly up, smiling, P6 with the mouth closed. Chest emblems still glowing softly gold. Same arm for everybody: the right arm of each person is the one at the left side of that person as seen by the viewer.",
-   "maos": 2,
-   "enquadramento": "perto"
-  },
-  {
-   "id": "F1",
-   "pessoas": [
-    "P3",
-    "P4"
-   ],
-   "refs": [
-    "cenario/centro.png",
-    "rosto-mestre/aprovado/p3.png",
-    "recortes/p3-rosto.png",
-    "figurino/p3.png",
-    "rosto-mestre/aprovado/p4.png",
-    "recortes/p4-rosto.png",
-    "figurino/p4.png"
-   ],
-   "prompt": "P3 at the left and P4 at the right are landing from a flight: in the air just above the rooftop floor, boots a hand above the paving, knees slightly bent, both forearms of each one raised in front of the body, hair lifted by the fall, big smiles. Their soft shadows lie on the floor right below their boots. Chest emblems still glowing softly gold.",
-   "maos": 4,
-   "enquadramento": "inteiro"
-  },
-  {
-   "id": "F2",
-   "pessoas": [
-    "P3",
-    "P4"
-   ],
-   "refs": [
-    "cenario/centro.png",
-    "rosto-mestre/aprovado/p3.png",
-    "recortes/p3-rosto.png",
-    "figurino/p3.png",
-    "rosto-mestre/aprovado/p4.png",
-    "recortes/p4-rosto.png",
-    "figurino/p4.png"
-   ],
-   "prompt": "P3 at the left is in the middle of a light footwork dance step, one foot crossing in front of the other, his right arm, the one nearer the left edge of the picture, pointing up and away toward the upper left corner, not across his head; his other arm low and attached close to his body; P4 at the right bounces on bent knees with both fists at chest height, curls in motion, both smiling. Chest emblems still glowing softly gold.",
-   "maos": 4,
-   "enquadramento": "inteiro"
-  },
-  {
-   "id": "G1",
-   "pessoas": [
-    "P2"
-   ],
-   "refs": [
-    "cenario/perto-esq.png",
-    "rosto-mestre/aprovado/p2.png",
-    "recortes/p2-rosto.png",
-    "figurino/p2.png"
-   ],
-   "prompt": "P2 a little to the right of the center, in the middle of an arm wave with elbows bent and both hands in front of her shoulders, cape swinging, the last soft blue sparks vanishing around her, closed-mouth smile. Chest emblems still glowing softly gold.",
-   "maos": 2,
-   "enquadramento": "perto"
-  },
-  {
-   "id": "G2",
-   "pessoas": [
-    "P1",
-    "P2"
-   ],
-   "refs": [
-    "cenario/perto-esq.png",
-    "rosto-mestre/aprovado/p1.png",
-    "recortes/p1-rosto.png",
-    "figurino/p1.png",
-    "rosto-mestre/aprovado/p2.png",
-    "recortes/p2-rosto.png",
-    "figurino/p2.png"
-   ],
-   "prompt": "P1 on the left and P2 on the right raise the right fist beside the head at the same time, elbow bent, left arm down, one shoulder of P1 popped forward, cape of P2 swinging, confident closed-mouth smiles. Chest emblems still glowing softly gold. Same arm for everybody: the right arm of each person is the one at the left side of that person as seen by the viewer.",
-   "maos": 2,
-   "enquadramento": "perto"
-  },
-  {
-   "id": "H1e",
-   "pessoas": [
-    "P1",
-    "P2",
-    "P3"
-   ],
-   "refs": [
-    "cenario/seis-esq.png",
-    "rosto-mestre/aprovado/p1.png",
-    "recortes/p1-rosto.png",
-    "figurino/p1.png",
-    "rosto-mestre/aprovado/p2.png",
-    "recortes/p2-rosto.png",
-    "figurino/p2.png",
-    "rosto-mestre/aprovado/p3.png",
-    "recortes/p3-rosto.png",
-    "figurino/p3.png"
-   ],
-   "prompt": "Three people in a line, left to right P1, P2, P3. All three, P2 included, raise the right fist beside the head with the elbow bent, only one fist per person is raised; the left arm of each one hangs straight down with the open hand beside the thigh, smiling at the camera; P2 wears her long cape. Same arm for everybody: the right arm of each person is the one at the left side of that person as seen by the viewer.",
-   "maos": 6,
-   "enquadramento": "inteiro"
-  },
-  {
-   "id": "H2e",
-   "pessoas": [
-    "P1",
-    "P2",
-    "P3"
-   ],
-   "refs": [
-    "cenario/seis-esq.png",
-    "rosto-mestre/aprovado/p1.png",
-    "recortes/p1-rosto.png",
-    "figurino/p1.png",
-    "rosto-mestre/aprovado/p2.png",
-    "recortes/p2-rosto.png",
-    "figurino/p2.png",
-    "rosto-mestre/aprovado/p3.png",
-    "recortes/p3-rosto.png",
-    "figurino/p3.png"
-   ],
-   "prompt": "Three people in a line, left to right, in the pose of the group photo: P1 with both hands on his hips, P2 with both hands slightly forward and a faint blue glow, P3 with both arms at his sides. Same expressions as in the photo.",
-   "maos": 6,
-   "parado": true,
-   "enquadramento": "inteiro"
-  },
-  {
-   "id": "H1d",
-   "pessoas": [
-    "P4",
-    "P5",
-    "P6"
-   ],
-   "refs": [
-    "cenario/seis-dir.png",
-    "rosto-mestre/aprovado/p4.png",
-    "recortes/p4-rosto.png",
-    "figurino/p4.png",
-    "rosto-mestre/aprovado/p5.png",
-    "recortes/p5-rosto.png",
-    "figurino/p5.png",
-    "rosto-mestre/aprovado/p6.png",
-    "recortes/p6-rosto.png",
-    "figurino/p6.png"
-   ],
-   "prompt": "Three people in a line, left to right P4, P5, P6. Each one raises only the right fist beside the head with the elbow bent, only one fist per person is raised; the left arm of each one hangs straight down with the open hand beside the thigh, smiling at the camera. Same arm for everybody: the right arm of each person is the one at the left side of that person as seen by the viewer.",
-   "maos": 6,
-   "enquadramento": "inteiro"
-  },
-  {
-   "id": "H2d",
-   "pessoas": [
-    "P4",
-    "P5",
-    "P6"
-   ],
-   "refs": [
-    "cenario/seis-dir.png",
-    "rosto-mestre/aprovado/p4.png",
-    "recortes/p4-rosto.png",
-    "figurino/p4.png",
-    "rosto-mestre/aprovado/p5.png",
-    "recortes/p5-rosto.png",
-    "figurino/p5.png",
-    "rosto-mestre/aprovado/p6.png",
-    "recortes/p6-rosto.png",
-    "figurino/p6.png"
-   ],
-   "prompt": "Three people in a line, left to right, in the pose of the group photo: P4 with arms crossed, P5 with closed fists at his sides, P6 with one hand on her hip, the other arm down, and a faint green glow. Same expressions as in the photo.",
-   "maos": 6,
-   "parado": true,
-   "enquadramento": "inteiro"
-  }
+  {"id":"P1-parede","pessoas":["P1"],"lugar":"parede-rua","enquadramento":"parede","maos":0,"prompt":"P1, body turned three quarters to the right side of the picture, one shoulder forward, weight about to go: the second before he runs. Chin a little down, eyes up at a light just above the lens, jaw set, mouth closed, one thought on his face: finally. Both arms down, hands out of the picture. The gold of his hexagon emblem lights his beard and the rims of his glasses from below."},
+  {"id":"P3-parede","pessoas":["P3"],"lugar":"parede-laje","enquadramento":"parede","maos":0,"prompt":"P3, body turned three quarters to the left side of the picture, chest rising with a deep breath: the second before he takes off. Chin a little down, eyes up at a light just above the lens, half smile held on one side with the mouth closed, one thought on his face: I knew it. Both arms down, hands out of the picture. The gold of his diamond emblem lights his jaw and collar from below, wind lifts his hair."},
+  {"id":"P2-parede","pessoas":["P2"],"lugar":"parede-varanda","enquadramento":"parede","maos":1,"prompt":"P2, body turned three quarters to the left side of the picture, cape blown sideways behind her. The gloved hand nearer the right edge of the picture is raised beside her shoulder, below the chin, palm half open with small blue sparks rising from it; the other arm is down, its hand out of the picture. Chin a little down, steady eyes straight into the lens, mouth closed, one thought on her face: watch this. The gold of her drop emblem and the blue sparks light her face from below, one from each side."},
+  {"id":"P5-parede","pessoas":["P5"],"lugar":"parede-rua","enquadramento":"parede","maos":0,"prompt":"P5, body turned three quarters to the right side of the picture, shoulders low and coiled like a sprinter: the second before he runs. Chin down, eyes up at a light just above the lens, brows slightly drawn, mouth closed, breath visible in the cold air, one thought on his face: now. Both arms down, hands out of the picture. The gold of his small plate emblem lights his jaw from below."},
+  {"id":"P4-parede","pessoas":["P4"],"lugar":"parede-laje","enquadramento":"parede","maos":0,"prompt":"P4, body turned three quarters to the right side of the picture, curls blown back by a rising wind: the second before he takes off. Chin slightly up, eyes up at a light just above the lens, daring look with the mouth closed, one thought on his face: my turn. Both arms down, hands out of the picture. The gold of his disc emblem lights his jaw and the edges of his curls from below."},
+  {"id":"P6-parede","pessoas":["P6"],"lugar":"parede-varanda","enquadramento":"parede","maos":1,"prompt":"P6, body turned three quarters to the right side of the picture, long hair moved by the wind. The gloved hand nearer the left edge of the picture is raised beside her shoulder, below the chin, fingers about to snap, small green sparks rising from them; the other arm is down, its hand out of the picture. Chin a little down, eyes straight into the lens over a calm closed mouth, one eyebrow slightly raised, one thought on her face: you are not ready. The gold of her leaf emblem and the green sparks light her face from below, one from each side."},
+  {"id":"E1","pessoas":["P3","P4"],"lugar":"noite-centro","enquadramento":"impacto","maos":4,"prompt":"P3 on the left side and P4 on the right side have just landed from a flight, both in a deep athletic crouch facing the camera, both boots of each one flat on the paving, knees bent wide, each with the elbows out and both gloved fists in front of the chest, a ring of dust blowing outward along the floor around the boots, hair still lifted by the fall. Faces up toward the lens, fierce and amused, mouths closed. The column of light stands behind them, between the two. Chest emblems glow gold."},
+  {"id":"F1","pessoas":["P1","P5"],"lugar":"noite-perto-esq","enquadramento":"medio","maos":4,"prompt":"P1 on the left side and P5 on the right side are running straight at the camera, caught in the last stride before stopping: bodies leaning forward and off balance, elbows bent, both gloved fists of each one between waist and chest height in front of the body, dust kicked up around them. Looks of intent, mouths closed, P1 with a hint of a smile on one side. Chest emblems glow gold. The column of light is at the right edge, behind them."},
+  {"id":"G1","pessoas":["P2","P6"],"lugar":"noite-perto-dir","enquadramento":"medio","maos":4,"prompt":"P2 on the left side and P6 on the right side burst out of a cloud of sparks already dancing: blue sparks fly off P2, green sparks fly off P6. P2 is in the middle of an arm wave, elbows bent, both gloved hands in front of her shoulders, cape swinging. P6 has her hips pushed to one side, one gloved hand on her waist and the other snapping fingers beside her shoulder, long hair swinging. Confident looks, mouths closed. Chest emblems glow gold. The column of light is at the left edge, behind them."},
+  {"id":"H1e","pessoas":["P1","P2","P3"],"lugar":"noite-seis-esq","enquadramento":"grupo","maos":6,"prompt":"Three people in a line, full body with boots on the floor, left to right P1, P2, P3. Each one raises one gloved fist beside the head, elbow bent: the fist nearer the left edge of the picture in all three. The other arm of each one hangs straight down with the gloved hand closed beside the thigh. The column of light stands at the right edge, behind them. Proud and fierce, mouths closed; P2 wears her long cape. Chest emblems glow gold."},
+  {"id":"H2e","pessoas":["P1","P2","P3"],"lugar":"noite-seis-esq","enquadramento":"grupo","maos":6,"parado":true,"prompt":"Three people in a line, full body with boots on the floor, left to right, in a final hero pose: P1 with both gloved hands on his hips, P2 with both gloved hands low in front of her and a faint blue glow on them, P3 with both arms at his sides, chest open. Chins a little down, eyes into the lens, closed mouths, calm and sure. The column of light stands at the right edge, behind them. Chest emblems glow gold."},
+  {"id":"H1d","pessoas":["P4","P5","P6"],"lugar":"noite-seis-dir","enquadramento":"grupo","maos":6,"prompt":"Three people in a line, full body with boots on the floor, left to right P4, P5, P6. Each one raises one gloved fist beside the head, elbow bent: the fist nearer the left edge of the picture in all three. The other arm of each one hangs straight down with the gloved hand closed beside the thigh. The column of light stands at the left edge, behind them. Proud and fierce, mouths closed. Chest emblems glow gold."},
+  {"id":"H2d","pessoas":["P4","P5","P6"],"lugar":"noite-seis-dir","enquadramento":"grupo","maos":6,"parado":true,"prompt":"Three people in a line, full body with boots on the floor, left to right, in a final hero pose: P4 with arms crossed below the emblem and both gloved hands visible on the upper arms, P5 with closed gloved fists at his sides, P6 with one gloved hand on her hip, the other arm down with a faint green glow on the hand. Chins a little down, eyes into the lens, closed mouths, calm and sure. The column of light stands at the left edge, behind them. Chest emblems glow gold."}
  ]
 }

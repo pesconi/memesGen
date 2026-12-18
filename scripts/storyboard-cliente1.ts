@@ -2,13 +2,16 @@
 // `quadros` ENVIA à fal.ai retratos aprovados e recortes de rosto; `cenarios` e `figurino` não levam rosto. Nunca a foto do grupo.
 // Só com o ok do dono e o valor em cenas/cliente1/teto.json.
 //   node scripts/storyboard-cliente1.ts cenarios|figurino|quadros [versao] [id ...]
-//   node scripts/storyboard-cliente1.ts usar quadros B1 2     (a versão 2 passa a ser a B1 do filme)
+//   node scripts/storyboard-cliente1.ts usar quadros E1 2     (a versão 2 passa a ser a E1 do filme)
+// O quadro nasce em 2304x4096 (versoes/, para a parede e os detalhes). O do filme é a redução para 1440x2560, feita uma vez só,
+// em `usar` ou na primeira versão: é esse arquivo que o auditor vê e que vai ao vídeo, byte a byte.
+import { execFileSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, readFileSync } from 'node:fs';
-import { conferir, textoDoQuadro, type Plano } from './cliente1.ts';
-import { lote, type Producao } from './video-pago.ts';
+import { conferir, lerPlano, LIMITE_DONO, refsDo, textoDoQuadro, type Plano } from './cliente1.ts';
+import { IMAGENS, lote, type Producao } from './video-pago.ts';
 
 const PASTA = 'cenas/cliente1';
-const DESTINO: Record<string, string> = { cenarios: 'cenario', figurino: 'figurino', quadros: 'quadros' };
+const DESTINO: Record<string, string> = { cenarios: 'cenario', figurino: 'figurino', quadros: 'quadros-v2' };
 
 const LUZ = 'Use picture 1 only for the light, the sky colors and the style of the invented city: dusk, deep violet-blue sky with a thin warm band on the horizon, soft light from the front right. Photorealistic film still, vertical 9:16, 50 mm lens, camera at chest height and level. Completely empty: no people, no animals, no text, no signs, no logos, no recognizable building.';
 export const CENARIOS: Record<string, string> = {
@@ -32,19 +35,24 @@ if (import.meta.main) {
   // Os quadros citam cenario/ e figurino/ em minúsculas; a primeira versão vira a do filme até outra ser escolhida
   const final = (id: string) => `${PASTA}/${pasta}/${id.toLowerCase()}.png`;
   mkdirSync(`${PASTA}/${pasta}/versoes`, { recursive: true });
+  const adotar = (id: string, v: string) => (pasta === DESTINO.quadros
+    ? execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', arquivo(id, v), '-vf', 'scale=1440:2560:flags=lanczos', '-frames:v', '1', final(id)])
+    : copyFileSync(arquivo(id, v), final(id)));
   if (cmd === 'usar') {
-    copyFileSync(arquivo(a[0]!, a[1]!), final(a[0]!));
+    adotar(a[0]!, a[1]!);
   } else {
-    const plano = JSON.parse(readFileSync('projetos/cliente1-danca/quadros.json', 'utf8')) as Plano;
+    const plano = lerPlano();
     const erros = conferir(plano);
     if (erros.length) throw new Error(erros.join('\n'));
     const { teto } = JSON.parse(readFileSync(`${PASTA}/teto.json`, 'utf8')) as { teto: number };
-    const prod: Producao = { livro: `${PASTA}/gastos.jsonl`, teto, video: [] }; // nenhum vídeo liberado
+    const prod: Producao = { livro: `${PASTA}/gastos.jsonl`, teto: Math.min(teto, LIMITE_DONO), video: [] }; // nenhum vídeo liberado
+    const { seedream45 } = IMAGENS;
+    IMAGENS.seedream45g = { ...seedream45!, corpo: (...x) => ({ ...(seedream45!.corpo(...x) as object), image_size: { width: 2304, height: 4096 } }) };
     const v = a[0] ?? '1';
     const pedido: Record<string, (id: string) => { prompt: string; refs: string[] }> = {
       cenarios: (id) => ({ prompt: CENARIOS[id]!, refs: ['cenario/terraco.png'] }),
       figurino: (id) => ({ prompt: textoFigurino(plano, id), refs: [`roupa/${id.toLowerCase()}-roupa.png`] }),
-      quadros: (id) => { const q = plano.quadros.find((x) => x.id === id)!; return { prompt: textoDoQuadro(plano, q), refs: q.refs }; },
+      quadros: (id) => { const q = plano.quadros.find((x) => x.id === id)!; return { prompt: textoDoQuadro(plano, q), refs: refsDo(q) }; },
     };
     const todos = cmd === 'cenarios' ? Object.keys(CENARIOS) : cmd === 'figurino' ? Object.keys(plano.pessoas) : plano.quadros.map((x) => x.id);
     const ids = a.length > 1 ? a.slice(1) : todos;
@@ -52,8 +60,8 @@ if (import.meta.main) {
     if (errado) throw new Error(`id desconhecido: ${errado}`);
     await lote(prod, ids.map((id) => {
       const { prompt, refs } = pedido[cmd]!(id);
-      return { modelo: 'seedream45', saida: arquivo(id, v), seed: 200 + Number(v), prompt, refs: refs.map((r) => `${PASTA}/${r}`) };
+      return { modelo: cmd === 'quadros' ? 'seedream45g' : 'seedream45', saida: arquivo(id, v), seed: 200 + Number(v), prompt, refs: refs.map((r) => `${PASTA}/${r}`) };
     }));
-    for (const id of ids) if (!existsSync(final(id)) && existsSync(arquivo(id, v))) copyFileSync(arquivo(id, v), final(id));
+    for (const id of ids) if (!existsSync(final(id)) && existsSync(arquivo(id, v))) adotar(id, v);
   }
 }

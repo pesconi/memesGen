@@ -1,8 +1,8 @@
-# Cliente 1: "O chamado" (dança, cerca de 30 s)
+# Cliente 1: "O chamado" (dança, 30 s)
 
-Escrito em 2026-12-18. Terceira versão: a história é a mesma, **aprovada pelo dono** ("Aprovo a história"); a forma de filmar mudou depois da auditoria do Natal (`projetos/natal/auditoria-v2.md`, seção 8). Textos em `quadros.json`; conferência e custo em `node scripts/cliente1.ts`.
+Escrito em 2026-12-18. **Quarta versão.** A história é a **aprovada pelo dono** ("Aprovo a história"); mudou a forma de filmar, porque ele pediu nível de trailer de cinema: "um heroi foda que qualquer pessoa pagaria pra ter um frame desse com sua imagem". Guia usado: `docs/direcao.md`. Textos em `quadros.json`; conferência e custo em `node scripts/cliente1.ts`.
 
-**Dinheiro:** 0,34 US$ gastos nos retratos. O dono liberou depois **até 13 US$** ("Pode, até US$ 13", ao maestro) para teste dos rostos, storyboard e filme. Nenhum vídeo antes de ele aprovar o storyboard.
+**Dinheiro:** teto de **13 US$** no filme inteiro, contando os 3,08 já gastos. Nenhuma imagem nova sem o ok do dono; nenhum vídeo antes de ele aprovar o storyboard.
 
 ## Pedido (palavras do dono)
 
@@ -14,48 +14,46 @@ Seis adultos autorizados, aqui P1 a P6, da esquerda para a direita na foto. Ning
 
 ## A história
 
-Fim de tarde na cidade. Num terraço vazio acende uma **coluna de luz dourada**: é o chamado. O clarão chega a uma dupla de cada vez, acende os emblemas e elas partem: uma correndo, uma voando, uma sumindo em faíscas. No terraço, cada um chega já dançando, no seu estilo, com o emblema ainda aceso. No fim os seis erguem o punho, baixam juntos e param na pose da foto.
+Começo da noite. Num terraço vazio acende uma **coluna de luz dourada**: é o chamado. O pulso varre a cidade e acende, um a um, o emblema de seis heróis. Cada um ergue os olhos para a luz e parte do seu jeito: dois correndo, dois voando, duas sumindo em faíscas. A coluna se apaga e o som prende por meio segundo. **No grave ela volta**, e eles chegam como partiram: pousam, entram na corrida, saem das faíscas. Já chegam dançando funk, cada um no seu estilo. No fim baixam o punho e param na pose da foto, os seis juntos.
 
-## Plano a plano
-
-Música a 130 batidas por minuto: uma batida tem 0,46 s e um compasso, 1,85 s. Todo corte cai numa batida. Câmera parada em todos, na altura do peito.
-
-| Plano | Tempo | Uma ação | Começa em → termina em | Por que o corte de saída funciona |
-|---|---|---|---|---|
-| **A** | 0 a 2,8 | O terraço vazio; a coluna acende aos 0,9 s e cresce. **Feito no PC, sem custo** | terraço → clarão | o **clarão** cobre a tela, na batida |
-| **B** | 2,8 a 6,5 | 1º chamado: **P1 e P5**, de emblema aceso, correm para a câmera e saem pela direita | B1 → fim livre | **clarão** do 2º chamado, vindo da direita, por onde eles saíram |
-| **C** | 6,5 a 10,2 | 2º chamado: **P3 e P4** decolam e saem por cima | C1 → fim livre | **clarão** do 3º chamado, vindo do alto, por onde eles saíram |
-| **D** | 10,2 a 13,8 | 3º chamado: as **faíscas** envolvem **P2 e P6** até encher a tela | D1 → só faíscas | **faíscas** postas no PC cobrem o corte dos dois lados |
-| **E** | 13,8 a 18,5 | As faíscas se abrem e **P6** já dança sozinha. **Entra o grave** (14,8). **P5** entra correndo, no passo, e dançam juntos | E1 → E2 | os dois erguem a mão e **olham para cima** |
-| **F** | 18,5 a 23,1 | **P3 e P4** descem do alto, pousam na batida e já saem dançando | F1 → F2 | P3 **aponta para a esquerda**, para onde o fundo anda |
-| **G** | 23,1 a 27,7 | Um estouro de faíscas azuis e **P2** já está no meio de uma onda de braços. **P1** entra correndo, no passo, e dançam juntos | G1 → G2 | os dois **erguem o punho direito** na batida |
-| **H** | 27,7 a 30,2 | **Os seis** baixam o punho juntos e param na pose da foto. "Feito com IA" pequeno | H1 → H2 | fim, com a última batida em 29,1 |
-
-- **Não vira corte picado:** são 7 cortes em 30 s, de 2,5 a 4,6 s por plano, todos com motivo. O programa recusa plano abaixo de 2,5 s, corte sem motivo escrito e corte fora da batida.
-- **Ninguém atravessa um corte:** quem está em destaque num plano não está no seguinte, menos P1 e P2 de G para H, quando o enquadramento abre muito, e P6 de D para E, escondida nas faíscas.
-- **Uma vaga nova da fila em cada plano:** E mostra a ponta direita do terraço, F o centro, G a ponta esquerda. O fundo anda junto, e ninguém parece ocupar o lugar do outro.
-- **Quem partiu é quem chega:** as duplas mudam entre a partida e a chegada. A marca da viagem liga uma coisa à outra: P5 e P1 entram correndo, P3 e P4 descem do alto, P6 sai de faíscas verdes e P2 de azuis.
-- **A e H têm menos de 3 s** (2,8 e 2,5): são o terraço vazio e a pose, sem ação que precise de mais.
-- **A duração fecha depois dos clipes,** entre 28 e 31 s. A montagem acerta a batida; nada passa de 1,15 vez.
-- **Direção:** quem corre sai pela direita e entra no terraço pela esquerda; quem voa sai por cima e chega de cima.
-- **Luz constante:** fim de tarde, céu azul-violeta com faixa quente no horizonte, luz suave da frente e da direita. O clarão do chamado é posto na montagem.
-
-### Os seis juntos: duas metades
-
-O plano H é gerado em **duas metades do mesmo terraço**, P1 a P3 e P4 a P6, com câmera parada, e juntado no PC no vão entre P3 e P4. Cada rosto é gerado com o dobro do tamanho. Lado a lado, as metades ocupam meia altura da tela; o PC completa com o céu e o piso do mesmo terraço e com a **coluna dourada atrás da fila**. Se os punhos não baixarem no mesmo instante, uma metade é deslocada no tempo. Custa 0,71 US$ a mais do que gerar os seis de uma vez. Nos últimos quadros, os rostos originais voltam por cima. A pose parada dura cerca de 1 s.
-
-**Se as metades não casarem:** a imagem final, parada, com faíscas, luz e uma aproximação leve feitas no PC. Custo zero.
-
-## O que mudou em relação à versão anterior
+## O que mudou da terceira versão
 
 | Antes | Agora | Por quê |
 |---|---|---|
-| Uma tomada de 11 s subindo da rua à varanda | Três planos, um por dupla | o modelo cortava sozinho a cada mudança grande de câmera |
-| Até 5 quadros intermediários | Só o primeiro e o último | os do meio puxam rosto e objeto para outra imagem, ou são ignorados |
-| Chegada e duas duplas na mesma tomada | Um plano por dupla | uma ação por clipe |
-| P1, P5, P3 e P4 pequenos ao fundo | Ninguém ao fundo | gente pequena some e reaparece |
-| Os seis por 4,2 s, com passo em conjunto | Os seis por 2,5 s; o gesto em conjunto é baixar o punho | rosto pequeno se desfaz |
-| Cidade percorrida numa subida só | O terraço aparece antes, vazio | dá o destino logo no começo e não tem rosto |
+| Partida em duplas | **Uma partida por pessoa**, e cada uma é um **quadro de parede** | rosto grande, luz do emblema, câmera baixa, fundo escuro |
+| 8 planos de 2,5 a 4,6 s | 29 cortes: média de 1,0 s; até o grave um compasso por pessoa, depois alternando as duplas | "segura e explode" |
+| Sem pausa antes do grave | meio segundo quase mudo | é o que dá força ao grave |
+| 4 a 5 ações por clipe de dança | uma: dançar no lugar. Entradas e saídas ficam no quadro ou no corte | o modelo pula ação |
+| Clipe inteiro no filme | cada clipe de dança vira **3 cortes**, com mudança de tamanho; as três duplas se alternam | ritmo sem clipe novo |
+| Duplas trocadas na chegada | quem parte de um jeito chega do mesmo jeito | causa e efeito se veem |
+| Os seis por 2,5 s, em metades filmadas juntas | um trio, o outro trio, e os seis parados por 1,1 s | rosto com o dobro do tamanho; as metades não precisam mais de sincronia |
+| Fim de tarde claro | noite, coluna de luz sempre no mesmo ponto | mais da metade da tela no escuro |
+| Sorriso para a câmera, mão aberta | boca fechada e um pensamento por pessoa | "nada de sorriso de foto" |
+
+## Corte a corte
+
+130 batidas por minuto: uma batida tem 0,46 s. Todo corte cai numa batida. Câmera parada e baixa; a aproximação é da montagem.
+
+| Tempo (s) | O que se vê | Ligação com o seguinte |
+|---|---|---|
+| 0 a 2,8 | Terraço escuro e vazio; a coluna acende e cresce. **No PC** | o pulso varre a cidade e cobre a tela |
+| 2,8 a 4,6 | Emblema do **P1** acende (0,46 s) → **parede P1** (1,4 s) → ele arranca e passa rente à câmera | o ombro dele enche a tela |
+| 4,6 a 6,5 | **P3**, igual: emblema, parede, dispara para o alto | a poeira cobre a tela |
+| 6,5 a 8,3 | **P2**: emblema, parede, some em faíscas azuis | as faíscas enchem a tela |
+| 8,3 a 10,2 | **P5**: emblema, parede, arranca | o corpo enche a tela |
+| 10,2 a 12,0 | **P4**: emblema, parede, dispara para o alto | poeira |
+| 12,0 a 13,8 | **P6**: emblema, parede, some em faíscas verdes | as faíscas caem no terraço |
+| 13,8 a 14,8 | A coluna morre. **Meio segundo quase mudo**; os rastros dourados de P3 e P4 descem. **No PC** | os rastros batem no chão |
+| **14,8** a 17,5 | **GRAVE:** botas no piso → P3 e P4 pousando → P4 | o quique continua |
+| 17,5 a 20,3 | P1 e P5 saem da poeira na última passada, já dançando → P5 → mão da P2 com faíscas | da mão à dupla |
+| 20,3 a 23,1 | P2 e P6 saindo das faíscas → P6 → emblema do P3 na batida | do emblema à dança dele |
+| 23,1 a 27,2 | P3 e P4 no passinho, de corpo inteiro → P1 → P2, 1,4 s cada | faíscas azuis cruzam a tela |
+| 27,2 a 29,1 | Três baixam o punho na pose → os outros três | mesmo gesto |
+| 29,1 a 30,2 | **Os seis**, parados na pose da foto, coluna atrás, "Feito com IA" pequeno. **No PC** | fim |
+
+- **Direção:** quem corre vem para a câmera e sai pela direita; quem voa sai por cima e chega de cima. A luz do chamado está atrás da câmera: correr para ela é correr para a luz.
+- **O conferidor mudou:** saiu a regra de 2,5 s. Agora recusa rosto abaixo de 1,4 s antes do grave e de 0,9 s depois, corte sem ligação ou fora da batida, dois cortes seguidos iguais, o mesmo instante usado duas vezes, clipe de dança que não rende 2 ou 3 cortes, falta da pausa, e pessoa sem quadro de parede por 1 s ou mais.
+- **Se faltar trecho bom de dança:** tira-se um compasso da música (28,4 s no total) ou desacelera-se até 1,15 vez.
 
 ## As seis pessoas
 
@@ -70,7 +68,7 @@ O plano H é gerado em **duas metades do mesmo terraço**, P1 a P3 e P4 a P6, co
 
 - **Muda em relação à foto:** o raio do P1 e o traje vermelho e prata do P4, como na versão anterior, e agora **os seis emblemas**. Os outros lembravam raio, letra ou estrela de personagens conhecidos, inclusive a estrela que tínhamos posto no P1. O coldre do P1 vira bolsa de cinto: sem armas.
 - **Fica:** cores das roupas (menos o P4), capa, óculos, cabelos, poses e brilho nas mãos de P2 e P6.
-- P1, P2 e P6 aparecem de boca fechada na foto. Ficam assim no filme: não há referência dos dentes deles.
+- Todos de boca fechada nos quadros: é olhar de herói, não sorriso de foto, e não temos referência dos dentes de P1, P2 e P6.
 
 ## Rostos: o ponto mais fraco
 
@@ -84,71 +82,52 @@ Só existe uma foto, de 1271x715, com um ângulo e uma expressão por pessoa. Al
 
 - **Recortes:** `cenas/cliente1/recortes/pN-rosto.png` (de 128x141 a 146x162 px), direto da foto, sem ampliar. Conferidos no PC: um rosto em cada um e ninguém ao lado. Recorte de corpo inteiro não serve: os ombros dos vizinhos aparecem.
 - **Roupas:** `cenas/cliente1/roupa/pN-roupa.png`, do pescoço para baixo, da versão feita no PC. O emblema novo entra no storyboard.
-- **No filme:** rosto quase de frente (até 30 graus), porque não temos perfil. Ninguém aparece pequeno ao fundo. Nas duplas, do peito para cima, o rosto fica perto de 290 px em 1080p, acima dos 250 pedidos pela lista de conferência. No grupo, perto de 170 px em cada metade gerada e 85 no filme pronto.
+- **No filme:** rosto quase de frente (até 30 graus), porque não temos perfil. Nos quadros de parede ele ocupa cerca de um quarto da altura da tela. Nas duplas, o corte mais fechado repõe o tamanho. Só nos últimos 1,1 s os seis aparecem juntos e pequenos, depois de cada trio ter sido visto com o dobro do tamanho.
 - **O que mais melhoraria o filme:** uma foto de frente, de perto, de cada pessoa. P6, P5 e P4 primeiro.
 
 ## Quadros
 
-13 quadros gerados. A rua, a laje, o terraço e as faíscas vazias são cenário, sem pessoas.
+13 quadros. Nascem em 2304x4096, pelo mesmo preço: dá para imprimir e para tirar o detalhe do emblema. Ao vídeo vai a redução para 1440x2560.
 
-| Plano | Primeiro | Último | Mãos que têm de aparecer |
-|---|---|---|---|
-| B | B1: P1 e P5 arrancando, punhos no peito | livre | 4 |
-| C | C1: P3 e P4 saltando, punhos no peito | livre | 4 |
-| D | D1: P2 e P6, faíscas nas mãos | só faíscas | 4 |
-| E | E1: P6 sozinha, à direita | E2: P5 e P6, mão direita no alto | 1; 2 |
-| F | F1: P3 e P4 logo acima do chão, corpo inteiro | F2: P3 no passinho, aponta; P4 pula | 4; 4 |
-| G | G1: P2 na onda, à direita | G2: P1 e P2, punho direito no alto | 2; 2 |
-| H, esquerda | H1e: P1, P2, P3, punho direito no alto | H2e: a pose da foto | 6; 6 |
-| H, direita | H1d: P4, P5, P6, punho direito no alto | H2d: a pose da foto | 6; 6 |
+| Quadro | O que é | Mãos à vista |
+|---|---|---|
+| P1-parede a P6-parede | um por pessoa; **primeiro quadro do clipe dela** | nenhuma; uma em P2 e P6, com faíscas |
+| E1 | P3 e P4 no impacto do pouso, agachados, botas no piso | 4 |
+| F1 | P1 e P5 na última passada da corrida | 4 |
+| G1 | P2 e P6 saindo das faíscas, dançando | 4 |
+| H1e, H1d | os dois trios de punho no alto | 6 cada |
+| H2e, H2d | os dois trios na pose da foto | 6 cada |
 
-- **Mãos:** o quadro vertical é estreito para duas pessoas. Por isso os gestos sobem, com o cotovelo dobrado, e não abrem para os lados. Braço abaixado fica junto do corpo e sai pela borda de baixo. O texto de cada quadro diz quantas mãos aparecem.
-- `node scripts/cliente1.ts pedidos` mostra tudo.
-- **Referências fixas:** por pessoa, retrato aprovado, recorte original e **um figurino**; por lugar, **um cenário**. Sempre os mesmos arquivos. As metades do terraço são recortes do mesmo cenário.
-- **Mais atenção:** braço cruzado do P4 (H2d), mãos do P1 na cintura (H2e).
-- Antes de mostrar ao dono: lista 5.2 de `docs/fabrica.md` em **todos** os quadros. Como fotos de clientes não vão ao Claude, mãos e bordas são contadas no PC e pelo dono.
+**O que o auditor achou no storyboard 1 e como o texto novo responde**
 
-### Storyboard: primeira entrega reprovada pelo dono (2026-12-18, 2,50 US$)
-
-> "Nessa imagem o P4 aparece sem cabelo."
-
-> "em todas as imagens eles aparecem com as pernas atrás do fundo, isso vai ser um problema para o vídeo?"
-
-Sim, seria: o vídeo parte desses quadros. **Causa:** não houve colagem; as imagens já saíram assim do Seedream. O fundo do terraço tinha a mureta quase no pé do quadro e nenhum chão nas pontas, e o texto mandava mantê-lo exatamente como estava. Sem onde pisar, as pessoas foram parar atrás ou em cima da mureta. Na primeira rodada, sem essa ordem, os pés estavam certos.
-
-**O que mudou:**
-- **Fundos novos, feitos no PC** (`scripts/fundos-cliente1.py`): com chão em metade do quadro para corpo inteiro; sem mureta nem chão para os planos próximos.
-- **Regra em todo texto:** pés no chão, na frente da mureta, com sombra; ou corpo cortado só pela borda de baixo.
-- **Plano F de corpo inteiro:** o pouso e o passinho aparecem.
-- **Cabelo medido** em todo quadro (`scripts/cabelo-cliente1.py`). P4 dá de 0,92 a 1,00 nas outras versões e 0,47 no quadro reprovado.
-
-| Quadro | Situação |
+| Achado | Resposta |
 |---|---|
-| B1 | fica a versão 2: corpo cortado pela borda |
-| C1, D1 | trocados sem custo pela versão 1: em C1, corpo inteiro acima do chão, na frente da mureta; em D1, cortado pela borda |
-| E1, E2, F1, F2, G1, G2, H1e, H2e, H1d, H2d | **refazer** com os fundos novos: 10 x 0,04 = 0,40 US$, mais 0,02 para ampliar o terraço |
+| Pés atrás da mureta | só E1 e os trios mostram os pés: "na frente da mureta, botas no décimo de baixo, com sombra". Nos outros, o corpo é cortado pela borda e o fundo não tem mureta |
+| Cabeças e lados trocados | cada pessoa ligada ao número das suas imagens |
+| Cabelo | "todo o cabelo do retrato"; medido depois com `cabelo-cliente1.py` |
+| Luvas que vão e vêm | luvas nas duas mãos em todo texto e em todo figurino |
+| Braço errado | o lado é dito **pela tela** ("a mão mais perto da borda direita") |
+| Coldre | figurino do P1 refeito |
+| Prédio sobre as pernas, mão solta | fundo próprio por enquadramento; toda mão com braço até o ombro; número de mãos no texto |
 
-**Achados do auditor, corrigidos sem custo:** o figurino do P1 tinha coldre com cabo de pistola (refeito no PC, versão 2); P1 e P3 trocaram de cabelo, e P5 e P6 de lado, porque o texto não dizia qual imagem era de quem (agora diz, pelo número); luvas em todos, nas duas mãos; o gesto agora diz de que lado da tela fica o braço. B1, C1 e D1 mostram mãos sem luva: **refazer também**, ou aceitar mãos nuas em todo o filme.
+- **Fundos** (`scripts/fundos-cliente1.py`, no PC): `noite-*` com a coluna, `parede-*` desfocados, faíscas azuis e verdes.
+- O storyboard 1 continua em `cenas/cliente1/quadros/`; o novo vai para `quadros-v2/`.
 
-**Em espera:** nenhuma imagem paga até chegar o guia de direção (`docs/direcao.md`). O dono quer ritmo de trailer, e o número e a duração dos planos devem mudar.
+### Ordem de trabalho
 
-E1 e F2 tinham corpo certo, mas precisam do mesmo fundo do seu par. B e C ficam só com o primeiro quadro: o fundo deles não é idêntico ao do cenário vazio, e o corte cai no clarão.
+1. **Prova, 0,08 US$:** `P1-parede` (herói sozinho) e `E1` (dupla de corpo inteiro, onde moravam os erros de pés e cabelo). O dono julga o nível.
+2. Com o sim dele, os outros 11 quadros.
+3. Portas 2 e 3 do auditor, duas rodadas, com rostos cobertos no PC.
+4. O dono julga semelhança e olhar na folha do storyboard.
+5. Com o sim dele, os clipes, na ordem de `scripts/filme-cliente1.ts`. Primeiro **E** (0,94): tem pés, dupla e dança. Se não servir, para-se ali.
+
+## A trava do vídeo
+
+`node scripts/cliente1.ts auditoria` grava o pedido do auditor; `node scripts/auditor.ts preparar` e `laudo` fecham o laudo em `cenas/cliente1/auditoria/`. `scripts/filme-cliente1.ts` envia **os mesmos arquivos e o mesmo texto**; qualquer diferença de um byte é recusada. Também recusa sem a frase do dono e a lista de clipes em `teto.json`.
 
 ## Música
 
-`cenas/venda1/musica/funk_s9102.flac` **serve**, do segundo 0 ao fim, sem cortar nem gerar outra. Tem 32 s; a batida acaba em 29,54 s e o resto é eco. Medido: 130 BPM; calma até 7,4 s, cresce até 14,8 s e **o grave entra em 14,77 s**.
-
-| Entrada | Segundo | Compasso e batida |
-|---|---|---|
-| A coluna acende | 0,92 | 1.3 |
-| 1º, 2º e 3º chamado (cortes) | 2,77 · 6,46 · 10,15 | 2.3 · 4.3 · 6.3 |
-| As faíscas se abrem | 13,85 | 8.3 |
-| **Grave, com P6 dançando** · P5 entra | **14,77** · perto de 16 | 9.1 · 9.4 |
-| P3 e P4 pousam · P4 puxa · P3 puxa | 18,46 · 19,38 · 21,23 | 11.1 · 11.3 · 12.3 |
-| P2 surge · P1 entra | 23,08 · perto de 25 | 13.3 · 14.3 |
-| Os seis · pose | 27,69 · 29,08 | 16.1 · 16.4 |
-
-O modelo de vídeo **não ouve a música**. O pedido descreve o ritmo e a montagem acerta a batida. Efeitos feitos no PC: pulso grave no chamado, vento, faíscas e pouso.
+`cenas/venda1/musica/funk_s9102.flac`, do segundo 0 ao fim. Medido: 130 BPM; calma até 7,4 s, cresce até 14,8 s, **grave em 14,77 s**, última batida em 29,54 s. O modelo de vídeo não ouve a música: a montagem acerta a batida. Efeitos feitos no PC: pulso do chamado, vento, faíscas, riscos de luz e pouso.
 
 ## Rosto-mestre: um retrato em alta resolução por pessoa
 
@@ -174,37 +153,41 @@ Uma imagem por pessoa com roupa, terraço e luz do filme (0,24 US$). **O dono ap
 
 O terraço vazio foi feito no PC a partir da foto; a foto do grupo não sai daqui.
 
-## Revisão
+## Porta 1 do auditor (roteiro)
 
-Um revisor leu só estes textos, sem conhecer a conversa, e apontou 12 pontos; os 12 foram atendidos. Os maiores: P2 pareceria virar P5 ao sair das faíscas; mãos no cinto e braços abertos não cabiam no quadro vertical; e os três planos de dança tinham o mesmo fundo. A versão corrigida não passou por outra revisão.
+Três revisores diferentes, cada um lendo só o texto do pedido, sem conhecer a conversa nem a rodada anterior. Fichas em `cenas/cliente1/auditoria/roteiro-1` a `roteiro-3`.
+
+| Rodada | Graves | Médios | O que os graves apontavam |
+|---|---|---|---|
+| 1 | 5 | 23 | P5 virado para o lado contrário da saída; rosto minúsculo no recorte do plano aberto; chegada da corrida que não se via; os seis espremidos (2) |
+| 2 | 1 | 24 | trios pedidos ao mesmo tempo de corpo inteiro e em plano médio |
+| 3 | **0** | 8 | — |
+
+Dos 8 médios finais, 4 foram corrigidos no texto depois da rodada (P1, P5, o rastro dourado que liga a decolagem ao pouso, e o emblema do P3), sem nova leitura. Ficam para a montagem: escolher o trecho de H1 e H2 pelo gesto, e aproximar os dois trios na imagem final. Ficam como risco: os braços cruzados do P4, que são a pose da foto, e os rostos pequenos no último segundo. Na porta 2 o roteiro é lido de novo, junto com as imagens.
 
 ## Riscos
 
-| Plano | Risco | Onde pode falhar | O que fazer |
-|---|---|---|---|
-| B, C | médio | eles desbotarem em vez de sair; rosto de lado na saída | usar só o trecho bom, até 1,15 vez mais lento, e cortar no clarão |
-| D | baixo | as faíscas não cobrirem tudo | completar na montagem |
-| E, F, G | **alto** | dança fora da batida ou sem vida; rosto de P5 e P6 | repetir; usar o melhor trecho de 2,5 s ou mais |
-| H | **alto** | as metades não casarem; seis rostos pequenos | imagem final parada, com efeitos no PC |
+| Plano | Risco | O que fazer |
+|---|---|---|
+| E, F, G | **alto:** dança sem vida ou fora da batida | E é gerado primeiro; usar o melhor trecho |
+| E | médio: rosto perto do tamanho mínimo no plano aberto | o aberto dura 1,4 s e vem logo o corte fechado |
+| P1 e P5 | médio: rosto deforma ao passar rente à câmera | cortar antes; a montagem completa o escuro |
+| P3 e P4 | médio: ele flutua em vez de disparar | aceleração e poeira na montagem |
+| H1, H2 | médio: seis rostos pequenos no fim | usar a imagem parada, com luz e vento do PC, sem custo |
 
-**Primeiro clipe a gerar: E** (5 s, 1,17 US$). Tem os dois rostos menores da foto, uma entrada em cena e a dança, que foi o motivo da primeira rejeição. Se ele não servir, para-se ali.
+## Custo
 
-## Custo (limite do dono: 13 US$, além dos 0,34)
+`node scripts/cliente1.ts`. Seedream 0,04 por imagem; Kling 4 em 1080p, 0,235 US$/s.
 
-`node scripts/cliente1.ts`. Seedream 0,04 por imagem; Kling 4 a 0,235 US$/s em 1080p e 0,157 em 720p.
-
-| Etapa | Uma passagem |
+| Etapa | US$ |
 |---|---|
-| Teste dos seis vestidos (6 imagens) | 0,24 |
-| Figurino (6) e cenários (3) | 0,36 |
-| Storyboard (13 quadros) | 0,52 |
-| Primeiro clipe, E | 1,17 |
-| Os outros clipes: B, C, D, F, G e as duas metades de H | 6,58 |
-| **Total em 1080p** | **8,88 US$** |
-| Total em 720p | 6,30 US$ |
+| Já gasto | 3,08 |
+| Storyboard, 13 quadros | 0,52 |
+| Seis partidas, 3 s cada | 4,23 |
+| Três danças, 4 s cada | 2,82 |
+| Os dois trios, 3 s cada | 1,41 |
+| **Total, uma passagem** | **12,06** |
+| Sobra para refazer | **0,94** |
 
-- **Dentro dos 13 US$:** sobra para refazer metade das imagens e **3 clipes**. Repetir metade de tudo daria 13,31 e **não cabe**: depois do terceiro clipe repetido, para-se e pergunta-se.
-- **Para economizar 0,71:** gerar os seis de uma vez, ou usar a imagem final parada (1,41 a menos).
-- **Por que 1080p:** o cliente reclamou de rosto borrado, e é o que leva o rosto das duplas acima de 250 px.
-- **Envio do vídeo:** modelo `kling4hd` em `scripts/video-pago.ts` (Kling 4 em 1080p, primeiro e último quadro). Pronto, nunca usado.
-- Livro e teto em `cenas/cliente1/` (`gastos.jsonl`, `teto.json`), fora do Git.
+- **A sobra é curta.** Por isso os trios são os últimos: se o dinheiro for para refazer outra coisa, o final usa as imagens paradas e libera 1,41.
+- Passou disso, para-se e pergunta-se. O programa recusa envio acima de 13.
