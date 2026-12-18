@@ -1,6 +1,6 @@
 # Plano comercial — estúdio de vídeos curtos personalizados
 
-Versão 2, 2026-12-17. Substitui a versão 1, que era só para Portugal.
+Versão 3, 2026-12-18. A versão 2 (2026-12-17) juntou Portugal e Brasil. A versão 3 acrescenta o canal próprio no Instagram, o funil até à compra e o pacote Dança (secção 2A e 1.2), e corrige prazos, revisões e um anúncio. **A operação está em [operacao.md](operacao.md):** capacidade de um PC, agenda, pagamento por etapas, página do pedido, fotos e marcas.
 
 - **Mercados de lançamento:** Portugal e Brasil, com o mesmo peso.
 - **Depois:** qualquer país (secção 8).
@@ -10,13 +10,15 @@ Versão 2, 2026-12-17. Substitui a versão 1, que era só para Portugal.
 > **Aviso.** Este documento é informativo e **não é aconselhamento jurídico nem fiscal**. As taxas e as regras foram pesquisadas na web em 2026-12-17 e podem mudar; cada valor tem fonte e data. Antes de abrir atividade, cobrar, pagar comissões ou vender para o Brasil, confirme com um contabilista certificado em Portugal. Os termos de serviço e de consentimento têm de ser revistos por **um advogado em Portugal e outro no Brasil** (secção 10).
 
 > **Trava em vigor.** A decisão D2 (`docs/decisoes.md`) diz que hoje **não se vende**: só uso próprio e de conhecidos que autorizaram, sem cobrar. A venda só começa depois de três coisas: a fase A provar a qualidade, as licenças dos modelos serem lidas (D6) e o termo ser revisto por advogado (entrega D.3). Este plano prepara a venda, mas não a autoriza (ficha F1).
+>
+> **Nota de 2026-12-18.** Nessa madrugada o estúdio produziu a primeira encomenda, para um amigo do dono (6 adultos de uma foto a dançar, todos com autorização). A D2 permite fazer para conhecidos **sem cobrar**. Não está registado se houve pagamento: o dono confirma ao responder à F1.
 
 ---
 
 ## 0. Resumo em 10 linhas
 
 1. **Mercados:** Portugal e Brasil arrancam juntos. O produto, o fluxo, a garantia e a entrega digital são os mesmos nos dois; mudam os canais, os preços (EUR e BRL), a língua dos anúncios (pt-PT e pt-BR) e os meios de pagamento.
-2. **Oferta:** quatro pacotes. Em Portugal: Postal 25 €, Surpresa 59 €, Grupo 149 €, Empresa desde 390 €. No Brasil: R$ 59, R$ 179, R$ 399 e desde R$ 1 490. Os preços do Brasil são mais baixos em euros para acompanhar o poder de compra.
+2. **Oferta:** cinco pacotes (o Dança entrou na versão 3). Em Portugal: Postal 25 €, Surpresa 59 €, Grupo 149 €, Empresa desde 390 €. No Brasil: R$ 59, R$ 179, R$ 399 e desde R$ 1 490. Os preços do Brasil são mais baixos em euros para acompanhar o poder de compra.
 3. **Onde:** a rede dos sócios no WhatsApp nos dois países. Em PT também as comunidades brasileiras (~574 mil pessoas), que servem de ponte para as famílias no Brasil. Os Reels pagos (Meta) só entram depois de haver demonstração e depoimentos.
 4. **Brasil, pagamento:** sem CPF nem CNPJ, o vendedor em PT não usa o Mercado Pago nem o Stripe Brasil. As rotas viáveis são:
    - o **Stripe PT**, com cartão internacional e **Pix internacional**;
@@ -28,7 +30,15 @@ Versão 2, 2026-12-17. Substitui a versão 1, que era só para Portugal.
 7. **Natal 2026:** a D2 proíbe cobrar. O Natal serve para pilotos gratuitos nos dois países, depoimentos e uma lista de espera para as datas seguintes: Ano Novo, Carnaval, São Valentim e Dia dos Namorados, Dia da Mãe e das Mães, e aniversários.
 8. **Fiscal:** abrir atividade em PT (ENI, regime simplificado, isenção de IVA pelo art. 53.º até 15 000 €). Faturar aos clientes do Brasil e de fora da UE a partir de PT. Os sócios no Brasil recebem comissão pela via própria (carnê-leão ou MEI/PJ).
 9. **Proteção jurídica:** termos em pt-PT e pt-BR (licença, responsabilidade do cliente pela publicação, indemnização, limite ao valor pago, usos proibidos). Selo de IA e C2PA. Registo de cada pedido com o hash do ficheiro. Seguro de responsabilidade civil profissional. Os termos **não protegem** contra atos ilícitos do próprio estúdio nem contra direitos imperativos do consumidor.
-10. **Decisões do dono (F1 a F11):** quando cobrar; meios de pagamento; atividade; preços; anúncios; comissões; ENI ou Unipessoal; seguro; advogados; próximos mercados; rota de pagamento no Brasil.
+10. **Decisões do dono (F1 a F19):** quando cobrar; meios de pagamento; atividade; preços; anúncios; comissões; ENI ou Unipessoal; seguro; advogados; próximos mercados; rota de pagamento no Brasil; e, desde a versão 3, pacote Dança, capacidade e prazos, forma de cobrança, revisões, menores e divulgação, contas e domínio, nome do estúdio, quem confere os rostos. A lista ordenada está em `docs/decisoes.md`.
+
+**O que a versão 3 muda (2026-12-18):**
+- **Capacidade:** um vídeo de 30 s custa ~5 horas de placa de vídeo. Para começar, **3 vídeos por semana**. Os prazos passam a 7 dias (Surpresa e Dança) e a urgência a 48 h, uma por semana ([operacao.md](operacao.md), secções 2 e 3).
+- **Produto novo:** pacote **Dança** (grupo a dançar a partir de uma foto, sem fala), sugerido pela primeira encomenda. É o que mais rende por hora de máquina.
+- **Canal próprio:** Instagram do estúdio, com três linhas de conteúdo, e um funil com duas portas (WhatsApp e landing page com vagas à vista). Secção 2A.
+- **Anúncio pago:** só em Portugal e só para Dança, Grupo e Surpresa, com um teste de 70 €. No Brasil, o Surpresa a R$ 179 não paga o anúncio.
+- **Revisões:** 2 de roteiro, 1 de quadros parados, 1 de prévia, por esta ordem; a prévia sai **antes** da ampliação.
+- **Surpresa é para quem assiste:** quem aparece autoriza sempre antes.
 
 ---
 
@@ -38,7 +48,7 @@ Versão 2, 2026-12-17. Substitui a versão 1, que era só para Portugal.
 
 ### 1.1 A mensagem central
 
-> **"O vídeo que a família vai ver vinte vezes."** São vídeos curtos e realistas, com as pessoas da família ou da empresa, a falar português. Uma pessoa faz cada vídeo à mão, com a ajuda da IA, num computador em Portugal. As fotos não vão para a nuvem e são apagadas depois da entrega.
+> **"O vídeo que a família vai ver vinte vezes."** São vídeos curtos e realistas, com as pessoas da família ou da empresa, a falar português. Uma pessoa faz cada vídeo à mão, com a ajuda da IA, num computador em Portugal. As fotos são processadas nesse computador, passam por um envio protegido e são apagadas depois da entrega.
 
 Três diferenças a repetir sempre:
 1. **Realismo e personalização:** as caras e as vozes certas, com o nome, a piada interna e o sotaque (pt-PT ou pt-BR).
@@ -49,13 +59,18 @@ Três diferenças a repetir sempre:
 
 | Pacote | O que inclui | Portugal | Brasil | Prazo |
 |---|---|---|---|---|
-| **Postal** | 10 a 15 s. Um personagem original (Pai Natal, Rei Mago, Cupido) diz o nome e uma mensagem. Sem as caras do cliente | **25 €** | **R$ 59** (~9,50 €) | 48 h |
-| **Surpresa** ⭐ | 20 a 30 s. 1 ou 2 pessoas reais, com termo. Roteiro curto (ex.: "o Pai Natal tira a máscara e é o tio"). Falas em pt-PT ou pt-BR. 2 revisões | **59 €** | **R$ 179** (~29 €) | 3 a 5 dias |
-| **Grupo** | Até 60 s e até 5 pessoas. Roteiro à medida (despedida, aniversário, amigos), música e 2 revisões | **149 €** | **R$ 399** (~64 €) | 5 a 7 dias |
-| **Empresa** | 30 a 60 s. Natal, fim de ano ou institucional, com a equipa ou uma mascote original. Licença de uso comercial nas redes da empresa. 2 revisões. Fatura | **desde 390 €** (até ~900 €) | **desde R$ 1 490** (~240 €) | 7 a 10 dias |
+| **Postal** | 10 a 15 s. Um personagem original (Pai Natal, Rei Mago, Cupido) diz o nome e uma mensagem. Sem as caras do cliente | **25 €** | **R$ 59** (~9,50 €) | 3 dias úteis |
+| **Dança** (novo; F12) | 20 a 30 s. Até 6 pessoas de uma foto, cada uma a dançar 3 a 4 s. Sem fala. Trilha original e, se quiserem, fantasias originais do estúdio | **69 €** | **R$ 199** (~32 €) | 7 dias |
+| **Surpresa** ⭐ | 20 a 30 s. 1 ou 2 pessoas reais, com termo. Roteiro curto (ex.: "o Pai Natal tira a máscara e é o tio"). Falas em pt-PT ou pt-BR | **59 €** | **R$ 179** (~29 €) | 7 dias |
+| **Grupo** | Até 60 s e até 5 pessoas. Roteiro à medida (despedida, aniversário, amigos) e música | **149 €** | **R$ 399** (~64 €) | 10 a 14 dias |
+| **Empresa** | 30 a 60 s. Natal, fim de ano ou institucional, com a equipa ou uma mascote original. Licença de uso comercial nas redes da empresa. Fatura | **desde 390 €** (até ~900 €) | **desde R$ 1 490** (~240 €) | 14 dias |
+
+Os prazos contam desde que as fotos e as autorizações estão completas, e param enquanto o pedido espera o cliente. Eram mais curtos na versão 2; foram alargados porque o PC entrega cerca de 3 vídeos por semana ([operacao.md](operacao.md), secção 3.4; ficha F13). O Dança só se anuncia depois de o dono aprovar um vídeo de dança pronto, e o preço é provisório até a primeira encomenda ser cronometrada. Não substitui o Grupo: o Grupo tem roteiro, falas e 60 s; o Dança é só movimento, 20 a 30 s.
+
+**Revisões incluídas em todos os pacotes com pessoas:** 2 rondas no roteiro, 1 nos quadros parados e 1 na prévia. Um defeito da IA nunca conta como revisão ([operacao.md](operacao.md), secção 5.3; ficha F15).
 
 **Extras:**
-- Urgência em 24 h: +50 %.
+- Expresso em 48 h: +50 %, no máximo 1 por semana e só se houver vaga.
 - Versões horizontal e vertical: +15 € ou +R$ 39.
 - Revisão extra: +15 € ou +R$ 39.
 
@@ -93,6 +108,8 @@ Três diferenças a repetir sempre:
 
 ## 2. Como o cliente compra (igual nos dois mercados)
 
+(Atualização de 2026-12-18: a ordem passa a ser **termos e sinal primeiro**, para reservar a vaga, e só depois fotos e autorizações. O passo a passo em vigor está em [operacao.md](operacao.md), secção 5.2. Os rascunhos de termos da secção 10.3 ainda dizem "2 revisões" e não têm as etapas novas: acertar antes de os enviar aos advogados.)
+
 1. **Pedido.** O cliente escreve no WhatsApp Business (vem de um anúncio, de um link ou de uma indicação). Recebe logo a demonstração, os pacotes e o link para os termos de serviço (pt-PT ou pt-BR).
 2. **Briefing.** É um formulário curto ou um áudio com:
    - a ocasião;
@@ -115,7 +132,7 @@ Três diferenças a repetir sempre:
    - No Brasil: Pix ou cartão internacional pelo Stripe, ou cartão parcelado, Pix ou boleto pela Hotmart.
 6. **Produção.** Faz-se no PC do estúdio, uma geração de cada vez.
 7. **Prévia.** Sai em baixa resolução, com uma **marca d'água grande** e o selo de IA.
-8. **Revisões.** Há até 2 rondas, cada uma com um pedido de alterações agrupado.
+8. **Revisões.** O cliente aprova por esta ordem: roteiro (2 rondas), quadros parados com as caras (1 ronda) e prévia (1 ronda). Cada ronda é um pedido de alterações agrupado. A ampliação para alta resolução só se faz depois da prévia aprovada.
 9. **Aprovação e pagamento final.** O cliente aprova por escrito e paga o resto.
 10. **Entrega digital** (secção 4):
     - um link privado com validade;
@@ -123,6 +140,87 @@ Três diferenças a repetir sempre:
     - a fatura-recibo emitida em Portugal.
 11. **Apagamento.** As fotos e a voz são apagadas 30 dias depois da entrega, ou antes se o cliente pedir. Ficam só o registo do pedido e a prova do apagamento.
 12. **Depois.** O estúdio pede um depoimento e dá um código de indicação.
+
+## 2A. Divulgação: canal próprio, apelo e funil até à compra (acrescentada em 2026-12-18)
+
+As secções 5 e 6 dizem **onde** anunciar em cada país e trazem os textos. Esta secção diz **o que publicar** no canal próprio, **que apelo usar** e **como a pessoa vai do anúncio à compra**. As regras das plataformas estão em [operacao.md](operacao.md), secção 6.
+
+### 2A.1 Onde estar
+
+| Canal | Papel | Esforço |
+|---|---|---|
+| **Instagram do estúdio** (um só perfil no lançamento) | Montra, prova e destino dos anúncios | 3 Reels por semana e stories com as vagas |
+| **TikTok e YouTube Shorts** | Repetir os mesmos Reels, sem produzir nada a mais | 5 minutos por vídeo |
+| **WhatsApp** (estados dos sócios, WhatsApp Business) | Onde a conversa e a venda acontecem | Diário |
+| **Landing page** | Onde estão os preços, as vagas, os termos e o botão de compra | Feita uma vez |
+
+**Recomendação:** um único perfil de Instagram, com legendas em português simples que sirvam aos dois países, e dois destaques fixos ("Portugal" e "Brasil") com preços e pagamento de cada um. Um segundo perfil só quando um país passar de 10 pedidos por mês. Mais canais do que estes não cabem numa pessoa só.
+
+### 2A.2 Linha editorial: três tipos de publicação
+
+| Tipo | Parte do conteúdo | O que é | Exemplo |
+|---|---|---|---|
+| **O resultado** | 40 % | O vídeo pronto, com o gancho nos 2 primeiros segundos | "Mandaram uma foto do churrasco. Devolvemos isto." |
+| **A prova** | 30 % | A foto ao lado do vídeo; a família a ver pela primeira vez; depoimento de 10 s | "A reação da tia Rosa" |
+| **Os bastidores e a confiança** | 30 % | Como se faz, quanto demora, o que acontece às fotos, as vagas da semana, os erros engraçados da IA que não passaram | "Porque é que só fazemos 3 por semana" |
+
+- **Cada vídeo de cliente com autorização de divulgação rende 3 publicações:** o vídeo, o antes e depois, e a reação.
+- **A escassez é verdadeira e vende:** "3 vagas esta semana, 1 livre" é um facto da capacidade, não um truque.
+- **Toda a publicação leva o rótulo de IA** da plataforma e o selo dentro do vídeo. Sem rótulo, o Instagram deixa de recomendar o perfil.
+- **Só trilha original do estúdio.** Música conhecida, nunca.
+- **Só pessoas inventadas ou clientes que autorizaram "publicar"**, um a um. Menores não entram em divulgação.
+- **Nada publicado sem o dono ver.**
+
+### 2A.3 Que apelo usar
+
+| Apelo | Para que pacote | Frase-tipo | Quando |
+|---|---|---|---|
+| **Humor** ("nós a fazer o que nunca faríamos") | Dança, Grupo | "A família toda de super-herói a dançar. Ninguém saiu do sofá." | O ano todo: aniversários, despedidas, grupos de amigos, Carnaval |
+| **Emoção e saudade** | Surpresa | "O vídeo que a avó vai ver vinte vezes." | Natal, Dia da Mãe e das Mães, quem mora longe |
+| **Presente diferente** | Todos | "O presente que mais ninguém vai dar. Sem sair de casa." | 3 a 4 semanas antes de cada data (secção 7.2) |
+| **Confiança** | Todos, no fim da decisão | "Vê antes de pagar a segunda metade. As fotos são apagadas." | Sempre, na landing page e na conversa |
+
+**Recomendação:** abrir com **humor**, porque foi o que a primeira encomenda pediu, serve o ano inteiro e é o conteúdo que as pessoas reencaminham. Usar a **emoção** nas datas. A **confiança** não chama a atenção, mas fecha a venda: entra na página e na conversa, não no gancho do anúncio.
+
+Evitar no texto do anúncio frases que afirmem algo sobre quem lê ("tu que estás longe da família"): a Meta recusa anúncios que insinuam atributos pessoais. Perguntar em vez de afirmar: "E se o Pai Natal fosse o tio?"
+
+### 2A.4 O funil, do anúncio à compra
+
+```text
+Reel ou anúncio (15 a 30 s, gancho em 2 s)
+   -> porta 1: WhatsApp ("Quero um")      -> conversa -> link da landing page
+   -> porta 2: link do perfil ou do anúncio -> landing page
+landing page: vídeo, pacotes, vagas por semana, como funciona, garantias
+   -> escolher pacote e semana -> aceitar os termos -> pagar o sinal
+   -> página do pedido: fotos, autorizações, aprovações, entrega
+```
+
+- **As duas portas ficam abertas.** Quem tem dúvidas conversa; quem já decidiu compra sozinho. Nos dois casos a compra fecha na landing page, onde ficam o clique nos termos e a reserva da vaga.
+- **Os anúncios começam com o objetivo "Mensagens" (WhatsApp).** Com 3 vendas por semana não há compras suficientes para o sistema de anúncios aprender a otimizar para vendas. Passa-se a otimizar para a landing page quando houver 30 a 50 inícios de compra por semana, o que este PC talvez nunca atinja.
+- **A landing page tem uma só tarefa:** levar ao botão "Reservar a minha vaga". Ordem: o vídeo de demonstração; a promessa numa frase; os pacotes com preço; "próxima entrega disponível" e as vagas; como funciona em 4 passos; as garantias; as perguntas frequentes (fotos, IA, menores, marcas); quem somos; termos, privacidade e livro de reclamações.
+- **O anúncio e a página mostram o mesmo vídeo e o mesmo preço.** A página entra na revisão do anúncio.
+- **Sem medição invasiva no início:** contar os cliques por link (um link diferente por anúncio) e as conversas. O pixel da Meta só com aviso de cookies que o segure até ao "aceito".
+
+### 2A.5 Métricas e orçamento de teste
+
+**Antes de pagar qualquer anúncio** (regra da secção 5.1, mantida): demonstração aprovada, 2 a 3 depoimentos, pagamento ativo. Acrescenta-se: agenda com vagas reais e as fichas F1 e F9 respondidas.
+
+**O teste:** Portugal, 7 dias, **10 € por dia (70 € no total)**, 2 vídeos diferentes (um de humor, um de emoção), público da secção 5.4, objetivo "Mensagens". Brasil: só divulgação gratuita, pelas contas abaixo.
+
+| Métrica | Meta para continuar | Parar ou mudar se |
+|---|---|---|
+| Pessoas que veem mais de 3 s | 25 % ou mais | abaixo de 15 %: trocar o início do vídeo |
+| Cliques por impressão | 1 % ou mais | abaixo de 0,5 %: trocar o texto e a chamada |
+| Custo por conversa | abaixo de 2 € | acima de 4 € |
+| Conversas que viram pedido pago | 15 % ou mais | abaixo de 5 %: o problema está na oferta ou na página, não no anúncio |
+| **Custo por pedido pago** | **abaixo de 15 €** | acima de 20 € |
+| Pedidos entregues na data | 100 % | qualquer atraso: parar os anúncios até a fila normalizar |
+
+**Porque 15 €.** Um Surpresa a 59 € ocupa ~5 horas de máquina e ~2 horas de pessoa. Com 15 € de anúncio e ~1 € de taxas, ficam ~43 € (sem comissão de sócio; com ela, ~31 €). No Brasil, o Surpresa a R$ 179 (~29 €) ficaria com ~13 €: **não se paga anúncio para o Surpresa brasileiro**. São metas de partida; não há referência pública fiável de custo por conversa em Portugal para este produto. As metas têm de bater entre si: 2 € por conversa com 15 % de conversão dá ~13 € por pedido. E 70 € trazem 2 a 5 pedidos: o teste serve para descartar um vídeo ou um público muito fraco, não para provar que o canal funciona.
+
+**O teto é a capacidade, não o orçamento.** Com 3 vídeos por semana, bastam 3 pedidos pagos: 45 a 60 € por semana de anúncio já enchem a agenda. Quando houver 2 semanas cheias à frente, os anúncios desligam-se e a publicação passa a anunciar a lista de espera.
+
+**Decisão ao fim do teste (F5):** cumpriu o custo por pedido → manter 10 € por dia, ligado só quando há vagas. Não cumpriu → voltar ao gratuito, mudar o vídeo e repetir uma vez. Falhou duas vezes → o canal pago fica para o pacote Empresa.
 
 ## 3. Garantias
 
@@ -145,9 +243,10 @@ Três diferenças a repetir sempre:
 ### 3.2 Garantia ao cliente
 
 - **Prévia antes do pagamento final.**
-- **2 revisões incluídas.** Mudar o conceito conta como pedido novo.
+- **Revisões incluídas:** 2 de roteiro, 1 de quadros parados e 1 de prévia. Mudar o conceito conta como pedido novo.
+- **Se o estúdio falhar a data,** o cliente escolhe: esperar com 20 % de desconto no restante, ou receber tudo de volta ([operacao.md](operacao.md), secção 4).
 - **Reembolso:**
-  - 100 % do valor pago se o estúdio não entregar uma prévia aceitável depois das 2 revisões, ou se falhar a data combinada.
+  - 100 % do valor pago se o estúdio não entregar uma prévia aceitável depois das revisões incluídas, ou se falhar a data combinada.
   - Se o cliente desistir depois de o trabalho começar, o sinal não é devolvido. Isto tem de estar claro nos termos.
 - **Direito de desistência:**
   - **Em PT**, há 14 dias de livre resolução. O DL 24/2014, art. 17.º, prevê exceções para bens feitos segundo as especificações do consumidor e para serviços já prestados com o consentimento expresso do consumidor [20]. O cliente confirma por escrito que pede o início imediato.
@@ -160,7 +259,7 @@ Três diferenças a repetir sempre:
 
 - **Link privado e com validade:**
   - endereço impossível de adivinhar e fora de qualquer motor de busca;
-  - válido 14 dias, com um número máximo de descargas.
+  - válido 7 dias, renovável a pedido, com um número máximo de descargas (o armazenamento candidato só assina links até 7 dias; [operacao.md](operacao.md), secção 8).
 
   Depois disso, o ficheiro sai do servidor; o estúdio guarda só o hash.
 - **O ficheiro leva:**
@@ -235,7 +334,7 @@ A ordem segue o retorno esperado com pouco orçamento.
 **A1 — Famílias, Instagram e Facebook (pt-PT)**
 > 🎅 E se o Pai Natal deste ano tirasse a máscara… e fosse o tio Zé?
 > Fazemos vídeos curtos e realistas com a vossa família, a falar português. Mandem 3 fotos; nós escrevemos a cena.
-> ✔ Prévia antes de pagar ✔ 2 revisões ✔ Fotos apagadas depois da entrega
+> ✔ Prévia antes de pagar ✔ Revisões incluídas ✔ Fotos apagadas depois da entrega
 > Surpresa de 30 s: 59 €. Peçam pelo WhatsApp 👉 [link]
 > *Vídeo feito com IA, com autorização de quem aparece.*
 
@@ -329,16 +428,18 @@ A ordem segue o retorno esperado com pouco orçamento.
 **B1 — Famílias, Natal e Ano Novo**
 > 🎅 E se o Papai Noel tirasse a máscara… e fosse o tio Zeca?
 > A gente faz um vídeo curtinho e realista com a sua família, falando do jeitinho de vocês. Manda 3 fotos que a gente escreve a cena.
-> ✔ Prévia antes de pagar ✔ 2 revisões ✔ Fotos apagadas depois da entrega
+> ✔ Prévia antes de pagar ✔ Revisões incluídas ✔ Fotos apagadas depois da entrega
 > Vídeo surpresa de 30 s: R$ 179, em até 12x no cartão. Chama no WhatsApp 👉 [link]
 > *Feito com IA, com autorização de quem aparece.*
 
 **B2 — Dia das Mães (9 de maio de 2027)**
 > Sua mãe vai assistir esse vídeo vinte vezes. 💐
-> Você, seus irmãos e ela, juntos num vídeo curtinho com uma mensagem que só vocês entendem. Mesmo morando longe.
+> Você e seus irmãos, juntos num vídeo curtinho com uma mensagem que só ela entende. Mesmo morando longe.
 > Prévia antes de pagar. Pronto em poucos dias.
 > Garanta sua vaga para o Dia das Mães 👉 [link]
 > *Feito com IA, com autorização de quem aparece.*
+
+(Corrigido em 2026-12-18: a mãe não aparece no vídeo. Quem aparece tem de autorizar antes, e então deixaria de ser surpresa para ela.)
 
 **B3 — Amigos e aniversários**
 > Sua turma merece um filme. 🎬
@@ -402,6 +503,8 @@ Exemplo: o cliente paga **R$ 199 ≈ 32,10 €**.
 ### 7.1 Os próximos 7 dias (17 a 24 de dezembro de 2026)
 
 A D2 proíbe cobrar. Nos dois países, o Natal serve para **provas e lista de espera**.
+
+(Nota de 2026-12-18: este calendário foi escrito a 17 de dezembro e as fichas não foram respondidas. O que ainda dá para fazer nesta semana é a lista de espera e os pilotos com conhecidos. A ordem de trabalho passa a ser a fase E do `docs/plano.md`.)
 
 | Dia | Ação em Portugal | Ação no Brasil | Quem |
 |---|---|---|---|
@@ -801,7 +904,7 @@ A pergunta central é **onde se considera prestado o serviço** (CIVA, art. 6.º
 | **Marca d'água invisível** | Opcional: uma marca nos frames com um identificador do pedido | Sobrevive a algumas recompressões | Não há biblioteca escolhida. O projeto não usa dependências npm. Avaliar mais tarde |
 | **Registo de cada pedido** | Para cada pedido: briefing; ids das pessoas e dos consentimentos B1 (versão do termo, usos, `podeUsar` verificado); aceitação dos termos (versão, hash, data, canal); pagamentos; **SHA-256 de cada prévia e do ficheiro final**; data de entrega; validade e acessos ao link; data de apagamento | Prova que o estúdio tinha o consentimento, que o cliente aceitou os termos e **qual foi exatamente o ficheiro entregue**. Se aparecer uma versão alterada, o hash mostra que não é a original | Encaixa no B1, que já guarda o hash das fotos, os derivados (cenas e vídeos) e um trilho de eventos só com ids e datas. **Proposta para uma entrega futura:** um módulo de pedidos ligado ao B1. Esta sessão não mexe em `src/` |
 | **Retenção e apagamento** | Fotos e voz: 30 dias após a entrega (B1). Vídeo final: sai do servidor quando o link expira; o estúdio guarda só o hash. Faturas: o prazo legal de conservação (em PT, em regra 10 anos; confirmar). Registo do pedido, sem fotos: **5 anos** como proposta, a confirmar com os advogados | Minimiza os dados guardados. O registo mínimo pode ficar mesmo depois de um pedido de apagamento, para defesa num litígio (RGPD, art. 17.º, n.º 3, al. e) | **Ponto a alinhar com o B1:** hoje o `apagarPessoa` deixa só um evento "apagamento". Os advogados devem dizer que prova do consentimento pode ficar depois do apagamento |
-| **Link privado com validade** | Token aleatório e longo; 14 dias; número máximo de descargas; sem indexação; registo dos acessos | O vídeo só chega ao cliente, e o estúdio não o distribui | Onde alojar é uma decisão técnica futura. O envio direto pelo WhatsApp é a alternativa, mas comprime o vídeo e não deixa um registo tão bom |
+| **Link privado com validade** | Token aleatório e longo; 7 dias, renovável; número máximo de descargas; sem indexação; registo dos acessos | O vídeo só chega ao cliente, e o estúdio não o distribui | Onde alojar é uma decisão técnica futura. O envio direto pelo WhatsApp é a alternativa, mas comprime o vídeo e não deixa um registo tão bom |
 
 ### 10.6 Enquadramento legal (com fontes)
 
@@ -867,6 +970,11 @@ A pergunta central é **onde se considera prestado o serviço** (CIVA, art. 6.º
 ## 11. Fichas de decisão do dono
 
 As decisões abaixo cabem ao dono. Esta sessão não as tomou.
+
+**Atualização de 2026-12-18.** As fichas F12 a F19 (pacote Dança, capacidade e prazos, forma de cobrança, revisões, menores e divulgação, contas e domínio, nome do estúdio) estão completas em `docs/decisoes.md`, que também traz a ordem de resposta de todas, da F1 à F18. Três fichas daqui ganharam contexto novo:
+- **F1:** a primeira encomenda já foi feita para um amigo; o dono confirma se cobrou. A resposta à F1 é a que destrava tudo o resto.
+- **F4:** a régua passa a ser o valor por hora de placa de vídeo. Surpresa em Portugal ~12 €, Dança ~17 €, Surpresa no Brasil ~6 € ([operacao.md](operacao.md), secção 2.4). A opção A continua recomendada, com o pacote Dança incluído (F12) e sem anúncio pago para o Surpresa brasileiro.
+- **F5:** o teste fica definido: só Portugal, 10 € por dia durante 7 dias (70 €), com as metas da secção 2A.5. No Brasil, nada pago por agora.
 
 ### F1 — Quando começar a cobrar (rever a D2)
 **Contexto:** a D2 só permite uso próprio, sem cobrar. Faltam três coisas: a fase A, as licenças (D6) e a revisão do termo (D.3). O Natal é daqui a 7 dias.

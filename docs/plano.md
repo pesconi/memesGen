@@ -12,6 +12,8 @@ Rumo (D5, 2026-12-17): estúdio local de vídeos curtos com qualidade profission
 
 **Descoberta do replano:** o fluxo `workflows/ltx_i2v.json` já usa dois estágios (meia resolução, ampliador latente x2, segundo amostrador). A deriva do TQ4B aconteceu com isso ligado; na A4 vale para tomadas realistas (resolução maior, movimento lento, tomadas curtas). O DFR com IC-LoRA fica como plano B.
 
+**Venda e operação (2026-12-18):** a fase E (E1 a E13, depois da A8) transforma a estratégia de `docs/comercial.md` e `docs/operacao.md` em entregas. Ela não usa a placa antes da A8. Há 19 fichas do dono sem resposta em `docs/decisoes.md` (F1 a F19); a primeira, quando começar a cobrar, destrava as outras.
+
 **Aceites antigos ainda pendentes (usuário):**
 - aprovar o servidor comfy-mcp no Claude Code (1.1);
 - assistir aos clipes da 1.2;
@@ -38,6 +40,20 @@ Rumo (D5, 2026-12-17): estúdio local de vídeos curtos com qualidade profission
 | D.1 | Modelos de pedido (templates) | A8, C1 | — | Sonnet | a fazer |
 | D.2 | Fluxo do pedido à entrega, painel local | D.1, B1 | — | Opus | a fazer |
 | D.3 | Preço e venda | D.2 | rever a D2 numa ficha; licenças lidas | Opus | a fazer |
+| E1 | Capacidade real do PC, medida | A8 (a contagem de horas livres começa já) | — | Sonnet | a fazer |
+| E2 | Tabela de licenças: o que pode ser vendido | — | usuário: registro na Stability e acesso ao FLUX | Sonnet | a fazer; não usa a placa |
+| E2b | Papéis de privacidade: política, aviso a cada pessoa, contrato com o armazenamento | — | F9, F17, F19 | Sonnet | a fazer; não usa a placa |
+| E3 | Prévia barata com marca d'água, antes da ampliação | A7d | — | Sonnet | a fazer; não usa a placa |
+| E4 | Pedido com etapas e aprovações no sistema | 2.1, B1 | — | Opus | a fazer; não usa a placa |
+| E5 | Agenda: vagas por semana e data prometida | E4 (ajusta com a E1) | F13 | Opus | a fazer; não usa a placa |
+| E6 | Fotos e autorizações de cada pessoa, exclusão em 30 dias, entrega por link | E4, B1, E2b | F16, F17, F19 | Opus | a fazer; não usa a placa |
+| E7 | Página do pedido para o cliente acompanhar e aprovar | E4, E5, E6 | F15, F17 | Opus | a fazer; não usa a placa |
+| E8 | Nome, identidade e kit de provas | A8 (a lista de nomes não espera) | F18; usuário pede as autorizações de divulgação | Sonnet | a fazer |
+| E9 | Piloto: 3 pedidos de conhecidos, do pedido à exclusão das fotos | E3 a E7, B2 e B4 | F1 (cobrar ou não) | Opus | a fazer |
+| E10 | Landing page com vagas e compra | E5, E8 | F1, F2, F9, F11, F14, F17; usuário cria as contas | Sonnet | a fazer; não usa a placa |
+| E11 | Conteúdo do Instagram para 4 semanas | E8 | usuário publica | Sonnet | a fazer |
+| E12 | Teste de anúncios pagos, 7 dias | E9, E10, E11 | F1, F5, F9; usuário paga | Sonnet | a fazer |
+| E13 | Rotina de demanda alta e revisão de preços | E12 ou 10 pedidos | F4 | Sonnet | a fazer |
 
 ## 2. Como o sistema vai funcionar
 
@@ -288,10 +304,147 @@ Se ele não disser, a sessão registra o motivo e o maestro abre uma ficha: corr
 
 **Aceite:** a decisão do usuário registrada; nenhuma venda antes dela.
 
+### Fase E — Venda e operação (acrescentada em 2026-12-18)
+
+Estratégia em [comercial.md](comercial.md) (oferta, divulgação, funil) e [operacao.md](operacao.md) (capacidade, agenda, pagamento, acompanhamento, privacidade). Fichas do dono em [decisoes.md](decisoes.md), F1 a F19.
+
+**Regras da fase:**
+- **Não atrasa a fase A.** Nenhuma entrega E começa antes da A8, salvo as marcadas "não usa a placa", que são só código, texto e ffmpeg e podem correr em paralelo. A placa é da fase A até a A8 fechar.
+- **Nenhuma venda antes da ficha F1** (rever a D2). As entregas preparam; quem autoriza é o dono.
+- **Nenhuma sessão cria conta, publica, anuncia ou paga.** O que exige isso para no dono, com o passo exato.
+- **Uma sessão E de cada vez enquanto a A8 não fechar,** para não gastar o limite semanal do Claude nem ter duas sessões escrevendo no repositório.
+- **A entrega B4 (dança) precisa ser reescrita** com o resultado da primeira encomenda: o plano cita outros modelos e a encomenda usou o LTX-2.5.
+- **Relação com a fase D:** a D.1 (modelos de pedido) continua. A D.2 (painel local) é a tela do operador; a E4 a E7 são o lado do cliente e a base de dados que a D.2 mostra. A D.3 é a ficha F1, que usa a E1 (custo por vídeo) e a E2 (licenças).
+- Segue o código do projeto: Node 24, TypeScript, sem dependências, tudo com teste; `/security-review` nas entregas que recebem arquivo ou falam com a internet.
+
+Em ordem de execução:
+
+### Entrega E1 — Capacidade real do PC
+**Modelo:** Sonnet. **Depende de:** A8 para os tempos por vídeo; a contagem de horas livres começa já e não usa a placa. **Exige o usuário:** não.
+**Objetivo:** trocar as estimativas da seção 2 de `docs/operacao.md` por números medidos.
+**Fazer:** um amostrador que anota a cada poucos minutos se a placa e a RAM estão livres (o porteiro só registra quando há cena na fila); tabela do tempo real de placa por etapa da A8 e da venda 1 (gerar, conferir, ampliar, tentativas por tomada; `cenas/venda1/medidas.jsonl` já tem a geração); tabela de ponto de equilíbrio com os custos fixos orçados (advogado, seguro, contabilista).
+**Aceite:**
+- 14 dias seguidos de horas livres por dia, com mínimo, mediana e máximo;
+- tempo real de um vídeo de 30 s inteiro, por etapa;
+- "pontos por semana" recalculado e a seção 2 de `docs/operacao.md` atualizada, com o cenário de partida confirmado ou corrigido;
+- `npm test` passa.
+
+### Entrega E2 — O que pode ser vendido
+**Modelo:** Sonnet. **Depende de:** nada; não usa a placa. **Exige o usuário:** sim (aceitar o termo do FLUX.3 no Hugging Face para a leitura; registrar o uso comercial na Stability).
+**Objetivo:** fechar a tabela de licenças da seção 7.4 de `docs/operacao.md`, condição da D2 para vender.
+**Fazer:** ler o texto de cada licença (LTX-2.5, FLUX.3 Klein, Qwen3-VL, RIFE, o `LICENSE.md` do Stable Audio 3, termos do Gemma, fonte das legendas) e anotar: permite venda, condições, o que falta. Incluir os codificadores de texto (Gemma no LTX, Qwen3 no ACE-Step) e as regras de uso do Claude num serviço a clientes (a assinatura é para uso individual).
+**Aceite:** uma linha por peça com "pode", "pode com condição" ou "não pode", o link e a data da leitura; para cada "não pode", a troca proposta; nenhuma linha "não lida". É leitura do texto, não parecer jurídico.
+
+### Entrega E2b — Papéis de privacidade
+**Modelo:** Sonnet. **Depende de:** nada; não usa a placa. **Decisões:** F17 (onde ficam os arquivos), F19 (quem confere os rostos). **Exige o usuário:** sim (levar ao advogado da F9).
+**Objetivo:** ter os textos que a lei pede antes de receber a primeira foto de cliente.
+**Fazer:** rascunho da política de privacidade; aviso curto que cada pessoa retratada recebe ao autorizar (quem trata, para quê, por quanto tempo, se há IA externa, como retirar); lista do que pedir ao fornecedor do armazenamento (contrato de tratamento de dados, região na UE); uma frase única de privacidade para o site, os anúncios e os termos; acerto do termo de autorização (`docs/consentimento.md`) com essa frase.
+**Aceite:** os quatro textos escritos e coerentes entre si e com a seção 7 de `docs/operacao.md`; nenhuma frase "não vai para a nuvem" sobra nos documentos; lista de perguntas para o advogado.
+
+### Entrega E3 — Prévia barata com marca d'água
+**Modelo:** Sonnet. **Depende de:** A7d; não usa a placa. **Exige o usuário:** olhar uma prévia no celular.
+**Objetivo:** o cliente aprovar o vídeo antes da ampliação, que é mais da metade do tempo de placa.
+**Fazer:** modo de prévia no acabamento (`scripts/acabamento.ts`): junta as tomadas na resolução de geração, com marca d'água grande atravessando o quadro, aviso de IA, legenda e som.
+**Aceite:**
+- prévia de 30 s pronta em menos de 2 minutos, sem usar a placa;
+- a marca d'água cobre o centro em todos os quadros (conferido em quadros extraídos);
+- a prévia inclui 2 a 3 s já ampliados, para o cliente ver a cara final;
+- a ampliação aceita uma lista de tomadas, para refazer só as que mudaram (estes dois pontos usam a placa por alguns minutos e são testados depois da A8).
+
+### Entrega E4 — Pedido com etapas e aprovações
+**Modelo:** Opus. **Depende de:** 2.1 e B1; não usa a placa. **Exige o usuário:** não.
+**Objetivo:** o sistema saber em que etapa cada pedido de cliente está e quem espera quem.
+**Fazer:** módulo `src/pedidos.ts` sobre a fila: as 7 etapas da seção 5.2 de `docs/operacao.md`; relógio que para nas esperas do cliente; registro de cada aprovação e de cada rodada de ajustes (com o limite por etapa); aceite dos termos (versão, impressão digital do texto, data); impressão digital de cada prévia e do arquivo final.
+**Aceite (testes automáticos):**
+- um pedido percorre as 7 etapas;
+- a geração de uma etapa não começa sem a aprovação da anterior nem sem `podeUsar` de cada foto;
+- o relógio não conta o tempo de espera do cliente;
+- a rodada além do incluído fica marcada como paga;
+- o pedido sem resposta por 14 dias encerra.
+
+### Entrega E5 — Agenda e data prometida
+**Modelo:** Opus. **Depende de:** E4; começa com 15 pontos por semana e ajusta quando a E1 medir; não usa a placa. **Decisão:** F13 (capacidade e prazos). **Exige o usuário:** não.
+**Objetivo:** vender só o que cabe e prometer uma data que se cumpre.
+**Fazer:** `src/agenda.ts`: pontos por tipo de vídeo e por semana como ajuste; reserva de vaga com vencimento em 72 h; cálculo da data prometida (fórmula da seção 3.2 de `docs/operacao.md`); aviso de data em risco; lista de espera; botão de pausar vendas; arquivo público de vagas por semana, sem dado pessoal.
+**Aceite (testes com relógio simulado):**
+- a semana cheia recusa reserva e oferece a seguinte;
+- a data prometida muda quando a fila muda e nunca fica antes do calculado com a folga;
+- uma espera do cliente empurra só o pedido dele;
+- a reserva vencida devolve os pontos;
+- o Expresso é recusado se já houver um na semana ou não houver pontos.
+
+### Entrega E6 — Fotos, autorizações, exclusão e entrega
+**Modelo:** Opus. **Depende de:** E4, B1 e E2b; não usa a placa. **Decisões:** F16 (menores e divulgação), F17 (contas e hospedagem), F19 (IA externa). **Exige o usuário:** criar a conta de armazenamento, se a F17 aprovar.
+**Objetivo:** as fotos entrarem por um canal seguro, cada pessoa autorizar por conta própria, tudo ser apagado no prazo e o vídeo sair por link privado.
+**Fazer:** envio de fotos pela página do pedido; autorização de cada pessoa confirmada a partir do próprio número (imagem e voz separadas, adulto ou menor com responsável), gravada no registro B1; cópia cifrada desse registro; exclusão do canal de entrada em 24 h; exclusão automática de fotos, quadros, tomadas e prévias 30 dias depois da entrega, com registro; link de entrega com validade e contagem de acessos.
+**Aceite:**
+- sem a autorização de todas as pessoas a etapa 2 não fecha (teste);
+- arquivo enviado é validado (tipo, tamanho, nome) e nunca executado;
+- depois do prazo não sobra arquivo do pedido no PC nem no canal de entrada, e sobra o registro da exclusão (teste);
+- revogação no meio para o pedido;
+- `/security-review` sem achado real em aberto.
+
+### Entrega E7 — Página do pedido
+**Modelo:** Opus. **Depende de:** E4, E5 e E6; não usa a placa. **Decisões:** F15 (revisões), F17. **Exige o usuário:** abrir uma página de teste no celular.
+**Objetivo:** o cliente acompanhar e aprovar sem perguntar no WhatsApp.
+**Fazer:** página estática por pedido, com endereço impossível de adivinhar, gerada no PC e publicada para fora; mostra etapa, data prometida, o que falta do cliente, o material da etapa (roteiro, quadros, prévia) e um campo único de ajustes; o PC busca as respostas. O PC não fica exposto à internet.
+**Aceite:**
+- as 7 etapas aparecem certas num pedido de teste, no celular;
+- aprovar e pedir ajustes chegam ao pedido e contam a rodada;
+- a página não mostra dado de outra pessoa nem as fotos originais, e não é indexada;
+- sem o endereço certo, nada é devolvido;
+- `/security-review` sem achado real em aberto.
+
+### Entrega E8 — Nome, identidade e kit de provas
+**Modelo:** Sonnet. **Depende de:** A8 para a demonstração; a lista de nomes não espera. **Decisão:** F18 (nome do estúdio). **Exige o usuário:** sim (escolher o nome; pedir a autorização de divulgação às 6 pessoas da venda 1 e a 2 ou 3 conhecidos).
+**Objetivo:** ter o que mostrar antes de anunciar.
+**Fazer:** 5 nomes candidatos com a conferência de marca registrada, domínio e perfil livres (só consulta); selo "Feito com IA" e marca d'água do estúdio; demonstração de 30 s a partir da A8; peças "foto ao lado do vídeo" só com quem autorizou "publicar".
+**Aceite:** nome escolhido pelo dono; demonstração em versão para Portugal e para o Brasil; peças de prova só com autorização registrada (`podeUsar(arquivo, "publicar")` conferido); os depoimentos entram depois do piloto (E9); nenhum menor, marca ou personagem conhecido nas peças.
+
+### Entrega E9 — Piloto de ponta a ponta
+**Modelo:** Opus. **Depende de:** E3 a E7, B2 (rosto real) e B4 (dança). **Decisão:** F1 diz se o piloto é cobrado. **Exige o usuário:** sim (escolher 3 conhecidos; assistir).
+**Objetivo:** provar o processo inteiro com gente de verdade e medir o que falta medir.
+**Fazer:** 3 pedidos de conhecidos (ao menos um Dança e um com fala), do formulário à exclusão das fotos, pelo sistema; as fotos entram pelo canal que a F17 aprovar.
+**Aceite:**
+- os 3 entregues na data que a agenda prometeu;
+- tempo de placa e tempo de pessoa medidos por etapa, e quantas rodadas cada cliente usou;
+- os pontos por tipo de vídeo corrigidos com esses números;
+- cada cliente responde se pagaria o preço de tabela;
+- a exclusão conferida num pedido de teste com prazo encurtado; a de 30 dias dos pedidos reais é conferida depois, sem travar a E12.
+
+### Entrega E10 — Landing page com vagas e compra
+**Modelo:** Sonnet. **Depende de:** E5 e E8; não usa a placa. **Decisões:** F1, F2, F9, F11, F14, F17. **Exige o usuário:** sim (criar as contas de pagamento e de hospedagem, comprar o domínio, publicar).
+**Objetivo:** a pessoa que vem do Instagram conseguir comprar sozinha.
+**Fazer:** página estática com a ordem da seção 2A.4 de `docs/comercial.md`; vagas por semana lidas do arquivo da agenda; botão de reserva que leva ao pagamento do sinal com a caixa de termos; o PC consulta o meio de pagamento e marca sinal e restante como pagos, sem ficar exposto; páginas de termos, privacidade e reembolso; link do livro de reclamações; aviso de cookies que segura qualquer medição.
+**Aceite:**
+- compra de teste (modo de teste do meio de pagamento) reserva a vaga e cria o pedido;
+- a página abre em menos de 3 s no celular e mostra o mesmo vídeo e o mesmo preço do anúncio;
+- termos revistos por advogado (F9) antes de publicar;
+- nada vai ao ar sem o ok do dono.
+
+### Entrega E11 — Conteúdo do Instagram
+**Modelo:** Sonnet. **Depende de:** E8. **Exige o usuário:** sim (criar o perfil e publicar).
+**Objetivo:** 4 semanas de publicações prontas, na linha editorial da seção 2A.2 de `docs/comercial.md`.
+**Fazer:** 12 peças (3 por semana) com roteiro, legenda e chamada; versões para TikTok e Shorts; textos dos destaques "Portugal" e "Brasil".
+**Aceite:** as 12 peças com o rótulo de IA, trilha original e só pessoas autorizadas; o dono aprova cada uma; nada publicado por sessão.
+
+### Entrega E12 — Teste de anúncios pagos
+**Modelo:** Sonnet. **Depende de:** E9, E10 e E11. **Decisões:** F1, F5, F9. **Exige o usuário:** sim (pagar e ligar os anúncios).
+**Objetivo:** saber se o anúncio pago traz pedidos a menos de 15 € cada.
+**Fazer:** roteiro de configuração para o dono (Portugal, 10 € por dia, 7 dias, 2 vídeos, objetivo mensagens); planilha das métricas da seção 2A.5; relatório ao fim.
+**Aceite:** relatório com as 6 métricas, a decisão "continuar, mudar ou parar" e o gasto total, que não passa do aprovado na F5; anúncios desligados se a agenda encher.
+
+### Entrega E13 — Demanda alta e preços
+**Modelo:** Sonnet. **Depende de:** E12 ou 10 pedidos entregues. **Decisão:** F4. **Exige o usuário:** sim (decidir os preços).
+**Objetivo:** ligar as medidas da seção 2.5 de `docs/operacao.md` e rever os preços com dados.
+**Fazer:** desconto por prazo longo, preço por data e encerramento da agenda por data como ajustes da agenda; ficha de revisão de preços com o valor por hora de placa de cada pacote.
+**Aceite:** os três ajustes com teste; ficha entregue ao dono com os números dos pedidos reais.
+
 ## 6. Histórico e planos antigos
 
 O plano anterior era uma fábrica de memes. As entregas abaixo foram feitas e continuam valendo. Os testes de qualidade TQ1 a TQ4B estão em [testes-qualidade.md](testes-qualidade.md): Pipo, texto composto, seed 3003 e a deriva do laço da caixa.
 
+- **2026-12-18, estratégia comercial e operacional:** `docs/operacao.md` novo (capacidade de um PC, agenda, pagamento por etapas, página do pedido, fotos e marcas), `docs/comercial.md` na versão 3 (canal próprio, funil, pacote Dança), fase E no plano (E1 a E13) e fichas F12 a F19 em `docs/decisoes.md`. Só documentação; nenhuma venda autorizada.
 - **2026-12-17, A6:** conferência com Qwen3-VL 4B (`scripts/conferir.ts`) para texto na imagem, mãos e objeto; rosto e boca precisam de outro revisor.
 - **2026-12-17, A4 fechada com regra nova (D9):** fala em até 3 seeds por cena; o 3 de 3 com fala não foi atingido.
 - **2026-12-17, A5 refeita:** trecho antes do corte da revelação da máscara regerado com a cabeça do tio na altura certa; clipe `cenas/a5/corte_7201_6401b.mp4`.
@@ -371,3 +524,5 @@ O plano anterior era uma fábrica de memes. As entregas abaixo foram feitas e co
 A7a, A7c e A7d feitas. Para a A8 faltam a voz (A7b) e a conferência de rosto e boca (D9).
 
 > Execute a entrega A7b de docs/plano.md (voz em pt-BR, com a fala nativa do LTX-2.5), modelo Opus. Leia antes `.claude/sessao.md`, o painel, a entrega A7 e a D8 em `docs/decisoes.md`. O Chatterbox depende da D7 (custom node): não instale. Porteiro e trava antes de cada geração, uma coisa por vez. Sem gastos; sem COMFY_API_KEY nem Comfy Cloud; não altere C:\Projects\youtubeGen. Ao terminar, atualize o painel, faça commit em main e push fast-forward.
+
+Fase E (venda e operação): só depois da A8. A primeira entrega que pode correr sem a placa é a E2 (licenças) ou a E2b (papéis de privacidade), uma de cada vez. Antes de qualquer entrega E que envolva dinheiro ou cliente, o dono responde às fichas de `docs/decisoes.md`, a começar pela F1 (quando começar a cobrar).
