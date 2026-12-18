@@ -5,7 +5,7 @@ import { execFileSync } from 'node:child_process';
 const CLIPES = 'cenas/fragil/clipes', SOM = 'cenas/a7/audio', SAIDA = 'cenas/fragil/prova.mp4';
 /** Duração no filme: múltiplos de meio segundo, uma batida. `de` = início no clipe. */
 export const CORTES: { id: string; de: number; dur: number; arq?: string }[] = [
-  { id: '1', de: 0.35, dur: 1 }, { id: '2', de: 0.2, dur: 1.5, arq: 'p2-l' }, { id: '4', de: 0.9, dur: 1.5 }, { id: '9', de: 0.2, dur: 2 }, { id: '10', de: 1.5, dur: 1.5 },
+  { id: '1', de: 0.35, dur: 1 }, { id: '2', de: 0.2, dur: 1.5, arq: 'p2-l' }, { id: '4', de: 0.9, dur: 1.5 }, { id: '9', de: 0.2, dur: 2, arq: 'p9-l' }, { id: '10', de: 1.5, dur: 1.5 },
 ];
 const inicio = (id: string) => CORTES.slice(0, CORTES.findIndex((c) => c.id === id)).reduce((s, c) => s + c.dur, 0);
 export const TOTAL = CORTES.reduce((s, c) => s + c.dur, 0);
