@@ -66,6 +66,9 @@ abrir = lambda n: Image.open(f"{P}{n}.png").convert("RGB")
 # A coluna fica sempre no mesmo ponto do terraço: no meio da fila dos seis, atrás de todos
 for nome, centro, base in (("centro", 0.5, 0.66), ("seis-esq", 1.0, 0.66), ("seis-dir", 0.0, 0.66), ("perto-esq", 0.97, 2), ("perto-dir", 0.03, 2)):
     gravar(f"noite-{nome}", coluna(noite(abrir(nome)), centro, base))
+# Pouso: o mesmo centro, mais perto do chão. Com pouco piso, o modelo pôs uma pessoa em cima da mureta
+c = abrir("noite-centro")
+c.crop((round(0.15 * T[0]), round(0.30 * T[1]), round(0.85 * T[0]), T[1])).resize(T, Image.LANCZOS).save(f"{P}noite-pouso.png")
 # (x, y, largura) do recorte em fração da imagem; sem paredes, teto ou grade perto da cabeça
 for nome, x, y, l in (("rua", 0.0, 0.05, 0.9), ("laje", 0.05, 0.0, 0.8), ("varanda", 0.18, 0.12, 0.6)):
     im = abrir(nome)

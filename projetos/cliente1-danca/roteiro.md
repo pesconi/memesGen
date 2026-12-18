@@ -93,7 +93,7 @@ Só existe uma foto, de 1271x715, com um ângulo e uma expressão por pessoa. Al
 | Quadro | O que é | Mãos à vista |
 |---|---|---|
 | P1-parede a P6-parede | um por pessoa; **primeiro quadro do clipe dela** | nenhuma; uma em P2 e P6, com faíscas |
-| E1 | P3 e P4 no impacto do pouso, agachados, botas no piso | 4 |
+| E1 | P3 e P4 no impacto do pouso: ele em base larga, o outro com um joelho no piso | 4 |
 | F1 | P1 e P5 na última passada da corrida | 4 |
 | G1 | P2 e P6 saindo das faíscas, dançando | 4 |
 | H1e, H1d | os dois trios de punho no alto | 6 cada |
@@ -117,6 +117,7 @@ Só existe uma foto, de 1271x715, com um ângulo e uma expressão por pessoa. Al
 ### Ordem de trabalho
 
 1. **Prova, 0,08 US$:** `P1-parede` (herói sozinho) e `E1` (dupla de corpo inteiro, onde moravam os erros de pés e cabelo). O dono julga o nível.
+   **Feita em 2026-12-18, 0,24 US$** (6 imagens), com o ok do dono na sessão. P1 na 2ª versão: a 1ª tinha luz azul de neon e quadro aberto. E1 na 5ª: a 1ª era um agachamento espelhado, a 2ª pôs P3 em cima da mureta, a 3ª e a 4ª deram dedos à bota do P4; a 5ª é a 4ª com a bota refeita no PC, sem custo. Esperando o julgamento dele.
 2. Com o sim dele, os outros 11 quadros.
 3. Portas 2 e 3 do auditor, duas rodadas, com rostos cobertos no PC.
 4. O dono julga semelhança e olhar na folha do storyboard.
@@ -184,13 +185,13 @@ Na porta 2 o roteiro é lido de novo, junto com as imagens.
 
 | Etapa | US$ |
 |---|---|
-| Já gasto | 3,08 |
-| Storyboard, 13 quadros | 0,52 |
+| Já gasto, com as provas | 3,32 |
+| Os outros 11 quadros | 0,44 |
 | Seis partidas, 3 s cada | 4,23 |
 | Três danças, 4 s cada | 2,82 |
 | Os dois trios, 3 s cada | 1,41 |
-| **Total, uma passagem** | **12,06** |
-| Sobra para refazer | **0,94** |
+| **Total, uma passagem** | **12,22** |
+| Sobra para refazer | **0,78** |
 
 - **A sobra é curta.** Por isso os trios são os últimos: se o dinheiro for para refazer outra coisa, o final usa as imagens paradas e libera 1,41.
 - Passou disso, para-se e pergunta-se. O programa recusa envio acima de 13.

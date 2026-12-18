@@ -143,7 +143,7 @@ export function custo(p: Plano, r: Resolucao) {
 
 const LUGAR: Record<string, string> = {
   'parede-rua': 'Lugar: rua vazia, escura e desfocada ao fundo', 'parede-laje': 'Lugar: laje de um prédio baixo, escura e desfocada ao fundo', 'parede-varanda': 'Lugar: varanda alta, com grade, escura e desfocada ao fundo',
-  ...Object.fromEntries(['centro', 'perto-esq', 'perto-dir', 'seis-esq', 'seis-dir'].map((x) => [`noite-${x}`, 'Lugar: o terraço, com a coluna de luz acesa'])),
+  ...Object.fromEntries(['centro', 'pouso', 'perto-esq', 'perto-dir', 'seis-esq', 'seis-dir'].map((x) => [`noite-${x}`, 'Lugar: o terraço, com a coluna de luz acesa'])),
 };
 
 /** O que o auditor recebe. Os caminhos são os mesmos arquivos que vão ao vídeo: a trava compara byte a byte. */
@@ -183,12 +183,12 @@ const FUNDO: Record<Quadro['enquadramento'], string> = {
   impacto: NO_CHAO, grupo: NO_CHAO,
 };
 const CABECA = 'Every head is complete and bare inside the picture, with all of its hair, same hairline, length, texture and color as in that person\'s portrait.';
-const LUZ = 'The strongest light on each person comes from that person\'s own chest emblem, which glows warm gold whatever its metal or color: gold from below on chin, cheeks and collar, one side of the face brighter than the other, both eyes readable. A thin cold blue rim light separates hair and shoulders from the dark background. Skin color stays natural.';
-const UMA = 'One single continuous photograph, not a collage, no panels, no dividing lines.';
+const LUZ = 'The strongest light on each person comes from that person\'s own chest emblem, which glows warm gold whatever its metal or color: gold from below on chin, cheeks and collar, one side of the face brighter than the other, both eyes readable. The emblem is a soft warm lamp, its shape and metal still readable, not blown out to white. Very faint natural moonlight, as soft as in a real night photograph, separates hair and shoulders from the dark background. The suit has no other lights: no neon, no glowing lines or edges on collar, beard, hair or armor. Skin color stays natural.';
+const UMA = 'One single continuous photograph, not a collage, no panels, no dividing lines, no black bars: the scene reaches all four edges.';
 const QUADRO: Record<Quadro['enquadramento'], string> = {
-  parede: 'Movie poster close-up of one single person, who appears only once. Camera at chest height looking slightly up. The head, hair included, is a bit more than one third of the picture height, with the eyes in the upper third; the picture is cut at the bottom just below the glowing chest emblem, which is complete and clearly visible.',
+  parede: 'Movie poster close-up of one single person, who appears only once. Camera at chest height looking slightly up. Tight framing: head and upper chest only. The head, hair included, is 40 percent of the picture height, with the eyes one third of the way down from the top; shoulders are cut by the left and right edges. The bottom edge of the picture cuts the chest right below the glowing emblem, which is complete and clearly visible; stomach, belt and forearms are out of the picture.',
   medio: `${UMA} Two people standing close together, the one on the right half a step behind, camera at waist height looking slightly up. Each head, hair included, is one sixth of the picture height, tops of the heads at about one eighth from the top, faces and raised arms complete inside the picture. The bottom edge of the picture cuts the legs at mid-thigh; knees and boots are out of the picture.`,
-  impacto: `${UMA} Full bodies, from the hair to the boots, camera very low, near the floor, looking up. The two are side by side and fill the width of the picture, almost touching, elbows complete inside it. Each head, hair included, is one eighth of the picture height; the tops of the heads are near the middle of the picture, with the sky and the column of light above them.`,
+  impacto: `${UMA} Full bodies, from the hair to the boots, camera low, at knee height, close to them. The two are big: together they fill the whole width and the lower two thirds of the picture, shoulders overlapping a little, the one on the right half a step behind. Each head, hair included, is one sixth of the picture height; the tops of the heads are one third of the way down from the top, with the sky and the column of light above them. The low wall is several meters behind both of them, small, and crosses the picture behind their hips. The boots almost touch the bottom edge: hardly any empty floor in front of them.`,
   grupo: `${UMA} Full bodies, from the hair to the boots, camera at waist height. The three stand side by side on the same floor, shoulders almost touching, the one in the middle at the center of the picture; nobody touches the left or right edge. All three heads have the same size and height, tops of the heads at about one quarter of the picture height.`,
 };
 
@@ -198,7 +198,9 @@ export function textoDoQuadro(p: Plano, x: Quadro): string {
   const numero = (arq: string) => refs.indexOf(arq) + 1;
   const quem = x.pessoas.map((i) => {
     const m = i.toLowerCase();
-    return `${i} is ${p.pessoas[i]}; face and hair of ${i} come only from pictures ${numero(`rosto-mestre/aprovado/${m}.png`)} and ${numero(`recortes/${m}-rosto.png`)}, suit of ${i} only from picture ${numero(`figurino/${m}.png`)}.`;
+    // No quadro de parede, cinto e calça ficam de fora: citá-los fez o modelo abrir o enquadramento
+    const ficha = x.enquadramento === 'parede' ? p.pessoas[i]!.split(', ').filter((y) => !/belt|trousers/.test(y)).join(', ') : p.pessoas[i];
+    return `${i} is ${ficha}; face and hair of ${i} come only from pictures ${numero(`rosto-mestre/aprovado/${m}.png`)} and ${numero(`recortes/${m}-rosto.png`)}, suit of ${i} only from picture ${numero(`figurino/${m}.png`)}.`;
   }).join(' ');
   const conta = `Exactly ${n} ${n > 1 ? 'people' : 'person'} and exactly ${x.maos || 'no'} ${x.maos === 1 ? 'hand' : 'hands'} visible in the whole picture.`;
   const vivo = x.parado ? '' : 'Caught in the middle of a movement, never standing still like a statue, never a posed smile.';
