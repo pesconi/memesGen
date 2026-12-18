@@ -223,7 +223,7 @@ export function filtroDeAudio(p: PlanoDeAudio): string {
   if (p.musica) {
     partes.push('[falas]asplit=2[voz][chave]');
     partes.push(`${atrasar(p.musica)},afade=t=out:st=${Math.max(0, total - 1).toFixed(6)}:d=1[m]`);
-    partes.push('[m][chave]sidechaincompress=threshold=0.03:ratio=8:attack=30:release=400[baixa]');
+    partes.push('[m][chave]sidechaincompress=threshold=0.03:ratio=2:attack=30:release=1000[baixa]');
     somar.push('[baixa]');
   } else {
     partes.push('[falas]anull[voz]');

@@ -25,7 +25,7 @@ Só `tomadas[].id` e `tomadas[].arquivo` são obrigatórios. Tempos de legenda e
 ## Regras
 - **Área segura:** legenda centrada, a 672 px do fundo (35%) e 150 px dos lados; aviso no canto de cima à esquerda, a 290 px do topo. O script não detecta rosto: confira os quadros.
 - **Cor:** só um ajuste pequeno de gamma (0,93 a 1,07) para reduzir o salto de luz em cada corte: compara o último meio segundo de uma tomada com o primeiro da seguinte, corrige 70% e ignora diferença de até 3 níveis. A matriz de cor é fixada em bt709 tomada a tomada (sem marcação é tratada como bt709); sem isso a pele mudava de tom.
-- **Som:** fala de cada tomada levada a cerca de -16 LUFS; música a -24 LUFS e abaixada durante a fala (cerca de 7 dB no teste); efeitos no nível do arquivo mais `volumeDb`; total a -14 LUFS com limitador (pico até -1 dBFS).
+- **Som:** fala de cada tomada levada a cerca de -16 LUFS; música a -24 LUFS e abaixada durante a fala (cerca de 9 dB, voltando em 1 s); efeitos no nível do arquivo mais `volumeDb`; total a -14 LUFS com limitador (pico até -1 dBFS).
 - **Faixa quase muda** (abaixo de -35 LUFS) fica de fora para não amplificar ruído, salvo `manterAudioFraco`. Sai no relatório.
 - **Texto de legenda:** `\n` no JSON força a quebra de linha; `{ }` e `\` viram `( )` e `/`.
 

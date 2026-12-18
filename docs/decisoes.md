@@ -96,7 +96,7 @@ As licenças não verificadas (ACE-Step, RIFE) não impedem o uso próprio. Prec
 
 **Responda:** "D6 A", "D6 B" ou "D6 C". Se escolher A ou B e quiser o item 5, faça login no Hugging Face e aceite o termo do LTX-2.5.
 
-**Resposta (2026-12-17):** opção A. Palavras do usuário: "Vai baixando o necessário para executar." Itens 1 e 2 baixados no mesmo dia, com o SHA-256 igual ao publicado no Hugging Face, e já visíveis no ComfyUI. Itens 3, 4 e 5: cada um só é baixado quando a entrega que o usa mostrar que precisa, sem nova pergunta. O item 5 continua exigindo que o usuário entre no Hugging Face e aceite o termo, se o acesso ainda não existir. O item 6 não é baixado. Custom nodes seguem fora (D7).
+**Resposta (2026-12-17):** opção A. Palavras do usuário: "Vai baixando o necessário para executar." Itens 1 e 2 baixados no mesmo dia, com o SHA-256 igual ao publicado no Hugging Face, e já visíveis no ComfyUI. Itens 3, 4 e 5: cada um só é baixado quando a entrega que o usa mostrar que precisa, sem nova pergunta. O item 5 continua exigindo que o usuário entre no Hugging Face e aceite o termo, se o acesso ainda não existir. O item 6 não é baixado. Custom nodes seguem fora (D7). Itens 3 e 4 baixados em 2026-12-18, na A7c (SHA-256 conferido; licenças em `docs/audio.md`).
 
 ### DECISÃO D8 — Teste de fala realista em pt-BR (encerrada: aceita em 2026-12-17)
 

@@ -1,0 +1,26 @@
+{
+  "fps": 48,
+  "aviso": { "ativo": true, "texto": "Feito com IA" },
+  "tomadas": [
+    {
+      "id": "cena2",
+      "arquivo": "cenas/a7/corte_s4101_1080x1920_48fps.mp4",
+      "legendas": [
+        { "inicio": 1.25, "fim": 2.75, "texto": "Cadê o Zeca?" },
+        { "inicio": 3.05, "fim": 5.0, "texto": "Vai perder a ceia\nde novo!" }
+      ]
+    },
+    {
+      "id": "cena6",
+      "arquivo": "cenas/a5/corte_7201_6401b.mp4",
+      "legendas": []
+    }
+  ],
+  "musica": { "arquivo": "cenas/a7/audio/pronto/trilha.wav", "volumeDb": 0, "inicio": 0.27 },
+  "efeitos": [
+    { "tomada": "cena2", "arquivo": "cenas/a7/audio/pronto/sinos.wav", "inicio": 0.05, "volumeDb": -5 },
+    { "tomada": "cena2", "arquivo": "cenas/a7/audio/pronto/passos.wav", "inicio": 2.75, "volumeDb": -6 },
+    { "tomada": "cena6", "arquivo": "cenas/a7/audio/pronto/ohh.wav", "inicio": 0.45, "volumeDb": -6 },
+    { "tomada": "cena6", "arquivo": "cenas/a7/audio/pronto/sinos_final.wav", "inicio": 2.5, "volumeDb": -9 }
+  ]
+}
