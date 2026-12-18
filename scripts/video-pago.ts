@@ -7,12 +7,13 @@
 //   node scripts/video-pago.ts --producao prova imagem <modelo> <saida.png> "<prompt>" [ref1.jpg ref2.png ...]
 //   node scripts/video-pago.ts --producao prova lote <pedidos.json>   ([{modelo, saida, prompt, refs}], pula o que já existe)
 //   node scripts/video-pago.ts gerar <modelo> <imagem.png> <saida.mp4> <segundos> "<prompt>" [--sem-audio] [--guia <video.mp4>] [--final <imagem.png>]
+//   node scripts/video-pago.ts transcrever <clipe.mp4> [idioma]   (confere a fala de personagem inventado)
 //   node scripts/video-pago.ts voz <voice_id> <saida.mp3> "<texto>"
 //   node scripts/video-pago.ts vozes [filtro]       (lista vozes da ElevenLabs)
 //   node scripts/video-pago.ts gasto | precos | chaves
 import { execFileSync } from 'node:child_process';
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { dirname } from 'node:path';
+import { basename, dirname } from 'node:path';
 
 export const TETO_EUR = 20; // teto do dono
 export const EUR_USD = 1.05; // câmbio conservador (o real em dez/2026 é maior), para o teto em US$ nunca passar de 20 €
@@ -24,14 +25,14 @@ export interface Producao {
   teto: number;
   /** Limite da etapa em curso; some ou aumenta quando o dono libera a etapa seguinte. */
   tetoEtapa?: number;
-  /** false enquanto os quadros não foram aprovados: nenhum clipe é gerado. */
-  video: boolean;
+  /** Planos com vídeo liberado pelo dono (nome do arquivo de saída, sem extensão); true = todos. */
+  video: true | string[];
 }
 
 export const PRODUCOES: Record<string, Producao> = {
   qualidade: { livro: 'cenas/qualidade/gastos.jsonl', teto: TETO_USD, video: true },
-  // Vídeo-prova de Natal: 21 US$ no total; a etapa dos quadros para em 4 US$ e não gera vídeo.
-  prova: { livro: 'cenas/prova/gastos.jsonl', teto: 21, tetoEtapa: 4, video: false },
+  // Vídeo-prova de Natal: 21 US$ no total. Quadros: 3,92. Etapa atual, 2 US$: variantes de quadro e só os clipes 14 e 13.
+  prova: { livro: 'cenas/prova/gastos.jsonl', teto: 21, tetoEtapa: 5.92, video: ['14', '13'] },
 };
 
 /** Lança erro se a chamada passar do teto da produção ou do limite da etapa. `reservado` = chamadas em curso. */
@@ -48,6 +49,14 @@ const dormir = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 type Servico = 'fal' | 'runway' | 'gemini';
 const CHAVE: Record<Servico | 'eleven', string> = { fal: 'FAL_KEY', runway: 'RUNWAY_API_KEY', gemini: 'GEMINI_API_KEY', eleven: 'ELEVENLABS_API_KEY' };
+
+/** Trava os clipes que o dono ainda não liberou e impede pagar de novo um clipe que já existe. */
+export function exigirVideoLiberado(p: Producao, saida: string): void {
+  if (p.video !== true && !p.video.includes(basename(saida, '.mp4'))) {
+    throw new Error(`vídeo não liberado para "${basename(saida)}": primeiro o dono aprova`);
+  }
+  if (existsSync(saida)) throw new Error(`${saida} já existe; repetir um clipe é decisão à parte`);
+}
 
 interface Pedido { img: string; prompt: string; seg: number; audio: boolean; guia?: string; fim?: string }
 interface Modelo {
@@ -251,7 +260,7 @@ async function executar(m: Modelo, p: Pedido, saida: string, aoEnviar: () => voi
 }
 
 async function gerar(prod: Producao, nome: string, imagem: string, saida: string, seg: number, prompt: string, audio: boolean, guia?: string, fim?: string) {
-  if (!prod.video) throw new Error('vídeo bloqueado nesta produção: primeiro o dono aprova os quadros');
+  exigirVideoLiberado(prod, saida);
   const m = MODELOS[nome];
   if (!m) throw new Error(`modelo desconhecido: ${nome} (use: ${Object.keys(MODELOS).join(', ')})`);
   if (fim && !m.aceitaFim) throw new Error(`${nome} não aceita quadro final`);
@@ -389,6 +398,27 @@ export async function lote(prod: Producao, pedidos: PedidoImagem[]) {
   if (falhas) process.exitCode = 1;
 }
 
+/**
+ * Transcreve a fala de um clipe (Whisper na fal.ai), com o tempo de cada palavra, para conferir se a frase saiu inteira.
+ * A página do modelo dá preço zero por segundo de computação; o livro guarda 0,01 US$ por segurança.
+ * Só para personagem inventado: o som vai para o serviço, o vídeo não.
+ */
+async function transcrever(prod: Producao, clipe: string, idioma = 'pt') {
+  const usd = 0.01;
+  exigirVerba(prod, usd);
+  const wav = execFileSync('ffmpeg', ['-v', 'error', '-i', clipe, '-vn', '-ac', '1', '-ar', '16000', '-f', 'wav', '-'], { maxBuffer: 64 << 20 });
+  const h = cabecalhos('fal', chave(CHAVE.fal));
+  const sub = await pedir('https://queue.fal.run/fal-ai/whisper', h, { method: 'POST', body: JSON.stringify({ audio_url: `data:audio/wav;base64,${wav.toString('base64')}`, task: 'transcribe', language: idioma, chunk_level: 'word' }) });
+  appendFileSync(prod.livro, JSON.stringify({ quando: new Date().toISOString(), modelo: 'whisper', clipe, usd, request: sub.request_id, cobrado: true }) + '\n');
+  for (const inicio = Date.now(); (await pedir(sub.status_url, h)).status !== 'COMPLETED';) {
+    if (Date.now() - inicio > 5 * 60_000) throw new Error('transcrição passou de 5 min');
+    await dormir(2000);
+  }
+  const res = await pedir(sub.response_url, h);
+  console.log(res.text);
+  for (const k of res.chunks ?? []) console.log(k.timestamp, k.text);
+}
+
 async function vozes(filtro = '') {
   const r = await pedir('https://api.elevenlabs.io/v1/voices', { 'xi-api-key': chave(CHAVE.eleven) });
   for (const v of r.voices ?? []) {
@@ -416,6 +446,8 @@ if (import.meta.main) {
     await lote(prod, JSON.parse(readFileSync(a[0], 'utf8')) as PedidoImagem[]);
   } else if (cmd === 'voz') {
     await voz(prod, a[0], a[1], a[2]);
+  } else if (cmd === 'transcrever') {
+    await transcrever(prod, a[0], a[1]);
   } else if (cmd === 'vozes') {
     await vozes(a[0]);
   } else if (cmd === 'gasto') {

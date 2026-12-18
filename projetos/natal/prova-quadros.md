@@ -9,7 +9,7 @@ Escrito em 2026-12-18. Complementa o `roteiro-v3.md`. As imagens, o livro de gas
 3. Quadro inicial de cada plano e, quando a expressão ou a posição muda, o quadro final.
 4. O dono aprova os quadros. Só então se paga vídeo, com início e fim fixos.
 
-Enquanto os quadros não forem aprovados, `scripts/video-pago.ts --producao prova` recusa vídeo. A etapa das imagens para em 4 US$; a produção inteira, em 21 US$.
+`scripts/video-pago.ts --producao prova` só gera os clipes que o dono liberou (lista em `PRODUCOES.prova`) e recusa repetir um clipe que já existe. Teto da produção inteira: 21 US$; cada etapa tem limite próprio.
 
 ## Pesquisa na fal.ai (páginas dos modelos, 2026-12-18)
 
@@ -21,6 +21,20 @@ Enquanto os quadros não forem aprovados, `scripts/video-pago.ts --producao prov
 ## Custo real das imagens
 
 **3,92 US$**, dentro do limite de 4: 20 esboços e 10 refeitos (0,24), 4 folhas e 2 ajustes (0,48), quadros e refeitos no Nano Banana 2 (2,24), cliente 1 no Seedream 4.5 (0,96, contando o teste de rosto). Resultado: 23 quadros, dos quais 3 são quadros finais. Um vídeo igual, com o método já pronto, deve custar bem menos, porque boa parte foi aprendizado.
+
+## Segunda rodada (2026-12-18): variantes e os dois primeiros clipes
+
+O dono gostou dos quadros; o 2 e o 12 eram os que menos pareciam com o cliente 1. Gasto da rodada: **1,67 US$** de 2 (total 5,59).
+
+| O que | US$ | Resultado |
+|---|---|---|
+| 8 variantes dos planos 2, 12 e 4 (Seedream 4.5) | 0,32 | esperam a escolha, por letra |
+| Plano 8 com 3 pratos | 0,08 | conta fechada: 3 no 7b e no 8; 4 no 10, 11 e 16 |
+| Clipe 14, mesmo quadro no início e no fim, 3 s | 0,47 | boca fechada em 19 quadros conferidos; volta à pose inicial; olhos fechados por cerca de 1 s no aceno |
+| Clipe 13, início e fim diferentes, com fala, 5 s | 0,79 | transcrição igual ao roteiro; fundo quase mudo; dois ruídos curtos a cortar |
+| Transcrição (valor de segurança no livro) | 0,01 | |
+
+Uma tentativa por clipe. Semelhança, sotaque e emoção são do dono. Para as variantes: olhos na abertura natural, rosto mais frontal e a foto séria como referência principal; a foto sorridente puxava um meio sorriso para o plano 4.
 
 ## Rosto do cliente: regras que funcionaram
 
@@ -38,7 +52,7 @@ Enquanto os quadros não forem aprovados, `scripts/video-pago.ts --producao prov
 
 ## Planos: economia e risco
 
-Preço: Kling 4 a 720p, 0,157 US$/s, mínimo de 3 s. Uma tentativa por clipe. "Laço" = a mesma imagem como início e fim, para o rosto voltar ao ponto de partida; ainda não foi testado.
+Preço: Kling 4 a 720p, 0,157 US$/s, mínimo de 3 s. Uma tentativa por clipe. "Laço" = a mesma imagem como início e fim, para o rosto voltar ao ponto de partida; funcionou no plano 14.
 
 | Plano | Como se faz | Segundos pagos | US$ | Risco de repetir |
 |---|---|---|---|---|

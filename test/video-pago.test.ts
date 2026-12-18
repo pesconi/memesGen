@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
-import { IMAGENS, MODELOS, PRODUCOES, custoEstimado, exigirVerba, gastoTotal, lerChave, tipoMidia } from '../scripts/video-pago.ts';
+import { IMAGENS, MODELOS, PRODUCOES, custoEstimado, exigirVerba, exigirVideoLiberado, gastoTotal, lerChave, tipoMidia } from '../scripts/video-pago.ts';
 
 test('custo estimado usa o preço com ou sem áudio', () => {
   assert.equal(custoEstimado(MODELOS.kling3, 5, true), 0.84);
@@ -34,17 +34,19 @@ test('tipo da mídia vem do conteúdo, não do nome', () => {
   assert.throws(() => tipoMidia(Buffer.from('texto')));
 });
 
-test('a produção da prova tem livro e teto próprios, e não gera vídeo antes da aprovação', () => {
+test('a produção da prova tem livro e teto próprios, e só gera os clipes que o dono liberou', () => {
   assert.notEqual(PRODUCOES.prova.livro, PRODUCOES.qualidade.livro);
   assert.equal(PRODUCOES.prova.teto, 21);
-  assert.equal(PRODUCOES.prova.video, false);
+  exigirVideoLiberado({ ...PRODUCOES.prova, video: ['14'] }, 'x/14.mp4');
+  assert.throws(() => exigirVideoLiberado({ ...PRODUCOES.prova, video: ['14'] }, 'x/18.mp4'), /não liberado/);
+  assert.throws(() => exigirVideoLiberado({ ...PRODUCOES.prova, video: [] }, 'x/14.mp4'), /não liberado/);
 });
 
 test('a verba para no limite da etapa e conta as chamadas em curso', () => {
   const d = mkdtempSync(join(tmpdir(), 'pago-'));
   const livro = join(d, 'g.jsonl');
   writeFileSync(livro, JSON.stringify({ usd: 3.9, cobrado: true }) + '\n');
-  const p = { livro, teto: 21, tetoEtapa: 4, video: false };
+  const p = { livro, teto: 21, tetoEtapa: 4, video: [] };
   assert.equal(exigirVerba(p, 0.08), 3.9);
   assert.throws(() => exigirVerba(p, 0.15), /recusado/);
   assert.throws(() => exigirVerba(p, 0.08, 0.08), /recusado/);
