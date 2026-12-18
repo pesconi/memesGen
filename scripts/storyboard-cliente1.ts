@@ -3,6 +3,7 @@
 // Só com o ok do dono e o valor em cenas/cliente1/teto.json.
 //   node scripts/storyboard-cliente1.ts cenarios|figurino|quadros [versao] [id ...]
 //   node scripts/storyboard-cliente1.ts usar quadros E1 2     (a versão 2 passa a ser a E1 do filme)
+//   node scripts/storyboard-cliente1.ts final [versao]          (a foto dos seis: uma passada por cima da montagem de final-cliente1.py)
 // O quadro nasce em 2304x4096 (versoes/, para a parede e os detalhes). O do filme é a redução para 1440x2560, feita uma vez só,
 // em `usar` ou na primeira versão: é esse arquivo que o auditor vê e que vai ao vídeo, byte a byte.
 import { execFileSync } from 'node:child_process';
@@ -27,9 +28,21 @@ export const textoFigurino = (p: Plano, n: string) => [
   'Plain light gray background, even soft light, photorealistic, vertical. No text, no logos, no weapons.',
 ].join(' ');
 
+/** Foto dos seis: a montagem dá lugar, ordem e pose; a passada só junta as duas metades numa fotografia. */
+export const refsFinal = (p: Plano) => ['quadros-v2/versoes/j-montada.png', ...Object.keys(p.pessoas).map((n) => `rosto-mestre/aprovado/${n.toLowerCase()}.png`), 'quadros-v2/h2e.png', 'quadros-v2/h2d.png'];
+export const textoFinal = (p: Plano) => [
+  'Picture 1 is a rough montage of two halves. Turn it into one single seamless real photograph: same camera, same framing, same six people in the same order, places, sizes and poses, full bodies from hair to boots, same empty dark area at the bottom. Do not zoom in: there is an empty margin of background at the left of the first person and at the right of the last person, and the whole body of all six, both arms included, is inside the picture.',
+  'One continuous low stone parapet wall and one continuous stone-tile floor run behind and under all six, without a step or a seam in the middle. One single column of golden light stands exactly in the center, behind the parapet wall, between and behind the two middle people; it has the same width from the top of the picture down to the top of the wall.',
+  'The sky is the one of pictures 8 and 9: deep navy night clouds above, a thin, dim, dark ember band just over the city skyline; it is night, not sunset. Clouds fade softly into the band, without any bright line across the sky. It is smooth around every head, with no boxes or halos.',
+  ...Object.keys(p.pessoas).map((n, i) => `Person ${i + 1} from the left is ${n}: ${p.pessoas[n]}; face and hair exactly as in picture ${i + 2}; suit and gloves as in picture ${i < 3 ? 8 : 9}.`),
+  'Hands, seen in pictures 8 and 9 too: person 1 stands with BOTH gloved hands on his own hips, elbows out; person 6 has one gloved hand on her hip and the other arm down with the green glow; person 4 has his arms crossed; the others have their arms down.',
+  'Person 4 keeps his full, voluminous, dark curly hair. All gloves are dark and cover every finger. Each chest emblem glows warm gold. Exactly six people, nobody else, no moon, no text.',
+  p.identidade, p.comum,
+].join(' ');
+
 if (import.meta.main) {
   const [cmd = '', ...a] = process.argv.slice(2);
-  const pasta = DESTINO[(cmd === 'usar' ? a.shift() : cmd) ?? ''];
+  const pasta = DESTINO[(cmd === 'usar' ? a.shift() : cmd === 'final' ? 'quadros' : cmd) ?? ''];
   if (!pasta) throw new Error('uso: cenarios|figurino|quadros [versao] [id ...] | usar <etapa> <id> <versao>');
   const arquivo = (id: string, v: string) => `${PASTA}/${pasta}/versoes/${id.toLowerCase()}-v${v}.png`;
   // Os quadros citam cenario/ e figurino/ em minúsculas; a primeira versão vira a do filme até outra ser escolhida
@@ -38,7 +51,12 @@ if (import.meta.main) {
   const adotar = (id: string, v: string) => (pasta === DESTINO.quadros
     ? execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', arquivo(id, v), '-vf', 'scale=1440:2560:flags=lanczos', '-frames:v', '1', final(id)])
     : copyFileSync(arquivo(id, v), final(id)));
-  if (cmd === 'usar') {
+  if (cmd === 'final') {
+    const plano = lerPlano(), v = a[0] ?? '1', { teto } = JSON.parse(readFileSync(`${PASTA}/teto.json`, 'utf8')) as { teto: number };
+    const { seedream45 } = IMAGENS;
+    IMAGENS.seedream45g = { ...seedream45!, corpo: (...x) => ({ ...(seedream45!.corpo(...x) as object), image_size: { width: 2304, height: 4096 } }) };
+    await lote({ livro: `${PASTA}/gastos.jsonl`, teto: Math.min(teto, LIMITE_DONO), video: [] }, [{ modelo: 'seedream45g', saida: arquivo('J', v), seed: 200 + Number(v), prompt: textoFinal(plano), refs: refsFinal(plano).map((r) => `${PASTA}/${r}`) }]);
+  } else if (cmd === 'usar') {
     adotar(a[0]!, a[1]!);
   } else {
     const plano = lerPlano();

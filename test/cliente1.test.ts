@@ -38,7 +38,7 @@ test('cliente 1: recusa corte curto demais, sem ligação, fora da batida, repet
 
 test('cliente 1: um herói aparece no primeiro segundo, sem quadro novo', () => {
   const p = ler();
-  assert.equal(p.quadros.length, 13);
+  assert.equal(p.quadros.length, 15);
   p.cortes.shift();
   assert.match(conferir(p).join('\n'), /ninguém aparece no primeiro segundo/);
 });
@@ -63,8 +63,9 @@ test('cliente 1: cada um dos seis tem o seu quadro de parede, com luz do emblema
 });
 
 test('cliente 1: pés na frente da mureta, mãos contadas, e só a pose final fica parada', () => {
-  for (const id of ['E1', 'H1e', 'H2e', 'H1d', 'H2d']) assert.match(texto(id), /in FRONT of the low stone wall/, id);
-  for (const id of ['P1-parede', 'F1', 'G1']) assert.match(texto(id), /cut only by the bottom edge/, id);
+  for (const id of ['E1', 'Je', 'Jd']) assert.match(texto(id), /in FRONT of the low stone wall/, id);
+  for (const id of ['P1-parede', 'F1', 'H1e', 'H1d']) assert.match(texto(id), /cut only by the bottom edge/, id);
+  for (const id of ['G1', 'H2e', 'H2d']) assert.match(texto(id), /Change only the arms/, id);
   assert.match(texto('E1'), /Exactly 2 people and exactly 4 hands visible/);
   assert.match(texto('P1-parede'), /Exactly 1 person and exactly no hands visible/);
   assert.match(texto('H1e'), /never standing still/);

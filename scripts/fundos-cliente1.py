@@ -66,9 +66,10 @@ abrir = lambda n: Image.open(f"{P}{n}.png").convert("RGB")
 # A coluna fica sempre no mesmo ponto do terraço: no meio da fila dos seis, atrás de todos
 for nome, centro, base in (("centro", 0.5, 0.66), ("seis-esq", 1.0, 0.66), ("seis-dir", 0.0, 0.66), ("perto-esq", 0.97, 2), ("perto-dir", 0.03, 2)):
     gravar(f"noite-{nome}", coluna(noite(abrir(nome)), centro, base))
-# Pouso: o mesmo centro, mais perto do chão. Com pouco piso, o modelo pôs uma pessoa em cima da mureta
-c = abrir("noite-centro")
-c.crop((round(0.15 * T[0]), round(0.30 * T[1]), round(0.85 * T[0]), T[1])).resize(T, Image.LANCZOS).save(f"{P}noite-pouso.png")
+# Pouso e trios: os mesmos fundos, mais perto do chão. Com pouco piso, o modelo pôs uma pessoa em cima da mureta
+for fonte, nome, x in (("centro", "pouso", 0.15), ("seis-esq", "trio-esq", 0.30), ("seis-dir", "trio-dir", 0.0)):
+    c = abrir(f"noite-{fonte}")
+    c.crop((round(x * T[0]), round(0.30 * T[1]), round((x + 0.7) * T[0]), T[1])).resize(T, Image.LANCZOS).save(f"{P}noite-{nome}.png")
 # (x, y, largura) do recorte em fração da imagem; sem paredes, teto ou grade perto da cabeça
 for nome, x, y, l in (("rua", 0.0, 0.05, 0.9), ("laje", 0.05, 0.0, 0.8), ("varanda", 0.18, 0.12, 0.6)):
     im = abrir(nome)
@@ -85,3 +86,15 @@ for n, raio, brilho in ((1500, 1, 5), (420, 4, 60), (90, 16, 500), (26, 44, 2600
 for nome, cor in (("azul", (0.10, 0.42, 1.0)), ("verde", (0.14, 0.95, 0.38))):
     gravar(f"faiscas-{nome}", (1.9 * pontos[..., None] + 0.12) * np.array(cor, "float32") + np.clip(1.9 * pontos - 0.9, 0, 1)[..., None] * 0.6)
 print("fundos:", tela.size, "largura de cada metade", larg)
+
+# Terraco com a coluna ja apagada (plano S): o fundo limpo com a mesma luz de noite-centro, para a cor nao pular no corte
+import numpy as np
+from scipy import ndimage as nd
+limpo, aceso = (np.asarray(abrir(n)).astype(float) / 255 for n in ("centro", "noite-centro"))
+h, w = limpo.shape[:2]
+a, b = round(0.36 * w), round(0.62 * w)
+t = np.linspace(0, 1, b - a)[None, :, None]
+aceso[:, a:b] = aceso[:, a - 60:a].mean(1)[:, None] * (1 - t) + aceso[:, b:b + 60].mean(1)[:, None] * t
+baixa = lambda x: nd.gaussian_filter(x, (w / 30, w / 14, 0))
+vazio = limpo * baixa(aceso) / (baixa(limpo) + 0.01)
+Image.fromarray((np.clip(vazio, 0, 1) * 255).astype("uint8")).save(f"{P}noite-vazio.png")

@@ -1,5 +1,5 @@
 // Cliente 1: folha do storyboard e prévia animada com a música, só no PC e sem gasto. Serve para o dono sentir a ordem e o ritmo;
-// o movimento não aparece: cada corte é um quadro parado com aproximação leve.
+// o movimento não aparece: cada corte é um quadro parado com aproximação leve e a saída imitada.
 //   node scripts/previa-cliente1.ts [pasta]     (padrão cenas/cliente1; saída em <pasta>/para-ver)
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
@@ -25,30 +25,40 @@ if (import.meta.main) {
   const imagem = (c: Corte): string => {
     const saida = `${tmp}/${c.fonte}.png`, clipe = p.clipes.find((x) => x.id === c.fonte);
     if (existsSync(saida)) return saida;
-    if (c.fonte === 'J') {
-      const [e, d] = ['H2e', 'H2d'].map(quadro);
-      ffmpeg('-i', `${base}/cenario/noite-centro.png`, '-i', e!, '-i', d!, '-filter_complex',
-        `[0]${encher},gblur=30[f];[1]scale=${W}:-2[e];[2]scale=${W}:-2[d];[e][d]hstack[g];[f][g]overlay=0:(H-h)/2`, '-frames:v', '1', saida);
-    } else ffmpeg('-i', clipe?.noPC && !clipe.primeiro ? `${base}/cenario/${c.fonte === 'A' ? 'noite-centro' : 'centro'}.png` : quadro(clipe?.primeiro ?? c.fonte), '-vf', `${encher}${c.fonte === 'S' ? ',eq=brightness=-0.45' : c.fonte === 'O' ? ',eq=brightness=-0.15' : ''}`, '-frames:v', '1', saida);
+    ffmpeg('-i', clipe?.noPC && !clipe.primeiro ? `${base}/cenario/${c.fonte === 'A' ? 'noite-centro' : 'noite-vazio'}.png` : quadro(c.fonte === 'J' ? 'j' : clipe?.primeiro ?? c.fonte), '-vf', `${encher}${c.fonte === 'S' ? ',eq=brightness=-0.03' : c.fonte === 'O' ? ',eq=brightness=-0.15' : ''}`, '-frames:v', '1', saida);
     return saida;
   };
   // Recorte de cada tamanho: [ampliação, centro x, centro y]; o detalhe procura o emblema (parede), as botas (E1) ou a mão (G1)
+  const EMBLEMA: Record<string, number> = { P1: 0.35, P2: 0.35, P3: 0.68, P4: 0.75, P5: 0.5, P6: 0.45 };
+  const ALTURA: Record<string, number> = { E: 0.33, F: 0.34, G: 0.5 };
   const recorte = (c: Corte): [number, number, number] => {
-    if (c.tamanho === 'detalhe') return c.fonte === 'E1' ? [2, 0.3, 0.85] : c.fonte === 'G1' ? [2.2, 0.3, 0.35] : [2, 0.5, 0.82];
-    if (c.foco) { const dupla = p.quadros.find((x) => x.id === p.clipes.find((y) => y.id === c.fonte)!.primeiro)!.pessoas; return [1.5, dupla.indexOf(c.foco) ? 0.67 : 0.33, c.fonte === 'E' ? 0.6 : 0.35]; }
+    if (c.tamanho === 'detalhe') return c.fonte === 'E1' ? [2, 0.3, 0.72] : c.fonte === 'G1' ? [2.2, 0.23, 0.42] : [2, EMBLEMA[c.fonte.slice(0, 2)] ?? 0.5, 0.82];
+    if (c.foco) { const dupla = p.quadros.find((x) => x.id === p.clipes.find((y) => y.id === c.fonte)!.primeiro)!.pessoas; return [1.5, dupla.indexOf(c.foco) ? 0.67 : 0.33, ALTURA[c.fonte] ?? 0.4]; }
     return c.fonte === 'O' ? [1.6, 0.5, 0.3] : [1, 0.5, 0.5];
   };
+  /** A saída de cada pessoa, imitada com a imagem parada: sem ela, a prévia não deixa julgar a passagem. Devolve entradas a mais e o fim do filtro. */
+  const saidaDe = (c: Corte, n: number): { zoom: string; entradas: string[]; filtro: string } => {
+    const T = n / FPS, seco = { zoom: '', entradas: [], filtro: '[v]null' }, imagemDe = (x: string) => ['-loop', '1', '-framerate', String(FPS), '-i', `${base}/cenario/${x}.png`];
+    if (c.fonte === 'P1' || c.fonte === 'P5') return { ...seco, zoom: `+3*pow(max(0,(on-${n - 10})/10),2)`, filtro: `[v]fade=t=out:st=${T - 5 / FPS}:d=${5 / FPS}` };
+    if (c.fonte === 'P3' || c.fonte === 'P4') return { ...seco, entradas: imagemDe(p.quadros.find((x) => x.id === `${c.fonte}-parede`)!.lugar), filtro: `[1]scale=${W}:${H},setsar=1[f];[f][v]overlay=0:'-${H}*pow(max(0,(t-${T - 0.4})/0.36),2)':eval=frame:shortest=1` };
+    if (c.fonte === 'P2' || c.fonte === 'P6') return { ...seco, entradas: imagemDe(c.fonte === 'P2' ? 'faiscas-azul' : 'faiscas-verde'), filtro: `[1]scale=${W}:${H},setsar=1,format=yuva420p,fade=t=in:st=${T - 0.5}:d=0.42:alpha=1[f];[v][f]overlay=shortest=1` };
+    if (c.fonte === 'S') { // os rastros de P3 e P4 caem onde os dois pousam em E1
+      const risco = (w: number) => ['-f', 'lavfi', '-i', `color=0xffd27a:s=${w}x${H}:r=${FPS}`], cai = (atraso: number) => `'min(0.66*H-h,-h+(0.66*H)*pow(max(0,(t-${T - 0.42 + atraso})/0.36),2))'`;
+      return { ...seco, entradas: [...risco(10), ...risco(10), ...imagemDe('noite-centro')], filtro: `[1]format=rgba[a];[2]format=rgba[b];[3]scale=${W}:${H},setsar=1,format=rgba,fade=t=out:st=0.05:d=0.3:alpha=1[l];[v]format=rgba[k];[k][l]overlay=format=rgb:shortest=1[q];[q][a]overlay=format=rgb:x=0.27*W:y=${cai(0)}:eval=frame:shortest=1[x];[x][b]overlay=format=rgb:x=0.72*W:y=${cai(0.05)}:eval=frame:shortest=1` };
+    }
+    return seco;
+  };
   const partes = p.cortes.map((c, i) => {
-    const n = quadrosDoCorte(p, c), [z, x, y] = recorte(c), arq = `c${i}.mp4`;
-    const zoom = `${z}+0.06*on/${n}`;
-    ffmpeg('-i', imagem(c), '-vf', `zoompan=z='${zoom}':x='clip(iw*${x}-iw/zoom/2,0,iw-iw/zoom)':y='clip(ih*${y}-ih/zoom/2,0,ih-ih/zoom)':d=${n}:s=${W}x${H}:fps=${FPS},format=yuv420p`, '-frames:v', String(n), '-c:v', 'libx264', '-crf', '18', `${tmp}/${arq}`);
+    const n = quadrosDoCorte(p, c), [z, x, y] = recorte(c), arq = `c${i}.mp4`, fim = saidaDe(c, n);
+    const zoom = `${z}+0.06*on/${n}${fim.zoom}`;
+    ffmpeg('-i', imagem(c), ...fim.entradas, '-filter_complex', `[0]zoompan=z='${zoom}':x='clip(iw*${x}-iw/zoom/2,0,iw-iw/zoom)':y='clip(ih*${y}-ih/zoom/2,0,ih-ih/zoom)':d=${n}:s=${W}x${H}:fps=${FPS},setsar=1[v];${fim.filtro},format=yuv420p[s]`, '-map', '[s]', '-frames:v', String(n), '-c:v', 'libx264', '-crf', '18', `${tmp}/${arq}`);
     return `file '${arq}'`;
   });
   writeFileSync(`${tmp}/lista.txt`, partes.join('\n'));
   ffmpeg('-f', 'concat', '-safe', '0', '-i', `${tmp}/lista.txt`, '-i', MUSICA, '-map', '0:v', '-map', '1:a', '-t', String(p.fim), '-af', `afade=t=out:st=${p.fim - 0.4}:d=0.4`,
     '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', `${base}/para-ver/previa.mp4`);
-  // Folha: um quadro por imagem gerada, na ordem do filme
-  const ordem = p.quadros.map((x) => quadro(x.id));
+  // Folha: um quadro por imagem do filme, com a foto final já montada
+  const ordem = [...p.quadros.filter((x) => !['Je', 'Jd'].includes(x.id)).map((x) => x.id), 'j'].map(quadro);
   const colunas = 5, linhas = Math.ceil(ordem.length / colunas);
   ffmpeg(...ordem.flatMap((x) => ['-i', x]), '-filter_complex',
     `${ordem.map((_, i) => `[${i}]scale=540:960,setsar=1[v${i}]`).join(';')};${ordem.map((_, i) => `[v${i}]`).join('')}xstack=inputs=${ordem.length}:fill=white:layout=${ordem.map((_, i) => `${(i % colunas) * 552}_${Math.floor(i / colunas) * 972}`).join('|')}`, '-frames:v', '1', '-q:v', '3', `${base}/para-ver/storyboard.jpg`);

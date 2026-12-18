@@ -44,13 +44,13 @@ Começo da noite. Uma luz dourada bate nos olhos de um homem no escuro. É uma *
 | 8,3 a 10,2 | **P5**: emblema, parede, arranca | o corpo enche a tela |
 | 10,2 a 12,0 | **P4**: emblema, parede, dispara para o alto | poeira |
 | 12,0 a 13,8 | **P6**: emblema, parede, some em faíscas verdes | as faíscas caem no terraço |
-| 13,8 a 14,8 | A coluna morre. **Meio segundo quase mudo**; os rastros dourados de P3 e P4 descem. **No PC** | os rastros batem no chão |
+| 13,8 a 14,8 | A coluna ainda acesa se apaga em 0,35 s. **Meio segundo quase mudo**; os rastros dourados de P3 e P4 descem. **No PC** | os rastros batem no chão |
 | **14,8** a 17,5 | **GRAVE:** botas no piso → P3 e P4 pousando → P4 | o quique continua |
 | 17,5 a 20,3 | P1 e P5 saem da poeira na última passada, já dançando → P5 → mão da P2 com faíscas | da mão à dupla |
 | 20,3 a 23,1 | P2 e P6 saindo das faíscas → P6 → emblema do P3 na batida | do emblema à dança dele |
 | 23,1 a 27,2 | P3 e P4 no passinho, de corpo inteiro → P1 → P2, 1,4 s cada | faíscas azuis cruzam a tela |
 | 27,2 a 29,1 | Três baixam o punho na pose → os outros três | mesmo gesto |
-| 29,1 a 30,2 | **Os seis**, parados na pose da foto, coluna atrás, "Feito com IA" pequeno. **No PC** | fim |
+| 29,1 a 31,2 | **Os seis**, parados na pose da foto, coluna atrás, "Feito com IA" pequeno. Imagem segurada até 31,2 s. **Sem vídeo** | fim |
 
 - **Direção:** quem corre vem para cima da câmera; quem voa sai por cima e chega de cima. A luz do chamado está atrás da câmera: correr para ela é correr para a luz.
 - **O conferidor mudou:** saiu a regra de 2,5 s. Agora recusa rosto abaixo de 1,4 s antes do grave e de 0,9 s depois, corte sem ligação ou fora da batida, dois cortes seguidos iguais, o mesmo instante usado duas vezes, clipe de dança que não rende 2 ou 3 cortes, falta da pausa, primeiro segundo sem ninguém, e pessoa sem quadro de parede por 1 s ou mais.
@@ -88,7 +88,7 @@ Só existe uma foto, de 1271x715, com um ângulo e uma expressão por pessoa. Al
 
 ## Quadros
 
-13 quadros. Nascem em 2304x4096, pelo mesmo preço: dá para imprimir e para tirar o detalhe do emblema. Ao vídeo vai a redução para 1440x2560.
+15 quadros e a foto final. Nascem em 2304x4096, pelo mesmo preço: dá para imprimir e para tirar o detalhe do emblema. Ao vídeo vai a redução para 1440x2560.
 
 | Quadro | O que é | Mãos à vista |
 |---|---|---|
@@ -97,7 +97,9 @@ Só existe uma foto, de 1271x715, com um ângulo e uma expressão por pessoa. Al
 | F1 | P1 e P5 na última passada da corrida | 4 |
 | G1 | P2 e P6 saindo das faíscas, dançando | 4 |
 | H1e, H1d | os dois trios de punho no alto | 6 cada |
-| H2e, H2d | os dois trios na pose da foto | 6 cada |
+| H2e, H2d | os dois trios na pose da foto; cada um parte do H1 pronto e muda só os braços | 6 cada |
+| Je, Jd | os mesmos trios de corpo inteiro, para montar a foto final | 6 cada |
+| J | **os seis juntos**: montagem de Je e Jd no PC (`final-cliente1.py`) e uma passada do Seedream por cima (`storyboard-cliente1.ts final`) | 12 |
 
 **O que o auditor achou no storyboard 1 e como o texto novo responde**
 
@@ -114,11 +116,15 @@ Só existe uma foto, de 1271x715, com um ângulo e uma expressão por pessoa. Al
 - **Fundos** (`scripts/fundos-cliente1.py`, no PC): `noite-*` com a coluna, `parede-*` desfocados, faíscas azuis e verdes.
 - O storyboard 1 continua em `cenas/cliente1/quadros/`; o novo vai para `quadros-v2/`.
 
+### A mesma noite em todos os quadros
+
+Pedido do dono: "o que vai dizer se é viável ou não é a continuidade entre as cenas." Cada fim de plano foi posto ao lado do começo do seguinte e corrigido no PC, sem custo: `ceu-cliente1.py` (céu do terraço) e `retratos-cliente1.py` (pôr do sol de P2 e P4 vira noite; vapor na cabeça do P5; antebraço do P3 dourado em todos; luvas do P5 azuis). `previa-cliente1.ts` imita as saídas de cada pessoa, para a passagem poder ser julgada antes do vídeo.
+
 ### Ordem de trabalho
 
 1. **Prova, 0,08 US$:** `P1-parede` (herói sozinho) e `E1` (dupla de corpo inteiro, onde moravam os erros de pés e cabelo). O dono julga o nível.
-   **Feita em 2026-12-18, 0,24 US$** (6 imagens), com o ok do dono na sessão. P1 na 2ª versão: a 1ª tinha luz azul de neon e quadro aberto. E1 na 5ª: a 1ª era um agachamento espelhado, a 2ª pôs P3 em cima da mureta, a 3ª e a 4ª deram dedos à bota do P4; a 5ª é a 4ª com a bota refeita no PC, sem custo. Esperando o julgamento dele.
-2. Com o sim dele, os outros 11 quadros.
+   **Feita em 2026-12-18, 0,24 US$** (6 imagens), com o ok do dono na sessão. P1 na 2ª versão: a 1ª tinha luz azul de neon e quadro aberto. E1 na 5ª: a 1ª era um agachamento espelhado, a 2ª pôs P3 em cima da mureta, a 3ª e a 4ª deram dedos à bota do P4; a 5ª é a 4ª com a bota refeita no PC, sem custo. **O dono aprovou as duas.** Depois os revisores acharam na E1 um braço do P4 que faltava, uma luazinha e um bloco escuro junto ao pescoço: os três saíram no PC.
+2. Com o sim dele, os outros 11 quadros. **Feitos em 2026-12-18**, mais Je, Jd e a foto final: 1,16 US$ (29 imagens). Esperando o julgamento dele.
 3. Portas 2 e 3 do auditor, duas rodadas, com rostos cobertos no PC.
 4. O dono julga semelhança e olhar na folha do storyboard.
 5. Com o sim dele, os clipes, na ordem de `scripts/filme-cliente1.ts`. Primeiro **E** (0,94): tem pés, dupla e dança. Se não servir, para-se ali.
@@ -169,6 +175,12 @@ Dos 8 médios finais, 4 foram corrigidos no texto depois da rodada (P1, P5, o ra
 
 Na porta 2 o roteiro é lido de novo, junto com as imagens.
 
+## Storyboard lido pelos revisores
+
+Três rodadas, com rostos cobertos. Os graves (braço que faltava, lua, coluna no ar, cabelos trocados, remendo na foto final, cabeça que sairia da tela no pouso) foram corrigidos. Última leitura: roteiro 0 graves e 7 médios; quadros 0 e 13; passagens 0 e 20. Depois da leitura dos quadros e do roteiro mudaram P4, P5, a foto final e textos de E, H1 e H2; por isso o laudo completo ainda precisa ser fechado antes do primeiro vídeo.
+
+Passagens mais arriscadas: H2 para a foto final (o céu muda), G para H1 (o emblema e o ombro de P2 mudam; as faíscas cobrem) e F para G (o horizonte vai de laranja a azul e o muro muda). O céu se iguala na montagem.
+
 ## Riscos
 
 | Plano | Risco | O que fazer |
@@ -185,13 +197,12 @@ Na porta 2 o roteiro é lido de novo, junto com as imagens.
 
 | Etapa | US$ |
 |---|---|
-| Já gasto, com as provas | 3,32 |
-| Os outros 11 quadros | 0,44 |
+| Já gasto, com o storyboard inteiro | 4,48 |
 | Seis partidas, 3 s cada | 4,23 |
 | Três danças, 4 s cada | 2,82 |
 | Os dois trios, 3 s cada | 1,41 |
-| **Total, uma passagem** | **12,22** |
-| Sobra para refazer | **0,78** |
+| **Total, uma passagem** | **12,94** |
+| Sobra para refazer | **0,06** |
 
-- **A sobra é curta.** Por isso os trios são os últimos: se o dinheiro for para refazer outra coisa, o final usa as imagens paradas e libera 1,41.
+- **Não há sobra para refazer um clipe.** O storyboard custou mais que o previsto (29 imagens em vez de 11). Os trios são os últimos: se algum clipe precisar ser refeito, o final usa as imagens paradas e libera 1,41.
 - Passou disso, para-se e pergunta-se. O programa recusa envio acima de 13.

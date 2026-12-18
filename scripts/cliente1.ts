@@ -17,7 +17,9 @@ export interface Quadro { id: string; pessoas: string[]; prompt: string;
   lugar: string;
   /** Mãos que têm de aparecer; as outras saem pela borda de baixo. */
   maos: number;
-  enquadramento: 'parede' | 'medio' | 'impacto' | 'grupo';
+  enquadramento: 'parede' | 'medio' | 'trio' | 'impacto' | 'corrida' | 'grupo';
+  /** Quadro pronto que serve de imagem 1 no lugar do fundo: mesmas pessoas e mesma câmera, só a pose muda. */
+  base?: string;
   /** Pose final: a única em que ninguém precisa estar em movimento. */
   parado?: boolean }
 /** O que se gera. Onde cada pedaço entra no filme está em `cortes`. */
@@ -62,7 +64,7 @@ export const segundo = (p: Plano, batida: number | null) => (batida === null ? p
 export const duracao = (p: Plano, c: Corte) => segundo(p, c.ate) - segundo(p, c.de);
 
 /** O fundo e, por pessoa, retrato aprovado, recorte original e figurino: sempre os mesmos arquivos. */
-export const refsDo = (x: Quadro) => [`cenario/${x.lugar}.png`, ...x.pessoas.flatMap((n) => {
+export const refsDo = (x: Quadro) => [x.base ? `quadros-v2/${x.base.toLowerCase()}.png` : `cenario/${x.lugar}.png`, ...x.pessoas.flatMap((n) => {
   const i = n.toLowerCase();
   return [`rosto-mestre/aprovado/${i}.png`, `recortes/${i}-rosto.png`, `figurino/${i}.png`];
 })];
@@ -82,13 +84,14 @@ export function conferir(p: Plano): string[] {
   for (const x of p.quadros) {
     const refs = refsDo(x).length;
     if (refs > MAX_REFS) erros.push(`${x.id}: ${refs} referências (máximo ${MAX_REFS})`);
+    if (x.base && p.quadros.find((y) => y.id === x.base)?.pessoas.join() !== x.pessoas.join()) erros.push(`${x.id}: a base tem outras pessoas`);
     if (!(x.maos >= 0 && x.maos <= 2 * x.pessoas.length)) erros.push(`${x.id}: número de mãos visíveis impossível`);
     for (const n of x.pessoas) if (!x.prompt.includes(n)) erros.push(`${x.id}: ${n} não aparece no texto`);
     if (/photo smile|smiling at the camera|open hand/i.test(x.prompt)) erros.push(`${x.id}: sorriso de foto ou mão aberta`);
   }
   for (const c of p.clipes) {
     if (!c.saida) erros.push(`${c.id}: corte sem motivo`);
-    if (c.noPC) continue;
+    if (c.noPC) { for (const id of [c.primeiro, c.ultimo]) if (id) usados.add(id); continue; }
     if (!c.movimento) erros.push(`${c.id}: sem texto de movimento`);
     for (const id of [c.primeiro, c.ultimo]) {
       if (id === null && c.fimLivre && c.primeiro) continue;
@@ -141,9 +144,15 @@ export function custo(p: Plano, r: Resolucao) {
   return { quadros, video, total: quadros + video };
 }
 
+/** A foto final dos seis, montada por scripts/final-cliente1.py; o detector não acha rostos desse tamanho, então vão marcados. */
+export const FOTO_FINAL = { id: 'J', arquivo: `${QUADROS}/j.png`, partes: ['Je', 'Jd'], caixas: [[113, 846, 71, 100], [335, 924, 66, 87], [574, 847, 64, 94], [831, 867, 67, 86], [1063, 857, 63, 93], [1262, 898, 72, 90]] };
+
+/** O detector toma o joelho de P4 por um rosto: vai coberto também, senão o pacote não sai. Some se o quadro mudar. */
+const ENGANOS: Record<string, number[][]> = { E1: [[1166, 1346, 104, 150]] };
+
 const LUGAR: Record<string, string> = {
   'parede-rua': 'Lugar: rua vazia, escura e desfocada ao fundo', 'parede-laje': 'Lugar: laje de um prédio baixo, escura e desfocada ao fundo', 'parede-varanda': 'Lugar: varanda alta, com grade, escura e desfocada ao fundo',
-  ...Object.fromEntries(['centro', 'pouso', 'perto-esq', 'perto-dir', 'seis-esq', 'seis-dir'].map((x) => [`noite-${x}`, 'Lugar: o terraço, com a coluna de luz acesa'])),
+  ...Object.fromEntries(['centro', 'pouso', 'perto-esq', 'perto-dir', 'trio-esq', 'trio-dir'].map((x) => [`noite-${x}`, 'Lugar: o terraço, com a coluna de luz acesa'])),
 };
 
 /** O que o auditor recebe. Os caminhos são os mesmos arquivos que vão ao vídeo: a trava compara byte a byte. */
@@ -157,7 +166,7 @@ export function pedidoAuditor(p: Plano): PedidoAuditoria {
     return {
       id: c.id, segundos, ...(usado < segundos - 0.01 && { noFilme: Math.round(usado * 100) / 100 }), acao: c.acao, movimento: c.movimento ?? '',
       saida: `${c.saida}. No filme: ${uso(c)}`,
-      quadros: [c.primeiro, c.ultimo].filter((y): y is string => !!y).map(idDe), ...(p.quadros.find((y) => y.id === c.ultimo)?.parado && { parado: true }),
+      quadros: c.id === FOTO_FINAL.id ? [FOTO_FINAL.id] : [c.primeiro, c.ultimo].filter((y): y is string => !!y).map(idDe), ...(p.quadros.find((y) => y.id === c.ultimo)?.parado && { parado: true }),
     };
   });
   const montagem = p.cortes.map((c, i) => `${i + 1}. ${f(segundo(p, c.de))} s: ${c.tamanho === 'detalhe' ? `detalhe parado tirado do quadro ${c.fonte}, que começa escuro e acende na batida, com luz e poeira da montagem` : `plano ${c.fonte}, ${c.tamanho}${c.foco ? ` de ${c.foco}` : ''}`} (${c.liga})`).join('\n');
@@ -165,7 +174,8 @@ export function pedidoAuditor(p: Plano): PedidoAuditoria {
     pedido: 'cliente1-danca-v2', comum: p.comum, pessoas: p.pessoas, alturaVideo: 1920, planos,
     historia: `${p.historia}\n\nMontagem, corte a corte. O grave entra aos ${f(segundo(p, p.batidaDoGrave))} s. Os planos E, F e G são uma dança contínua cada um, e a montagem alterna pedaços deles de propósito; os tempos de cada plano são os do clipe gerado:\n${montagem}`,
     quadros: [
-      ...p.quadros.map((x) => ({ id: x.id, arquivo: `${QUADROS}/${x.id.toLowerCase()}.png`, pessoas: x.pessoas, pedido: `${LUGAR[x.lugar]!}. ${x.prompt}` })),
+      ...p.quadros.filter((x) => !FOTO_FINAL.partes.includes(x.id)).map((x) => ({ id: x.id, arquivo: `${QUADROS}/${x.id.toLowerCase()}.png`, pessoas: x.pessoas, pedido: `${LUGAR[x.lugar]!}. ${x.prompt}`, ...(ENGANOS[x.id] && { caixas: ENGANOS[x.id] }) })),
+      { id: FOTO_FINAL.id, arquivo: FOTO_FINAL.arquivo, caixas: FOTO_FINAL.caixas, pessoas: Object.keys(p.pessoas), pedido: `${LUGAR['noite-centro']}. ${p.clipes.find((c) => c.id === FOTO_FINAL.id)!.acao}` },
       ...cenarios.map((x) => ({ id: idDe(x), arquivo: `${BASE}/${x}`, pessoas: [], pedido: 'só faíscas de luz enchendo a tela, ninguém em cena' })),
     ],
   };
@@ -180,16 +190,19 @@ const NO_CHAO = 'Picture 1 is the place: same camera, same sky, same buildings, 
 const FUNDO: Record<Quadro['enquadramento'], string> = {
   parede: `Picture 1 is the dark blurred place far behind the person: same sky, same dark shapes. Keep it dark, out of focus and immense. ${SEM_CORTE}`,
   medio: `Picture 1 is the view far behind the people: same camera, same sky, same buildings, same column of light. ${SEM_CORTE}`,
-  impacto: NO_CHAO, grupo: NO_CHAO,
+  trio: `Picture 1 is the view far behind the people: same camera, same sky, same buildings, same column of light. ${SEM_CORTE}`,
+  corrida: `Picture 1 is the view far behind the people: same camera, same sky, same buildings, same column of light. ${SEM_CORTE}`, impacto: NO_CHAO, grupo: NO_CHAO,
 };
 const CABECA = 'Every head is complete and bare inside the picture, with all of its hair, same hairline, length, texture and color as in that person\'s portrait.';
-const LUZ = 'The strongest light on each person comes from that person\'s own chest emblem, which glows warm gold whatever its metal or color: gold from below on chin, cheeks and collar, one side of the face brighter than the other, both eyes readable. The emblem is a soft warm lamp, its shape and metal still readable, not blown out to white. Very faint natural moonlight, as soft as in a real night photograph, separates hair and shoulders from the dark background. The suit has no other lights: no neon, no glowing lines or edges on collar, beard, hair or armor. Skin color stays natural.';
+const LUZ = 'The strongest light on each person comes from that person\'s own chest emblem, which glows warm gold whatever its metal or color: gold from below on chin, cheeks and collar, one side of the face brighter than the other, both eyes readable. The emblem is a soft warm lamp, its shape and metal still readable, not blown out to white. The very faint cool glow of a cloudy night sky, as soft as in a real night photograph, separates hair and shoulders from the dark background. The suit has no other lights: no neon, no glowing lines or edges on collar, beard, hair or armor. Skin color stays natural.';
 const UMA = 'One single continuous photograph, not a collage, no panels, no dividing lines, no black bars: the scene reaches all four edges.';
 const QUADRO: Record<Quadro['enquadramento'], string> = {
   parede: 'Movie poster close-up of one single person, who appears only once. Camera at chest height looking slightly up. Tight framing: head and upper chest only. The head, hair included, is 40 percent of the picture height, with the eyes one third of the way down from the top; shoulders are cut by the left and right edges. The bottom edge of the picture cuts the chest right below the glowing emblem, which is complete and clearly visible; stomach, belt and forearms are out of the picture.',
   medio: `${UMA} Two people standing close together, the one on the right half a step behind, camera at waist height looking slightly up. Each head, hair included, is one sixth of the picture height, tops of the heads at about one eighth from the top, faces and raised arms complete inside the picture. The bottom edge of the picture cuts the legs at mid-thigh; knees and boots are out of the picture.`,
   impacto: `${UMA} Full bodies, from the hair to the boots, camera low, at knee height, close to them. The two are big: together they fill the whole width and the lower two thirds of the picture, shoulders overlapping a little, the one on the right half a step behind. Each head, hair included, is one sixth of the picture height; the tops of the heads are one third of the way down from the top, with the sky and the column of light above them. The low wall is several meters behind both of them, small, and crosses the picture behind their hips. The boots almost touch the bottom edge: hardly any empty floor in front of them.`,
-  grupo: `${UMA} Full bodies, from the hair to the boots, camera at waist height. The three stand side by side on the same floor, shoulders almost touching, the one in the middle at the center of the picture; nobody touches the left or right edge. All three heads have the same size and height, tops of the heads at about one quarter of the picture height.`,
+  trio: `${UMA} Three people from mid-thigh up, filling the whole width of the picture, shoulders overlapping, camera at waist height looking slightly up. Each head, hair included, is one seventh of the picture height; the tops of the heads are one third of the way down from the top, with sky above them. The bottom edge of the picture cuts the legs at mid-thigh; knees and boots are out of the picture.`,
+  corrida: `${UMA} Full bodies, from the hair to the boots, camera low, at knee height, close to them. The two fill the whole width and the whole height of the picture and overlap a little, the one on the right half a step behind. Each head, hair included, is one seventh of the picture height. Dust hides the ground around the boots.`,
+  grupo: `${UMA} Full bodies, from the hair to the boots, camera at waist height. The three stand side by side on the same floor, shoulders almost touching, the one in the middle at the center of the picture; nobody touches the left or right edge. All three heads have the same size and height, the bodies fill the width of the picture.`,
 };
 
 export function textoDoQuadro(p: Plano, x: Quadro): string {
@@ -203,8 +216,10 @@ export function textoDoQuadro(p: Plano, x: Quadro): string {
     return `${i} is ${ficha}; face and hair of ${i} come only from pictures ${numero(`rosto-mestre/aprovado/${m}.png`)} and ${numero(`recortes/${m}-rosto.png`)}, suit of ${i} only from picture ${numero(`figurino/${m}.png`)}.`;
   }).join(' ');
   const conta = `Exactly ${n} ${n > 1 ? 'people' : 'person'} and exactly ${x.maos || 'no'} ${x.maos === 1 ? 'hand' : 'hands'} visible in the whole picture.`;
+  const quadro = x.enquadramento === 'parede' && x.maos ? QUADRO.parede.replace('stomach, belt and forearms are out of the picture', 'stomach and belt are out of the picture; one raised gloved hand is inside it, beside the shoulder') : QUADRO[x.enquadramento];
   const vivo = x.parado ? '' : 'Caught in the middle of a movement, never standing still like a statue, never a posed smile.';
-  return [FUNDO[x.enquadramento], QUADRO[x.enquadramento], x.prompt, LUZ, vivo, quem, conta, `${p.identidade} ${CABECA}`, p.comum].filter(Boolean).join(' ');
+  const fundo = x.base ? 'Picture 1 is this same photograph one second earlier. Keep the camera, the framing, the sky, the city and the column of light, and keep every person in the same place, at the same size and height, with the same suit, face and hair. Change only the arms and the look.' : FUNDO[x.enquadramento];
+  return [fundo, quadro, x.prompt, LUZ, vivo, quem, conta, `${p.identidade} ${CABECA}`, p.comum].filter(Boolean).join(' ');
 }
 
 export const lerPlano = () => JSON.parse(readFileSync('projetos/cliente1-danca/quadros.json', 'utf8')) as Plano;
@@ -223,8 +238,9 @@ if (import.meta.main) {
   } else {
     const livro = `${BASE}/gastos.jsonl`, gasto = existsSync(livro) ? gastoTotal(livro) : 0;
     for (const r of ['kling4_1080p', 'kling4_720p'] as const) {
-      const c = custo(p, r);
-      console.log(`${r}: quadros ${c.quadros.toFixed(2)} + vídeo ${c.video.toFixed(2)} = ${c.total.toFixed(2)} US$; já gasto ${gasto.toFixed(2)}; sobra para refazer ${(LIMITE_DONO - gasto - c.total).toFixed(2)} dos ${LIMITE_DONO}`);
+      // Quadro pronto já está no gasto: só entra aqui o que falta gerar
+      const falta = p.quadros.filter((x) => !existsSync(`${QUADROS}/${x.id.toLowerCase()}.png`)).length * p.precos.seedream45!, video = custo(p, r).video, c = { quadros: falta, video, total: falta + video };
+      console.log(`${r}: quadros que faltam ${c.quadros.toFixed(2)} + vídeo ${c.video.toFixed(2)} = ${c.total.toFixed(2)} US$; já gasto ${gasto.toFixed(2)}; sobra para refazer ${(LIMITE_DONO - gasto - c.total).toFixed(2)} dos ${LIMITE_DONO}`);
     }
     console.log(p.clipes.filter((c) => !c.noPC).map((c) => `  ${c.id} ${custoClipe(p, c, 'kling4_1080p').toFixed(2)}`).join(''));
     const tempos = (a: Corte[]) => `${a.length} cortes, média ${(a.reduce((s, c) => s + duracao(p, c), 0) / a.length).toFixed(2)} s`;
