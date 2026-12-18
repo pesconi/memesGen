@@ -14,6 +14,7 @@
 import { execFileSync } from 'node:child_process';
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, dirname } from 'node:path';
+import { AuditoriaPendente, exigirAuditoria } from '../src/auditor.ts';
 
 export const TETO_EUR = 20; // teto do dono
 export const EUR_USD = 1.05; // câmbio conservador (o real em dez/2026 é maior), para o teto em US$ nunca passar de 20 €
@@ -29,6 +30,8 @@ export interface Producao {
   video: true | string[] | RegExp;
   /** Modelos de vídeo liberados na etapa; ausente = todos. */
   modelosVideo?: string[];
+  /** Pedido e laudo do auditor (scripts/auditor.ts). Sem eles, nenhum vídeo desta produção é pago. */
+  auditoria?: { pedido: string; laudo: string };
 }
 
 export const PRODUCOES: Record<string, Producao> = {
@@ -60,6 +63,12 @@ export function exigirVideoLiberado(p: Producao, saida: string): void {
     throw new Error(`vídeo não liberado para "${basename(saida)}": primeiro o dono aprova`);
   }
   if (existsSync(saida)) throw new Error(`${saida} já existe; repetir um clipe é decisão à parte`);
+}
+
+/** Trava do auditor (docs/fabrica.md, 6.2): todas as imagens e o texto do clipe passaram por ele, sem defeito grave em aberto. */
+export function exigirClipeAuditado(p: Producao, imagens: (string | undefined)[], prompt: string): void {
+  if (!p.auditoria) throw new AuditoriaPendente('produção sem auditoria: preencha "auditoria" com o pedido e o laudo do auditor');
+  exigirAuditoria(p.auditoria.pedido, p.auditoria.laudo, { imagens: imagens.filter((x) => x !== undefined), prompt });
 }
 
 interface Pedido { img: string; prompt: string; seg: number; audio: boolean; guia?: string; fim?: string; voz?: string; meio?: string[] }
@@ -304,6 +313,7 @@ async function executar(m: Modelo, p: Pedido, saida: string, aoEnviar: () => voi
 
 export async function gerar(prod: Producao, nome: string, imagem: string, saida: string, seg: number, prompt: string, audio: boolean, guia?: string, fim?: string, voz?: string, meio: string[] = []) {
   exigirVideoLiberado(prod, saida);
+  exigirClipeAuditado(prod, [imagem, ...meio, fim, guia], prompt); // um vídeo-guia também teria de constar do laudo
   const m = MODELOS[nome];
   if (prod.modelosVideo && !prod.modelosVideo.includes(nome)) throw new Error(`${nome} não está liberado nesta etapa`);
   if (!m) throw new Error(`modelo desconhecido: ${nome} (use: ${Object.keys(MODELOS).join(', ')})`);

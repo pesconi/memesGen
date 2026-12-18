@@ -323,7 +323,7 @@ Pedido do dono: erro visível não pode chegar à produção do vídeo, porque r
 
 Regras e trava em `src/auditor.ts`, perguntas em `src/auditor-perguntas.ts`, provas em `test/auditor.test.ts`.
 
-**Falta ligar a trava.** `exigirAuditoria(pedido, laudo, { imagens, prompt })` está pronta e testada: recusa se falta laudo, se o texto ou uma imagem mudou, se há grave ou se o clipe leva quadro ou texto que o auditor não viu. Lugar dela: em `scripts/video-pago.ts`, na função `gerar`, logo depois de `exigirVideoLiberado(prod, saida)`, com `[imagem, ...meio, fim]` e `prompt`, e os caminhos do pedido e do laudo num campo novo de `Producao`. Até lá, quem gera roda `porta` antes.
+**A trava está ligada (2026-12-18).** `gerar`, em `scripts/video-pago.ts`, chama `exigirAuditoria` logo depois de `exigirVideoLiberado`, com todas as imagens e o texto do clipe. Recusa se falta laudo, se o texto ou uma imagem mudou, se há grave em aberto ou se o clipe leva quadro, vídeo-guia ou texto que o auditor não viu. **Cada produção diz onde está a sua auditoria:** `auditoria: { pedido, laudo }` em `Producao`. Sem esse campo, nenhum vídeo dela é pago. Imagens não passam pela trava.
 
 ### 6.3 A prova
 

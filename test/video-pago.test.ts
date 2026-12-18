@@ -1,9 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
-import { IMAGENS, MODELOS, PRODUCOES, custoEstimado, exigirVerba, exigirVideoLiberado, gastoTotal, lerChave, tipoMidia } from '../scripts/video-pago.ts';
+import { IMAGENS, MODELOS, PRODUCOES, custoEstimado, exigirVerba, exigirClipeAuditado, exigirVideoLiberado, gastoTotal, gerar, lerChave, tipoMidia, type Producao } from '../scripts/video-pago.ts';
+import { alvos, AuditoriaPendente, fazerLaudo, sha, type Achado, type PedidoAuditoria } from '../src/auditor.ts';
 
 test('custo estimado usa o preço com ou sem áudio', () => {
   assert.equal(custoEstimado(MODELOS.kling3, 5, true), 0.84);
@@ -61,4 +62,36 @@ test('imagem com referências manda todas na ordem; Kling 4 recebe o quadro fina
   const base = { img: 'i', prompt: 'p', seg: 3, audio: true };
   assert.equal(MODELOS.kling4.corpo({ ...base, fim: 'f' }).end_image_url, 'f');
   assert.equal('end_image_url' in MODELOS.kling4.corpo(base), false);
+});
+
+test('nenhum vídeo é pago sem auditoria, com defeito grave em aberto ou com quadro ou texto que o auditor não viu', async () => {
+  const d = mkdtempSync(join(tmpdir(), 'pago-')), q = (n: string) => join(d, `${n}.png`);
+  for (const n of ['a', 'b', 'fora']) writeFileSync(q(n), n);
+  const pedido: PedidoAuditoria = {
+    pedido: 'Teste', historia: 'Ana chega.', comum: '', pessoas: {}, alturaVideo: 1280,
+    quadros: ['a', 'b'].map((id) => ({ id, arquivo: q(id), pessoas: [], pedido: id })),
+    planos: [{ id: 'P', segundos: 5, acao: 'chega', movimento: 'Ana walks in.', quadros: ['a', 'b'], saida: 'fim' }],
+  };
+  const auditoria = { pedido: join(d, 'pedido.json'), laudo: join(d, 'laudo.json') };
+  const gravarLaudo = (achados: Achado[]) => writeFileSync(auditoria.laudo, JSON.stringify(fazerLaudo({
+    pedido, agora: 'hoje', imagens: Object.fromEntries(pedido.quadros.map((x) => [x.id, sha(readFileSync(x.arquivo))])),
+    medidas: pedido.quadros.map((x) => ({ quadro: x.id, alturaImagem: 1280, caixas: [] })),
+    respostas: (['roteiro', 'quadros', 'movimento'] as const).map((parte) => ({ parte, descricoes: alvos(pedido)[parte].map((alvo) => ({ alvo, texto: 'visto' })), achados: parte === 'quadros' ? achados : [] })),
+  })));
+  writeFileSync(auditoria.pedido, JSON.stringify(pedido));
+  // Teto zero: mesmo se a trava falhasse, a verba recusaria antes de qualquer envio
+  const prod: Producao = { livro: join(d, 'g.jsonl'), teto: 0, video: true, auditoria };
+  const pagar = (p: Producao, img = q('a'), prompt = 'Ana walks in. No text.', guia?: string) => gerar(p, 'kling4', img, join(d, 'x.mp4'), 5, prompt, true, guia, q('b'));
+
+  await assert.rejects(pagar({ ...prod, auditoria: undefined }), AuditoriaPendente);
+  await assert.rejects(pagar(prod), /sem laudo/);
+  gravarLaudo([{ alvo: 'a', porta: 'storyboard', categoria: 'apoio', vejo: 'sem chão', problema: 'flutua', gravidade: 'grave', conserto: { tipo: 'pc', como: 'mover' } }]);
+  await assert.rejects(pagar(prod), /porta storyboard fechada/);
+  gravarLaudo([]);
+  await assert.rejects(pagar(prod, q('fora')), /não passou pelo auditor/);
+  await assert.rejects(pagar(prod, q('a'), 'Ana walks in. No text.', q('fora')), /não passou pelo auditor/);
+  await assert.rejects(pagar(prod, q('a'), 'Ana flies away.'), /não é o auditado/);
+  exigirClipeAuditado(prod, [q('a'), undefined, q('b')], 'Ana walks in. No text.');
+  await assert.rejects(pagar(prod), /recusado: gasto/, 'auditado, só a verba segura');
+  assert.equal(existsSync(prod.livro), false, 'nada foi enviado nem registrado');
 });
