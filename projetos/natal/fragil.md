@@ -155,7 +155,7 @@ Ordem: 9b primeiro (não precisa de imagem nova: nasce do clipe pago), depois a 
 
 **Frase para o dono colar:** "Libero o envio das minhas fotos e dos trechos já feitos do Frágil para a fal.ai, para a prova de continuidade: até US$ 0,50 em imagens e até US$ 2,60 em vídeo. Se o auditor não achar nada grave na imagem nova, pode seguir direto para o vídeo."
 
-**Resultado (2026-12-18): feita por 1,97 US$** (0,32 em 8 imagens e 1,65 em 2 clipes), liberada pelo dono com a frase acima. Os dois vídeos saíram de primeira; a repetição não foi usada. Falta o dono ver e dizer se passou.
+**Resultado (2026-12-18): feita por 1,97 US$** (0,32 em 8 imagens e 1,65 em 2 clipes), liberada pelo dono com a frase acima. Os dois vídeos saíram de primeira; a repetição não foi usada. **Aprovada pelo dono em 2026-12-18 ("Passou").** A etapa 2 ainda precisa de liberação própria, com valor.
 
 - O auditor leu quatro vezes. Achou 2 graves, os dois na imagem de chegada do 9b: ela não mostrava que o cliente se abaixou; depois, a tampa mudava de face. Consertados antes de pagar o vídeo. Última leitura: nenhum grave.
 - O que fez dar certo: **dar à IA a imagem de partida e a de chegada**, com o Papai Noel e a tampa nas duas.
