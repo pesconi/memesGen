@@ -33,7 +33,7 @@ Rumo (D5, 2026-12-17): estúdio local de vídeos curtos com qualidade profission
 
 | Entrega | O que o usuário ganha | Depende de | Decisão | Modelo da sessão | Estado |
 |---|---|---|---|---|---|
-| **S1** | Saber se o que entra no vídeo pode ser vendido (licenças) | — | dono: login no Hugging Face | Sonnet | **a fazer, sex 18**; não usa a placa |
+| **S1** | Saber se o que entra no vídeo pode ser vendido (licenças) | — | dono: login no Hugging Face | Sonnet | **feita, sex 18**: veredito "pode com condições" em [operacao.md 7.4](operacao.md); falta o dono aceitar os termos do LTX-2.5 e do FLUX no Hugging Face e decidir o uso do Claude |
 | **S2** | Textos prontos: oferta, condições, autorização, mensagem ao contabilista | — | N1 a N5 (escreve com as recomendações) | Sonnet | **a fazer, sex 18**; não usa a placa |
 | **S3** | O Dança sai por um comando, com prévia, pasta de clientes protegida e um exemplo para mostrar | primeira encomenda terminada | N4; dono aprova a regra de permissões | Opus | **a fazer, sex 18 e sáb 19 até 20h** |
 | **S4** | Pedidos pagos produzidos e entregues até 23/12 | portão de sábado; N1 a N4 | dono em cada pedido | Opus | a fazer, dom 20 a qua 23 |

@@ -33,6 +33,8 @@ Lidas em 2026-12-18. É leitura do texto, não parecer jurídico.
 - Não conferido: o `LICENSE.md` do próprio repositório do Stable Audio 3, que o cartão aponta junto com o acordo lido.
 
 ### Antes de vender
+(Atualizado pela S1 em 2026-12-18: o `LICENSE.md` e os termos do Gemma foram lidos; ver `operacao.md` seção 7.4. Resta só o registro na Stability.)
+
 1. Registrar o uso comercial na Stability (passo do usuário).
 2. Ler o `LICENSE.md` do Stable Audio 3 e os termos do Gemma, junto com a revisão jurídica da fase D.
 3. Manter o aviso de IA no vídeo.
