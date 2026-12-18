@@ -6,6 +6,7 @@
 //   node scripts/fragil.ts auditar                   grava o pedido das portas 2 e 3 (prova e quadro de parede 16) para scripts/auditor.ts
 //   node scripts/fragil.ts enviar <etapa...>         gera; só com o ok do dono anotado em cenas/fragil/teto.json
 //   node scripts/fragil.ts escolher <papel> <img>    grava a imagem escolhida como referência das etapas seguintes
+//   node scripts/fragil.ts video [plano...]          sem plano, mostra o custo; com plano, gera (exige laudo e aprovação)
 //
 // teto.json (fora do Git): { "imagens": { "usd": 1.5, "frase": "<palavras do dono>" },
 //                            "video": { "usd": 5, "frase": "<...>", "aprovou": "<palavras dele ao aprovar as imagens>" } }

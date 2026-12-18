@@ -39,6 +39,8 @@ export const PRODUCOES: Record<string, Producao> = {
   // Vídeo-prova de Natal: o dono somou até 10 US$ aos 18,09 já gastos para as tomadas 2 a 4 no Kling 4 (2026-12-18).
   // Filme completo em 26,58. Conserto com cortes limpos (v3): o dono liberou até 7 US$ novos (2026-12-18); a etapa para em 6.
   prova: { livro: 'cenas/prova/gastos.jsonl', teto: 33.58, tetoEtapa: 32.58, video: ['entrada', 'delicia', 'noel-flagrado', 'susto', 'pra-mim', 'sentar', 'ceia'], modelosVideo: ['kling4voz', 'kling4'] },
+  // Frágil: os vídeos saem só por scripts/fragil.ts, que exige o laudo; aqui, apenas a conferência da fala.
+  fragil: { livro: 'cenas/fragil/gastos-video.jsonl', teto: 5, video: [] },
 };
 
 /** Lança erro se a chamada passar do teto da produção ou do limite da etapa. `reservado` = chamadas em curso. */

@@ -68,6 +68,15 @@ Escrito em 2026-12-18. Conceito escolhido pelo dono em `conceitos-piloto.md`, se
 
 Imagens: 2,52 US$ no total, limite de 3,00. O Papai Noel passou a ser o clássico, grande e imponente, com pelo branco, gorro e barba longa, sem arma. Na descida, a caixa esconde as pernas e o cliente ri na ventania. Na saída, a caixa tem tamanho para um adulto. **O auditor achou 3 graves** nas cenas "Sossega" (caixa pequena) e da tampa (caixa do avesso e cenário errado): as duas serão refeitas antes de qualquer vídeo.
 
+### Os segundos de prova (2026-12-18)
+
+7,5 s, cinco trechos em 1080p, todos aproveitados na primeira tentativa. **Imagens: 2,72 US$ no total. Vídeo: 3,78 de 5,00 US$.** Laudo do auditor antes de pagar: liberado, sem grave. Esperando o dono responder "isto ainda é novelinha?".
+
+- Cortes em múltiplos de meio segundo (trilha a 120 por minuto); a orquestra entra inteira no corte da descida. Montagem em `scripts/fragil-montagem.ts`.
+- Trilha e vento gerados no PC. Baque, rodas e tampa vêm do próprio clipe. O cliente não tem voz: o riso só se vê.
+- Antes de vender: o vento usa o Stable Audio, que pede registro comercial (`docs/audio.md`).
+- O que funcionou: imagem já no meio da ação, uma ação por plano, vento e luz passando, câmera presa ao veículo. Para caber um adulto, mostrar a tampa mais larga que o Papai Noel e esconder as pernas com a parede da caixa.
+
 ## 3. Como o dono julga
 
 Folha para celular, com letras, e os dois quadros de parede em tela cheia. Três perguntas: **"Sou eu?" "Eu poria na parede?" "Eu pagaria?"** Antes disso, auditor e conferência a olho; nada com defeito visível vai a ele.

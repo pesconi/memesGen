@@ -17,7 +17,7 @@ const RAM_MIN_GB = 5;
 
 type No = { class_type: string; inputs: Record<string, unknown>; _meta: { title: string } };
 type Grafo = Record<string, No>;
-type Tarefa = { tipo: 'musica' | 'efeito'; segundos: number; pedido: string };
+type Tarefa = { tipo: 'musica' | 'efeito'; segundos: number; pedido: string; bpm?: number; tom?: string };
 
 // Trilha e efeitos pedidos do zero, sem citar música, artista ou marca.
 const TAREFAS: Record<string, Tarefa> = {
@@ -30,6 +30,12 @@ const TAREFAS: Record<string, Tarefa> = {
   sinos: { tipo: 'efeito', segundos: 4, pedido: 'Small sleigh bells jingling in two short festive shakes, bright and clean, close-up, no music, no voice' },
   passos: { tipo: 'efeito', segundos: 5, pedido: 'One man in heavy boots taking slow footsteps on a ceramic tile floor in a quiet house veranda, dry and close, no music, no voice' },
   ohh: { tipo: 'efeito', segundos: 4, pedido: 'A small family of adults, women and men, saying "ohhh!" together in happy surprise, warm living room, crowd reaction, no words, no applause, no music' },
+  // Frágil (projetos/natal/fragil.md): trilha de aventura a 120 por minuto, para os cortes caírem na batida
+  fragil: { tipo: 'musica', segundos: 24, bpm: 120, tom: 'D minor', pedido: 'Original instrumental action-comedy film trailer music, Christmas adventure, high energy, live orchestra and drum kit, pounding tom drums and taiko, driving staccato strings, bold brass stabs, electric bass groove, sleigh bells on the beat, huge and cheeky, punchy modern cinematic mix, no vocals' },
+  baque: { tipo: 'efeito', segundos: 3, pedido: 'One very heavy large cardboard box dropping flat on a concrete warehouse floor, single deep boomy thud with a puff of dust, close, no music, no voice' },
+  triciclo: { tipo: 'efeito', segundos: 5, pedido: 'Heavy cargo tricycle racing fast over wet cobblestones, rattling metal frame, rubber tires splashing through puddles, close, no music, no voice' },
+  vento: { tipo: 'efeito', segundos: 5, pedido: 'Strong wind rushing past at high speed while riding downhill outdoors, coat fabric flapping hard, no music, no voice' },
+  tampa: { tipo: 'efeito', segundos: 3, pedido: 'A big cardboard lid slammed shut on a large box, heard from inside the box, one dull deep whoomp and then muffled silence, no music, no voice' },
 };
 
 /** Trechos usados no vídeo (tomada escolhida de cada som): corta o silêncio e suaviza as pontas. */
@@ -58,8 +64,8 @@ function grafoMusica(t: Tarefa, seed: number, prefixo: string): Grafo {
   no(g, 'clip', 'DualCLIPLoader', 'Codificadores de texto', { clip_name1: 'qwen_0.6b_ace15.safetensors', clip_name2: 'qwen_4b_ace15.safetensors', type: 'ace', device: 'default' });
   no(g, 'vae', 'VAELoader', 'VAE de áudio', { vae_name: 'ace_1.5_vae.safetensors' });
   no(g, 'pos', 'TextEncodeAceStepAudio1.5', 'Pedido', {
-    clip: ['clip', 0], tags: t.pedido, lyrics: '[Instrumental]', seed, bpm: 100, duration: t.segundos, timesignature: '4',
-    language: 'pt', keyscale: 'G major', generate_audio_codes: true, cfg_scale: 2, temperature: 0.85, top_p: 0.9, top_k: 0, min_p: 0,
+    clip: ['clip', 0], tags: t.pedido, lyrics: '[Instrumental]', seed, bpm: t.bpm ?? 100, duration: t.segundos, timesignature: '4',
+    language: 'pt', keyscale: t.tom ?? 'G major', generate_audio_codes: true, cfg_scale: 2, temperature: 0.85, top_p: 0.9, top_k: 0, min_p: 0,
   });
   no(g, 'neg', 'ConditioningZeroOut', 'Negativo vazio', { conditioning: ['pos', 0] });
   no(g, 'lat', 'EmptyAceStep1.5LatentAudio', 'Áudio vazio', { seconds: t.segundos, batch_size: 1 });
