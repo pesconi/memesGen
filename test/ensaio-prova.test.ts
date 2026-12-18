@@ -17,7 +17,14 @@ test('tomada 1: do 0a ao 1d, com os três quadros do meio na ordem, voz fixa e 1
   assert.match(t.prompt, /@Voice1/);
   const corpo = MODELOS.kling4voz!.corpo({ img: 'a', meio: ['b', 'c'], fim: 'd', voz: 'v', prompt: t.prompt, seg: t.seg, audio: true });
   assert.deepEqual(corpo.middle_image_urls, ['b', 'c']);
-  assert.throws(() => tomada(2), /sem prompt/);
+  assert.throws(() => tomada(5), /sem prompt/);
+});
+
+test('tomadas 2 a 4: voz fixa, 34 s no total, custo da passagem dentro do que resta', () => {
+  const t = [2, 3, 4].map(tomada);
+  for (const x of t) assert.match(x.prompt, /@Voice1/);
+  assert.equal(t.reduce((s, x) => s + x.seg, 0), 34);
+  assert.ok(t.reduce((s, x) => s + custoEstimado(MODELOS.kling4voz!, x.seg, true), 0) < PRODUCOES.prova!.teto - 18.09);
 });
 
 test('plano-sequência: cada trecho termina no arquivo em que o seguinte começa, e o filme tem 45 s', () => {

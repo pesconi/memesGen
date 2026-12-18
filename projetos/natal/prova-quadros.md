@@ -184,3 +184,13 @@ Uma geração, `kling/v4/reference-to-video`, 11 s, 720p, 1,73 US$, 234 s de esp
 - **Montagem** (`scripts/montagem-tomada1.ts`, sem custo): noite até 3,9 s, com o vidro da lâmpada seguido quadro a quadro; clique quando a mão chega ao interruptor. Do som do modelo fica só a fala.
 - **Para as próximas:** o primeiro quadro tem de ser bem diferente do segundo, ou sair da lista; escrever "sorriso sem mostrar os dentes".
 - **Falta:** tomadas 2 a 4, 5,34 US$ numa passagem; restam 2,91. **Faltam 2,43 US$**, sem repetição.
+
+## Nona rodada (2026-12-18): correções antes da tomada 2
+
+Gasto: **zero** (total 18,09, máximo liberado 28,09). Os cinco pedidos de imagem voltaram com erro 403, saldo esgotado na conta da fal.ai, sem cobrança.
+
+- **Mão a mais no interruptor (fim da tomada 1 e 1d):** em vez de apagar, a montagem faz uma aproximação lenta de 7,2 a 9,5 s, até 1,12, encostada à direita. A mão sai do quadro e a câmera deixa de parecer parada. A tomada 2 começa na mesma janela (`JANELAS['1d']`), então o modelo não recebe a mão.
+- **Cliente 1 antes do clique:** cabeça e corpo ficam em sombra, acompanhando a câmera; ele só aparece de fato quando a luz acende.
+- **2b e 4d:** textos novos em `scripts/ensaio-prova.ts`. No 2b ele senta na ponta esquerda, com a câmera do 2c; no 4d ninguém olha para a câmera, a ave inteira vira fatias e o bilhete fica na mesa. **Ainda não gerados:** os antigos viraram `2b.v3` e `4d.v3`, e a folha e o animatic não rodam até os novos existirem.
+- **Revisão da cadeia:** o bilhete some do 3a em diante, e o prato cheio do 3c aparece pela metade no 4b. Dois retoques prontos em `cenas/prova/v4/retoques.json` (fora do Git); entra só a região da mesa, sem tocar nos rostos.
+- **Tomadas 2 a 4:** prompts em `scripts/tomadas-prova.ts`. Nenhum clipe está na lista de liberados do programa: cada um entra depois de conferido o anterior.

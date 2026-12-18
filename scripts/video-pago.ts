@@ -33,9 +33,9 @@ export interface Producao {
 
 export const PRODUCOES: Record<string, Producao> = {
   qualidade: { livro: 'cenas/qualidade/gastos.jsonl', teto: TETO_USD, video: true },
-  // Vídeo-prova de Natal: 21 US$ no total. A única geração liberada pelo dono, a tomada 1 no Kling 4 (2026-12-18), já foi feita.
-  // Nada mais está liberado: as tomadas 2 a 4 dependem do valor que o dono der.
-  prova: { livro: 'cenas/prova/gastos.jsonl', teto: 21, tetoEtapa: 18.11, video: [] },
+  // Vídeo-prova de Natal: o dono somou até 10 US$ aos 18,09 já gastos para as tomadas 2 a 4 no Kling 4 (2026-12-18).
+  // Uma tomada por vez: a seguinte só entra na lista depois de a anterior ser conferida.
+  prova: { livro: 'cenas/prova/gastos.jsonl', teto: 28.09, video: [], modelosVideo: ['kling4voz'] },
 };
 
 /** Lança erro se a chamada passar do teto da produção ou do limite da etapa. `reservado` = chamadas em curso. */

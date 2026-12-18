@@ -36,7 +36,7 @@ test('tipo da mídia vem do conteúdo, não do nome', () => {
 
 test('a produção da prova tem livro e teto próprios, e só gera os clipes que o dono liberou', () => {
   assert.notEqual(PRODUCOES.prova.livro, PRODUCOES.qualidade.livro);
-  assert.equal(PRODUCOES.prova.teto, 21);
+  assert.equal(PRODUCOES.prova.teto, 28.09);
   exigirVideoLiberado({ ...PRODUCOES.prova, video: ['14'] }, 'x/14.mp4');
   assert.throws(() => exigirVideoLiberado({ ...PRODUCOES.prova, video: ['14'] }, 'x/18.mp4'), /não liberado/);
   assert.throws(() => exigirVideoLiberado({ ...PRODUCOES.prova, video: [] }, 'x/14.mp4'), /não liberado/);
