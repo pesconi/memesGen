@@ -104,6 +104,8 @@ Em 2026-12-18 você decidiu que os vídeos personalizados são o produto princip
 
 **Responda:** A, B ou C, mais as quatro informações de "antes de responder".
 
+**Resposta (2026-12-18): opção A**, pela empresa. Palavras do usuário: "N2 - só eu de sócio e a empresa tem que cobrar o IVA, tenho como faturar e demanda alta não é problema". Ou seja: sócio único; IVA de 23 % (69 € = 56,10 € + 12,90 € de IVA); já há programa de faturação. Ainda sem resposta: se o contabilista responde nesta semana e se há livro de reclamações eletrônico. "Demanda alta não é problema" pesa na N3 (vagas): o maestro está pesquisando máquinas na nuvem para aumentar a capacidade, se a demanda justificar.
+
 ---
 
 ### DECISÃO N3 — O que vender no Natal, por quanto, quantas vagas e como cobrar
