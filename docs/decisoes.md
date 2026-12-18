@@ -2,6 +2,81 @@
 
 ## Pendentes
 
+### DECISÃO C2b — Preços dos 3 níveis (Simples, Moderado e Avançado "Freedom")
+
+**Estado: pendente, escrita em 2026-12-18.** Até à resposta, a landing page (página de venda) usa os preços da opção A como provisórios e não é publicada.
+
+**O que você está aprovando:** o cliente escolhe um vídeo-modelo (Pai Natal, Papai Noel, Dança ou uma "trend", um formato que anda nas redes) e um de três níveis, com estes preços, todos com IVA de 23 % incluído:
+- **Simples, 69 €:** 2 ou 3 rostos da família no vídeo-modelo escolhido. Cada rosto a mais, até 6, custa 15 €.
+- **Moderado, 99 €:** o Simples mais 2 cenas alteradas.
+- **Avançado "Freedom", 149 €:** até 30 segundos livres, com as referências do cliente e a aprovação dele no roteiro, nos quadros parados e nas cenas. "Aprovar até ao fim" quer dizer 2 pedidos de mudança no roteiro, 1 nos quadros e 1 nas cenas; mais do que isso paga-se à parte.
+
+O cliente paga depois de aprovar a prévia, como já estava decidido (N3 e N4).
+
+**Em 3 linhas:** com um PC só, cabem cerca de **4 vídeos até dia 24 e 6 até dia 27**. Por isso o preço quase não muda o total: são 400 a 600 € com IVA neste Natal, por 9 a 15 horas suas. O que os preços decidem é se o anúncio convence e quanto vale cada vaga.
+
+**Por que agora:** a landing page e o anúncio precisam de 3 números. A tabela de ontem foi reprovada (ficha C2) e a estrutura nova veio sem preços.
+
+**A conta de cada nível (tudo estimativa: nenhum destes vídeos foi cronometrado inteiro):**
+- **Simples, 69 €.** Sem IVA: 56,10 €. Taxa de pagamento: 1,29 €. Sobra: **54,81 €**. Placa de vídeo: 4 a 5 horas. Seu tempo: 1 h 30 a 2 h. Sobra por hora de placa: 11 a 14 €.
+- **Moderado, 99 €.** Sem IVA: 80,49 €. Taxa: 1,74 €. Sobra: **78,75 €**. Placa: 5 a 6 horas. Seu tempo: 2 h a 2 h 30. Sobra por hora de placa: 13 a 16 €.
+- **Freedom, 149 €.** Sem IVA: 121,14 €. Taxa: 2,49 €. Sobra: **118,65 €**. Placa: 6 a 8 horas. Seu tempo: 2 h 30 a 3 h 30. Sobra por hora de placa: 15 a 20 €.
+- **Falta descontar o anúncio:** se o teste aprovado (60 € para 6 pedidos pagos) correr como previsto, são mais 10 € por vídeo. O Simples fica então com cerca de 45 € de sobra.
+- **Preço com IVA por hora de placa**, para comparar com os preços que você já aprovou (o Dança, 69 € por cerca de 4 horas, dá 17 €; o mínimo do plano de operação é 12 €): Simples 14 a 17 €, Moderado 16 a 20 €, Freedom 19 a 25 €.
+
+**De onde vêm as horas (medições de `docs/operacao.md`, secção 2.1):**
+- Um vídeo-modelo de Natal tem 28 segundos em 8 cenas filmadas, e a família aparece em quase todas. Trocar 2 ou 3 rostos obriga a filmar essas cenas outra vez (5 a 7 minutos cada; uma fala acerta 2 em cada 3 tentativas) e a passá-las pelo acabamento que aumenta a resolução (5 a 7 minutos por segundo de vídeo: só isso são 2 h 20 a 3 h 15). Por isso o Simples custa quase um vídeo inteiro, e não "uns minutos".
+- O Moderado soma quadros novos e mais tentativas para as 2 cenas alteradas (cerca de 1 hora a mais).
+- O Freedom é um vídeo novo de até 30 segundos (cerca de 5 horas sem mudanças) mais os pedidos de mudança (cada um refaz cerca de 3 cenas: 30 minutos antes do acabamento). Usar vídeos de referência do cliente nunca foi testado.
+- O seu tempo por pedido (conversa, conferir autorizações e rostos, ver a prévia, entregar e faturar) nunca foi medido: o plano de operação estima 1 h 30 a 2 h 30.
+- Taxa de pagamento: Stripe, 1,5 % + 0,25 € por MB WAY ou cartão europeu comum (conferido hoje na página de preços da Stripe para Portugal).
+
+**Quantos vídeos cabem (é o que mais limita o dinheiro):**
+- No cenário prudente do plano de operação, o PC dá cerca de 25 horas vendáveis de placa por semana (7 horas por dia, 6 dias, das quais 60 % se vendem).
+- De domingo, 20, a quinta, 24: cerca de 18 horas, **4 Simples**. Até domingo, 27 (sem o dia 25): cerca de 25 horas, **5 a 6 Simples, ou 4 a 5 Moderados, ou 3 a 4 Freedom**.
+- **Um vídeo de Natal entregue a 26 ou 27 vale pouco.** Com a entrega em até 72 horas depois da aprovação, só quem pedir até domingo ou segunda recebe antes do Natal.
+- **As mesmas horas pagam outras coisas:** as vagas do Dança já prometidas (4 horas cada) e a produção dos próprios vídeos-modelo, que ainda não estão prontos.
+- **Teto com o PC atual:** 6 Simples são 414 € com IVA (cerca de 330 € depois do IVA e das taxas, antes do anúncio), por 9 a 12 horas suas.
+- **Com um segundo PC dedicado** (a hipótese que você levantou ao responder sobre a nuvem): as vagas pelo menos dobram, e o limite passa a ser o seu tempo (12 vídeos pedem 18 a 30 horas suas numa semana). A conta exata espera a configuração da máquina; a compra é uma decisão sua de dinheiro, à parte.
+
+**O que ainda não está provado ou cumprido:**
+- **Um rosto real de cliente a falar nunca foi testado.** Os testes de troca de rosto e do sotaque de Portugal estão a ser feitos agora. Se o rosto não ficar parecido ou a boca sair mal, o Simples e o Moderado dos vídeos de Natal não se vendem neste Natal, com qualquer preço; ficam o Dança (sem fala) e o Freedom sem falas de pessoas reais.
+- **Nenhum vídeo-modelo está aprovado por você ainda.** Os preços só aparecem em público depois disso.
+- **Continuam a valer as condições de antes:** o contabilista confirmar a faturação antes de cobrar; os termos dos modelos aceites no Hugging Face; a autorização escrita e em áudio de cada pessoa que aparece, só adultos.
+- **Pagar só depois da prévia, sem sinal:** quem desiste depois da prévia gastou uma das poucas vagas. O plano de operação recomendava 50 % no pedido e 50 % na entrega; para este Natal você decidiu "paga depois da prévia". Pode mudar isso na resposta.
+- **O Dança dava 6 pessoas por 69 €; o Simples dá 2 ou 3 rostos.** A diferença é que no Dança ninguém fala e os rostos são pequenos; no vídeo de Natal há closes e falas. Por isso o rosto a mais custa 15 €.
+- Não conferimos hoje os preços de quem vende vídeos parecidos. Memória não verificada: os vídeos de Pai Natal de modelo fixo, com foto e nome, custam entre 5 e 15 €; não são comparáveis a um vídeo feito para uma família.
+
+**Opções:**
+- **A) 69 € / 99 € / 149 €, com 5 vagas publicadas até ao Natal (recomendada).**
+  - Ganho: o Simples fica ao preço do Dança, que você já aprovou; cada degrau custa mais 30 a 50 €, fácil de explicar; as vagas publicadas evitam prometer o que não cabe.
+  - Riscos: 69 € ser caro para quem chega pelo anúncio sem conhecer o estúdio (chance média; impacto médio: o teste de anúncio pode não chegar aos 6 pedidos pagos). As horas de placa passarem do estimado (chance média; impacto: menos vagas e o Simples perto de 11 € por hora). O Freedom gastar mais do seu tempo do que o previsto (chance média a alta; por isso as mudanças contadas). Cliente que desiste depois da prévia (chance baixa a média; impacto: uma vaga perdida).
+  - Custo: 0 €. Dá para voltar atrás? Sim, para o que ainda não foi vendido.
+- **B) 49 € / 79 € / 119 €.**
+  - Ganho: mais fácil de vender por anúncio; as vagas enchem mais depressa.
+  - Riscos: como as vagas são poucas, vender mais barato não traz mais vídeos, só menos dinheiro: 6 Simples dariam 294 € com IVA em vez de 414 € (chance alta se as vagas encherem). Com o anúncio descontado, o Simples deixa cerca de 29 € por 4 a 5 horas de placa e quase 2 horas suas.
+  - Custo: cerca de 120 € a menos de receita com as vagas cheias. Dá para voltar atrás? Subir depois é mais difícil do que baixar.
+- **C) 89 € / 129 € / 189 €.**
+  - Ganho: com poucas vagas, cada uma rende mais (6 Simples: 534 € com IVA); posiciona como trabalho de estúdio.
+  - Riscos: marca nova, sem prova pública de qualidade: o anúncio pode não converter (chance média a alta; impacto: vagas vazias).
+  - Custo: 0 €. Dá para voltar atrás? Sim: baixa-se num minuto.
+- **D) Como a A, mas o Freedom a 179 € e com 1 vaga só, e sinal de 50 % no pedido em todos os níveis.**
+  - Ganho: o Freedom é o que mais gasta o seu tempo e o que tem mais incógnitas; o sinal protege as vagas de quem desiste.
+  - Riscos: o sinal obriga a faturar e a ter o pagamento a funcionar antes do primeiro pedido, e muda a regra "só paga depois da prévia", que é um argumento de venda forte para uma marca nova (chance certa; impacto médio).
+  - Custo: 0 €. Dá para voltar atrás? Sim.
+- **E) Adiar os preços até o teste de troca de rosto e os vídeos-modelo estarem aprovados.**
+  - Ganho: nenhum preço sobre algo que ainda não se sabe fazer.
+  - Riscos: cada dia de espera tira cerca de 1 vaga antes do Natal (chance certa); a landing page e o anúncio ficam parados.
+  - Custo: 0 €. Dá para voltar atrás? Sim.
+
+**Recomendação:** A. O que limita o dinheiro deste Natal é o número de vagas, não o preço: baixar não vende mais vídeos, e subir sem prova pública arrisca as vagas vazias. Ficar no preço do Dança, já aprovado, é o meio-termo, e "só paga se gostar da prévia" é o que mais ajuda uma marca que ninguém conhece.
+**Segunda opinião (Fable, revisão às cegas):** concorda com a lógica (o limite são as vagas) e **prefere a opção D**: Freedom a 179 € com 1 vaga e sinal de 50 %. Já corrigido a partir da revisão: as horas do Simples subiram de 3 a 4 para 4 a 5; o seu tempo por pedido passou a 1 h 30 a 2 h 30; as vagas caíram de 8 para 4 até dia 24 e 6 até dia 27; entrou o desconto do anúncio, a comparação por hora na mesma base (com IVA), o preço do rosto a mais, as condições que continuam a valer e as opções D e E.
+**Se você não responder:** a landing page fica pronta com 69 / 99 / 149 € marcados como provisórios e não é publicada; nenhum preço é dito a clientes.
+
+**Responda:** A, B, C, D ou E, ou uma letra com ajuste ("A, mas o Freedom a 179").
+
+---
+
 ### Natal em combos: 6 decisões novas (C1 a C6), escritas em 2026-12-18
 
 **Estado (2026-12-18, depois das respostas):** C1, C2, C4, C5 e C6 respondidas (a resposta está no fim de cada ficha e na tabela "Decididas"). C3 respondida depois (opção A, Stripe; o passo a passo está no fim da ficha C3). **Pendente: a ficha C2b (preços dos 3 níveis), logo acima.** O texto das fichas abaixo é o que foi apresentado; onde a resposta mudou o rumo (C1 e C2), vale a resposta.
