@@ -4,6 +4,8 @@
 
 ### Natal em combos: 6 decisões novas (C1 a C6), escritas em 2026-12-18
 
+**Estado (2026-12-18, depois das respostas):** C1, C2, C4, C5 e C6 respondidas (a resposta está no fim de cada ficha e na tabela "Decididas"). **Pendentes: C3 (como o cliente paga), com a opção A como provisória, e a ficha nova C2b (preços dos 3 níveis), a escrever.** O texto das fichas abaixo é o que foi apresentado; onde a resposta mudou o rumo (C1 e C2), vale a resposta.
+
 **De onde vêm:** hoje você corrigiu o rumo: o produto de Natal é o vídeo do Pai Natal, vendido em combos a partir de cerca de 20 €, com 3 modelos de vídeo, Instagram, landing page (página de venda) e anúncio; se converter, sobe-se o sistema para a nuvem no mesmo dia. Isso muda três decisões de ontem (venda só a conhecidos, um produto só a 69 €, sem anúncio nem site). Continuam valendo: faturar pela sua empresa com IVA de 23 % (N2) e as regras das fotos de pessoas (N4).
 
 **Os 3 modelos** (o detalhe fica em `venda/natal/combos/`, que entra no commit seguinte a este):
@@ -69,6 +71,8 @@
 
 **Responda:** A, B, C ou D; e diga se a empresa já tem livro de reclamações eletrónico.
 
+**Resposta (2026-12-18): venda aberta ao público, com anúncio, sempre com a supervisão direta do dono; nenhuma das letras como estava.** Palavras do usuário, repassadas pelo maestro: "C1 - todos os videos terão minha supervisão direta, a pessoa tem que declarar que tem total responsabilidade sobre o vídeo, o sistema é quem criou o vídeo porém após expresso pedido do usuário final que assume responsabilidade por isso. Vamos seguir assim e depois analisamos melhor, uma imagem com o nome da familia não vai vender, tem que ser algo personalizavel, de um jeito que não seja possível o cara ir ao gemini e pedir um igual, tem que mostrar que trabalhamos e tornamos aquele video um video único com qualidade profissional. Isso atrai cliente, qualidade, profissionalizmo, carinho com o que está sendo feito." Como se aplica: (1) todo vídeo passa pelo dono antes de sair; (2) o cliente declara, na página de condições, que pediu expressamente o vídeo e assume a responsabilidade por ele; (3) **a base "só com o nome da família" sai**: todo produto é personalizado, com qualidade profissional, que não se copia pedindo a um gerador genérico; (4) os vídeos com fotos passam a poder ser vendidos a desconhecidos. **Risco que fica, dito às claras:** a declaração do cliente não substitui a autorização de cada pessoa que aparece. A lei protege a imagem de cada um (Código Civil, artigo 79.º; regras de proteção de dados), e quem faz o vídeo responde mesmo que o cliente tenha assumido a responsabilidade. Por isso a decisão N4 continua: só adultos, autorização escrita e áudio de cada pessoa, o dono confere os rostos. "Depois analisamos melhor" fica para o advogado, em janeiro. Ainda sem resposta: se a empresa tem livro de reclamações eletrónico.
+
 ---
 
 ### DECISÃO C2 — Tabela de preços dos combos
@@ -129,6 +133,8 @@ Não se vende neste Natal: voz imitada de uma pessoa (não está pronta), vídeo
 
 **Responda:** A, B, C ou D, ou uma letra com ajuste de preço.
 
+**Resposta (2026-12-18): tabela reprovada; nova estrutura em 3 níveis.** Palavras do usuário: "C2 - tabela reprovada, tem que ser diferente algo como Simples - alteração de 2 ou 3 faces no modelo de video selecionado (Video Pai natal, video dança, trends). Moderado - alteração em 2 cenas do video modelo (dança diferente baseaada em video dança, trends com mudanças para deixar mais com sua cara, Video Pai natal com troca de quantidade de atores, tipo de comida na mesa, detalhes da casa. Avançado - Freedom, tens 30 segundos para ser livre, pode enviar modelos de videos, imagens, estilos e pode participar da produção, com aprovação de roteiro, cenas até o resultado final." Como se aplica: o cliente escolhe um vídeo-modelo (Pai Natal em português de Portugal, Papai Noel em português do Brasil, Dança, ou uma "trend") e um nível: **Simples** (2 ou 3 rostos trocados no modelo), **Moderado** (2 cenas alteradas: outra dança, outro número de pessoas, a comida da mesa, detalhes da casa) ou **Avançado "Freedom"** (30 segundos livres; o cliente manda referências e aprova o roteiro e as cenas até ao resultado final). O dono não deu preços: seguem numa ficha curta (C2b), e a landing usa-os como provisórios.
+
 ---
 
 ### DECISÃO C3 — Como o cliente paga online
@@ -171,6 +177,8 @@ Não se vende neste Natal: voz imitada de uma pessoa (não está pronta), vídeo
 **Se você não responder:** a página fica preparada para os links, com o botão a abrir o WhatsApp ou o e-mail enquanto não houver link.
 
 **Responda:** A, B ou C.
+
+**Sem resposta em 2026-12-18.** A opção A (Stripe com links de pagamento, ligados só depois do ok do contabilista; transferência como reserva) fica como provisória. Continua pendente.
 
 ---
 
@@ -216,6 +224,8 @@ Não se vende neste Natal: voz imitada de uma pessoa (não está pronta), vídeo
 
 **Responda:** A, B, C ou D; e, à parte, diga se aceita "Postal Vivo" como nome provisório ou qual prefere.
 
+**Resposta (2026-12-18): opção A, aprovada.** Palavras do usuário: "C4 - Sim, vamos a isso." 60 € em 3 dias, com teto de 60 €; "converteu" = 6 pedidos pagos vindos do anúncio; nome provisório "Postal Vivo". **Ordem pedida pelo dono:** primeiro provar que os vídeos-modelo ficam bons o bastante para vender; o anúncio só liga depois disso, por isso as datas do teste deslizam com a produção. "SIm o video do papai noel e do pai natal terão diferenças com relação a mesa posta, a decoração, o tipo de pessoa que aparece no vídeo, o que quero é provar que isso é viável, até agora estamos falando sobre algo que não sabemos se vai ficar bom ao ponto de ser vendido."
+
 ---
 
 ### DECISÃO C5 — Alugar uma placa de vídeo na nuvem: quando, quanto e com que dados
@@ -253,6 +263,8 @@ Não se vende neste Natal: voz imitada de uma pessoa (não está pronta), vídeo
 **Se você não responder:** nada é alugado; o roteiro fica escrito.
 
 **Responda:** A, B ou C.
+
+**Resposta (2026-12-18): sem nuvem por agora (perto da opção C).** Palavras do usuário: "C5 - vamos pensar isso ao longo do caminho, facilmente posso comprar e montar um servidor local para suprir a necessidade, pc componentes por exemplo é uma loja que parece ter estoque imediato, e assim se necessário expandimos o negócio, parar de aceitar pedido a partir do dia 23 ou 24, pedir 72 horas para entrega após aprovação total do cliente. sendo assim o cara que pedir muito perto do natal já vai saber que o video pode não ficar pronto a tempo." Como se aplica: nenhuma conta nem ensaio na nuvem; se a procura passar do que o PC entrega, a expansão pode ser um segundo PC local, decidido na altura. Os pedidos fecham no dia 23 ou 24, e **a entrega é em até 72 horas depois da aprovação total do cliente**; a página avisa que quem pede perto do Natal pode não receber a tempo. O roteiro da nuvem (`venda/natal/combos/04-nuvem.md`) fica guardado, sem uso.
 
 ---
 
@@ -299,6 +311,8 @@ Não se vende neste Natal: voz imitada de uma pessoa (não está pronta), vídeo
 **Se você não responder:** o trabalho continua na conta atual, e o ponto fica marcado como risco aberto em cada relato.
 
 **Responda:** A, B, C ou D; e diga que plano pessoal tem hoje.
+
+**Resposta (2026-12-18): opção D, sem a pergunta à Anthropic por agora.** Palavras do usuário: "C6 - meu plano é o Max, concordo com o pensamento de mudar mais a frente visto que nem sabemos se haverá conversão." O plano atual é o Max. Continua nele; o plano do Claude é revisto entre 26 e 30 de dezembro, se houver conversão. O risco da opção A fica aberto até lá.
 
 ---
 
@@ -1040,6 +1054,12 @@ As licenças não verificadas (ACE-Step, RIFE) não impedem o uso próprio. Prec
 
 | Data | Assunto | Decisão | Quem decidiu |
 |---|---|---|---|
+| 2026-12-18 | C1 — vender ao público, com anúncio | Venda aberta ao público, sempre com supervisão direta do dono; o cliente declara que pediu expressamente o vídeo e assume a responsabilidade; a base "só o nome da família" sai: tudo é personalizado e com qualidade profissional. A N4 continua (autorização de cada pessoa retratada). "C1 - todos os videos terão minha supervisão direta, a pessoa tem que declarar que tem total responsabilidade sobre o vídeo, o sistema é quem criou o vídeo porém após expresso pedido do usuário final que assume responsabilidade por isso. Vamos seguir assim e depois analisamos melhor, uma imagem com o nome da familia não vai vender, tem que ser algo personalizavel, de um jeito que não seja possível o cara ir ao gemini e pedir um igual, tem que mostrar que trabalhamos e tornamos aquele video um video único com qualidade profissional. Isso atrai cliente, qualidade, profissionalizmo, carinho com o que está sendo feito." | usuário |
+| 2026-12-18 | C2 — preços dos combos | **Tabela reprovada.** Nova estrutura: um vídeo-modelo (Pai Natal pt-PT, Papai Noel pt-BR, Dança, trends) em 3 níveis: Simples (2 ou 3 rostos), Moderado (2 cenas alteradas), Avançado "Freedom" (30 s livres, com referências e aprovação de roteiro e cenas). Preços a propor na ficha C2b. "C2 - tabela reprovada, tem que ser diferente algo como Simples - alteração de 2 ou 3 faces no modelo de video selecionado (Video Pai natal, video dança, trends). Moderado - alteração em 2 cenas do video modelo (dança diferente baseaada em video dança, trends com mudanças para deixar mais com sua cara, Video Pai natal com troca de quantidade de atores, tipo de comida na mesa, detalhes da casa. Avançado - Freedom, tens 30 segundos para ser livre, pode enviar modelos de videos, imagens, estilos e pode participar da produção, com aprovação de roteiro, cenas até o resultado final." | usuário |
+| 2026-12-18 | C4 — teste de anúncio | Opção A: 60 € em 3 dias, teto de 60 €; "converteu" = 6 pedidos pagos; nome provisório "Postal Vivo". Só liga depois de os vídeos-modelo estarem bons para vender. "C4 - Sim, vamos a isso." | usuário |
+| 2026-12-18 | C5 — nuvem | Sem nuvem por agora; expansão possível com um segundo PC local. Pedidos fecham em 23 ou 24/12; entrega em até 72 h depois da aprovação total do cliente, com aviso na página. "C5 - vamos pensar isso ao longo do caminho, facilmente posso comprar e montar um servidor local para suprir a necessidade, pc componentes por exemplo é uma loja que parece ter estoque imediato, e assim se necessário expandimos o negócio, parar de aceitar pedido a partir do dia 23 ou 24, pedir 72 horas para entrega após aprovação total do cliente. sendo assim o cara que pedir muito perto do natal já vai saber que o video pode não ficar pronto a tempo." | usuário |
+| 2026-12-18 | C6 — plano do Claude | Continua no Max; rever entre 26 e 30/12, se houver conversão. "C6 - meu plano é o Max, concordo com o pensamento de mudar mais a frente visto que nem sabemos se haverá conversão." | usuário |
+| 2026-12-18 | Duas versões do vídeo de Natal e prioridade | Pai Natal (Portugal, pt-PT) e Papai Noel (Brasil, pt-BR), diferentes na mesa posta, na decoração e no tipo de pessoa. Prioridade: provar que fica bom o bastante para vender. "SIm o video do papai noel e do pai natal terão diferenças com relação a mesa posta, a decoração, o tipo de pessoa que aparece no vídeo, o que quero é provar que isso é viável, até agora estamos falando sobre algo que não sabemos se vai ficar bom ao ponto de ser vendido." | usuário |
 | 2026-12-18 | **Correção do dono: o produto de Natal é o vídeo do Pai Natal, em combos** (revê N1, N3 e N5; a N2, empresa com IVA de 23 %, e a N4, fotos de pessoas, continuam) | O foco é o vídeo de Natal com o Pai Natal (fase A), que tem apelo imediato. Em vez de preço alto, há combos: uma versão base sem personalização a cerca de 20 €, e extras que montam o pacote completo (mais rostos, cena própria, análise do storyboard, decisões no roteiro). O Dança continua: é a primeira venda, mas não é o foco. Plano: gerar 3 modelos distintos de vídeo de Natal, criar um Instagram e publicar, fazer a landing page, anunciar e medir a conversão; se converter, no mesmo dia alugar um servidor na nuvem e pôr o sistema para rodar. Palavras do usuário: "Nao, desculpe errei nas respostas, o video principal é o do pai natal, esse que tem apelo imediato, ao invés de cobrar um valor alto, poderiamos ter combos, algo como não permite customização e sai por 20€, aí conforme for querendo mais coisas, tipo mais rostos, cena própria, análise de storyboard, decisões no roteiro, isso vai gerando o pacote completo. O video da dança quero sim, é nossa primeira venda, mas o foco é natal, podemos gerar 3 modelos distintos de videos, criar um instagram colocar lá, gerar a landing page, anunciar e ver se converte, se converter no mesmo dia achamos um servidor online e colocamos o sistema pra rodar." Detalhes (preço de cada extra, orçamento do anúncio, meio de pagamento online, termos para desconhecidos, quando alugar a nuvem) voltam em fichas | usuário |
 | 2026-12-18 | N1 — começar a cobrar já (revê a D2) | Opção A: cobrar neste Natal só o Dança, só adultos, só por indicação direta, sem anúncio; oferta só depois das licenças lidas e da primeira encomenda pronta, cronometrada e aprovada até sábado, 19, às 20h; página de condições aceita por escrito; advogado em janeiro. "N1 a N5 vamos com o recomendado" | usuário |
 | 2026-12-18 | N2 — como receber | Opção A: faturar pela Lda. do usuário (sócio único; IVA de 23 %; já tem programa de faturação); transferência para a conta da empresa; mensagem ao contabilista hoje ("deve me responder no dia"); fatura em até 5 dias úteis depois da entrega; atividade de vídeo comunicada em até 15 dias; objeto social em janeiro, com ok | usuário |
