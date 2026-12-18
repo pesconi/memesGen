@@ -6,6 +6,8 @@ Rumo (D5, 2026-12-17): estúdio local de vídeos curtos com qualidade profission
 
 ## 1. Painel
 
+**Atualização de 2026-12-18 (auditor integral pronto).** Três portas antes do vídeo (roteiro, storyboard, leitura da IA), com rostos cobertos: `docs/fabrica.md`, parte 6. Na prova às cegas, pegou 9 de 9 erros conhecidos da dança e 9 de 10 do Natal. **Falta:** ligar a trava em `scripts/video-pago.ts` (lugar exato na 6.2), auditar a versão nova do storyboard da dança antes de mostrá-la, e o dono dizer se o custo do auditor (cerca de 2,60 US$ por filme de 45 s) entra no preço.
+
 **Atualização de 2026-12-18 (vídeo-prova, versão 3: conserto pronto, esperando o dono).** Filme de 40 s com 14 cortes limpos: `cenas/prova/para-ver/video-prova-v3b-celular.mp4` e `video-prova-v3b-1080x1920.mp4` (fora do Git; a 3b é a 3 sem os efeitos que soavam como corneta). Custou 5,30 US$ dos 7,00 liberados. O que foi resolvido e o que ficou, com o segundo exato, está em `projetos/natal/resultado-v3.md`. Próximo passo: o dono ver o filme, com som.
 
 **Substituída.** **Atualização de 2026-12-18 (vídeo-prova: filme completo de 45 s, esperando o dono).** O plano-sequência inteiro está montado, com voz, música, efeitos, legendas e cartão: `cenas/prova/para-ver/video-prova-v2-celular.mp4` e `video-prova-v2-1080x1920.mp4` (fora do Git). Gasto: 26,58 de 28,09 US$. Refazer para outro cliente: cerca de 10 US$ se nada repetir, até 14 com repetições. **Falta:** o dono ver o filme, julgar a semelhança do cliente 1 e dizer se aprova. Nada mais está liberado para gerar. Detalhes em `projetos/natal/prova-quadros.md`, décima rodada.

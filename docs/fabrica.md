@@ -289,3 +289,73 @@ Nasceu da auditoria do vídeo-prova de Natal (`projetos/natal/auditoria-v2.md`).
 - Recortar o rosto do cliente em um quadro de cada plano e pôr todos lado a lado, junto com uma foto original.
 - Conferir a história frase por frase contra o pedido: cada ação do pedido é **vista** acontecer.
 - Escrever o que ficou com defeito, com o segundo exato, e mostrar isso ao dono junto com o filme.
+
+## Parte 6. O auditor integral: três portas antes do vídeo (2026-12-18)
+
+Pedido do dono: erro visível não pode chegar à produção do vídeo, porque refazer vídeo tira o lucro. **Regra: nenhum vídeo é gerado com defeito grave em aberto; o dono ou o cliente só recebe o storyboard depois do auditor.**
+
+### 6.1 As três portas e quem aprova o quê
+
+| Porta | O que o auditor olha | Abre quando | Depois dela |
+|---|---|---|---|
+| **1. Roteiro** | história, causa e efeito, quem está onde no começo e no fim, uma ação por plano, motivo de cada corte, tempo | os planos todos foram lidos e não há grave | geram-se as imagens |
+| **2. Storyboard** | cada quadro sozinho; cada par começo-fim; cada emenda entre planos | todos os quadros, pares e emendas foram descritos e não há grave | o estúdio confere os rostos e **só então** o dono ou o cliente recebe o storyboard |
+| **3. Leitura da IA de vídeo** | o que o modelo tende a errar com estes quadros e este texto; tamanho dos rostos, medido pelo programa | não há grave e todos os rostos foram medidos | com o storyboard aprovado, libera-se o vídeo |
+
+- **O auditor** decide se há defeito. Ele não é quem criou, e não recebe histórico nem conferência anterior.
+- **O estúdio** conserta. Defeito grave só sai de dois jeitos: quadro ou texto novo, com nova auditoria, ou uma pessoa com nome e motivo dizendo que é engano.
+- **O dono ou o cliente** aprova o que só uma pessoa julga: semelhança, expressão, dentes e se a história agrada. O auditor não vê rostos e diz isso no laudo.
+- **Grave** = qualquer pessoa nota na primeira vez, ou quebra a lógica, ou obriga o modelo a cortar ou inventar.
+
+### 6.2 Como funciona
+
+1. `scripts/cobrir-rostos.ps1` cobre os rostos no PC e mantém cabelo, corpo e cenário. Achou menos rostos do que o pedido tem: o quadro não segue. Depois de cobrir, procura de novo. **Uma pessoa ainda olha a folha de cópias antes do envio:** de perfil, a primeira versão deixou ponta de nariz e boca à mostra, e o programa não percebeu.
+2. O revisor recebe só a pasta `revisor/`. Primeiro descreve cada imagem sem saber o que foi pedido; depois lê o pedido e compara.
+3. Cada achado traz quadro, o que se vê, por que estraga o vídeo, gravidade e o conserto mais barato (computador, roteiro ou imagem nova).
+4. O programa recusa resposta que pulou um quadro, soma as rodadas e grava `laudo.json` (para a trava) e `laudo.md` (para uma pessoa).
+
+| Comando | O que faz |
+|---|---|
+| `node scripts/auditor.ts cliente1 <quadros.json> <origem.json> <pedido.json>` | converte o formato do cliente 1 |
+| `... preparar <pedido.json> <pasta>` | cobre rostos, monta pares e emendas, escreve as perguntas |
+| `... laudo <pedido.json> <pasta> [baixas.json]` | confere as respostas e dá o laudo |
+| `... porta <pedido.json> <pasta>` | sai com 0 se liberado, 2 se travado |
+
+Regras e trava em `src/auditor.ts`, perguntas em `src/auditor-perguntas.ts`, provas em `test/auditor.test.ts`.
+
+**Falta ligar a trava.** `exigirAuditoria(pedido, laudo, { imagens, prompt })` está pronta e testada: recusa se falta laudo, se o texto ou uma imagem mudou, se há grave ou se o clipe leva quadro ou texto que o auditor não viu. Lugar dela: em `scripts/video-pago.ts`, na função `gerar`, logo depois de `exigirVideoLiberado(prod, saida)`, com `[imagem, ...meio, fim]` e `prompt`, e os caminhos do pedido e do laudo num campo novo de `Producao`. Até lá, quem gera roda `porta` antes.
+
+### 6.3 A prova
+
+Agentes sem acesso ao gabarito, com rostos cobertos, duas rodadas de imagem e uma de roteiro em cada filme. O autor das perguntas conhecia as duas listas de erros; os agentes, não. O Natal foi guardado para o fim, com as perguntas já congeladas.
+
+| | Dança, storyboard v1 | Natal v2 (prova final) |
+|---|---|---|
+| Erros conhecidos que dava para ver nos quadros ou no texto | 9 | 10 |
+| Pegou | **9 nas duas rodadas**, todos como graves | **9**: 6 graves e 3 médios |
+| Perdeu | nenhum | 1: o quadro do meio que puxa o rosto (defeito 11) |
+| Fora do alcance | — | 2 dependem do rosto (2 e 4); 6 nasceram no vídeo ou na montagem (8, 9, 12, 14, 16 e 17) |
+| Alarmes falsos confirmados | 3, no roteiro: 2 por falha nossa no texto do pedido (já corrigida), 1 capa | nenhum confirmado |
+| Resultado | travado | travado |
+
+- **Natal, por defeito:** graves: mão solta (3), ações demais (5), cozinhas diferentes (6), cliente que surge sentado (7), câmera que gira 90 graus (13), pratos que aparecem (15). Médios: Papai Noel que já está em cena (1), rosto pequeno na tomada 2 (10), dois figurinos (18).
+- **Achou de novo na dança:** cabelos de P1 e P3 trocados em H2e, coldre com cabo de pistola em P1, dedo que aponta para o lado errado em F2, prédio transparente sobre as pernas em G2, luvas que vão e vêm, braço esquerdo no lugar do direito.
+- **Achou de novo no Natal:** perna do Papai Noel sem pé no primeiro quadro, filtro de barro que some e volta, comida do prato que muda, presente que some.
+- **É estável?** Na dança, as causas graves se repetiram, menos duas, que passaram de grave a média. No Natal variou mais: o defeito 1 só apareceu em uma das rodadas, e o 6 foi grave numa e médio na outra; o roteiro, de onde vieram o 5 e o 7, rodou uma vez só. **Por isso, duas rodadas por storyboard,** valendo a gravidade maior.
+- **Alarme falso é mais difícil de medir do que acerto:** conferi na imagem os graves da dança, a maior parte dos do Natal e uma amostra dos médios, e não os quase 290 achados, um a um. O auditor também pesa a mão em objeto de fundo: o filtro que some saiu como grave.
+- **Depois da prova** reforcei uma pergunta, por causa do defeito 1: ação que a história promete e os quadros não mostram é grave. Numa rodada extra, já não às cegas para mim, ela **não bastou**: o defeito 1 continuou sem sair como grave. Até haver solução melhor, a pessoa do estúdio confere à mão o item da Parte 5.1 "quem entra em cena começa fora do quadro".
+
+### 6.4 Custo e tempo por pedido (estimativa)
+
+Nesta entrega, zero em serviços externos. No produto, com a API paga, para um filme de 45 s com 14 quadros:
+
+| | Claude Opus 5.5 | Claude Sonnet 5.5 |
+|---|---|---|
+| Uma auditoria inteira (três partes) | cerca de **1,30 US$** | cerca de 0,65 US$ |
+| Auditoria e nova auditoria depois dos consertos | cerca de **2,60 US$** | cerca de 1,30 US$ |
+| O mesmo em lote, sem pressa | metade | metade |
+
+- **Conta:** 46 mil tokens de resposta (medidos nos agentes) e cerca de 75 mil de leitura (estimados), aos [preços](https://platform.claude.com/docs/en/about-claude/pricing) lidos em 2026-12-18: 4 e 20 US$ por milhão no Opus, 2 e 10 no Sonnet. **Só o Opus foi provado;** o Sonnet precisa passar pela mesma prova antes de ser usado.
+- **Tempo:** de 1,5 a 3 minutos por parte, medido; com as três ao mesmo tempo, cerca de 3 minutos, mais a conferência da folha de rostos.
+- **Compensa:** uma tomada de 11 s refeita custa 1,73 US$, e a auditoria inteira, 1,30.
+- **Calculadora:** `node scripts/orcamento.ts` mostra o auditor numa linha à parte (2,52 US$ em 45 s). **Ele ainda não entra no custo nem no preço.** Se o preço ficar como está, a sobra de 3,96 US$ do filme de 45 s cai para 1,44; se entrar na regra do dobro, o preço sobe 5,04 US$. É decisão do dono.

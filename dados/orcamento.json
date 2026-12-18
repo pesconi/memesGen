@@ -13,6 +13,8 @@
     "parteRefeitaPorIdioma": { "valor": 0.5, "origem": "suposto", "fonte": "parte do filme com fala, refeita em cada idioma a mais; na 1ª versão eram 5 de 20 planos, mas tomadas longas juntam mais falas" },
     "roteiroUsd": { "valor": 0.1, "origem": "suposto", "fonte": "conversa e roteiro por API de IA ainda não contratada (ficha C6)" },
     "roteiroUsdPorMinuto": { "valor": 0.05, "origem": "suposto", "fonte": "texto a mais em filme longo; falta medir" },
+    "auditorUsdPorQuadro": { "valor": 0.09, "origem": "suposto", "fonte": "1,30 US$ por passada de 14 quadros: 46 mil tokens de resposta medidos nos agentes e cerca de 75 mil de leitura, ao preço do Claude Opus 5.5 (4 e 20 US$ por milhão, platform.claude.com, 2026-12-18)", "confirmar": "medir na API contratada (ficha C6)" },
+    "auditorPassadas": { "valor": 2, "origem": "suposto", "fonte": "uma auditoria inteira e outra depois dos consertos" },
     "fixoPorPedidoUsd": { "valor": 0.5, "origem": "suposto", "fonte": "servidor, guarda dos arquivos, voz, transcrição" },
     "multiplicador": { "valor": 2, "origem": "dono", "fonte": "'cobraremos 100% a mais pelo trabalho que estamos fazendo' (2026-12-18)" },
     "roteiroPrecoUsd": { "valor": 2, "origem": "dono", "fonte": "'o cliente paga só 2usd para construir o roteiro' (2026-12-18)" },

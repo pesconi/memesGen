@@ -61,3 +61,9 @@ test('encomenda e parâmetros inválidos são recusados', () => {
   const { imagemUsd: _, ...sem } = ps;
   assert.throws(() => valores(sem), /falta/);
 });
+
+test('auditor aparece à parte e não muda custo nem preço', () => {
+  const com = orcar({ ...base, segundos: 45 }, v), sem = orcar({ ...base, segundos: 45 }, { ...v, auditorUsdPorQuadro: 0 });
+  perto(com.auditorUsd, 14 * 0.09 * 2, 1e-9);
+  assert.deepEqual({ ...com, auditorUsd: 0 }, sem);
+});

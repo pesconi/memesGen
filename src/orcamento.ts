@@ -8,7 +8,7 @@ export interface Parametro { valor: number | null; origem: (typeof ORIGENS)[numb
 const NOMES = [
   'videoUsdPorSegundo', 'segundosPorTomada', 'minutosPorTomada', 'imagemUsd', 'minutosPorImagem', 'quadrosPorSegundo',
   'imagensDeRostoPorPessoa', 'folgaImagem', 'folgaVideo', 'parteRefeitaPorIdioma', 'roteiroUsd', 'roteiroUsdPorMinuto',
-  'fixoPorPedidoUsd', 'multiplicador', 'roteiroPrecoUsd', 'cartaoPercentual', 'cartaoFixoEur', 'pixPercentual',
+  'fixoPorPedidoUsd', 'auditorUsdPorQuadro', 'auditorPassadas', 'multiplicador', 'roteiroPrecoUsd', 'cartaoPercentual', 'cartaoFixoEur', 'pixPercentual',
   'conversaoPercentual', 'ivaPortugal', 'impostoBrasil2027', 'iofCliente', 'usdPorEur', 'brlPorEur',
 ] as const;
 export type Valores = Record<(typeof NOMES)[number], number> & { precoMinimoUsd: number | null };
@@ -42,6 +42,8 @@ export interface Orcamento {
   quadros: number;
   custoUsd: { roteiro: number; rostos: number; quadros: number; video: number; fixo: number; total: number };
   horasDeGeracao: number;
+  /** Auditoria antes do vídeo. Informação à parte: NÃO entra no custo nem no preço até o dono decidir. */
+  auditorUsd: number;
   /** Regra do dono: custo × multiplicador, nunca abaixo do mínimo. */
   precoUsd: number;
   precoBrl: number;
@@ -117,6 +119,7 @@ export function orcar(e: Encomenda, v: Valores = valores()): Orcamento {
     tomadas, quadros,
     custoUsd: { roteiro, rostos, quadros: custoQuadros, video, fixo: v.fixoPorPedidoUsd, total },
     horasDeGeracao: (tomadas * vezesVideo * v.minutosPorTomada + (imagensRosto + imagensQuadro) * v.minutosPorImagem) / 60,
+    auditorUsd: quadros * v.auditorUsdPorQuadro * v.auditorPassadas,
     precoUsd: preco,
     precoBrl: centavos(preco * (v.brlPorEur / v.usdPorEur)),
     minimoAplicado: minimo > pelaRegra,

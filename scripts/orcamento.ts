@@ -18,6 +18,8 @@ for (const [nome, segundos] of [['15 s', 15], ['30 s', 30], ['45 s', 45], ['60 s
   console.log(`| ${[nome, o.tomadas, tempo, n(o.custoUsd.total), n(o.precoUsd), n(o.precoBrl), n(o.taxasUsd), n(o.impostosUsd), n(o.sobraUsd), n(o.precoEmpateUsd), n(o.precoSobraIgualCustoUsd)].join(' | ')} |`);
 }
 
+console.log(`\nAuditor antes do vídeo, por filme (estimativa, fora do custo e do preço acima): ${[15, 30, 45, 60].map((s) => `${s} s, ${n(orcar({ ...base, segundos: s }, v).auditorUsd)} US$`).join('; ')}.`);
+
 console.log('\nCobrança pequena (antes do custo do roteiro):');
 for (const [nome, usd] of [['2 US$', 2], ['R$ 19,90', 19.9 * v.usdPorEur / v.brlPorEur]] as const) {
   for (const [p, f] of [['BR', 'cartao'], ['BR', 'pix'], ['US', 'cartao']] as const) {
