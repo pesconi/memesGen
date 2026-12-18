@@ -1,0 +1,50 @@
+:root{--fundo:#fbf6ec;--papel:#fffdf8;--tinta:#22302a;--suave:#5d6b63;--verde:#1f4d3a;--verde2:#2d6a4f;--vermelho:#a4261d;--ouro:#b8893b;--linha:#e6dcc8;--raio:14px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--fundo);color:var(--tinta);font:17px/1.55 Georgia,"Times New Roman",serif}
+h1,h2,h3,.btn,.etq,nav,.preco,small,.nota,label,summary,footer,.aviso{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1{font-size:clamp(2rem,7vw,3.2rem);line-height:1.08;margin:.2em 0 .35em;letter-spacing:-.02em}
+h2{font-size:clamp(1.45rem,4.5vw,2rem);margin:0 0 .5em;letter-spacing:-.01em}
+h3{font-size:1.12rem;margin:.2em 0 .3em}
+p{margin:.5em 0}
+a{color:var(--verde2)}
+.caixa{max-width:1040px;margin:0 auto;padding:0 20px}
+section{padding:52px 0;border-top:1px solid var(--linha)}
+.aviso{background:#fff3cd;color:#5c4400;padding:10px 20px;font-size:.9rem;text-align:center;border-bottom:1px solid #e9d28a}
+header.topo{background:var(--verde);color:#f6efe0;padding:48px 0 56px}
+header.topo p.sub{font-size:1.15rem;max-width:34em;color:#dfe8df}
+.etq{display:inline-block;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ouro);font-weight:700}
+header.topo .etq{color:#e8c988}
+.btn{display:inline-block;background:var(--vermelho);color:#fff;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:999px;border:0;font-size:1rem;cursor:pointer;text-align:center}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--ouro);outline-offset:3px}
+.btn.claro{background:transparent;color:var(--verde);border:2px solid var(--verde)}
+.btn.cheio{display:block;width:100%}
+.grade{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.cartao{background:var(--papel);border:1px solid var(--linha);border-radius:var(--raio);padding:20px;display:flex;flex-direction:column}
+.cartao.destaque{border:2px solid var(--verde)}
+.video{aspect-ratio:9/16;max-height:420px;width:100%;background:#16261f;border-radius:10px;margin-bottom:14px;object-fit:cover;display:block}
+.semvideo{aspect-ratio:9/16;max-height:420px;border-radius:10px;margin-bottom:14px;background:repeating-linear-gradient(135deg,#1f4d3a,#1f4d3a 14px,#235742 14px,#235742 28px);color:#e8c988;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;font-family:system-ui,sans-serif;font-size:.9rem}
+.preco{font-size:2rem;font-weight:800;color:var(--verde);margin:.2em 0 0}
+.preco small{font-size:.8rem;font-weight:500;color:var(--suave)}
+ul.lista{padding-left:1.1em;margin:.6em 0 1em}
+ul.lista li{margin:.28em 0}
+.cartao .fim{margin-top:auto}
+.nota{font-size:.86rem;color:var(--suave)}
+.vagas{display:inline-block;font-family:system-ui,sans-serif;font-size:.8rem;font-weight:700;background:#f3e6cc;color:#6b4a12;border-radius:999px;padding:3px 10px;margin:.3em 0}
+.vagas.zero{background:#eee;color:#666}
+table{border-collapse:collapse;width:100%;font-family:system-ui,sans-serif;font-size:.94rem}
+td,th{padding:10px 8px;border-bottom:1px solid var(--linha);text-align:left;vertical-align:top}
+td:last-child,th:last-child{text-align:right;white-space:nowrap;font-weight:700}
+ol.passos{counter-reset:p;list-style:none;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+ol.passos li{counter-increment:p;background:var(--papel);border:1px solid var(--linha);border-radius:var(--raio);padding:16px 16px 16px 58px;position:relative}
+ol.passos li::before{content:counter(p);position:absolute;left:16px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--verde);color:#fff;font:700 1rem/30px system-ui,sans-serif;text-align:center}
+details{background:var(--papel);border:1px solid var(--linha);border-radius:10px;padding:12px 16px;margin:10px 0}
+summary{font-weight:700;cursor:pointer}
+blockquote{margin:.8em 0;padding:.6em 1em;border-left:4px solid var(--ouro);background:#fdf7e8;font-style:italic}
+footer{padding:36px 0 60px;font-size:.88rem;color:var(--suave);border-top:1px solid var(--linha)}
+footer strong{color:var(--tinta)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.cartao.nos{border:2px solid var(--verde)}
+.lingua{font-family:system-ui,sans-serif;font-size:.85rem;margin:0 0 1em}
+.lingua a{color:#e8c988}
