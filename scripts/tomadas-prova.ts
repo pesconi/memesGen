@@ -4,6 +4,7 @@
 //   node scripts/tomadas-prova.ts 1            mostra quadros, duração, custo e prompt; grava os quadros no tamanho de envio
 //   node scripts/tomadas-prova.ts 1 --gerar    gera (pago; só o que PRODUCOES libera)
 //   node scripts/tomadas-prova.ts ponte2a [--gerar]    clipe curto que liga os dois lados de um corte
+//   node scripts/tomadas-prova.ts entrada [--gerar]    plano de corte limpo da versão 3 (PLANOS_V3)
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync } from 'node:fs';
 import { CADEIA, FIM, TOMADAS, V4 } from './ensaio-prova.ts';
@@ -58,11 +59,12 @@ export function tomada(n: number): Tomada {
 export const JANELAS: Record<string, [x: number, y: number, z: number]> = { '0a': [0.714, 0.6, 1.75], '1a': [0.667, 0.59, 1.5], '1b': [0.5, 0.53, 1.07], '1c': [0.5, 0.515, 1.03], '1d': [0.553, 0.5, 1.12] };
 
 /** Todos os quadros no mesmo tamanho: os originais vêm em 768x1376 ou 1440x2560, conforme o modelo de imagem. */
-function preparar(id: string) {
-  const [x, y, z] = JANELAS[id] ?? [0.5, 0.5, 1], m = 0.5 / z;
+function preparar(id: string, inteiro = false): string {
+  const [x, y, z] = (!inteiro && JANELAS[id]) || [0.5, 0.5, 1], m = 0.5 / z, saida = `${V4}/envio/${id}${inteiro ? '-inteiro' : ''}.jpg`;
   const recorte = `crop=iw/${z}:ih/${z}:iw*${Math.max(0, Math.min(1 - 2 * m, x - m)).toFixed(4)}:ih*${Math.max(0, Math.min(1 - 2 * m, y - m)).toFixed(4)}`;
   mkdirSync(`${V4}/envio`, { recursive: true });
-  execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', `${V4}/${id}.png`, '-vf', `${recorte},scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,setsar=1`, '-frames:v', '1', '-q:v', '2', `${V4}/envio/${id}.jpg`], { stdio: ['ignore', 'inherit', 'inherit'] });
+  execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', `${V4}/${id}.png`, '-vf', `${recorte},scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,setsar=1`, '-frames:v', '1', '-q:v', '2', saida], { stdio: ['ignore', 'inherit', 'inherit'] });
+  return saida;
 }
 
 /**
@@ -81,12 +83,30 @@ The two men seated at the table hear the door and both turn their heads toward t
   ponte4b: { tomada: 4, de: 4.2, ate: 9.1, seg: 5, prompt: `${PLANO}
 The camera travels in one fluid curve: it glides backward and to the right around the near corner of the table, turning slightly to the left, until it looks along the table from its near end. Because of this curve Santa, who never leaves his chair, slides gradually from the middle to the right side of the frame, lowering his arms, and the man in the navy t-shirt, who never leaves his chair, stays at the left side; the table with the supper gradually fills the foreground. Meanwhile the two women walk out of the doorway at the back left, go behind the table and sit down side by side between the two men, the older one in the lilac robe on the left, the younger one in the coral top on the right. Everybody smiles with closed lips, nobody speaks, nobody looks at the camera. Only one white card on the table. Only these four people. ${FIXO}` },
 };
+/**
+ * Planos da versão 3 (cortes limpos, projetos/natal/auditoria-v2.md): câmera parada, uma ação só, quadros inteiros
+ * (sem janela: recortar um quadro parado para imitar câmera foi o que deixou o Papai Noel parado na versão 2).
+ * Sem fala, o plano vai no Kling 4 comum; com fala, no de voz fixa.
+ */
+export interface PlanoV3 { de: string; ate: string; seg: number; fala?: true; prompt: string }
+const PARADA = 'Locked-off static camera on a tripod: the framing never changes, no zoom, no pan, no cut. Warm Brazilian kitchen at night, the hanging lamp is on and the light never changes.';
+export const PLANOS_V3: Record<string, PlanoV3> = {
+  // Começa na cozinha vazia: quem entra em cena começa fora do quadro (docs/fabrica.md 5.1)
+  entrada: { de: 'cozinha-entrada', ate: '1a', seg: 5, prompt: `${PARADA}
+The kitchen is empty and still. Then Santa Claus walks in from the right edge of the frame, sneaking on exaggerated tiptoe with slow careful steps, a sack over his shoulder, holding a small green gift box with a red ribbon in one hand. He stops at the counter and quietly puts the gift box down on the granite counter next to the glass casserole. He never looks at the camera and never speaks, lips closed. He has exactly two arms and two hands. Nothing on the table or on the counter moves or changes. Only one person in the kitchen. Quiet room, soft footsteps only, no music, no voice.` },
+};
+
 /** Quadro de um clipe, no tamanho de envio. */
 function tirar(clipe: string, t: number, saida: string) {
   execFileSync('ffmpeg', ['-y', '-v', 'error', '-ss', String(t), '-i', clipe, '-frames:v', '1', '-vf', 'scale=1080:1920:flags=lanczos', '-q:v', '2', saida], { stdio: ['ignore', 'inherit', 'inherit'] });
 }
 
-if (import.meta.main && PONTES[process.argv[2]!]) {
+if (import.meta.main && PLANOS_V3[process.argv[2]!]) {
+  const nome = process.argv[2]!, p = PLANOS_V3[nome]!, prod = PRODUCOES.prova!, modelo = p.fala ? 'kling4voz' : 'kling4';
+  const [de, ate] = [preparar(p.de, true), preparar(p.ate, true)];
+  console.log(`${nome}: ${p.de} -> ${p.ate}, ${p.seg} s, ${modelo}, ${custoEstimado(MODELOS[modelo]!, p.seg, true).toFixed(2)} US$ (livro em ${gastoTotal(prod.livro).toFixed(2)} de ${prod.teto})\n\n${p.prompt}`);
+  if (process.argv[3] === '--gerar') await gerar(prod, modelo, de, `${V4}/${nome}.mp4`, p.seg, p.prompt, true, undefined, ate, p.fala ? (JSON.parse(readFileSync(VOZ_NOEL, 'utf8')) as { id: string }).id : undefined);
+} else if (import.meta.main && PONTES[process.argv[2]!]) {
   const nome = process.argv[2]!, p = PONTES[nome]!, [a, b] = ['a', 'b'].map((x) => `${V4}/envio/${nome}-${x}.jpg`) as [string, string], clipe = (n: number) => `${V4}/tomada${n}.mp4`;
   tirar(clipe(p.tomada), p.de, a); tirar(clipe(p.tomadaFim ?? p.tomada), p.ate, b);
   console.log(`${nome}: ${custoEstimado(MODELOS.kling4voz!, p.seg, true).toFixed(2)} US$`);
