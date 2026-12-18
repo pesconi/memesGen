@@ -1,21 +1,15 @@
 {
-  "_ajuda": "UM SÓ LUGAR para os números dos textos. Troque aqui e rode: node venda/natal/gerar.ts. Depois confira a seção 'Se mudar vagas ou prazo' do README.",
-  "preco_total_eur": 69,
-  "iva_pct": 23,
-  "vagas_firmes": 2,
-  "vagas_condicionais": 2,
-  "reserva_max": 4,
-  "portao_da_oferta": "sábado, 19 de dezembro, às 20h",
-  "entrada_fecha": "segunda-feira, 21 de dezembro, às 12h",
-  "regra_de_parada": "terça-feira, 22 de dezembro, às 12h",
-  "entrega_ate": "quarta-feira, 23 de dezembro, às 22h",
-  "horas_para_responder_previa": 12,
-  "rodadas_de_ajuste": 1,
+  "_ajuda": "UM SÓ LUGAR para os números dos textos (Brasil e Estados Unidos). Troque aqui, repita os preços, as vagas e os dias de exclusão em landing/config.js e rode: node venda/natal/gerar.ts. Preço null = por aprovar (ficha BR1). Os valores em euro de Portugal estão em guardado-pt-PT/parametros.json e não valem aqui.",
+  "precos": {
+    "br": { "simples": null, "moderado": null, "freedom": null, "rosto_extra": null },
+    "us": { "simples": null, "moderado": null, "freedom": null, "rosto_extra": null }
+  },
+  "vagas": 5,
+  "horas_entrega": 72,
+  "max_rostos": 6,
+  "duracao_max_segundos": 30,
   "apagar_fotos_dias": 30,
-  "desconto_atraso_pct": 20,
   "validade_autorizacao_meses": 12,
-  "duracao_video": "20 a 30 segundos",
-  "max_pessoas": 6,
-  "dias_desistencia": 14,
-  "dias_uteis_fatura": 5
+  "dias_arrependimento": 7,
+  "dias_resposta": 5
 }

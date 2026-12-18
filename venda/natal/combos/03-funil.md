@@ -1,172 +1,130 @@
-# Funil de Natal: Instagram, landing page e teste de anúncio
+# Funil: Instagram, página e teste de anúncio (Brasil primeiro, Estados Unidos depois)
 
-*Reescrito em 2026-12-18 para o posicionamento "customização total e simplificada" (`00-posicionamento.md`); segue as respostas do dono às fichas C1 a C6 de `docs/decisoes.md`. **Nenhuma sessão cria conta, publica, anuncia ou gasta: tudo o que está aqui é texto para o dono usar.** Ordem decidida por ele: primeiro os vídeos-modelo com qualidade; só depois a página, o Instagram e o anúncio.*
+*Adaptado em 2026-12-18. **Nenhuma sessão cria conta, publica, anuncia ou gasta: tudo aqui é texto para o dono usar.** Ordem dele: primeiro os vídeos-modelo com qualidade; só depois a página, o Instagram e o anúncio.*
 
 ## 1. O caminho do cliente
 
 ```
-Reel ou anúncio (um vídeo-modelo, ou os bastidores de como se faz)
-   → landing page em pt-PT ou pt-BR (escolhe o modelo e o nível; lê o prazo e as condições)
-      → mensagem ao estúdio (WhatsApp ou e-mail): declaração do cliente, fotos
-         → autorização de cada pessoa que aparece (escrita + áudio; inclui o envio das fotos a serviços externos de IA) e confirmação do cliente de que tem essa autorização
-            → prévia com marca de água
-               → aprova e paga pelo link (MB WAY, Multibanco ou cartão)
+Reel ou anúncio (um vídeo-modelo, ou os bastidores)
+   → página em pt-BR ou en-US (modelo, nível, prazo, condições; avisa que a família não fala)
+      → conversa no WhatsApp ou e-mail: para que data é, declaração do cliente, fotos
+         → autorização de cada pessoa (escrita + áudio de prova)
+            → prévia com marca d'água
+               → aprova e paga pelo link
                   → vídeo final e fatura por e-mail, até 72 h depois da aprovação total
-                     → a família partilha → outras famílias veem o perfil no cartão final
+                     → 7 dias para desistir → a família compartilha → outras famílias veem o perfil
 ```
 
-Não há compra direta na página: todos os vídeos têm pessoas reais, e por isso todos passam pela conversa com o dono, pelas autorizações e pela prévia. Essa conversa é parte do produto ("simplificada"): o cliente não preenche formulários nem aprende ferramentas.
+No Brasil a conversa é quase sempre no WhatsApp: ter um número da empresa com WhatsApp Business (o dono cria) pesa mais do que qualquer ajuste na página. Nos Estados Unidos, e-mail e mensagem do Instagram servem.
 
 ## 2. Perfil de Instagram
 
-- **Nome provisório:** Postal Vivo, `@postalvivo` (ou `@postalvivo.pt`). Não foi conferido se está livre nem se há marca registada: provisório até janeiro (ficha C4).
-- **Tipo de conta:** profissional, categoria "Serviço de produção de vídeo", ligada a uma página de Facebook da empresa (a Meta pede-a para anunciar).
-- **Foto de perfil:** um quadro do Pai Natal sem máscara a sorrir, ou o cartão final. Não o mascarado: em pequeno parece assustador.
-- **Bio:**
+- **Nome provisório:** Postal Vivo (fichas C4 e V1). "Postal" soa português e é pouco usado no Brasil, onde se diz "cartão"; em inglês não diz nada. Vale rever na V1, agora que o mercado mudou.
+- **Um perfil por língua** é mais trabalho; começar só com o pt-BR e abrir o en-US quando o Brasil tiver a primeira venda.
+- **Bio (pt-BR):**
 
-  > 🎄 O vídeo de Natal em que a família é a vossa
-  > Feito à medida por um estúdio · vocês escolhem e aprovam, nós tratamos de tudo
+  > ❤️ O vídeo em que a família é a sua
+  > Feito sob medida: você escolhe e aprova, a gente cuida de tudo
   > Feito com IA, conferido por uma pessoa · prévia antes de pagar
-  > 👇 Poucos pedidos por semana
+  > 👇 Poucos pedidos por vez
 
-- **Link da bio:** a landing page, com `?utm_source=instagram`.
-- **Em toda a publicação:** ligar a etiqueta de conteúdo de IA do Instagram e escrever "Feito com IA" na legenda.
+- **Bio (en-US):**
 
-**Regra de todo o texto público:** não se citam nomes de fornecedores nem de modelos de IA (razões em `00-posicionamento.md`, secção 4). Diz-se "várias ferramentas profissionais de IA".
+  > ❤️ The video starring your own family
+  > Custom-made: you choose and approve, we handle everything
+  > Made with AI, checked by a person · preview before you pay
+  > 👇 Just a few orders at a time
 
-### As 4 primeiras publicações (Reels verticais; cada uma só sai com o vídeo aprovado pelo dono)
+- **Em toda publicação:** ligar a etiqueta de conteúdo de IA e escrever "Feito com IA" ou "Made with AI".
 
-**Publicação 1 — "O Pai Natal da família" (pt-PT)**
+### As primeiras publicações (cada uma só sai com o vídeo aprovado pelo dono)
 
-- Texto no primeiro segundo: "Mas quem é que chamou o Pai Natal?!"
-- Legenda:
+**1. O vídeo-modelo da época.**
 
-  > Noite de consoada. Batem à porta. É o Pai Natal… ou será o tio? 🎅
-  >
-  > Este vídeo pode ter a VOSSA família à mesa: os vossos rostos, o vosso bacalhau, a vossa sala. Vocês mandam as fotos e dizem o que querem; o estúdio faz o resto, cena a cena. Veem a prévia e só pagam se gostarem.
-  >
-  > Poucos pedidos até ao Natal · link na bio
-  >
-  > Feito com inteligência artificial. As pessoas deste exemplo não existem.
-  > #natal #painatal #consoada #natalemfamilia #boasfestas
+> *Dia das Mães (pt-BR):* Ela guarda todas as fotos. Este ano, as fotos se mexem. ❤️
+> Um vídeo curto com os filhos e os netos dela dentro da história. Você manda as fotos, a gente cuida de tudo, e você vê a prévia antes de pagar.
+> Poucos pedidos por vez · link na bio
+> Feito com inteligência artificial. As pessoas deste exemplo não existem.
+> #diadasmaes #presentecriativo #familia
 
-**Publicação 2 — "O Papai Noel da família" (pt-BR, para brasileiros em Portugal)**
+> *Mother's Day (en-US):* She keeps every photo. This year, the photos come to life. ❤️
+> A short video starring her kids and grandkids. Send us the photos, we handle the rest, and you see a preview before you pay.
+> Just a few orders at a time · link in bio
+> Made with AI. The people in this sample aren't real.
+> #mothersday #mothersdaygift #family
 
-- Texto no primeiro segundo: "Gente, quem contratou um Papai Noel?"
-- Legenda:
+> *Natal (pt-BR):* Barulho na cozinha, no meio da noite de Natal. 🎅 Quem fala é ele. Quem aparece é a sua família.
+> Feito com inteligência artificial. As pessoas deste exemplo não existem.
+> #natal #papainoel #natalemfamilia
 
-  > Natal longe de casa? 🇧🇷🇵🇹 A ceia, a rabanada e o tio que some todo ano… agora com a cara da sua família.
-  >
-  > Você escolhe o vídeo e manda as fotos. A gente cuida de tudo, cena por cena, e você vê a prévia antes de pagar.
-  >
-  > Poucos pedidos até o Natal · link na bio
-  >
-  > Feito com inteligência artificial. As pessoas deste exemplo não existem.
-  > #natal #papainoel #brasileirosemportugal #natalemfamilia
+> *Christmas (en-US):* There's a noise in the kitchen on Christmas Eve. 🎅 Santa does the talking. Your family is in the scene.
+> Made with AI. The people in this sample aren't real.
+> #christmas #santa #familychristmas
 
-**Publicação 3 — "Como fica com a vossa família"** (só se o teste de troca de rosto passar e houver autorização de publicação de quem aparece; senão, a dança com a família inventada)
+**2. Bastidores: "Isso não sai de um botão."** Só com personagens inventados: o roteiro, os quadros parados, as tentativas que foram para o lixo, a música, a montagem, a conferência.
 
-- Lado a lado: o modelo e a versão com os rostos trocados.
-- Legenda: "À esquerda, o nosso vídeo. À direita, o mesmo vídeo com a família de quem o pediu. Três níveis: só os rostos, rostos e cenas, ou um vídeo vosso de raiz. Feito com IA, com autorização de cada pessoa."
+> *pt-BR:* Um vídeo desses não sai de um botão. 🎬 Tem roteiro, [N] cenas, música original e acabamento, e uma pessoa confere tudo antes de sair. Você só escolhe, manda as fotos e aprova. Feito com inteligência artificial.
 
-**Publicação 4 — "Como se faz um vídeo destes" (bastidores; é a resposta a "eu fazia isto sozinho numa aplicação")**
+> *en-US:* This isn't a one-click job. 🎬 A script, [N] scenes, original music and finishing, and a person checks everything before it goes out. You choose, send the photos and approve. Made with AI.
 
-- Só com as personagens inventadas do vídeo-modelo. 20 a 30 segundos, ecrã dividido ou cortes rápidos: o roteiro escrito → os quadros parados de cada cena → as tentativas de uma cena (a que ficou e as que foram para o lixo) → as falas e a música → a montagem → a conferência final.
-- Texto no primeiro segundo: "Isto não sai de um botão."
-- Legenda (pt-PT):
+**[N] só entra com a contagem real.** Sem contagem, a frase sai sem número.
 
-  > Um vídeo destes não sai de um botão. 🎬
-  >
-  > Tem roteiro, [N] cenas, música original e acabamento. Cada parte é feita com a ferramenta de IA mais indicada para ela, e uma pessoa confere tudo antes de sair.
-  >
-  > Vocês só escolhem, mandam as fotos e aprovam. Link na bio.
-  >
-  > Feito com inteligência artificial. As pessoas deste exemplo não existem.
-  > #natal #bastidores #videodenatal #natalemfamilia
+**3. Como fica com a sua família.** Só com rosto real testado e autorização de publicação de cada pessoa.
 
-- "As mesmas pessoas do princípio ao fim" e "falas no sotaque certo" só entram na legenda depois de um vídeo-modelo completo, com isso mesmo, aprovado pelo dono.
-- **[N] e qualquer outro número** (tentativas, etapas, horas) só entram com a contagem real da produção do vídeo-modelo. Sem contagem, a frase sai sem número.
+**Stories:** "como funciona" em 4 telas; os 3 níveis; uma tela "por que a sua família não fala no vídeo"; uma tela "as suas fotos".
 
-**Stories:** "como funciona" em 4 ecrãs (escolhem, autorizam, veem a prévia, pagam e recebem); um ecrã com os 3 níveis; um ecrã com o prazo e o aviso de Natal; um ecrã "as vossas fotos" (só adultos, cada pessoa autoriza, usadas só para o vídeo, apagadas depois).
+**O que não publicar:** a primeira encomenda; vídeo de cliente sem autorização de publicação; promessa de entrega antes de uma data sem conferir; nomes de ferramentas; alguém da família falando.
 
-**O que não publicar:** o vídeo da primeira encomenda (as fantasias vieram de heróis conhecidos e as 6 pessoas não autorizaram a publicação); vídeos de clientes sem a autorização de publicação de cada pessoa; promessas de entrega antes do Natal sem data conferida; nomes de ferramentas ou de fornecedores de IA; "as fotos não saem do nosso computador" (deixou de ser verdade).
+## 3. A página
 
-## 3. Landing page
+- **Arquivos:** `../landing/index.html` (pt-BR, principal) e `../landing/en.html` (en-US), com `estilo.css`, `pagina.js` e `config.js`. Sem cookies nem pedidos a terceiros. A versão de Portugal está em `../guardado-pt-PT/landing/`, fora da pasta que se publica.
+- **Duas aberturas:** `epoca: 'natal'` ou `'geral'` em `config.js`. Está em `'geral'`, que serve o ano todo; o dono decide na BR1.
+- **A faixa "RASCUNHO"** e o bloqueio aos buscadores ficam enquanto faltar: preço, dados da empresa, lista dos serviços de IA, formas de pagamento, vídeo de exemplo ou vídeo-modelo completo aprovado.
+- **Dados da empresa não entram no repositório:** o dono preenche uma cópia fora do projeto e publica essa cópia.
 
-- **Ficheiros:** `venda/natal/landing/index.html` (pt-PT) e `br.html` (pt-BR), com `estilo.css`, `pagina.js` e `config.js` ao lado. Sem dependências externas, sem cookies, sem pedidos a terceiros.
-- **Estrutura:** promessa → vídeos-modelo → os 3 níveis com preço → "porque não fazer sozinho numa aplicação" → como funciona → prazo (72 h e aviso de Natal) → IA e as vossas fotos → condições (com a declaração do cliente e a autorização de cada pessoa) → perguntas.
-- **A versão pt-BR** fala a brasileiros (em Portugal ou com família em Portugal), com o Papai Noel em primeiro lugar. Os preços são em euros e as condições são as mesmas, pela lei portuguesa. Anunciar a quem mora no Brasil não está decidido (`00-posicionamento.md`, secção 6).
-- **O que o dono preenche**, em `config.js` (um só lugar para as duas línguas): dados da empresa, entidade de resolução de litígios, link do livro de reclamações, WhatsApp (opcional), Instagram, data de fecho dos pedidos (23 ou 24), vagas, preços, a lista dos fornecedores de IA (para a secção de privacidade) e os ficheiros dos vídeos de exemplo. Os preços já são os aprovados (ficha C2b, opção A). Enquanto faltar alguma coisa, a página mostra a faixa amarela "RASCUNHO, NÃO PUBLICAR" e pede aos motores de busca que não a indexem. **A faixa também fica enquanto a lista dos serviços externos de IA não estiver preenchida e enquanto não houver um vídeo-modelo completo aprovado** (`modelo_completo_aprovado: false`; até lá a página esconde a frase "as mesmas pessoas em todas as cenas").
-- **Todos os botões abrem uma conversa** (WhatsApp, se houver número; senão e-mail), já com o nível escolhido no texto. Com as vagas a 0, passam a "Entrar na lista de janeiro".
-- **Dados da empresa não entram no repositório:** o dono preenche uma cópia fora do projeto e publica essa cópia, com os MP4 ao lado.
-- **Onde publicar** (o dono cria a conta): alojamento de ficheiros estáticos que permita uso comercial. `docs/operacao.md` (secção 8) sugere o Cloudflare Pages, com a ressalva de confirmar os termos; o GitHub Pages e o plano grátis da Vercel não permitem uso comercial. Se a empresa já tem site, o mais rápido é uma pasta lá.
+### Pagamento (fontes em `06-vender-brasil-eua.md`)
 
-### Pagamento (ficha C3, opção A: Stripe)
+1. A conta Stripe da empresa portuguesa, já aprovada na C3, **aceita Pix e cartão em reais e cartão em dólares**, segundo a documentação. Se o Pix vai ser liberado **nesta** conta, só o painel diz.
+2. **Pix:** taxa de 5,5 %. O IOF de 3,5 % é somado ao cliente se nada for configurado; **recomendamos absorver**, para o preço da página ser o preço pago. Falta confirmar se os links de pagamento têm essa opção. No extrato aparece "EBANX": avisar.
+3. **Cartão:** 3,15 % + 0,25 € e mais 2 % de conversão. O banco do cliente soma o IOF por conta dele.
+4. **Parcelado: não há.** É uma perda real: 43 % dos brasileiros dizem que pretendem dividir as compras de Natal, e o parcelado pesa mais acima de uns R$ 180. Alternativa futura: EBANX direto, se o volume justificar.
+5. **Preços fixos em cada moeda** nos links (não deixar a Stripe converter sozinha: ela soma 2 a 4 % ao cliente).
 
-O passo a passo completo está no fim da ficha C3. Resumo:
+## 4. Teste de anúncio
 
-1. **O que é:** a Stripe recebe o pagamento do cliente (cartão, MB WAY ou Multibanco), fica com uma taxa e deposita o resto na conta bancária da empresa.
-2. **Abrir a conta** em stripe.com/pt em nome da empresa: NIPC, morada, atividade, os dados e o documento do sócio, e o IBAN da conta da empresa. Grátis; a verificação pode demorar.
-3. **Taxas em Portugal** (conferidas em 2026-12-18): sem mensalidade; MB WAY e cartão europeu comum 1,5 % + 0,25 €; Multibanco 2,95 % + 0,25 €. Num vídeo de 69 €: 1,29 € ou 2,29 €.
-4. **Criar 3 links de pagamento** (um por nível), com recolha de e-mail, caixa "aceito as condições" e um campo "número do pedido". O dono envia o link ao cliente depois da prévia aprovada.
-5. **Quando ligar:** a conta pode ser aberta já; os links só se enviam depois de o contabilista confirmar a faturação. Até lá, transferência para a conta da empresa.
-
-Junto ao pagamento, o cliente confirma: "Peço que o meu vídeo seja entregue já, e reconheço que, com a entrega, perco o direito de livre resolução de 14 dias." O e-mail de entrega repete a declaração.
-
-## 4. Teste de anúncio em Portugal (ficha C4, aprovada: "Sim, vamos a isso")
-
-**Só liga depois de os vídeos-modelo estarem aprovados pelo dono** e de a landing page estar publicada sem a faixa de rascunho. A faixa só sai com a lista dos serviços de IA preenchida e um vídeo-modelo completo aprovado.
+A C4 aprovou 60 € em 3 dias **para Portugal, no Natal**. **Para o Brasil não há gasto aprovado:** valor e data voltam ao dono quando o vídeo-modelo estiver pronto. Proposta de desenho, para essa altura:
 
 | Item | Valor |
 |---|---|
-| Onde | Instagram e Facebook (Reels, Stories e feed), só Portugal |
-| Quando | 3 dias seguidos, a partir do dia em que o primeiro vídeo-modelo for aprovado. Submeter na véspera: a revisão costuma levar até 24 horas |
-| Orçamento | 20 € por dia; 60 € no total; limite de gasto da conta em 60 € |
-| Objetivo | cliques na ligação (não se instala pixel: a página não tem cookies) |
-| Conjunto 1 (14 € por dia) | Portugal, 28 a 55 anos, interesses: Natal, família, presentes |
-| Conjunto 2 (6 € por dia) | brasileiros a viver em Portugal, 25 a 55 anos, texto em português do Brasil |
-| Vídeos | A: Pai Natal (pt-PT). B: Papai Noel (pt-BR), só no conjunto 2 |
-| Destino | landing page com `?utm_source=meta&utm_content=A` (ou `B`) |
+| Onde | Instagram e Facebook (Reels, Stories e feed), Brasil |
+| Quando | 3 a 4 semanas antes do Dia das Mães (9/5/2027), com o vídeo-modelo já publicado |
+| Público | 28 a 55 anos; interesses: família, presentes, Dia das Mães |
+| Destino | `index.html?utm_source=meta&utm_content=A` |
 
-**Texto A (pt-PT):**
-> 🎅 E se o Pai Natal deste ano tirasse a máscara… e fosse o vosso tio?
-> O vídeo de Natal da vossa família, feito à medida por um estúdio. Vocês mandam as fotos, nós tratamos de tudo. Veem a prévia e só pagam se gostarem.
+**Texto A (pt-BR):**
+> Ela já ganhou perfume, flor e panela. ❤️
+> Este ano, dê um vídeo feito com os filhos e os netos, só para ela. Você manda as fotos, a gente cuida de tudo. Você vê a prévia e só paga se gostar.
 > Feito com IA.
 
-**Texto B (pt-BR):**
-> Natal longe de casa? 🇧🇷🇵🇹
-> O vídeo de Natal da sua família, feito sob medida por um estúdio. Você manda as fotos, a gente cuida de tudo. Você vê a prévia e só paga se gostar.
-> Feito com IA.
+**Texto B (pt-BR, bastidores):**
+> Isso não sai de um botão. Um vídeo com a sua família, feito cena a cena por um estúdio. Você vê a prévia e só paga se gostar. Feito com IA.
 
-**Variante C (para testar contra a A, se houver o Reel de bastidores):** o vídeo de bastidores com o texto "Isto não sai de um botão. Um vídeo de Natal com a vossa família, feito cena a cena por um estúdio. Veem a prévia e só pagam se gostarem. Feito com IA."
+**Text C (en-US):**
+> She has enough mugs. ❤️
+> This Mother's Day, give her a video starring her kids and grandkids. Send us the photos, we handle the rest. See a preview first and pay only if you love it.
+> Made with AI.
 
-Destino do conjunto 2: `br.html`. Botão: "Enviar mensagem" ou "Saber mais". Nenhum texto fala com crianças nem lhes pede que peçam aos pais (Código da Publicidade, artigo 14.º). Nenhum texto promete entrega antes do Natal.
+**A mãe não aparece no modelo de Dia das Mães:** quem aparece tem de autorizar antes, e acabaria a surpresa. Filhos e netos, só adultos. Nenhum texto fala com crianças. Nenhum promete entrega numa data. Nenhum mostra nem sugere que a família fala.
 
-### Como se mede
-
-- **Pedidos pagos vindos do anúncio:** a mensagem que a landing page prepara leva a origem ("vim de: meta A"); o dono anota-a ao lado do pedido.
-- **Gasto e cliques:** no gestor de anúncios da Meta.
-- Uma folha simples, uma linha por dia: gasto, cliques, conversas abertas, pedidos pagos do anúncio, pedidos pagos de outras origens.
-
-### O número que decide (aprovado na C4)
-
-| Momento | Resultado | O que se faz |
-|---|---|---|
-| 30 € gastos | nenhuma conversa aberta | **parar**: trocar o vídeo ou o primeiro segundo |
-| **60 € gastos** | **6 ou mais pedidos pagos** | **converteu**: mais do que as 5 vagas publicadas; é o sinal para abrir mais vagas (ficha M1: quantas horas de supervisão o dono dá). Com 5 vagas, o 6.º pedido conta mesmo que fique na lista de janeiro |
-| 60 € gastos | 3 a 5 pedidos | as vagas enchem; não se gasta mais em anúncio neste Natal |
-| 60 € gastos | 0 a 2 pedidos | não converteu: desligar; rever preço, vídeo e página em janeiro |
-
-Como o pedido só é pago depois da prévia, "pedido pago" pode chegar dias depois do clique: conta-se até 27/12. Com 5 vagas, **o anúncio desliga-se quando as vagas acabarem**, mesmo que não tenha gasto os 60 €. Qualquer atraso numa entrega também o desliga.
+**Como se mede:** a mensagem que a página prepara leva a origem ("vim de: meta A"); o dono anota gasto, cliques, conversas, prévias feitas, prévias recusadas e pedidos pagos. **A prévia recusada passa a ser o número mais importante:** custa dinheiro e horas.
 
 ## 5. O que só o dono faz, por ordem
 
-1. Ver e aprovar cada vídeo-modelo (é o portão de tudo o resto).
-2. ~~Responder à ficha C2b (os 3 preços).~~ Feito em 2026-12-18: 69 € / 99 € / 149 €.
-3. Confirmar com o contabilista que a empresa pode faturar "produção de vídeo personalizado" e como emitir as faturas.
-4. Abrir a conta Stripe em nome da empresa (20 a 30 minutos; os 5 passos estão na secção 3) e criar os 3 links de pagamento.
-5. Preencher a lista dos serviços externos de IA e países (ficha M2 respondida: o cliente confirma a autorização; `05-privacidade-fornecedores.md`). Registar a empresa no livro de reclamações eletrónico (se ainda não tiver) e guardar o link.
-6. Criar o perfil de Instagram e a página de Facebook da empresa; ligar a conta de anúncios, com limite de gasto de 60 €.
-7. Preencher os dados da empresa numa cópia de `config.js`, fora do projeto, e publicar a pasta da landing com essa cópia.
-8. Publicar os Reels e submeter os anúncios.
-9. Em cada pedido: conversa, declaração do cliente, autorizações, conferir rostos, prévia, link de pagamento, entrega, fatura.
+1. Responder à ficha BR1 (preços e data-alvo).
+2. Enviar a mensagem ao contabilista (`../saida/11-contabilista.md`). **Sem a resposta, não se cobra.**
+3. Definir o valor do vídeo de prova e aprovar o resultado.
+4. Abrir a conta Stripe, ver no painel se o Pix está liberado e fazer um pagamento de teste.
+5. Falar com um advogado (`../saida/12-perguntas-advogado.md`) e com um contador no Brasil sobre CBS e IBS.
+6. Criar o número de WhatsApp da empresa, o perfil e a página do Facebook.
+7. Preencher uma cópia de `config.js` fora do projeto e publicar a pasta da página.
+8. Em cada pedido: `../saida/10-lista-de-conferencia.md`.

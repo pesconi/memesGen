@@ -1,25 +1,31 @@
-# Perguntas para o advogado em janeiro (o que foi simplificado neste Natal)
+# Perguntas para o advogado (vendas ao Brasil e aos Estados Unidos)
 
-Os textos de Natal foram escritos sem revisão jurídica, a partir do rascunho do plano comercial. Esta lista diz o que foi simplificado ou assumido e deve ir ao advogado antes de qualquer publicação aberta, anúncio ou venda a desconhecidos.
+Os textos foram escritos sem revisão jurídica. O que está marcado **[pesquisa]** vem de leitura nossa de fontes públicas em 2026-12-18 (endereços em `combos/06-vender-brasil-eua.md`). As perguntas sobre a venda em Portugal estão em `guardado-pt-PT/fontes/12-perguntas-advogado.md`.
 
-1. **Vender fora do objeto social.** A empresa tem programação e consultoria no objeto; vídeo não consta. Basta a atividade secundária nas Finanças? Quando e como alterar o objeto? Isso afeta a responsabilidade do gerente?
-2. **Direito de livre resolução.** Bastam a frase da secção 5 das condições e a aceitação por mensagem para perder os 14 dias? O vídeo conta como serviço ou como conteúdo digital? O pagamento só depois da prévia (e antes da entrega) altera a leitura?
-3. **Prazo e atraso.** A cláusula "não paga se falhar; desiste sem custo ou recebe com 20 % de desconto" é válida e suficiente? E a regra "se não responder à prévia em 12 horas, passa para o fim da fila" (acrescentada por este texto, não vem do plano)?
-4. **Consentimento por mensagem e áudio.** É prova suficiente da autorização de cada pessoa? É preciso assinatura? A validade de 12 meses está certa? Os "usos" (privado, envio a fornecedores de IA só para gerar o vídeo) estão bem escritos?
-5. **O vídeo entregue não se recolhe.** A frase "retirar depois não recolhe o vídeo entregue" é aceitável perante o direito de retirar o consentimento (RGPD art. 7.º)? Quem encomenda e partilha passa a ser responsável?
-6. **Pessoa que não autorizou.** O que acontece, e quem responde (a empresa, o gerente), se uma pessoa disser que não deu autorização ou que a pessoa que encomendou a enviou por ela? Qual o prazo para retirar um vídeo já partilhado?
-7. **Papel no RGPD.** A empresa é a responsável pelo tratamento? Precisa de registo de atividades? A política de privacidade curta basta? Cópias em backups e em aplicações de mensagens?
-8. **Menores.** Fora deste Natal por decisão (só adultos). Regras para janeiro, com autorização do responsável e do menor.
-9. **Rostos conferidos por serviço externo.** O que se passou na primeira encomenda (recortes vistos por uma IA de terceiros antes de haver autorização formal) tem consequências? A mensagem às 6 pessoas é suficiente?
-10. **Fantasias "adaptadas de heróis".** Quando uma fantasia original vira cópia? Como escrever a regra "fantasias e marcas são desenhos originais"?
-11. **Aviso de IA (Regulamento de IA, art. 50.º) e licenças dos modelos** (S1): o aviso visível e os metadados chegam? Há restrição de uso comercial nos modelos usados?
-12. **Limitação de responsabilidade e indemnização.** Estas condições de Natal não têm essas cláusulas (estão no rascunho do plano comercial, secção 10.3). Devem entrar? Aguentam perante consumidores?
-13. **Preço de IVA e faturação.** Fatura a consumidor final, desconto de atraso, devolução.
-14. **Livro de Reclamações eletrónico e entidade de resolução de litígios** para venda só por mensagem, sem site.
-15. **Mensagem direta como venda ao público.** Vender por mensagem direta a conhecidos é venda à distância? Que informações pré-contratuais são obrigatórias e se a página única cumpre.
-16. **Fornecedores de IA fora da UE (novo, 2026-12-18).** As fotos passam a ser enviadas a fornecedores de serviços de IA, alguns nos Estados Unidos e em Singapura. O consentimento de cada pessoa e as cláusulas contratuais-tipo do fornecedor bastam? É preciso uma avaliação de impacto sobre a proteção de dados por se tratar de rostos?
-17. **Acordo de tratamento de dados.** Que acordo é preciso ter com cada fornecedor e o que fazer quando ele só existe para contas empresariais? Um fornecedor cujos termos permitem treinar modelos com as imagens pode ser usado com consentimento expresso, ou nunca?
-18. **Apagamento nos fornecedores.** A promessa "apagado até 30 dias depois da entrega, nos nossos sistemas e nos dos fornecedores" é cumprível com pedidos de apagamento, e que prova guardar?
-20. **Vídeos com fala.** O texto de autorização A2 (imagem com falas ditas por voz criada por IA, que não é a da pessoa) é suficiente? Pôr palavras na boca de uma pessoa real pede algo mais?
-19. **Lista de fornecedores.** Basta entregar a lista com a autorização e avisar das mudanças, ou cada mudança pede nova autorização?
-21. **Confirmação do cliente (resposta do dono à ficha M2, 2026-12-18).** O cliente confirma por escrito que tem autorização de cada pessoa para o envio das imagens a serviços externos de IA, e os textos dizem que cada serviço segue as suas próprias regras. Isto chega perante a lei de proteção de dados e o direito à imagem de cada pessoa? O que mais é preciso?
+## Brasil
+
+1. **Arrependimento de 7 dias.** Os textos dão os 7 dias com devolução total, mesmo num vídeo sob medida já entregue. **[pesquisa]** O artigo 49 do Código de Defesa do Consumidor não traz exceção, e os tribunais estaduais divergem sobre produto personalizado. Vale a pena invocar a exceção, ou fica como está?
+2. **Lei e foro.** **[pesquisa]** Um site em português do Brasil, com preço em reais, fica provavelmente sujeito à Justiça brasileira. Os textos não impõem lei nem foro português. Está certo assim?
+3. **Decreto 7.962/2013.** Falta alguma informação obrigatória na página? Basta o número fiscal português no lugar do CNPJ?
+4. **LGPD.** O rosto numa foto usada para gerar vídeo é dado sensível? A autorização em separado (texto `05`) chega? A empresa precisa de encarregado ou de representante no Brasil? Que garantia é preciso para os serviços de IA nos Estados Unidos e na Ásia?
+5. **Lei de IA (PL 2338).** **[pesquisa]** A Câmara aprovou urgência em 16/12/2026 e a votação pode sair ainda este mês. Muda alguma coisa para vídeo sintético de adultos que autorizaram?
+6. **CBS e IBS em 2027.** Cadastro do fornecedor estrangeiro, retenção e valor mínimo (com um contador no Brasil).
+7. **Vender por uma empresa no Brasil** em vez da portuguesa resolveria o imposto em dobro, o parcelamento e o CNPJ? Que custo tem?
+
+## Estados Unidos
+
+8. **Biometria.** Illinois (BIPA) e Texas: a autorização escrita cobre o envio da foto a serviços que analisam o rosto? É mais seguro não vender a quem mora nesses estados no começo?
+9. **Direito de imagem** (Califórnia, Nova York e outros): a autorização `05` serve? O que muda se o NO FAKES Act for aprovado?
+10. **Imposto estadual sobre vendas:** a partir de que volume é preciso agir?
+11. **Devolução:** 7 dias, à vista antes do pagamento. É suficiente em todos os estados?
+
+## Nos dois mercados
+
+12. **RGPD e os 14 dias europeus.** O RGPD vale para a empresa mesmo com clientes de fora. E os 14 dias de desistência da lei portuguesa, valem para consumidores que moram fora da União Europeia?
+13. **Confirmação do cliente** de que tem autorização de cada pessoa: chega, ou a empresa responde na mesma?
+14. **Serviços cujos termos permitem usar as imagens** para melhorar os sistemas deles: podem receber fotos de clientes com consentimento expresso?
+15. **Retirar a autorização** depois da entrega: a frase "não recolhemos o vídeo já entregue" é aceitável?
+16. **Aviso de IA** (artigo 50.º do Regulamento de IA da União Europeia): o aviso visível "Feito com IA" basta?
+17. **Pessoas falecidas** em homenagens: quem autoriza? (Hoje não se aceita.)
+18. **Termos dos serviços de IA:** permitem vender os vídeos a particulares?
+19. **Livro de Reclamações e entidade de resolução de litígios:** continuam obrigatórios para uma empresa portuguesa que só vende para fora?

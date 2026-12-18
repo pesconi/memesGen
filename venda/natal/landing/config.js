@@ -1,36 +1,46 @@
 /* ============================================================
    UM SÓ LUGAR para preços, vagas, datas e dados da empresa,
-   usado pelas duas páginas (index.html em pt-PT, br.html em pt-BR).
+   usado pelas duas páginas: index.html (pt-BR, a principal) e en.html (en-US).
    O dono preenche numa cópia fora do projeto e publica a pasta com essa cópia.
-   Enquanto houver [campos entre parênteses retos], nenhum vídeo de exemplo
-   ou fornecedores por conferir, as páginas mostram a faixa "RASCUNHO".
-   Preços aprovados pelo dono em 2026-12-18 (ficha C2b, opção A, docs/decisoes.md).
+   Enquanto faltar preço, dado da empresa, vídeo de exemplo ou lista de
+   fornecedores, as páginas mostram a faixa "RASCUNHO".
+   Preços, vagas e dias de exclusão têm de ser iguais aos de ../parametros.json:
+   "node venda/natal/gerar.ts --verificar" confere.
    Não há botão de compra: todos os botões abrem uma conversa, e o
-   pagamento é pedido pelo dono depois da prévia aprovada (ficha C3).
+   pagamento é pedido pelo dono depois da prévia aprovada.
+   A versão de Portugal está em ../guardado-pt-PT/landing/ e não se publica.
    ============================================================ */
 const CONFIG = {
-  marca: 'Postal Vivo',                      // nome provisório (ficha C4)
+  marca: 'Postal Vivo',                      // nome provisório (fichas C4 e V1)
   empresa: '[NOME DA EMPRESA, LDA.]',
   nif: '[NIF]',
-  morada: '[MORADA DA SEDE]',
+  morada: '[ENDEREÇO DA SEDE]',
   registo: '[Conservatória e número de matrícula]',
-  email: '[E-MAIL DE CONTACTO]',
-  whatsapp: '',                              // só números, com 351; vazio = usa o e-mail
-  livro: 'https://www.livroreclamacoes.pt/', // trocar pelo link da empresa depois do registo
-  ral: '[ENTIDADE DE RESOLUÇÃO DE LITÍGIOS DE CONSUMO]',
+  email: '[E-MAIL DE CONTATO]',
+  whatsapp: '',                              // só números, com o código do país; vazio = usa o e-mail
+  livro: 'https://www.livroreclamacoes.pt/', // trocar pelo link da empresa depois do registro
   instagram: '',
-  // Serviços externos de IA que recebem as fotos: nome e país de cada um (é o único sítio da
-  // página onde aparecem nomes de fornecedores). Resposta do dono à ficha M2: o cliente confirma
-  // que tem autorização para o envio; a escolha do serviço é pela qualidade.
-  fornecedores: '[LISTA DOS SERVIÇOS EXTERNOS DE IA E PAÍSES]',
-  // true só depois de o dono aprovar um vídeo-modelo COMPLETO feito na rota nova, com as mesmas
-  // pessoas em todas as cenas. Enquanto for false, a página esconde essa promessa e mantém a
-  // faixa de rascunho.
+  // Serviços externos de IA que recebem as fotos: nome e país de cada um (é o único lugar da
+  // página onde aparecem nomes de fornecedores).
+  fornecedores: { br: '[LISTA DOS SERVIÇOS EXTERNOS DE IA E PAÍSES]', us: '[LIST OF OUTSIDE AI SERVICES AND COUNTRIES]' },
+  // true só depois de o dono aprovar um vídeo-modelo COMPLETO, com as mesmas pessoas em todas as
+  // cenas. Enquanto for false, a página esconde essa promessa e mantém a faixa de rascunho.
   modelo_completo_aprovado: false,
+  // true só depois de um plano com 2 ou 3 pessoas reais aprovado pelo dono. Enquanto for false, a
+  // página esconde a dança e os rostos extras e mantém a faixa.
+  grupo_aprovado: false,
+  // true só depois de um rosto real, com autorização, aprovado pelo dono num vídeo.
+  rosto_real_aprovado: false,
+  // Que abertura a página mostra: 'natal' ou 'geral' (o ano todo). O dono decide na ficha BR1.
+  epoca: 'geral',
   apagar_dias: 30,
-  fecho_pedidos: { pt: 'quarta, 23 de dezembro', br: 'quarta, 23 de dezembro' }, // o dono decide entre 23 e 24
-  precos_provisorios: false,                 // C2b respondida em 2026-12-18 (opção A)
-  precos: { simples: 69, moderado: 99, freedom: 149, rosto_extra: 15 },
-  vagas: { total: 5 },                       // pedidos que o dono ainda consegue acompanhar; 0 = "esgotado para este Natal" (ficha M1)
-  videos: { pai_natal: '', papai_noel: '', danca: '', bastidores: '' } // ficheiros .mp4 ao lado destas páginas
+  fecho_pedidos: { br: '[DATA]', us: '[DATE]' },   // só aparece na abertura 'natal'
+  // null = por aprovar (ficha BR1). Os valores em euro de Portugal NÃO valem aqui.
+  precos: {
+    br: { simples: null, moderado: null, freedom: null, rosto_extra: null },  // reais
+    us: { simples: null, moderado: null, freedom: null, rosto_extra: null }   // dólares
+  },
+  pagamento: { br: '[FORMAS DE PAGAMENTO]', us: '[PAYMENT METHODS]' },       // ex.: "Pix ou cartão"; só o que estiver testado
+  vagas: { livres: 5 },                      // quantas restam AGORA; baixar a cada pedido; 0 = "esgotado" (ficha M1)
+  videos: { papai_noel: '', santa: '', danca: '', bastidores: '' } // arquivos .mp4 ao lado destas páginas
 };

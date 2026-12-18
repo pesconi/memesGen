@@ -1,6 +1,6 @@
 # Privacidade e fornecedores de IA: cláusula nova e o que conferir
 
-*Escrito em 2026-12-18. A produção saiu do PC local (decisão do dono); por isso **todo o texto que prometia "as fotos não saem do nosso computador" ou "não são enviadas a IA de terceiros" foi trocado**. Este arquivo tem: (1) a cláusula nova; (2) o que as políticas públicas de cada fornecedor dizem; (3) a lista do que o dono tem de conferir. **Não é parecer jurídico.** Nenhuma conta foi criada, nenhum termo foi aceite e nada foi enviado a nenhum fornecedor por esta sessão.*
+*Escrito em 2026-12-18, com a cláusula adaptada ao Brasil e aos Estados Unidos no mesmo dia. A produção saiu do PC local (decisão do dono); por isso **todo o texto que prometia "as fotos não saem do nosso computador" ou "não são enviadas a IA de terceiros" foi trocado**. Este arquivo tem: (1) a cláusula nova; (2) o que as políticas públicas de cada fornecedor dizem; (3) a lista do que o dono tem de conferir. **Não é parecer jurídico.** Nenhuma conta foi criada, nenhum termo foi aceite e nada foi enviado a nenhum fornecedor por esta sessão.*
 
 ## 0. Decisão do dono (resposta à ficha M2, 2026-12-18)
 
@@ -12,35 +12,22 @@ Como se aplica:
 - **Os textos dizem claramente que as fotos vão para serviços externos de IA** e deixam de prometer o que esses serviços não garantem (em especial "sem uso para treinar modelos", "obrigados por contrato" e "apagado nos fornecedores").
 - **Mantém-se:** só adultos; apagamento do nosso lado em 30 dias; aviso de IA; o texto de autorização que cada pessoa envia (decisão N4), agora sem promessas sobre os serviços.
 - **Escolha técnica do maestro:** entre serviços com o mesmo modelo e a mesma qualidade, as fotos de clientes vão pela fal.ai e não pela conta comum da Runway, porque a fal já inclui o acordo de tratamento de dados nos termos.
-- **Risco que fica, dito às claras:** a confirmação do cliente não substitui a autorização de cada pessoa nem as obrigações da empresa perante a lei de proteção de dados; quem faz o vídeo responde mesmo que o cliente tenha confirmado. Fica para o advogado em janeiro (`../saida/12-perguntas-advogado.md`, pontos 16 a 21).
+- **Risco que fica, dito às claras:** a confirmação do cliente não substitui a autorização de cada pessoa nem as obrigações da empresa perante a lei de proteção de dados; quem faz o vídeo responde mesmo que o cliente tenha confirmado. Fica para o advogado em janeiro (`../saida/12-perguntas-advogado.md`).
 
 As secções 3 e 4 abaixo (o que as políticas dizem e o que conferir) ficam como informação: ajudam a escolher entre serviços equivalentes e a responder ao advogado; **já não são condição para aceitar pedidos**.
 
-## 2. A cláusula (versão depois da decisão)
+## 2. A cláusula (Brasil e Estados Unidos, desde 2026-12-18)
 
-### 2.1 Nas condições e na landing (o cliente lê)
+Os textos completos, em pt-BR e en-US, estão em `../fontes/03-*`, `04` e `05` e nas páginas de `../landing/`. A versão de Portugal está em `../guardado-pt-PT/`. O que todos dizem:
 
-> **Para onde vão as fotos.** Para fazer o vídeo, as fotos e as imagens de trabalho são enviadas a serviços externos de inteligência artificial, alguns fora da União Europeia (por exemplo, nos Estados Unidos e na Ásia). Cada serviço trata as imagens segundo as suas próprias regras, que não controlamos: pode guardá-las durante algum tempo e usá-las para melhorar os seus sistemas. A lista dos serviços e dos países acompanha este texto.
->
-> **A vossa confirmação.** Ao encomendar, confirmam que todas as pessoas que aparecem são adultas e que têm autorização de cada uma para as imagens serem enviadas a esses serviços. Sem essa confirmação, não fazemos o vídeo.
->
-> **Apagamento.** Do nosso lado, as fotos, os recortes e os vídeos intermédios são apagados até 30 dias depois da entrega. O que cada serviço externo guarda segue as regras dele.
->
-> **Aviso de IA.** O vídeo é feito com inteligência artificial e leva um aviso visível a dizê-lo.
+1. **Para onde vão as fotos:** para a empresa, em Portugal, e para serviços externos de IA em outros países (por exemplo, Estados Unidos e Ásia). Cada serviço segue as suas próprias regras, que não controlamos: pode guardar as imagens por algum tempo e usá-las para melhorar os seus sistemas.
+2. **A confirmação obrigatória do cliente (ficha M2):** "Confirmo que tenho autorização de cada uma para as imagens que envio serem passadas a serviços externos de inteligência artificial para fazer o vídeo."
+3. **A resposta em separado de cada pessoa** ("AUTORIZO" / "I AGREE") só para esse envio. É nova: a lei brasileira pede consentimento destacado quando o dado é sensível, e tratamos o rosto como sensível por prudência (`06-vender-brasil-eua.md`, seção 5).
+4. **Só imagem:** a voz de ninguém é usada nem imitada. O áudio é só prova.
+5. **Apagamento:** do nosso lado, em até 30 dias depois da entrega. O que cada serviço guarda segue as regras dele.
+6. **A quem reclamar:** ANPD (Brasil) ou CNPD (Portugal).
 
-### 2.2 A confirmação obrigatória do cliente (frase a acrescentar à declaração do pedido)
-
-> "Confirmo que tenho autorização de cada pessoa que aparece para as imagens que envio serem passadas a serviços externos de inteligência artificial para fazer o vídeo."
-
-### 2.3 Na autorização de cada pessoa (ponto 3)
-
-> **Serviços externos de IA:** autorizo que a minha foto seja enviada aos serviços externos de inteligência artificial indicados no aviso que recebi, alguns fora da União Europeia, para gerar este vídeo. Sei que cada serviço trata a imagem segundo as suas próprias regras, que o responsável não controla.
-
-(Nos vídeos com fala há ainda o ponto "imagem e falas criadas por IA": `../saida/05-autorizacao-pessoa.md`, parte A2.)
-
-### 2.4 Porque é que os textos já não prometem mais
-
-A primeira versão prometia fornecedores "obrigados por contrato a não treinar e a apagar". A pesquisa da secção 3 mostra que isso não é verdade para todos os serviços que dão a melhor qualidade. O dono escolheu a qualidade; por isso o texto diz só o que é verdade com qualquer serviço: as fotos vão para fora, cada serviço tem as suas regras, e nós apagamos do nosso lado.
+**Porque é que os textos não prometem mais:** nem todos os serviços que dão a melhor qualidade se obrigam a não treinar e a apagar. O texto diz só o que é verdade com qualquer um deles.
 
 ## 3. O que as políticas públicas dizem (pesquisa de 2026-12-18)
 
@@ -117,7 +104,7 @@ Para **cada** fornecedor que vá receber fotos (e para cada modelo de terceiros 
 9. **Marca de IA:** o fornecedor põe marca invisível ou metadados de origem? Não a retirar na montagem.
 10. **Conta e chave próprias deste projeto**, em nome da empresa, separadas das de outros projetos (a chave de testes é partilhada e será trocada antes de vender, como já ficou decidido).
 
-**Em qualquer caso, o dono:** escreve a lista de serviços e países que acompanha os textos (campo `fornecedores` de `landing/config.js` e `FORNECEDORES` do kit); regista no sistema de consentimento que cada pessoa autorizou o envio a fornecedores (o registo já tem esse campo); leva ao advogado, em janeiro, as perguntas novas (`../saida/12-perguntas-advogado.md`, pontos 16 a 21).
+**Em qualquer caso, o dono:** escreve a lista de serviços e países que acompanha os textos (campo `fornecedores` de `landing/config.js` e `FORNECEDORES` do kit); regista no sistema de consentimento que cada pessoa autorizou o envio a fornecedores (o registo já tem esse campo); leva ao advogado, em janeiro, as perguntas novas (`../saida/12-perguntas-advogado.md`).
 
 ## 5. O que fica para o advogado
 

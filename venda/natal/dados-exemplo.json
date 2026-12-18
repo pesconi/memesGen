@@ -2,12 +2,12 @@
   "_ajuda": "Copie para FORA do repositório (ex.: uma pasta do seu Documentos), preencha e rode: node venda/natal/gerar.ts --dados C:/caminho/dados.json --saida C:/caminho/envio. Nada disto entra no Git.",
   "EMPRESA": "",
   "NIF": "",
-  "MORADA": "",
+  "ENDERECO": "",
   "EMAIL": "",
-  "TELEMOVEL": "",
-  "IBAN": "",
-  "ENTIDADE_RAL": "",
-  "LINK_LIVRO_RECLAMACOES": "",
+  "WHATSAPP": "",
   "SEU_NOME": "",
-  "FORNECEDORES": ""
+  "FORNECEDORES": "",
+  "PROVIDERS_EN": "",
+  "PAGAMENTO_BR": "",
+  "PAYMENT_US": ""
 }

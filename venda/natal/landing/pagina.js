@@ -1,28 +1,34 @@
 /* Lógica comum às duas páginas. Os textos que dependem da língua estão em TXT;
-   a língua vem do atributo lang do <html> (pt-PT ou pt-BR). */
+   a língua vem do atributo lang do <html> (pt-BR ou en-US). */
 (function () {
-  const br = document.documentElement.lang === 'pt-BR';
-  const L = br ? 'br' : 'pt';
+  const L = document.documentElement.lang === 'en-US' ? 'us' : 'br';
   const TXT = {
-    pt: {
-      semvideo: t => 'Exemplo de "' + t + '" em preparação', exemplo: 'Exemplo: ',
-      ola: a => 'Olá! Quero um vídeo de Natal: ' + a + '.', vim: 'vim de',
-      resta1: 'Resta 1 vaga para este Natal', restam: n => 'Restam ' + n + ' vagas para este Natal',
-      esgotado: 'Esgotado para este Natal', lista: 'Entrar na lista de janeiro', listaAssunto: 'lista de janeiro',
-      faltaPrecos: 'preços por aprovar (ficha C2b)', faltaVideos: 'vídeos de exemplo', faltaModelo: 'vídeo-modelo completo por aprovar'
-    },
     br: {
       semvideo: t => 'Exemplo de "' + t + '" em preparação', exemplo: 'Exemplo: ',
-      ola: a => 'Oi! Quero um vídeo de Natal: ' + a + '.', vim: 'vim de',
-      resta1: 'Resta 1 vaga para este Natal', restam: n => 'Restam ' + n + ' vagas para este Natal',
-      esgotado: 'Esgotado para este Natal', lista: 'Entrar na lista de janeiro', listaAssunto: 'lista de janeiro',
-      faltaPrecos: 'preços por aprovar (ficha C2b)', faltaVideos: 'vídeos de exemplo', faltaModelo: 'vídeo-modelo completo por aprovar'
+      ola: a => 'Oi! Quero um vídeo: ' + a + '.', vim: 'vim de', adefinir: 'a definir',
+      resta1: 'Resta 1 vaga agora', restam: n => 'Restam ' + n + ' vagas agora',
+      esgotado: 'Vagas esgotadas por enquanto', lista: 'Entrar na lista de espera', listaAssunto: 'lista de espera',
+      faltaPrecos: 'preços por aprovar (ficha BR1)', faltaVideos: 'vídeos de exemplo', faltaModelo: 'vídeo-modelo completo por aprovar',
+      faltaGrupo: 'grupo de 2 ou 3 pessoas por aprovar', faltaRosto: 'rosto real por aprovar'
+    },
+    us: {
+      semvideo: t => '"' + t + '" sample coming soon', exemplo: 'Sample: ',
+      ola: a => 'Hi! I\'d like a video: ' + a + '.', vim: 'came from', adefinir: 'TBD',
+      resta1: '1 spot left right now', restam: n => n + ' spots left right now',
+      esgotado: 'Fully booked for now', lista: 'Join the waitlist', listaAssunto: 'waitlist',
+      faltaPrecos: 'prices not approved yet (BR1)', faltaVideos: 'sample videos', faltaModelo: 'full sample video not approved yet',
+      faltaGrupo: 'group of 2 or 3 not approved yet', faltaRosto: 'real face not approved yet'
     }
   }[L];
 
+  // Abertura da época escolhida; as outras saem da página.
+  document.querySelectorAll('[data-epoca]').forEach(e => { if (e.dataset.epoca !== CONFIG.epoca) e.remove(); });
+
   const valor = k => { const v = CONFIG[k]; return v && typeof v === 'object' ? v[L] : v; };
-  const eur = n => n.toFixed(2).replace('.', ',').replace(',00', '') + ' €';
-  document.querySelectorAll('[data-preco]').forEach(e => { e.textContent = eur(CONFIG.precos[e.dataset.preco]); });
+  const dinheiro = n => n == null ? TXT.adefinir : new Intl.NumberFormat(L === 'br' ? 'pt-BR' : 'en-US',
+    { style: 'currency', currency: L === 'br' ? 'BRL' : 'USD', minimumFractionDigits: n % 1 ? 2 : 0 }).format(n);
+  const precos = CONFIG.precos[L];
+  document.querySelectorAll('[data-preco]').forEach(e => { e.textContent = dinheiro(precos[e.dataset.preco]); });
   document.querySelectorAll('[data-txt]').forEach(e => { const v = valor(e.dataset.txt); e.textContent = v == null ? '' : String(v); });
   document.querySelectorAll('[data-email]').forEach(e => { e.textContent = CONFIG.email; e.href = 'mailto:' + CONFIG.email; });
   document.querySelectorAll('[data-href]').forEach(e => { const u = CONFIG[e.dataset.href]; if (u && /^https:\/\//.test(u)) e.href = u; else e.remove(); });
@@ -30,7 +36,11 @@
   // Promessas que só aparecem depois de provadas (campo booleano em CONFIG).
   document.querySelectorAll('[data-se]').forEach(e => { if (!CONFIG[e.dataset.se]) e.remove(); });
 
-  // Vídeos de exemplo: ficheiro local ou um cartaz enquanto não existe.
+  // Só os vídeos que esta língua e esta época mostram contam para a faixa de rascunho.
+  const semExemplo = [...document.querySelectorAll('#modelos [data-video]')].some(e => !CONFIG.videos[e.dataset.video])
+    || !document.querySelector('#modelos [data-video]');
+
+  // Vídeos de exemplo: arquivo local ou um cartaz enquanto não existe.
   document.querySelectorAll('[data-video]').forEach(e => {
     const src = CONFIG.videos[e.dataset.video];
     if (src) {
@@ -56,7 +66,7 @@
   document.querySelectorAll('[data-conversa]').forEach(e => { e.href = conversa(e.dataset.conversa); });
 
   // Vagas.
-  const esgotado = !(CONFIG.vagas.total > 0);
+  const esgotado = !(CONFIG.vagas.livres > 0);
   document.querySelectorAll('[data-vagas]').forEach(e => {
     const n = CONFIG.vagas[e.dataset.vagas];
     if (n > 0) e.textContent = n === 1 ? TXT.resta1 : TXT.restam(n);
@@ -64,12 +74,16 @@
   });
   if (esgotado) document.querySelectorAll('#niveis [data-conversa]').forEach(e => { e.textContent = TXT.lista; e.classList.add('claro'); e.href = conversa(TXT.listaAssunto); });
 
-  // Faixa de rascunho.
+  // Faixa de rascunho: visível no HTML; só este ponto a esconde, quando nada falta.
   const faltas = [];
-  for (const k of ['empresa', 'nif', 'morada', 'registo', 'email', 'ral', 'fornecedores']) if (/^\[/.test(CONFIG[k])) faltas.push(k);
-  if (CONFIG.precos_provisorios) faltas.push(TXT.faltaPrecos);
+  const campos = ['empresa', 'nif', 'morada', 'registo', 'email', 'fornecedores', 'pagamento'];
+  if (CONFIG.epoca === 'natal') campos.push('fecho_pedidos');
+  for (const k of campos) if (/^\[|^$/.test(valor(k))) faltas.push(k);
+  if (Object.values(precos).some(n => n == null)) faltas.push(TXT.faltaPrecos);
   if (!CONFIG.modelo_completo_aprovado) faltas.push(TXT.faltaModelo);
-  if (!Object.values(CONFIG.videos).some(Boolean)) faltas.push(TXT.faltaVideos);
-  if (faltas.length) { document.getElementById('faltas').textContent = faltas.join(', '); document.getElementById('rascunho').hidden = false; }
-  else document.querySelector('meta[name=robots]').remove();
+  if (!CONFIG.grupo_aprovado) faltas.push(TXT.faltaGrupo);
+  if (!CONFIG.rosto_real_aprovado) faltas.push(TXT.faltaRosto);
+  if (semExemplo) faltas.push(TXT.faltaVideos);
+  if (faltas.length) document.getElementById('faltas').textContent = faltas.join(', ');
+  else { document.getElementById('rascunho').hidden = true; document.querySelector('meta[name=robots]').remove(); }
 })();

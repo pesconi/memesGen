@@ -2,6 +2,110 @@
 
 ## Pendentes
 
+### DECISÃO BR1 — Preços em reais e em dólares, e para que data vender (Brasil primeiro, inglês americano depois)
+
+**Estado: escrita em 2026-12-18, à espera do dono.**
+
+**O que você está aprovando:** (1) os preços dos três níveis no Brasil, em reais, e nos Estados Unidos, em dólares; (2) aceitar Pix pela Stripe e pagar nós o imposto brasileiro de 3,5 % que vem com ele, para o preço anunciado ser o preço pago; (3) que a primeira venda aberta mira o **Dia das Mães, domingo, 9 de maio de 2027** (a data é a mesma nos dois países), e não este Natal. Os preços aprovados em euro (69, 99 e 149) continuam a valer só para Portugal, quando esse mercado voltar.
+
+**Ainda dá para vender neste Natal? Não, de forma realista.** Hoje é sexta, 18/12. Com entrega em até 72 horas depois da aprovação total, o cliente teria de aprovar tudo até segunda, 21. Até lá faltam:
+- o primeiro vídeo-modelo completo (o valor do gasto ainda não foi definido por você);
+- o teste com um rosto real (nenhum foi feito) e com 2 ou 3 pessoas juntas (o único teste de grupo reprovou);
+- a resposta do contabilista sobre o imposto;
+- a conta da Stripe aberta, com o Pix liberado e testado;
+- estes preços, e a página publicada.
+
+Cada um leva dias, e vários dependem de terceiros. O que dá para salvar do Natal é a prova: terminar o vídeo de ponta a ponta e mostrá-lo à família, sem cobrar.
+
+**Por que o Dia das Mães:** é uma data grande nos dois países ao mesmo tempo; o brasileiro gasta em média R$ 294 nela, contra R$ 172 por presente no Natal (pesquisas do varejo, 2026); e dá 4 meses para provar a qualidade e resolver o imposto. Custa um vídeo-modelo novo, porque o Papai Noel não serve. **Cuidado:** quem aparece tem de autorizar antes, por escrito e em áudio. Se a mãe aparecer, acaba a surpresa; por isso o modelo tem de ser com os filhos e os netos adultos, dedicado a ela. Aniversários servem para os primeiros pedidos antes disso.
+
+**Por que agora:** sem preço, a página e as mensagens ficam em rascunho. Não há urgência de dias: o que trava primeiro é o vídeo de prova.
+
+**Contexto que você precisa saber**
+
+*O que o mercado cobra (páginas abertas em 18/12/2026):*
+- **Brasil:** vídeo do Papai Noel com o nome ou a foto, R$ 50 a 68; música sob medida, R$ 99; convite animado, R$ 80 a 330; ensaio de Natal em estúdio, R$ 497 a 2.200. Não achámos ninguém com preço público para um vídeo curto com os rostos da família, feito um a um (isso não prova que não exista).
+- **Estados Unidos: já há concorrente direto e barato.** Um site faz um filme de Natal com IA e fotos da família por US$ 14 a 39, em cerca de 10 minutos; outro vende um filme animado da família por US$ 50 a 70. Retrato de família em tela: US$ 90 a 120. Música feita por artista: a partir de US$ 179.
+- **Leitura da pesquisa:** o produto cai entre R$ 79 e 199 no Brasil e entre US$ 29 e 79 nos Estados Unidos. Acima disso, só com qualidade visível, e isso ainda não temos como mostrar.
+
+*O que come o dinheiro em cada venda:*
+- **IVA português, 23 %.** Mesmo com o cliente no Brasil, o mais provável é pagar, porque uma pessoa dirige cada vídeo (inferência nossa a partir de duas respostas oficiais das Finanças que apontam em sentidos diferentes). Se o contabilista disser que não se paga, sobram mais 18,7 % do preço.
+- **Imposto brasileiro novo (CBS).** A partir de 1/1/2027, a lei brasileira cobra também do vendedor estrangeiro, cerca de 10,5 % segundo a imprensa jurídica. Somado ao IVA, é imposto em dobro. Não sabemos como se cobra na prática nem se há isenção para valores pequenos.
+- **Stripe:** 5,5 % no Pix; parecido no cartão. Mais o **IOF** (imposto brasileiro de 3,5 % sobre compras no exterior): no Pix propomos pagar nós, para o preço anunciado ser o preço pago; no cartão, o banco soma-o ao cliente.
+- **O Pix ainda não está garantido:** a documentação diz que contas de Portugal podem, mas só o painel da sua conta confirma. Sem ele, sobra o cartão à vista, e vender no Brasil fica bem mais difícil.
+- **Não há parcelamento** na Stripe de Portugal. Para o brasileiro isso pesa: 43 % dizem que pretendem dividir as compras de Natal.
+- **Serviços de IA:** cerca de 9 € no Simples, 12 € no Moderado e 22 € no Freedom (cálculo a partir do roteiro de Natal, não medição; conta com a regra de que a família não fala). Estimativas mais antigas vão até 20 € no Simples.
+- **Devoluções:** cada cliente que desiste nos 7 dias custa a IA, a taxa e as suas horas. Não está na conta. O preço fixo em reais também fica sujeito ao câmbio.
+
+**Sobra por venda, no Brasil** (em reais, pagando no Pix; já sem IVA de 23 %, Stripe, IOF e IA; antes do seu tempo, dos anúncios e do imposto sobre o lucro):
+
+| Opção | Nível | Preço | Sobra sem o imposto novo | **Sobra em 2027, com ele** | Com 10 € de anúncio e 1 prévia recusada em cada 4 |
+|---|---|---|---|---|---|
+| **A** | Simples | R$ 297 | R$ 160 | **R$ 129** | R$ 49 |
+| | Moderado | R$ 447 | R$ 250 | **R$ 203** | R$ 117 |
+| | Freedom | R$ 697 | R$ 370 | **R$ 297** | R$ 191 |
+| **B** | Simples | R$ 397 | R$ 232 | **R$ 191** | R$ 111 |
+| | Moderado | R$ 597 | R$ 359 | **R$ 296** | R$ 210 |
+| | Freedom | R$ 897 | R$ 515 | **R$ 421** | R$ 314 |
+| **C** | Simples | R$ 197 | R$ 88 | **R$ 67** | **perde R$ 13** |
+| | Moderado | R$ 297 | R$ 142 | **R$ 110** | R$ 25 |
+| | Freedom | R$ 497 | R$ 225 | **R$ 173** | R$ 67 |
+
+**Sobra por venda, nos Estados Unidos** (em dólares, no cartão; mesmas contas; lá não há IOF nem o imposto brasileiro):
+
+| Opção | Simples | Moderado | Freedom | Com anúncio e prévia recusada |
+|---|---|---|---|---|
+| **A** | US$ 79 → **50** | US$ 119 → **77** | US$ 199 → **128** | 36 / 63 / 109 |
+| **B** | US$ 99 → **65** | US$ 149 → **100** | US$ 249 → **166** | 52 / 85 / 147 |
+| **C** | US$ 49 → **27** | US$ 79 → **47** | US$ 129 → **74** | 13 / 32 / 56 |
+
+Câmbio de 17/12/2026 (Banco Central Europeu): 1 € = R$ 6,13 = US$ 1,07. Seu tempo por pedido (estimativa, nunca medida): 1 h 30 a 2 h no Simples, 2 h a 2 h 30 no Moderado, 2 h 30 a 3 h 30 no Freedom. No Simples da opção A, em 2027, isso dá cerca de R$ 65 a 86 por hora sua (11 a 14 €) sem anúncio, e **só 4 a 5 € com anúncio e prévias recusadas**.
+
+**Quão frágil é o Simples a R$ 297 vendido por anúncio** (sobra em 2027, com 1 prévia recusada em cada 4; nenhum destes números foi medido):
+
+| Custo de IA por vídeo | Anúncio a 10 € por venda | a 20 € | a 30 € |
+|---|---|---|---|
+| 9 € (o cálculo de hoje) | + R$ 49 | − R$ 12 | − R$ 74 |
+| 20 € (estimativa pessimista) | − R$ 41 | − R$ 102 | − R$ 163 |
+
+**Conta do conjunto:** 5 vagas (3 Simples, 1 Moderado, 1 Freedom) na opção A, em 2027 e sem anúncio, deixam cerca de R$ 890 (145 €). Disso ainda saem o vídeo-modelo novo, o advogado e o contador no Brasil, sem orçamento. Os primeiros meses provam o produto; não dão lucro.
+
+**Opções** (cada rosto a mais, até 6, só se vende depois de o plano de grupo estar provado):
+- **A) R$ 297 / 447 / 697 e US$ 79 / 119 / 199; rosto a mais R$ 59 e US$ 15, já como tabela definitiva.**
+  - Ganho: das três tabelas, é a mais baixa em que o Simples ainda dá dinheiro com anúncio a 10 €, imposto novo e uma prévia recusada em cada quatro. O Simples fica no que o brasileiro gasta em média no Dia das Mães.
+  - Riscos: com anúncio mais caro ou IA mais cara do que o calculado, perde dinheiro (quadro acima; chance média; impacto médio). Está acima da faixa em que a pesquisa vê o produto no Brasil, e quase 5 vezes um vídeo do Papai Noel (chance média a alta de vender pouco; impacto médio: descobre-se com poucos pedidos e baixa-se). Nos Estados Unidos, US$ 79 é o topo da faixa, contra concorrentes de US$ 14 a 70 (chance alta; impacto baixo, porque é o segundo mercado).
+  - Custo: 0 €. Dá para voltar atrás? Sim, para o que ainda não foi vendido.
+- **B) R$ 397 / 597 / 897 e US$ 99 / 149 / 249; rosto a mais R$ 89 e US$ 19.** No Brasil é quase a conversão dos preços em euro.
+  - Ganho: a melhor sobra; cinco vagas cheias rendem perto de 45 % a mais do que na A.
+  - Riscos: entra na faixa do ensaio em estúdio, sem marca, sem prova pública e sem parcelamento (chance alta de não vender; impacto alto: não se aprende nada).
+  - Custo: 0 €. Dá para voltar atrás? Sim; baixar é fácil.
+- **C) R$ 197 / 297 / 497 e US$ 49 / 79 / 129; rosto a mais R$ 39 e US$ 10.**
+  - Ganho: é onde o mercado está; vende mais depressa e dá prova e depoimentos.
+  - Riscos: com anúncio, o Simples perde dinheiro no Brasil (chance alta; impacto médio); subir depois é mais difícil do que baixar.
+  - Custo: 0 € na tabela, mas cada venda por anúncio do Simples tira cerca de R$ 13. Dá para voltar atrás? Com custo.
+- **D) Em duas etapas, Brasil primeiro (recomendada).** Os primeiros 5 pedidos, de conhecidos e sem anúncio, saem aos preços da C (R$ 197 / 297 / 497), para medir o custo, o seu tempo e quantas prévias são recusadas. A tabela pública fica apontada para a A (R$ 297 / 447 / 697) e **só se confirma em abril, com esses números**. Os dólares (US$ 79 / 119 / 199) ficam escritos, mas os Estados Unidos só abrem depois das primeiras vendas no Brasil.
+  - Ganho: decide-se o preço público com dados, sem parar nada; os 5 pedidos rendem provas.
+  - Riscos: conhecidos elogiam e pagam mais do que estranhos (chance alta; impacto médio: os números saem otimistas). Em 5 pedidos, uma ou duas devoluções mudam a leitura (chance média; impacto baixo).
+  - Custo: cerca de R$ 60 a menos de sobra em cada Simples dessa fase. Dá para voltar atrás? Sim.
+- **E) Adiar todos os preços** até o vídeo de prova estar aprovado e o contabilista ter respondido.
+  - Ganho: decide-se com a qualidade à vista, o custo medido e o imposto certo.
+  - Riscos: nenhum se a resposta sair até fevereiro; depois disso aperta o Dia das Mães (chance média; impacto médio).
+  - Custo: 0 €. Dá para voltar atrás? Sim.
+
+**Calendário proposto:** janeiro, vídeo de prova, rosto real, contabilista, advogado e contador no Brasil; fevereiro, vídeo-modelo de Dia das Mães e conta Stripe testada; março, até 5 pedidos de conhecidos, para medir o seu tempo; abril, página publicada e anúncio, com valor que você aprova na altura; pedidos até cerca de 1 de maio.
+
+**Recomendação:** D, com o Dia das Mães. A conta da tabela A apoia-se em três números que ninguém mediu (custo de IA, custo do anúncio e prévias recusadas), e os primeiros 5 pedidos medem dois deles.
+
+**Segunda opinião (Fable, revisão às cegas):** refez as contas, que batem, e concorda em não vender neste Natal. **Discordou da recomendação original, que era a A direta**, e propôs medir primeiro com 5 pedidos de conhecidos ao preço da C e abrir só o Brasil; daí nasceu a D. Também entraram por causa da revisão: o quadro de fragilidade, o valor da sua hora com anúncio, a conta do conjunto, o conflito entre surpresa e autorização e o IOF como item a aprovar. Lembrou ainda uma opção que não pusemos na lista porque muda o que você decidiu na C2b: um sinal pequeno, descontado do preço, para desconhecidos vindos de anúncio.
+
+**O que esta ficha não resolve:** gasto com vídeo de prova e anúncio (cada um pede um valor seu); vender a menores; abrir ou não empresa no Brasil. Também escrevi nos textos, sem mudar preço, que o cliente tem **7 dias para desistir depois de receber, com devolução total**: no Brasil é o que a lei dá; nos Estados Unidos é escolha nossa, e você pode cortá-la.
+
+**Se você não responder:** tudo fica em rascunho com os preços em branco; nenhum preço é dito a ninguém; o trabalho segue no vídeo de prova.
+
+**Responda:** A, B, C, D ou E, com ajuste se quiser ("D, mas o Simples público a 247"), e "Dia das Mães sim" ou outra data.
+
+Fontes e pesquisa completa: `venda/natal/combos/06-vender-brasil-eua.md`. Custos: `docs/testes-qualidade.md`.
+
 ### Marketing depois da troca de rota: 2 decisões novas (M1 e M2), escritas em 2026-12-18
 
 **Estado (2026-12-18, depois da resposta): M2 respondida pelo dono com um caminho próprio (a resposta está no fim da ficha e na tabela "Decididas"); M1 à espera.** O texto da ficha M2 abaixo é o que foi apresentado; vale a resposta. Vêm da revisão do marketing para o posicionamento "customização total e simplificada", depois de a produção sair do PC local. A M2 trava a venda com fotos de clientes; a M1 pode esperar pelo primeiro pedido. Os textos de venda já foram reescritos e seguem, por agora, o que estava aprovado (5 vagas, 72 horas) e a regra mais prudente (nenhuma foto de cliente enviada a fornecedor não conferido).

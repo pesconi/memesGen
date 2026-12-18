@@ -1,30 +1,30 @@
-# Mensagem ao contabilista da empresa e texto da descrição da fatura
+# Mensagem ao contabilista da empresa (em português de Portugal) e texto da fatura
 
-**Como usar:** envie hoje, por e-mail ou mensagem, do seu contacto. Nada disto contém dados da empresa: o contabilista já os tem. Troque o que está entre [ ].
+**Como usar:** substitui a mensagem antiga (venda em Portugal), guardada em `guardado-pt-PT/`. Se a antiga já foi enviada, esta acrescenta o que mudou. Troque o que está entre [ ].
 
 ## A. Mensagem
 
 > Olá [NOME DO CONTABILISTA],
 >
-> A {{EMPRESA}} vai fazer, neste Natal, algumas vendas pequenas de **produção de vídeo personalizado** a particulares em Portugal (um vídeo curto de dança feito com IA, {{PRECO}} € com IVA incluído, de {{VAGAS_FIRMES_TXT}} a [NÚMERO MÁXIMO DE VENDAS POSSÍVEL] no total). O cliente só paga depois de aprovar a prévia, por transferência para a conta da empresa. As primeiras faturas cairiam entre [DATAS]. Sou sócio único e gerente.
+> A {{EMPRESA}} quer vender **vídeos personalizados a particulares que vivem no Brasil** e, em segundo lugar, **nos Estados Unidos** (em Portugal não, por agora). Cada vídeo é feito por medida a partir de fotografias da família, com ferramentas de inteligência artificial; uma pessoa dirige o trabalho, fala com o cliente e confere o resultado. O cliente aprova uma prévia, paga em reais ou em dólares pela Stripe (Pix ou cartão) e recebe um ficheiro por e-mail. Ainda não houve nenhuma venda deste tipo.
 >
 > Preciso de resposta a estas perguntas:
-> 1. **Posso faturar já** "produção de vídeo personalizado", mesmo sem essa atividade no objeto e no CAE? Ou tenho de esperar por algum passo?
-> 2. **Atividade nas Finanças:** por agora basta acrescentar uma **atividade secundária** de produção de vídeo (por exemplo o CAE 59110, a confirmar) por declaração de alterações, ficando a **alteração do objeto social** para janeiro, se o negócio continuar? Quanto custa e quanto tempo demora a alteração do objeto?
-> 3. **IVA:** a empresa está no regime normal e cobra 23 %. Isto muda alguma coisa nesta venda a consumidores finais? Os {{PRECO}} € incluem IVA: ficam {{PRECO_SEM_IVA}} € + {{IVA_VALOR}} € de IVA.
-> 4. **Seguro:** o seguro da empresa (se tiver) cobre a atividade nova, nomeadamente responsabilidade por uso de imagem de pessoas?
-> 5. **A primeira encomenda** (vídeo de dança feito para um amigo): [FOI PAGA / NÃO FOI PAGA]. Se foi paga, em que data e que valor? Como a faturo e quando tem de sair?
-> 6. **Fatura a consumidor final sem NIF:** confirmo que basta "consumidor final", dentro de {{DIAS_UTEIS_FATURA}} dias úteis depois da entrega.
-> 7. Posso contar com resposta **esta semana**? A primeira cobrança é por volta de [DATA].
+> 1. **IVA: é 23 % ou não é tributado em Portugal?** O cliente é um particular fora da União Europeia. Encontrei duas informações vinculativas que apontam em sentidos diferentes: a 29063 (dezembro de 2025; vídeos de catálogo descarregados de forma automática: não tributados, artigo 6.º, n.º 9, alínea h) e a 26014 (julho de 2024; havendo intervenção humana, não é serviço eletrónico). O nosso caso parece o segundo, que cai na regra geral dos 23 %. Concorda? Ou dá para enquadrar como cedência de direitos de autor (artigo 6.º, n.º 11, alínea a)?
+> 2. **Vale a pena pedir uma informação vinculativa nossa?** Quanto tempo demora e quanto custa?
+> 3. **Se não houver IVA:** que menção e que código vão na fatura (M44?), que provas da residência do cliente devo guardar, e mantemos o direito a deduzir o IVA das compras?
+> 4. **Fatura em moeda estrangeira:** como emitir em reais ou dólares, com que câmbio, e o que pôr num cliente particular estrangeiro sem NIF português?
+> 5. **Stripe:** deposita em euros, já sem a taxa dela. Como lanço a taxa, a conversão de moeda e o imposto brasileiro sobre o Pix (IOF de 3,5 %), se formos nós a suportá-lo?
+> 6. **Devoluções:** o cliente tem 7 dias para desistir. Como emito a nota de crédito e recupero o IVA?
+> 7. **Imposto brasileiro novo (CBS e IBS):** a partir de 1 de janeiro de 2027, a lei brasileira (LC 214/2025) prevê que o fornecedor estrangeiro se registe, ou que o imposto seja retido na remessa; a taxa noticiada para 2027 é cerca de 10,5 %. Trata disto, ou precisamos de um contabilista no Brasil?
+> 8. **Atividade:** basta acrescentar um CAE secundário de produção de vídeo (59110, a confirmar) por declaração de alterações, e deixar a alteração do objeto social para depois?
+> 9. **Seguro:** o seguro da empresa cobre responsabilidade pelo uso da imagem de pessoas, com clientes fora da União Europeia?
 >
 > Obrigado,
 > {{SEU_NOME}}
 
-## B. Texto da descrição da fatura
+## B. Texto da descrição da fatura (a confirmar com ele)
 
-> **Produção de vídeo personalizado** (1 vídeo de dança de Natal, {{DURACAO}}, feito com IA) — pedido n.º [N]
+> **Produção de vídeo personalizado** (1 vídeo de até {{SEGUNDOS}} segundos, feito por medida com IA, nível [NÍVEL]) — pedido n.º [N]
 
-- **Valor:** {{PRECO_SEM_IVA}} € + IVA a {{IVA_PCT}} % ({{IVA_VALOR}} €) = **{{PRECO}} €**.
-- **Não usar** descrições de informática ou consultoria para caber nas atividades atuais: descreva o que foi feito.
-- Pedido com desconto de atraso: {{PRECO_ATRASO}} € com IVA; peça ao contabilista como o programa deve registar o desconto.
-- Cliente sem NIF: "consumidor final".
+- Valor, IVA ou motivo da não tributação: **como o contabilista responder à pergunta 1**. Até lá, não se cobra.
+- **Não usar** descrições de informática ou consultoria: descreva o que foi feito.

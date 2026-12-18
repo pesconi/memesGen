@@ -1,50 +1,64 @@
 # Respostas prontas
 
-Adapte o tratamento. Todas valem para a oferta de Natal; números vêm dos parâmetros.
+Adapte o tom. Os números vêm dos parâmetros. Em pt-BR primeiro; no fim, as mais usadas em en-US.
 
-## "Quero a música X" / "pode ser a música famosa tal?"
-> A música é sempre original, feita para o vídeo. Não posso usar músicas conhecidas por causa dos direitos de autor. Podes pôr o áudio que quiseres por cima quando publicares, por tua conta e responsabilidade.
+## "A minha mãe pode falar no vídeo?" / "Dá para ele dizer uma frase?"
+> No vídeo, quem foi feito a partir de uma foto aparece, reage, dança e se emociona, mas não fala. A gente não tem a voz da pessoa, e uma voz inventada quebraria o encanto. Se a história pede uma fala, ela é de um personagem inventado, ou a frase vai escrita na tela.
 
+## "É surpresa para a minha mãe, ela pode aparecer?"
+> Quem aparece precisa autorizar antes, do próprio celular. Se é surpresa, o melhor é fazer com os filhos e os netos adultos, dedicado a ela: ela só descobre quando assistir.
 
-## "Tem criança na foto" / "e os meus filhos?"
-> Neste Natal só consigo fazer vídeos com adultos. Se quiseres, uma foto só dos adultos serve. Para crianças ou adolescentes ainda não estou preparado: tenho de fazer as coisas bem. Se mudar, aviso-te.
+## "Vocês usam o áudio que eu mandei?"
+> Só como prova de que você autorizou. Ele não entra no vídeo nem vai para nenhum serviço de inteligência artificial.
+
+## "Quanto custa?"
+> Simples {{SIMPLES_BR}}, Moderado {{MODERADO_BR}}, Freedom {{FREEDOM_BR}}. Você só paga depois de ver a prévia e aprovar.
+
+## "Dá para pagar no Pix? Dá para parcelar?"
+> Formas de pagamento hoje: {{PAGAMENTO_BR}}. Parcelado, por enquanto, a gente não tem.
+
+(Interno: não diga "Pix" antes de ele estar ativo e testado na conta.)
+
+## "Por que apareceu IOF no meu cartão?"
+> Porque a empresa que vende fica em Portugal, e o banco cobra o imposto de compra internacional. Esse valor é do governo, não nosso.
+
+## "Achei vídeo do Papai Noel por bem menos"
+> Esses são ótimos para o que fazem: o mesmo vídeo para todo mundo, com o nome ou a foto trocados. O nosso põe os rostos da sua família dentro da história, é feito um a um e conferido por uma pessoa. Você vê a prévia e só paga se achar que vale.
+
+## "Tem criança na foto" / "E os meus filhos?"
+> Por enquanto só consigo fazer vídeos com adultos. Uma foto só dos adultos serve. O primeiro nome das crianças pode ir escrito no cartão final.
 
 ## "Preciso para amanhã"
-> Pedidos completos (foto e autorização de cada pessoa) até {{ENTRADA_FECHA}}, e entrego até {{ENTREGA_ATE}}. Não consigo prometer menos do que isso. Se isso te serve, diz-me; se não, prefiro dizer-te já.
+> Entrego em até {{HORAS_ENTREGA}} horas depois de você aprovar tudo, e antes disso preciso das fotos e da autorização de cada pessoa. Para amanhã não consigo prometer. Para que data é? Te digo já se dá.
 
-## "Quanto tempo demora?"
-> Depois de ter a foto e a autorização de todos, mostro-te a prévia e tens {{HORAS_PREVIA}} horas para responder. A entrega é até {{ENTREGA_ATE}} para pedidos completos até {{ENTRADA_FECHA}}. O que mais atrasa costuma ser juntar as autorizações de todos, por isso começa por aí.
+## "Quero a música X"
+> A música é sempre original, por causa dos direitos autorais. Quando você postar, pode escolher o áudio que quiser na própria rede.
 
-## "Posso publicar?"
-> O vídeo é teu e podes partilhá-lo com a família e nas tuas redes pessoais, sem fins comerciais. Só tens de manter o aviso de que foi feito com IA e ter a certeza de que quem aparece está de acordo. Se uma pessoa retirar a autorização, apago as minhas cópias, mas não consigo recolher o que já partilhaste.
-
-## "Quanto custa? Há IVA?"
-> {{PRECO}} € com IVA incluído, só pagas depois de aprovares a prévia. Pagamento por transferência para a conta da empresa; passo fatura.
-
-## "Já não há vagas" / "E se eu pedir tarde?"
-> As {{VAGAS_FIRMES_TXT}} deste Natal estão ocupadas. Se quiseres, ponho-te na lista de reserva para janeiro, sem pagar nada agora. Não prometo data.
-
-## "Tem mais vagas?" (interno: as {{VAGAS_COND_TXT}} condicionais só abrem se o portão de sábado as liberar, ver README)
-Se ainda não abriu:
-> Por agora são só {{VAGAS_FIRMES_TXT}}. Se abrir mais alguma, aviso-te primeiro. Queres ficar na lista?
-
-Se abriu:
-> Abriu uma vaga. Pedidos completos até {{ENTRADA_FECHA}}, entrega até {{ENTREGA_ATE}}. Se quiseres, diz-me já.
-
-## "Podem mostrar o vídeo de exemplo?"
-> Posso mostrar-te um exemplo feito com personagens inventados. Vídeos de clientes só se mostram com autorização escrita, à parte, de cada pessoa que neles aparece.
-
-## "Isso não se faz numa aplicação de IA? Porque é que pago?"
-> Um clipe solto de uns segundos, sim. Um vídeo inteiro, com várias cenas, música original e acabamento, pede várias ferramentas, cada uma para a sua parte, muitas tentativas até sair bem e alguém que confira tudo. É esse trabalho que eu faço: tu mandas a foto, eu trato de tudo, e só pagas se gostares da prévia.
-
-## "Que IA é que usas?"
-> Várias, cada uma para a sua parte: imagem, movimento, música e acabamento. Vou trocando para usar sempre a melhor de cada momento. As que recebem as fotos estão na lista do aviso de privacidade.
-
-## "E se eu não gostar?"
-> Vês a prévia primeiro e podes pedir {{AJUSTES_TXT}}. Se mesmo assim não gostares, não pagas nada.
-
-## "Posso pagar por MB WAY no teu número?"
-> O pagamento é por transferência para a conta da empresa que passa a fatura. Não aceito pagamentos no meu número pessoal.
+## "Isso não se faz num aplicativo de IA?"
+> Um clipe solto, sim. Um vídeo com várias cenas, uma história, música e acabamento pede várias ferramentas, muitas tentativas e alguém que confira tudo. É esse trabalho que eu faço: você manda as fotos e só paga se gostar da prévia.
 
 ## "As minhas fotos ficam guardadas?"
-> Uso-as só para fazer o teu vídeo. Para isso envio-as a serviços externos de inteligência artificial (a lista vai no aviso de privacidade); cada serviço tem as suas regras, que eu não controlo. Do meu lado, apago-as até {{APAGAR_DIAS}} dias depois da entrega. Por isso te peço que confirmes que toda a gente que aparece sabe e autoriza. Não controlo as cópias que ficam no teu telemóvel e nas cópias de segurança do WhatsApp.
+> Uso só para fazer o seu vídeo. Para isso, envio a serviços externos de inteligência artificial (a lista vai no aviso de privacidade); cada um tem as suas regras, que eu não controlo. Do meu lado, apago em até {{APAGAR_DIAS}} dias depois da entrega.
+
+## "Recebi e não quero mais"
+> Sem problema. Você tem {{DIAS_ARREPENDIMENTO}} dias depois de receber para desistir. Vou devolver o valor inteiro que você nos pagou; só peço que apague o vídeo.
+
+## "Posso postar?"
+> Pode, nas suas redes pessoais, sem fins comerciais. Só mantenha o aviso de que foi feito com IA e confira que todo mundo que aparece está de acordo.
+
+## en-US
+
+**"Can my mom say something in the video?"**
+> Anyone made from a photo appears, reacts and dances, but doesn't speak. We don't have their voice, and a made-up one would break the spell. If the story needs a line, an invented character says it, or it appears on screen.
+
+**"How much is it?"**
+> Simple {{SIMPLES_US}}, Plus {{MODERADO_US}}, Freedom {{FREEDOM_US}}. You pay only after you've seen the preview and approved it.
+
+**"I've seen AI family videos for a lot less."**
+> Those are made automatically in a few minutes. Ours is made one at a time, with a person directing and checking every scene, and you see your own family in the preview before you pay anything.
+
+**"What happens to my photos?"**
+> I use them only for your video. To make it, they go to outside AI services (listed in the privacy notice), each with its own rules that I don't control. On my side, I delete them within {{APAGAR_DIAS}} days of delivery.
+
+**"I got it and changed my mind."**
+> No problem. You have {{DIAS_ARREPENDIMENTO}} days after delivery to cancel. I'll refund everything you paid us; I only ask you to delete the video.

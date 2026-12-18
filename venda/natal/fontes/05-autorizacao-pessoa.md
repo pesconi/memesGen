@@ -1,44 +1,57 @@
 # Texto de autorização de cada pessoa da foto
 
-Baseado no rascunho de `docs/consentimento.md` (rascunho-1, sem revisão de jurista), reduzido ao vídeo de dança. **Texto mudado em 2026-12-18:** o ponto 3 passou de "não autorizo IA externa" para a autorização de envio a serviços externos de IA, sem promessas sobre o que esses serviços fazem (resposta do dono à ficha M2) (`combos/05-privacidade-fornecedores.md`). Quem já assinou a versão antiga **não** autorizou este envio: precisa de assinar a nova antes de a sua foto seguir. **Cada pessoa envia do próprio telemóvel**, para o seu contacto, o texto abaixo (copiado e preenchido) **e** o áudio de confirmação. O "ele deixou" de quem encomendou não vale.
+Rascunho sem revisão de advogado. **Cada pessoa envia do próprio celular** o texto abaixo, copiado e preenchido, **e** o áudio. O "ele deixou" de quem encomendou não vale. Quem assinou uma versão anterior precisa assinar esta antes de a foto seguir para um serviço externo.
 
-## A. Texto fixo (a pessoa copia, preenche e envia)
+## A. pt-BR
 
-> **Autorização de uso de imagem — vídeo de dança de Natal**
+> **Autorização de uso de imagem — vídeo feito com inteligência artificial**
 >
-> Eu, [NOME COMPLETO], **sou maior de idade** e autorizo a {{EMPRESA}} a usar a minha imagem (a foto em que apareço) para criar, com inteligência artificial, **um vídeo de dança de Natal** em que apareço com a minha aparência, com roupa de Natal ou fantasia.
+> Eu, [NOME COMPLETO], **sou maior de idade** e autorizo a {{EMPRESA}} a usar a minha imagem (as fotos que enviei ou em que apareço) para criar, com inteligência artificial, um vídeo curto em que apareço com a minha aparência. Ocasião do vídeo: [OCASIÃO].
 >
-> 1. **Só imagem.** Não autorizo o uso da minha voz.
-> 2. **Uso do vídeo:** privado, para quem o encomendou. **Não autorizo** que o responsável o publique ou mostre a terceiros.
-> 3. **Serviços externos de IA:** autorizo que a minha foto seja enviada aos serviços externos de inteligência artificial indicados no aviso que recebi, alguns fora da União Europeia, para gerar este vídeo. Sei que cada serviço trata a imagem segundo as suas próprias regras, que o responsável não controla.
-> 4. **Validade:** esta autorização vale {{VALIDADE_AUTORIZACAO}} a contar de hoje.
-> 5. **Aviso:** o vídeo será identificado como feito com IA.
-> 6. **Quem encomendou recebe o ficheiro e pode partilhá-lo.** Sei que, se retirar esta autorização depois da entrega, as cópias do responsável são apagadas, mas **o vídeo que já foi entregue não é recolhido**.
-> 7. **Os meus direitos:** posso retirar esta autorização quando quiser, sem justificar, escrevendo para {{EMAIL}}; pedir acesso, correção ou apagamento; e reclamar à CNPD.
-> 8. **Conservação:** a foto e os recortes são apagados dos sistemas do responsável até {{APAGAR_DIAS}} dias depois da entrega do vídeo. O que cada serviço externo guarda segue as regras dele. A prova desta autorização (texto, áudio e data) fica guardada.
+> 1. **Só imagem.** Apareço, reajo, danço ou poso, sem falar. Não autorizo o uso nem a imitação da minha voz.
+> 2. **Uso do vídeo:** pessoal e familiar, de quem o encomendou, inclusive nas redes sociais pessoais dessa pessoa, sem fins comerciais. O cartão final pode trazer o nome do estúdio. **Não autorizo** que a empresa publique o vídeo ou o mostre a terceiros.
+> 3. **Validade:** esta autorização vale {{VALIDADE_MESES}} meses a partir de hoje.
+> 4. **Aviso:** o vídeo será identificado como feito com IA.
+> 5. **Quem encomendou fica com o arquivo.** Se eu retirar esta autorização depois da entrega, a empresa apaga as cópias dela, mas o vídeo já entregue não é recolhido.
+> 6. **Os meus direitos:** posso retirar esta autorização quando quiser, sem explicar, escrevendo para {{EMAIL}}; pedir acesso, correção ou exclusão; e reclamar à ANPD ou à CNPD.
+> 7. **Conservação:** as fotos e os recortes são apagados dos sistemas da empresa em até {{APAGAR_DIAS}} dias depois da entrega. O que cada serviço externo guarda segue as regras dele. A prova desta autorização fica guardada.
+>
+> **Em separado, sobre o envio a serviços externos de IA** (escreva "AUTORIZO" no fim):
+> As minhas fotos, com o meu rosto, podem ser enviadas aos serviços externos de inteligência artificial indicados no aviso que recebi, em outros países, só para fazer este vídeo. Sei que cada serviço trata a imagem segundo as suas próprias regras, que a empresa não controla, e que pode guardá-la e usá-la para melhorar os seus sistemas. Resposta: [AUTORIZO]
 >
 > Li o aviso de privacidade. Data: [DATA]
 
-## B. Roteiro do áudio de confirmação (10 a 15 segundos, a pessoa fala do próprio telemóvel)
+**Áudio (10 a 15 segundos):**
 
-> "O meu nome é [NOME COMPLETO]. **Sou maior de idade** e autorizo a {{EMPRESA}} a usar a minha imagem para um vídeo de dança de Natal e a enviá-la a serviços externos de inteligência artificial para fazer esse vídeo. Hoje é [DATA]."
+> "O meu nome é [NOME COMPLETO]. Sou maior de idade. Autorizo a {{EMPRESA}} a usar a minha imagem num vídeo feito com inteligência artificial e a enviar as minhas fotos a serviços externos de inteligência artificial para fazer esse vídeo. Hoje é [DATA]."
 
-Se a pessoa não quiser gravar o áudio, o pedido não entra: sem áudio, sem pedido.
+Sem a palavra "AUTORIZO" ou sem o áudio, o pedido não entra.
 
-## A2. Para os vídeos com fala (Pai Natal, Papai Noel) ou feitos a partir de vídeos do cliente
+## B. en-US
 
-O texto A foi escrito para o vídeo de dança (só imagem, a partir de uma foto). **Não cobre** um vídeo em que a pessoa aparece a falar, nem material enviado em vídeo. Nesses pedidos, a pessoa troca o título e o ponto 1 por:
-
-> **Autorização de uso de imagem — vídeo de Natal com falas**
+> **Image permission — video made with artificial intelligence**
 >
-> 1. **Imagem e falas criadas por IA.** Autorizo que a minha imagem (as fotos ou os vídeos em que apareço) seja usada para criar um vídeo de Natal em que apareço a falar. Sei que as falas são escritas pelo estúdio e ditas por uma **voz criada por inteligência artificial, que não é a minha**. Não autorizo a imitação da minha voz.
-
-*Texto novo de 2026-12-18, sem revisão de jurista; entra nas perguntas ao advogado.*
-
-## C. Versão à parte para "publicar" (só pedida DEPOIS da entrega, sem desconto em troca)
-
-> **Autorização adicional — mostrar o vídeo**
+> I, [FULL NAME], **am an adult** and I authorize {{EMPRESA}} to use my image (the photos I sent or appear in) to create, with artificial intelligence, a short video in which I appear looking like myself. Occasion: [OCCASION].
 >
-> Eu, [NOME COMPLETO], maior de idade, autorizo ainda a {{EMPRESA}} a mostrar o vídeo de dança de Natal em que apareço: ☐ em privado, a pessoas que vão ser clientes ☐ publicamente (redes sociais e site do responsável). Posso retirar esta autorização quando quiser escrevendo para {{EMAIL}}; o responsável deixa de o mostrar e, se estiver publicado, retira-o em até 7 dias. Esta autorização é independente do vídeo que encomendei: não recebo nem perco nada por a dar ou não. Data: [DATA]
+> 1. **Image only.** I appear, react, dance or pose, without speaking. I do not authorize my voice to be used or imitated.
+> 2. **Use of the video:** personal and family use by the person who ordered it, including that person's own social media, non-commercial. The closing card may show the studio's name. I do **not** authorize the company to publish the video or show it to others.
+> 3. **Term:** this permission is valid for {{VALIDADE_MESES}} months from today.
+> 4. **Notice:** the video will be labeled as made with AI.
+> 5. **The person who ordered it keeps the file.** If I withdraw this permission after delivery, the company deletes its copies, but the delivered video is not taken back.
+> 6. **My rights:** I can withdraw this permission at any time, without explaining, by writing to {{EMAIL}}, and ask to see, correct or delete my data.
+> 7. **Retention:** photos and crops are deleted from the company's systems within {{APAGAR_DIAS}} days of delivery. What each outside service keeps follows its own rules. Proof of this permission is kept.
+>
+> **Separately, about sending my photos to outside AI services** (write "I AGREE" at the end):
+> My photos, showing my face, may be sent to the outside artificial intelligence services listed in the notice I received, in other countries, only to make this video. I understand that each service handles the image under its own rules, which the company does not control; that it may analyze the geometry of my face to generate the video; and that it may keep the image and use it to improve its systems. Answer: [I AGREE]
+>
+> I have read the privacy notice. Date: [DATE]
 
-*Só se pede depois de o cliente receber o vídeo, a cada pessoa, e só se o cliente também concordar.*
+**Voice note (10 to 15 seconds):**
+
+> "My name is [FULL NAME]. I am an adult. I authorize {{EMPRESA}} to use my image in a video made with artificial intelligence and to send my photos to outside artificial intelligence services to make it. Today is [DATE]."
+
+## C. À parte, para "publicar" (só se pede DEPOIS da entrega, sem desconto em troca)
+
+> **Autorização adicional — mostrar o vídeo.** Eu, [NOME COMPLETO], maior de idade, autorizo ainda a {{EMPRESA}} a mostrar o vídeo em que apareço: ☐ em privado, a possíveis clientes ☐ publicamente, nas redes sociais e no site da empresa. Posso retirar esta autorização quando quiser, escrevendo para {{EMAIL}}; a empresa deixa de mostrar o vídeo e, se estiver publicado, retira-o em até 7 dias. Não recebo nem perco nada por autorizar ou não. Data: [DATA]
+
+> **Additional permission — showing the video.** I, [FULL NAME], an adult, also authorize {{EMPRESA}} to show the video in which I appear: ☐ privately, to potential customers ☐ publicly, on the company's social media and website. I can withdraw this permission at any time by writing to {{EMAIL}}; the company stops showing the video and, if published, removes it within 7 days. I gain and lose nothing by agreeing or not. Date: [DATE]
