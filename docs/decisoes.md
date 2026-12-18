@@ -4,7 +4,7 @@
 
 ### Sprint de Natal: 5 decisões para responder HOJE (sexta, 18 de dezembro)
 
-Em 2026-12-18 você decidiu que os vídeos personalizados são o produto principal e que a meta é faturar ainda neste Natal. As fichas antigas (F1 a F19) foram escritas para vender só em janeiro. Estas 5 fichas novas (N1 a N5) juntam o que delas é preciso para vender **nesta semana**. Cada uma diz quais fichas antigas ela resolve. Pode responder só com as letras, por exemplo: "N1 A, N2 A, N3 A, N4 A, N5 A".
+Em 2026-12-18 você decidiu que os vídeos personalizados são o produto principal e que a meta é faturar ainda neste Natal. As fichas antigas (F1 a F19) foram escritas para vender só em janeiro. Estas 5 fichas novas (N1 a N5) juntam o que delas é preciso para vender **nesta semana**. A tabela "O que acontece com cada ficha antiga", logo depois das cinco fichas, mostra qual ficha nova resolve cada antiga e o que fica para janeiro. Pode responder só com as letras, por exemplo: "N1 A, N2 A, N3 A, N4 A, N5 A".
 
 **O que sobra para você fazer hoje se disser sim a tudo** (cerca de 1 hora):
 1. Assistir à primeira encomenda quando ficar pronta e dizer se serve de exemplo.
@@ -61,51 +61,48 @@ Em 2026-12-18 você decidiu que os vídeos personalizados são o produto princip
 
 ### DECISÃO N2 — Como receber o dinheiro dentro da lei, já nesta semana: pela sua empresa
 
-**O que você está aprovando:** as vendas do Sprint são faturadas pela sua empresa (a sociedade por quotas que você já tem, de software), e não em seu nome pessoal. O cliente paga por transferência para a conta da empresa; a fatura sai do programa de faturação da empresa, com o IVA do regime em que ela está. Hoje você manda ao contabilista da empresa uma mensagem (o texto fica pronto) pedindo três coisas: confirmar que pode faturar já, acrescentar nas Finanças a atividade de produção de vídeo, e tratar da mudança do objeto social. Não se abre atividade em seu nome.
+**O que você está aprovando:** as vendas do Sprint são faturadas pela sua empresa (a sociedade por quotas de software que você já tem), e não em seu nome pessoal. O cliente paga por transferência para a conta da empresa; a fatura sai do programa de faturação da empresa, com o IVA do regime em que ela está. Hoje você manda ao contabilista da empresa uma mensagem (o texto fica pronto) com duas perguntas: se pode faturar já "produção de vídeo personalizado", e se por agora basta acrescentar nas Finanças a atividade de produção de vídeo. A mudança do objeto social fica para janeiro, e só se o negócio continuar. Não se abre atividade em seu nome.
+
+**Gasto agora: 0 €.** Os cerca de 200 € do registo do objeto social (valor não confirmado) só em janeiro, com o seu ok.
 
 **Por que agora:** sem fatura não há venda legal. Você informou hoje que já tem uma empresa, o que dispensa abrir atividade como pessoa. Mas a empresa não tem a atividade de vídeo, e isso precisa de um passo do contabilista. É a decisão que destrava a cobrança.
 
 **Antes de responder, preciso de quatro informações:**
-- a empresa cobra IVA normalmente (23 %) ou está no regime de isenção de pequenas empresas?
-- a empresa tem outros sócios além de você? (atividade nova, com risco próprio, pede o acordo deles)
+- a empresa cobra IVA normalmente (23 %)?
+- há outros sócios além de você? sim ou não;
 - o contabilista responde nesta semana?
-- a empresa já tem programa de faturação e livro de reclamações eletrônico?
+- a empresa já tem programa de faturação, livro de reclamações eletrônico e algum seguro?
 
 **Contexto que você precisa saber:**
 - A empresa (fato: certidão permanente, lida pelo maestro): sociedade por quotas, você é o gerente e assina sozinho. O objeto é programação, consultoria e serviços de informática, portais web, consultoria de gestão e comércio de computadores e programas. A atividade principal é programação informática (código 62100) e há seis secundárias, todas de informática, consultoria ou comércio. **Não há atividade de produção de vídeo, e o objeto não fala de vídeo.**
-- Dá para faturar já mesmo assim? Leitura nossa, a confirmar com o contabilista: sim. A lei das sociedades (artigo 6.º do Código das Sociedades Comerciais) diz que o objeto não limita o que a empresa pode validamente contratar; ele obriga o gerente a não sair dele. Ou seja, a venda e a fatura valem, mas a situação tem de ser regularizada. Chamar o vídeo de "serviço de informática" para caber nas atividades atuais seria forçar a descrição: a fatura deve dizer o que é ("produção de vídeo personalizado").
-- Acrescentar a atividade nas Finanças: é uma declaração de alterações, feita online no Portal das Finanças; o código próprio é "produção de filmes e vídeos" (59110, a confirmar na tabela em vigor). Numa empresa, quem entrega essa declaração é normalmente o contabilista certificado (não confirmado em fonte oficial). O prazo legal para comunicar uma atividade nova é de 15 dias (memória nossa, não verificada).
-- Só que as Finanças aceitam a atividade nova se ela couber no objeto social (fonte: guia sobre códigos de atividade de empresas). Como o objeto não fala de vídeo, o caminho completo é: decisão dos sócios, alteração do contrato da sociedade e registo, que se pede online no serviço Empresa Online (fonte: gov.pt). O custo do registo é da ordem de 200 € (memória nossa, não verificada; o contabilista confirma) e é um gasto: precisa do seu ok. É improvável que fique registado antes do dia 24; pela leitura acima, não precisa ficar para a primeira fatura sair.
-- IVA: se a empresa está no regime normal, os 69 € já incluem 23 % de IVA; ficam cerca de 56 € para a empresa por vídeo. No Sprint inteiro, a diferença é de uns 50 a 65 €.
-- Dinheiro de empresa entra na conta da empresa: a lei obriga as sociedades a movimentar a atividade por conta bancária própria (artigo 63.º-C da Lei Geral Tributária). Por isso o cliente paga por transferência para a conta da empresa (a transferência imediata é grátis na maioria dos bancos), e **não** por MB WAY para o seu número pessoal.
-- Vantagem que não é fiscal: se alguém processar por uso de imagem, quem responde é a empresa, com o patrimônio dela, e não a sua casa. Isso resolve a antiga dúvida "pessoa ou empresa". O reverso: a atividade nova, com fotos de pessoas reais, passa a ser um risco da sua empresa de software.
-- A alternativa pessoal (abrir atividade como trabalhador independente, grátis e online) não cobraria IVA até 15 000 € por ano e aceitaria MB WAY pessoal, mas põe o risco no seu nome, cria uma segunda situação fiscal e de Segurança Social para acompanhar, e o desconto de imposto do primeiro ano não vale para quem recebe salário (fonte: artigo 31.º do código do IRS).
-- Clientes no Brasil neste Natal: só por transferência internacional para a conta da empresa. A recomendação é vender neste Natal só a quem está em Portugal.
+- Dá para faturar já mesmo assim? Leitura nossa, a confirmar com o contabilista: sim. A lei das sociedades (artigo 6.º do Código das Sociedades Comerciais) diz que o objeto não limita o que a empresa pode validamente contratar; ele obriga o gerente a não sair dele. A venda e a fatura valem, mas a situação tem de ser regularizada. A fatura deve dizer o que é ("produção de vídeo personalizado"); chamar de "serviço de informática" para caber nas atividades atuais seria forçar a descrição.
+- Acrescentar a atividade nas Finanças: é uma declaração de alterações, online, no Portal das Finanças. O código adequado é o de produção de filmes e vídeos (59110; a confirmar na tabela do INE). Numa empresa, quem a entrega é normalmente o contabilista certificado (não confirmado em fonte oficial).
+- As Finanças pedem que a atividade caiba no objeto social (fonte: guia sobre códigos de atividade de empresas). Por isso a pergunta ao contabilista é se, por agora, basta a atividade secundária. Se não bastar, o caminho completo é alterar o contrato da sociedade e registar, o que se pede online no serviço Empresa Online (fonte: gov.pt). Dificilmente fica pronto antes do dia 24 e, pela leitura acima, não precisa ficar para a primeira fatura sair.
+- IVA: desde julho de 2025 uma empresa também pode estar na isenção de pequenos negócios (até 15 000 € por ano; fonte: Ordem dos Contabilistas e Portal das Finanças). Com a receita de consultoria, a sua provavelmente passa desse valor e cobra 23 %. Nesse caso os 69 € já incluem o IVA e ficam cerca de 56 € por vídeo.
+- Fatura: é obrigatória mesmo para particular sem número fiscal ("consumidor final"), emitida até o 5.º dia útil depois da entrega. O programa certificado da empresa comunica às Finanças sozinho.
+- Dinheiro de empresa entra na conta da empresa (artigo 63.º-C da Lei Geral Tributária). O cliente paga por transferência para a conta da empresa, **não** por MB WAY para o seu número pessoal.
+- Risco de imagem: a empresa reduz o seu risco pessoal, mas **não o elimina**. Como é você quem faz o vídeo, pode responder pessoalmente por um ato ilícito seu (artigo 483.º do Código Civil; artigos 78.º e 79.º do Código das Sociedades). E a atividade nova, com fotos de pessoas reais, passa a ser um risco da sua empresa de software.
+- Proteção de dados: a empresa passa a ser a responsável pelo tratamento das fotos. O nome dela aparece na autorização e na política de privacidade.
+- Seguro: se a empresa tem seguro de responsabilidade, convém confirmar se cobre a atividade nova. Provavelmente não.
 - Isto é um mapa, não aconselhamento fiscal. Em empresa, quem dá a palavra final é o contabilista certificado.
 
 **Opções:**
 - **A) Vender pela empresa; mensagem ao contabilista hoje; cobrar só depois de a prévia ser aprovada (recomendada).**
-  - Na prática: os pedidos entram já. Como o cliente só paga depois de aprovar a prévia (ficha N3, opção A), as primeiras faturas caem entre 21 e 23 de dezembro, e o contabilista tem até lá para confirmar e entregar a declaração.
-  - Ganho: nenhuma abertura nova; fatura, conta e contabilista já existem; o risco de imagem fica na empresa, não em você.
-  - Riscos: o contabilista não responder antes da primeira cobrança (chance média; impacto médio: a cobrança espera, o vídeo é entregue e a fatura sai quando ele confirmar). Faturar fora do objeto e ser notado antes da regularização (chance baixa; impacto baixo: é falha de cadastro, corrige-se com a declaração e o registo). Uma reclamação de imagem atingir a empresa de software (chance baixa com as regras da ficha N4; impacto alto). Outros sócios não concordarem (só se existirem).
-  - Custo: 23 % de IVA se a empresa estiver no regime normal; registo do objeto, cerca de 200 € (a confirmar; só com o seu ok). Dá para voltar atrás? Sim: para de faturar vídeos; a alteração do objeto não atrapalha a empresa.
+  - Na prática: os pedidos entram já. Como o cliente só paga depois de aprovar a prévia (ficha N3), as primeiras faturas caem entre 21 e 23 de dezembro, e o contabilista tem até lá para responder.
+  - Ganho: nenhuma abertura nova; fatura, conta e contabilista já existem; o risco pessoal diminui.
+  - Riscos: o contabilista não responder antes da primeira cobrança (chance média; impacto médio: o vídeo é entregue e a fatura tem 5 dias úteis para sair). Faturar fora do objeto e ser notado antes da regularização (chance baixa; impacto baixo: falha de cadastro, que se corrige). Uma reclamação de imagem atingir a empresa de software, e você pessoalmente (chance baixa com as regras da ficha N4; impacto alto).
+  - Custo: 0 € agora; o IVA de cada venda, se a empresa o cobra. Dá para voltar atrás? Sim: para de faturar vídeos.
 - **B) Vender pela empresa só depois de o contabilista confirmar por escrito.**
   - Ganho: nenhuma fatura sai sem o aval de quem responde pela contabilidade.
-  - Riscos: se ele só responder depois do Natal, o Sprint entrega os vídeos sem cobrar (chance média; impacto: a receita de dezembro vira receita de janeiro).
+  - Riscos: se ele só responder depois do Natal, os vídeos do Sprint são entregues sem cobrar (chance média).
   - Custo: tempo. Dá para voltar atrás? Sim.
-- **C) Abrir atividade em seu nome e deixar a empresa de fora.**
-  - Ganho: sem IVA até 15 000 € por ano; MB WAY pessoal; a empresa de software fica isolada desse risco.
-  - Riscos: você responde com o seu patrimônio pessoal por uma reclamação de imagem (chance baixa, impacto alto). Duas situações fiscais para manter (certo). Efeitos na Segurança Social por acumular com a gerência (não verificados).
-  - Custo: 0 € para abrir. Dá para voltar atrás? Fechar é grátis, com efeitos no imposto por 5 anos.
-- **D) Não cobrar em dezembro.**
-  - Ganho: nenhum risco fiscal agora.
-  - Riscos: sem receita no Natal (certo).
+- **C) Deixar a empresa de fora:** abrir atividade em seu nome (sem IVA até 15 000 € por ano e a empresa isolada, mas o risco fica todo em você e são duas situações fiscais a manter), ou não cobrar nada em dezembro (sem risco fiscal e sem receita).
 
-**Recomendação:** A. A empresa já tem tudo o que demoraria a montar, e limita o risco ao patrimônio dela. A condição é a mensagem ao contabilista sair hoje.
-**Segunda opinião (Fable):** o revisor leu a versão anterior desta ficha, que propunha abrir atividade em seu nome. Avisou que esse caminho custaria mais imposto do que parecia (até cerca de 1 000 € somados em 2027 e 2028 se o negócio crescer), que faturas avulsas para várias vendas não se sustentam, e que o MB WAY pessoal para uso comercial devia ser confirmado com o banco. A versão pela empresa foi escrita depois, com o fato novo que você deu, e ainda não passou por segunda opinião: o maestro passa-a pelo revisor antes de registrar a sua resposta.
+**Recomendação:** A. A empresa já tem tudo o que demoraria a montar. A condição é a mensagem ao contabilista sair hoje.
+**Segunda opinião (Fable, às cegas, sobre esta versão):** concorda com A. Corrigiu três pontos, já incluídos: a empresa reduz o risco pessoal mas não o elimina; a mudança do objeto social fica para janeiro, e ao contabilista pergunta-se se por agora basta a atividade secundária; e a empresa provavelmente cobra 23 % de IVA.
 **Se você não responder:** nada é cobrado. Uma sessão deixa pronta a mensagem ao contabilista e o texto da fatura.
 
-**Responda:** A, B, C ou D, mais as quatro informações de "antes de responder".
+**Responda:** A, B ou C, mais as quatro informações de "antes de responder".
 
 ---
 
@@ -232,7 +229,33 @@ Em 2026-12-18 você decidiu que os vídeos personalizados são o produto princip
 
 ### Fichas antigas (F1 a F19), escritas em 2026-12-17 e 18 para vender só em janeiro
 
-As fichas N1 a N5, acima, substituem para o Sprint de Natal o que era urgente nestas. As que sobram ficam para janeiro; nenhuma foi apagada.
+As fichas N1 a N5, acima, substituem para o Sprint de Natal o que era urgente nestas. As que sobram ficam para janeiro; nenhuma foi apagada. **Você não precisa responder a nenhuma ficha antiga agora.**
+
+#### O que acontece com cada ficha antiga
+
+| Ficha antiga | Assunto | O que acontece |
+|---|---|---|
+| F1 | Quando começar a cobrar | **Substituída pela N1** |
+| F3 | Abrir atividade nas Finanças | **Resolvida pela N2:** fatura-se pela empresa que você já tem; não se abre atividade em seu nome (salvo se você escolher a opção C da N2) |
+| F7 | Pessoa singular ou empresa | **Resolvida pela N2:** a empresa já existe |
+| F12 | Pacote Dança | **Substituída pela N3** |
+| F13 | Vídeos por semana e prazos | No Sprint vale a N3 (2 vagas firmes e 2 condicionais). A capacidade de rotina volta em janeiro, com os tempos medidos |
+| F14 | Como cobrar e o que fazer se atrasar | No Sprint vale a N3 (paga depois da prévia). A regra de rotina volta em janeiro |
+| F15 | Revisões incluídas | No Sprint vale a N3 (uma rodada, na prévia). Volta em janeiro |
+| F4 | Preços em euros e em reais | No Sprint só o Dança a 69 € (N3). A tabela inteira volta em janeiro |
+| F16 | Menores e divulgação | No Sprint vale a N4 (só adultos; divulgação à parte). Menores voltam em janeiro, com advogado |
+| F19 | Quem confere os rostos | **Substituída pela N4** no Sprint (você confere). IA externa volta em janeiro |
+| F18 | Nome do estúdio | Adiada pela N5 para janeiro; a lista de 5 nomes fica pronta até lá |
+| F5 | Orçamento de anúncios | Adiada pela N5: sem anúncio no Sprint |
+| F17 | Contas, domínio e onde ficam os arquivos | No Sprint, WhatsApp ou e-mail e exclusão manual (N4). Janeiro |
+| F2 | Meios de pagamento em Portugal | No Sprint, transferência para a conta da empresa (N2). Meios automáticos em janeiro, já em nome da empresa |
+| F9 | Advogados | **Primeira de janeiro.** Condição para anúncio e para vender a desconhecidos |
+| F8 | Seguro de responsabilidade civil | Janeiro, logo depois da F9: o risco de imagem passa a ser da empresa |
+| F11 | Como receber do Brasil | Janeiro |
+| F6 | Comissão dos sócios | Janeiro |
+| F10 | Próximos países | Janeiro |
+
+**Ordem sugerida para janeiro**, depois do balanço do Sprint: F9 (advogado), F8 (seguro), F2 e F11 (pagamentos), F17 e F18 (contas e nome), F13 e F4 (capacidade e preços, com números reais), F14 e F15 (cobrança e revisões), F16 e F19 (menores e IA externa), F5 (anúncio), F6 e F10. A ordem antiga, escrita para vender em janeiro, fica abaixo como estava.
 
 **19 fichas de venda e operação sem resposta (F1 a F19).** Nenhuma bloqueia a fase A (o vídeo de Natal). Todas bloqueiam alguma entrega da fase E (venda e operação). As fichas técnicas mais abaixo (D6, D8, D9) estão respondidas ou encerradas.
 
@@ -726,4 +749,5 @@ As licenças não verificadas (ACE-Step, RIFE) não impedem o uso próprio. Prec
 - **Comprar RAM:** só com as medições da entrega 1.2.
 - **Mudar o produto:** só se a semelhança do rosto reprovar na entrega B2.
 - **D7 — custom node de voz (Chatterbox):** quando a A7 chegar à voz pt-BR.
-- **Venda (rever a D2):** ficha depois da fase A, com as licenças da D6 lidas.
+- **Venda (rever a D2):** virou a ficha N1 do Sprint de Natal (2026-12-18).
+- **Produção na nuvem:** ficha de dinheiro e de privacidade depois do balanço do Sprint (nota em `docs/plano.md`, seção do Sprint).

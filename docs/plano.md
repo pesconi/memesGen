@@ -6,13 +6,25 @@ Rumo (D5, 2026-12-17): estúdio local de vídeos curtos com qualidade profission
 
 ## 1. Painel
 
-**Próximas: A6 e A7a, já abertas em outras sessões.** A4 fechada em 2026-12-17 com regra nova (D9): **o 3 de 3 com fala não foi atingido** (melhor: 2 de 3, com ressalvas); cada fala usa até 3 seeds, parando na primeira aprovada, e vai à revisão humana se as 3 falharem. A tomada calada passou em 3 de 3. A5, revelação da máscara, feita em 2026-12-17 com corte seco (resultado na seção da entrega). A1, A2 e A3 feitas em 2026-12-17: roteiro em `projetos/natal/roteiro.md` (8 tomadas, 28 s), quadros t2i em `projetos/natal/quadros/` e os quadros finais com personagens iguais em `projetos/natal/quadros/a3/` (tabela na seção 8 do roteiro). As entregas A4 a A6 não precisam baixar nada. **D6 respondida** (2026-12-17, opção A): RIFE e SeedVR2 já baixados para a A7. Nenhuma ficha aberta. Infraestrutura pronta: `/meme` (1.3), fila SQLite (2.1, `npm test` com 50 testes) e os testes de qualidade TQ1 a TQ4B.
+**Foco desde 2026-12-18: Sprint de Natal.** O dono decidiu que os vídeos personalizados vendidos são o produto principal e que a meta é faturar ainda neste Natal. O PC e o trabalho dele ficam nesse foco; a A8 (vídeo de Natal de demonstração) e o resto das fases A a E ficam em pausa, salvo o que o Sprint puxa. O plano dia a dia está na seção 5, "Sprint de Natal".
+
+**Onde estamos:**
+- A primeira encomenda (6 pessoas dançando, de um amigo do dono) está sendo terminada noutra sessão. É a única prova de qualidade do Dança e a primeira medida de tempo de um vídeo inteiro.
+- **5 decisões do dono, para hoje** (fichas N1 a N5, no topo de `docs/decisoes.md`): começar a cobrar já; faturar pela empresa que ele já tem; vender só o Dança a 69 €, com 2 vagas firmes e 2 condicionais até 23/12; regras para fotos de pessoas reais; vender sem marca nova, por mensagem direta. Sem a primeira, nada é oferecido com preço.
+- **Portão de sábado, 19, às 12h:** a oferta só sai com a primeira encomenda pronta, cronometrada e aprovada, as licenças lidas (S1) e a pasta de clientes fora do alcance das sessões (S3). Se falhar, o Natal vira vídeos grátis para conhecidos.
+- **Próximas entregas, que podem ser abertas já:** S1 (licenças), S2 (kit de venda em texto) e, quando a primeira encomenda liberar a placa, S3 (produção repetível do Dança).
+
+**O que só o dono faz hoje:** assistir à primeira encomenda; responder N1 a N5; mandar a mensagem ao contabilista da empresa; entrar no Hugging Face para a S1 ler as licenças.
+
+**Fica para janeiro:** advogado, objeto social da empresa, nome e site, meios de pagamento automáticos, agenda e página do pedido, anúncio, menores, vídeos com fala, produção na nuvem (lista na seção do Sprint).
+
+**Estado anterior, da fase A (em pausa):** A6 e A7a já foram abertas em outras sessões. A4 fechada em 2026-12-17 com regra nova (D9): **o 3 de 3 com fala não foi atingido** (melhor: 2 de 3, com ressalvas); cada fala usa até 3 seeds, parando na primeira aprovada, e vai à revisão humana se as 3 falharem. A tomada calada passou em 3 de 3. A5, revelação da máscara, feita em 2026-12-17 com corte seco (resultado na seção da entrega). A1, A2 e A3 feitas em 2026-12-17: roteiro em `projetos/natal/roteiro.md` (8 tomadas, 28 s), quadros t2i em `projetos/natal/quadros/` e os quadros finais com personagens iguais em `projetos/natal/quadros/a3/` (tabela na seção 8 do roteiro). As entregas A4 a A6 não precisam baixar nada. **D6 respondida** (2026-12-17, opção A): RIFE e SeedVR2 já baixados para a A7. Nenhuma ficha aberta. Infraestrutura pronta: `/meme` (1.3), fila SQLite (2.1, `npm test` com 50 testes) e os testes de qualidade TQ1 a TQ4B.
 
 **Novo foco (usuário, 2026-12-17):** vídeo realista. A linha do personagem bonequinho (Pipo) e da deriva do laço foi abandonada a pedido do usuário. Análise do vídeo de referência e teste mínimo proposto em `docs/referencia-realista.md`. D8 encerrada: no teste de 2026-12-17 o LTX-2.5 gerou 4 clipes de 4 s com fala em pt-BR, rosto estável e boca no tempo da voz, e o usuário ouviu e aprovou ("Sim, serve"). A fala sai do próprio LTX-2.5, sem download; a opção B (Chatterbox + InfiniteTalk) fica dispensada por ora (seção 5 de `docs/referencia-realista.md`).
 
 **Descoberta do replano:** o fluxo `workflows/ltx_i2v.json` já usa dois estágios (meia resolução, ampliador latente x2, segundo amostrador). A deriva do TQ4B aconteceu com isso ligado; na A4 vale para tomadas realistas (resolução maior, movimento lento, tomadas curtas). O DFR com IC-LoRA fica como plano B.
 
-**Venda e operação (2026-12-18):** a fase E (E1 a E13, depois da A8) transforma a estratégia de `docs/comercial.md` e `docs/operacao.md` em entregas. Ela não usa a placa antes da A8. Há 19 fichas do dono sem resposta em `docs/decisoes.md` (F1 a F19); a primeira, quando começar a cobrar, destrava as outras.
+**Venda e operação (2026-12-18; substituído no mesmo dia pelo Sprint de Natal):** a fase E (E1 a E13, depois da A8) transforma a estratégia de `docs/comercial.md` e `docs/operacao.md` em entregas. Ela não usa a placa antes da A8. Há 19 fichas do dono sem resposta em `docs/decisoes.md` (F1 a F19); a primeira, quando começar a cobrar, destrava as outras.
 
 **Aceites antigos ainda pendentes (usuário):**
 - aprovar o servidor comfy-mcp no Claude Code (1.1);
@@ -21,6 +33,12 @@ Rumo (D5, 2026-12-17): estúdio local de vídeos curtos com qualidade profission
 
 | Entrega | O que o usuário ganha | Depende de | Decisão | Modelo da sessão | Estado |
 |---|---|---|---|---|---|
+| **S1** | Saber se o que entra no vídeo pode ser vendido (licenças) | — | dono: login no Hugging Face | Sonnet | **a fazer, sex 18**; não usa a placa |
+| **S2** | Textos prontos: oferta, condições, autorização, mensagem ao contabilista | — | N1 a N5 (escreve com as recomendações) | Sonnet | **a fazer, sex 18**; não usa a placa |
+| **S3** | O Dança sai por um comando, com prévia e pasta de clientes protegida | primeira encomenda terminada | N4 | Opus | **a fazer, sex 18 e sáb 19** |
+| **S4** | Exemplo para mostrar, com personagens inventados | S3 | dono aprova | Sonnet | a fazer, sáb 19 |
+| **S5** | Pedidos pagos produzidos e entregues até 23/12 | portão de sábado; N1 a N4 | dono em cada pedido | Opus | a fazer, dom 20 a qua 23 |
+| **S6** | Balanço: tempos reais, o que quebrou, fichas de janeiro | S5 | — | Sonnet | a fazer, 26 a 30 |
 | A1 | Roteiro e cenas do vídeo de Natal | — | — | Opus | feita (2026-12-17); usuário lê o roteiro, sem bloquear |
 | A2 | Quadros-chave de cada cena | A1 | — | Sonnet | feita (2026-12-17); usuário olha as imagens, sem bloquear |
 | A3 | Personagens iguais em todas as cenas | A2 | — | Opus | feita (2026-12-17); usuário olha `quadros/a3/folha-a3.jpg`, sem bloquear |
@@ -29,7 +47,7 @@ Rumo (D5, 2026-12-17): estúdio local de vídeos curtos com qualidade profission
 | A6 | Conferência automática dos quadros | A4 | — | Sonnet | **parcial** (2026-12-17): pega legenda e parte das mudanças de objeto; **rosto e boca não**, precisam de outro revisor |
 | I1 | Porteiro automático (antiga 2.3) | 2.1 | aceite: ver os dois sinais em renders reais do youtubeGen | Opus | feita, aceite pendente (2026-12-17) |
 | A7 | Acabamento: ampliar, suavizar, voz, música, efeitos, legenda, cor | A4 | D6; D7 para a voz Chatterbox | Sonnet (A7a, A7c, A7d), Opus (A7b) | a fazer (A7a, A7c e A7d feitas; falta A7b, a voz) |
-| A8 | Vídeo de Natal completo, 20–30 s | A5, A6, A7, I1 | **aceite da fase: o usuário diria que pagaria** | Opus | a fazer |
+| A8 | Vídeo de Natal completo, 20–30 s | A5, A6, A7, I1 | **aceite da fase: o usuário diria que pagaria** | Opus | **em pausa** (2026-12-18: foco no Sprint de Natal) |
 | B1 | Registro de consentimento (antiga 2.2) | 2.1 | revisar o rascunho do termo (não bloqueia) | Sonnet | feita (2026-12-17) |
 | B2 | Rosto real nos quadros-chave (antiga 3.1) | A8, B1 | aprovar a semelhança | Opus | a fazer |
 | B3 | Voz clonada com autorização | B1, A7b | D7 | Opus | a fazer |
@@ -126,6 +144,150 @@ Cada registro guarda: apelido da pessoa, adulto ou menor, responsável (se menor
 ## 5. Entregas
 
 Regras de todas as entregas: uma geração por vez; `scripts/porteiro.ps1` antes de cada geração até a I1 existir; `free_memory` entre gerações; só personagens inventados na fase A; nada pago; custom node ou download só com ficha aprovada. Pasta de trabalho: `projetos/<nome>/`, ignorada pelo Git, exceto o roteiro e as notas em texto.
+
+### Sprint de Natal (18 a 24 de dezembro de 2026)
+
+**Objetivo:** receber as primeiras encomendas pagas e entregá-las até quarta, 23 de dezembro, sem quebrar a lei e sem prometer o que um PC não entrega. Decisão do dono de 2026-12-18 (em `docs/decisoes.md`, "Decididas"). O Sprint passa à frente de tudo: a A8 e o resto das fases A a E ficam em pausa, salvo o que o Sprint puxa.
+
+**O Sprint depende de 5 respostas do dono** (fichas N1 a N5, no topo de `docs/decisoes.md`): cobrar já; faturar pela empresa que o dono já tem; o que vender, vagas e prazo; regras para fotos de pessoas; nome e canal. As entregas S1 a S3 preparam tudo sem esperar as respostas; nada é oferecido com preço antes da N1, e nada é cobrado antes da N2.
+
+**O mínimo que se vende** (se o dono aprovar as recomendações):
+- um produto só, o **Dança**: 20 a 30 s, vertical, até 6 adultos de uma foto, sem fala, trilha original, roupas de Natal ou fantasias originais; 69 €;
+- **2 vagas firmes** com entrega até 23/12 às 22h, e **mais 2 condicionais**, que só abrem depois de um vídeo inteiro entregue no tempo previsto;
+- o pedido entra na fila com a foto e a autorização de cada pessoa; a entrada fecha na segunda, 21, às 12h;
+- o cliente paga tudo depois de aprovar a prévia, e tem 12 horas para responder a ela;
+- **lista de reserva para janeiro**, sem pagamento (no máximo 4 nomes), para quem chegar depois;
+- só por mensagem direta do dono a conhecidos e indicações, em Portugal; sem publicação aberta, sem anúncio, sem site, sem marca nova;
+- quem fatura é a Lda. do dono; o cliente paga por transferência para a conta da empresa.
+
+**Por que 2 vagas firmes:** nenhum vídeo inteiro foi entregue ainda, e a ampliação de um vídeo de dança nunca foi cronometrada. A estimativa é de 4 h de placa por Dança (6 h se o erro for o máximo de 50 %) e 1h30 a 2h30 de pessoa. O cenário prudente de `docs/operacao.md` (seção 2.3) é cerca de 4 h vendáveis de placa por dia, com alguém presente: um Dança por dia. O que mais atrasa são as 6 autorizações por pedido e as respostas do cliente. Um revisor independente derrubou a primeira versão (4 vagas firmes).
+
+**Regras do Sprint:**
+- **Portão de sábado, 19, às 12h.** A oferta só é enviada se, até essa hora: (1) a primeira encomenda estiver pronta com a ampliação final, cronometrada e aprovada pelo dono como exemplo; (2) a S1 tiver lido as licenças e nada do caminho do Dança estiver como "não pode" ou "não lida"; (3) a barreira da pasta de clientes (S3) existir. Se falhar, o Natal vira vídeos grátis para conhecidos, e o Sprint mede e corrige.
+- **Faturação:** nenhuma fatura sai sem o contabilista da empresa confirmar (ficha N2). Como o cliente só paga depois da prévia, as primeiras cobranças caem entre 21 e 23.
+- **Pessoas reais:** só adultos; cada pessoa da foto manda a própria autorização por escrito; registro no sistema de consentimento antes de gerar; o dono confere os rostos, na prévia e depois da ampliação; a pasta de clientes fica fora do alcance das sessões (ficha N4).
+- **Nenhuma sessão cria conta, publica, envia mensagem, cobra ou gasta.** O que exige isso para no dono, com o passo exato.
+- **Uma geração por vez.** Só uma sessão usa a placa. As entregas de texto correm em paralelo, sem tocar nos arquivos umas das outras.
+- **Prazo que não se cumpre não se cobra:** se um vídeo não sair até 23/12 às 22h, o cliente não pagou nada e escolhe entre desistir ou receber depois com 20 % de desconto (regra de atraso de `docs/operacao.md`). Não se entrega vídeo sem conferência para cumprir prazo.
+
+#### Dia a dia
+
+| Dia | Sessões (sem o dono) | Dono |
+|---|---|---|
+| **Sex 18** | S1 licenças; S2 kit de venda em texto; S3 produção repetível do Dança (depois de a primeira encomenda liberar a placa) | Assistir à primeira encomenda; responder N1 a N5; mandar a mensagem ao contabilista; login no Hugging Face para a S1; contar às 6 pessoas da primeira encomenda como os rostos foram conferidos |
+| **Sáb 19** | S3 termina com um pedido de teste; S4 exemplo para mostrar; **12h: portão** | Decidir no portão; se passar, enviar a oferta por mensagem direta a 10 a 15 conhecidos; conferir o livro de reclamações eletrônico da empresa |
+| **Dom 20** | S5 produção do pedido 1 | Recolher autorizações; conferir rostos; mostrar a prévia |
+| **Seg 21** | S5 produção do pedido 2; **12h: fecha a entrada** | Abrir as 2 vagas condicionais só se um vídeo inteiro saiu no tempo; emitir a fatura de cada pagamento, com o aval do contabilista |
+| **Ter 22** | S5 produção (pedidos 3 e 4, se abertos); **12h: regra de parada** | Conferir, aprovar, cobrar |
+| **Qua 23** | S5 últimas ampliações; último vídeo entregue até 22h | Conferir depois da ampliação; entregar |
+| **Qui 24** | nada agendado: folga para imprevisto | Pedir um depoimento a cada cliente |
+| **26 a 30** | S6 balanço do Sprint | Ler o balanço; marcar advogado para janeiro; acompanhar com o contabilista a mudança do objeto da empresa |
+
+#### Entregas do Sprint
+
+As três primeiras não precisam do dono para começar e podem ser abertas já, cada uma numa sessão.
+
+### Entrega S1 — Licenças do que entra num vídeo vendido
+**Dia:** sex 18; tem de fechar antes do portão de sábado às 12h. **Modelo:** Sonnet. **Usa a placa:** não. **Exige o usuário:** 5 minutos (entrar no Hugging Face e aceitar os termos do FLUX.3 Klein e do LTX-2.5, para os textos abrirem). É a E2 reduzida ao caminho do Dança.
+**Fazer:** ler o texto de cada licença do que a primeira encomenda usou: LTX-2.5 (vídeo), FLUX.3 Klein (edição da imagem), ACE-Step 1.5 XL (música), SeedVR2 e RIFE (ampliar e suavizar), os codificadores de texto (Gemma no LTX, Qwen3 no ACE-Step) e a fonte das legendas. Anotar em `docs/operacao.md`, seção 7.4: pode vender, pode com condição, ou não pode; o link e a data da leitura.
+**Aceite:**
+- uma linha por peça, nenhuma "não lida"; o que não pôde ser lido por falta de login fica marcado "espera o dono", com o link exato;
+- para cada "não pode", a troca proposta entre o que já está instalado ou tem licença Apache 2.0 ou MIT (ex.: Qwen-Image-Edit no lugar do Klein), com o tamanho do download e o que custa em tempo: baixar, refazer o fluxo e testar se os rostos continuam parecidos;
+- uma frase de veredito no topo: "o caminho do Dança pode ser vendido", "pode com estas condições" ou "não pode até trocar X";
+- as regras de uso da assinatura do Claude num serviço a clientes, em duas linhas;
+- é leitura do texto, não parecer jurídico; isso está escrito na tabela.
+
+> **Prompt da sessão S1:** Execute a entrega S1 de docs/plano.md (licenças do que entra num vídeo vendido), modelo Sonnet. Leia antes `.claude/sessao.md`, a seção "Sprint de Natal" do plano e a seção 7.4 de `docs/operacao.md`. Não use a placa nem o ComfyUI; não aceite termos nem crie contas: o que pedir login vira passo exato para o dono. Não mexa em `scripts/` nem em `cenas/`. Sem gastos. Ao terminar: `npm test`, atualize a linha S1 do painel, commit em main e push fast-forward, só de documentação.
+
+### Entrega S2 — Kit de venda em texto
+**Dia:** sex 18. **Modelo:** Sonnet. **Usa a placa:** não. **Exige o usuário:** não para escrever; sim para aprovar e enviar. **Decisões:** N1 a N5 (escrever com as recomendações e marcar o que muda se a resposta for outra).
+**Fazer**, em `venda/natal/` (texto e HTML de arquivo único, sem dependências):
+- a mensagem de oferta para mensagem direta, em pt-PT e em pt-BR (para brasileiros em Portugal), com preço, vagas, data-limite e o que o vídeo não tem (fala, música famosa, marcas, menores);
+- a página única "Como funciona e condições": quem vende (nome da empresa, número fiscal, morada e contato, **em branco, a preencher pelo dono fora do repositório**), o que é entregue, preço total com IVA, prazo, pagamento depois da prévia, uma rodada de ajustes, 12 horas para responder à prévia; a frase em que o cliente pede o início imediato e reconhece que perde o direito de desistir em 14 dias quando o vídeo for entregue; o que acontece se o estúdio falhar o prazo; aviso de vídeo feito com IA; o que acontece às fotos; como reclamar (contato, livro de reclamações eletrônico, entidade de resolução de conflitos de consumo);
+- uma política de privacidade curta e o aviso que cada pessoa retratada recebe (quem é o responsável, para quê, por quanto tempo, sem IA externa, como retirar, direito de reclamar à CNPD);
+- o texto fixo de autorização que cada pessoa da foto envia do próprio celular (imagem; finalidade: vídeo de dança, com ou sem fantasia; uso privado; sem IA externa; validade; como retirar; **que quem encomendou recebe o arquivo e pode compartilhá-lo, e que retirar depois não recolhe o vídeo entregue**), o roteiro do áudio de confirmação (nome, "sou maior de idade e autorizo"), e a versão à parte para "publicar"; tudo a partir do rascunho de `docs/consentimento.md`;
+- como guardar a prova (exportar a conversa e o áudio para o registro) e o cuidado com as fotos no celular (envio como documento, download automático e sincronização da galeria desligados, cópia para o PC e exclusão do celular em 24 horas);
+- respostas prontas: "quero a música X", "tem criança na foto", "preciso para amanhã", "quanto tempo demora", "posso publicar";
+- a mensagem da lista de reserva de janeiro (sem pagamento, sem promessa de data);
+- a mensagem para as 6 pessoas da primeira encomenda: como os rostos foram conferidos, que os recortes foram apagados, e o pedido à parte para mostrar o vídeo em privado;
+- a lista de conferência de um pedido, da primeira mensagem à exclusão das fotos, com a hora-limite de cada passo;
+- a mensagem ao contabilista da empresa (pode faturar já "produção de vídeo personalizado"? regime de IVA; por agora basta acrescentar a atividade secundária de produção de vídeo por declaração de alterações, ficando a alteração do objeto social para janeiro? custo e prazo dela; o seguro da empresa cobre a atividade nova? a fatura da primeira encomenda, se foi paga) e o texto da descrição da fatura.
+**Aceite:**
+- nenhuma frase promete "as fotos nunca saem do nosso computador", prazo menor que o da ficha N3, ou resultado garantido; nenhum arquivo do repositório traz o nome, o número fiscal ou a morada da empresa ou de pessoas;
+- os números (preço, vagas, datas) aparecem iguais em todos os textos;
+- uma lista "perguntas para o advogado em janeiro" com o que foi simplificado;
+- o dono lê e aprova; nada é enviado por sessão.
+
+> **Prompt da sessão S2:** Execute a entrega S2 de docs/plano.md (kit de venda em texto do Sprint de Natal), modelo Sonnet. Leia antes `.claude/sessao.md`, a seção "Sprint de Natal" do plano, as fichas N1 a N5 no topo de `docs/decisoes.md` (use as respostas do dono se já estiverem registradas; senão as recomendações), `docs/consentimento.md` e as seções 1, 3, 4 e 10.3 de `docs/comercial.md`. Escreva só dentro de `venda/natal/`. Não use a placa; não crie contas, não publique, não envie nada. Não mexa em `scripts/` nem em `cenas/`. Sem gastos. Ao terminar: `npm test`, atualize a linha S2 do painel, commit em main e push fast-forward.
+
+### Entrega S3 — Produção repetível do Dança, com prévia e conferência pelo dono
+**Dia:** sex 18 e sáb 19. **Modelo:** Opus. **Usa a placa:** sim; só começa quando a sessão da primeira encomenda terminar e tiver feito commit dos scripts dela. **Exige o usuário:** assistir ao pedido de teste.
+**Objetivo:** o segundo vídeo Dança sair por um comando, não por uma madrugada de improviso.
+**Fazer:** a partir dos scripts da primeira encomenda (`scripts/venda1.ts`, `scripts/montagem-venda1.ts`), um fluxo por pasta de pedido: recortes por pessoa, edição da roupa, clipe de dança por pessoa, trilha, montagem, **prévia em resolução baixa com marca d'água antes da ampliação**, ampliação só do aprovado, acabamento com o aviso de IA. Antes de gerar, o fluxo confere no registro de consentimento que cada foto pode ser usada (`podeUsar`). Para a conferência de rostos pelo dono: uma folha de contato local (HTML ou imagem) com o rosto original ao lado de quadros de cada clipe, que o dono abre no PC; a sessão não lê essas imagens quando o pedido é de cliente. **Barreira técnica:** os pedidos de clientes ficam numa pasta fora do repositório e fora das pastas de trabalho das sessões; o fluxo roda por comando e devolve à sessão só texto (tempos, códigos de erro, caminhos), nunca imagem. Nova conferência de rostos depois da ampliação. Medidas de tempo por etapa gravadas por pedido. Comando para apagar um pedido inteiro (fotos, derivados, prévias).
+**Aceite:**
+- um pedido de teste com **personagens inventados**, do início ao fim, pelo comando;
+- tempo de placa por etapa medido e anotado em `docs/operacao.md`, seção 2 (troca a estimativa de 4 h pelo número real);
+- prévia com marca d'água gerada antes da ampliação; ampliação refeita só nos trechos alterados;
+- um pedido sem autorização registrada é recusado (com teste);
+- a barreira demonstrada: num pedido marcado como de cliente, o comando não imprime nem copia imagem para dentro do repositório (com teste), e a regra está escrita em `.claude/sessao.md`;
+- os recortes de rosto da primeira encomenda que foram mostrados a uma sessão ficam listados para o dono apagar;
+- `npm test` passa; uma geração por vez, porteiro antes de cada uma.
+
+> **Prompt da sessão S3:** Execute a entrega S3 de docs/plano.md (produção repetível do Dança), modelo Opus. Leia antes `.claude/sessao.md`, a seção "Sprint de Natal" do plano, `docs/consentimento.md` e a retomada `.claude/retomada/venda1.md`. Só comece a usar a placa depois de confirmar que a sessão da primeira encomenda terminou (commit dos scripts dela em main). Porteiro e trava antes de cada geração, uma coisa por vez, limites de RAM da primeira encomenda. O pedido de teste usa só personagens inventados. Não instale custom nodes; sem gastos; sem COMFY_API_KEY nem Comfy Cloud. Ao terminar: `npm test`, atualize a linha S3 do painel e a seção 2 de `docs/operacao.md`, commit em main e push fast-forward.
+
+### Entrega S4 — Exemplo para mostrar
+**Dia:** sáb 19, antes das 12h. **Modelo:** Sonnet. **Usa a placa:** pouco. **Depende de:** S3 (usa o pedido de teste dela). **Exige o usuário:** aprovar.
+**Fazer:** um vídeo curto de exemplo para mandar com a oferta, feito com o pedido de teste de **personagens inventados** da S3: a foto ao lado do resultado, com o aviso de IA. O vídeo da primeira encomenda não é peça pública (fantasias adaptadas de heróis conhecidos; licenças ainda por ler): o dono só o mostra em privado, de pessoa para pessoa, e só se as 6 pessoas autorizarem.
+**Aceite:** nenhuma pessoa real, marca, música conhecida ou menor no exemplo; o dono aprova.
+
+### Entrega S5 — Produção dos pedidos pagos
+**Dias:** dom 20 a qua 23. **Modelo:** Opus. **Usa a placa:** sim, é a única sessão que a usa nesses dias. **Depende de:** portão de sábado passado (S1, S3), N1 a N4 respondidas. **Exige o usuário:** sim, em cada pedido (autorizações, conferência de rostos, prévia, cobrança, entrega).
+**Fazer:** para cada pedido, na ordem em que ficou completo: registrar as autorizações (mensagem e áudio de cada pessoa); gerar; folha de contato para o dono; prévia; ajustes; ampliação; segunda conferência; entrega; fatura emitida pela empresa; data de exclusão marcada (30 dias). Uma sessão nova por dia, com retomada. A sessão roda os comandos e lê só texto.
+**Aceite, por pedido:** autorização de cada pessoa registrada antes da primeira geração; rostos conferidos pelo dono duas vezes; prévia aprovada por escrito pelo cliente; entregue até a data prometida; pagamento e fatura anotados; tempos de placa e de pessoa medidos.
+**Regra de parada:** às 12h de terça, 22, o pedido que não cabe até quarta às 22h é avisado: o cliente escolhe entre desistir sem custo ou receber depois com desconto. As 2 vagas condicionais só abrem depois de um vídeo inteiro entregue no tempo previsto.
+
+### Entrega S6 — Balanço do Sprint
+**Dias:** 26 a 30 de dezembro. **Modelo:** Sonnet. **Usa a placa:** não. **Exige o usuário:** ler.
+**Fazer:** tabela dos pedidos (tempo de placa e de pessoa por etapa, rodadas de ajuste, atrasos, o que cada cliente disse, quanto entrou); corrigir os pontos por tipo de vídeo em `docs/operacao.md`; lista do que quebrou; fichas de janeiro reordenadas com esses números.
+**Aceite:** os números reais substituem as estimativas da seção 2 de `docs/operacao.md`; a lista de janeiro (abaixo) ajustada; datas de exclusão das fotos de cada pedido conferidas.
+
+#### O que só o dono faz (lista única, por ordem)
+
+1. **Hoje:** assistir à primeira encomenda quando ficar pronta e dizer se serve de exemplo.
+2. **Hoje:** responder às fichas N1 a N5.
+3. **Hoje:** mandar ao contabilista da empresa a mensagem que a S2 deixa pronta.
+4. **Hoje:** entrar no Hugging Face e aceitar os termos dos dois modelos, para a S1 ler as licenças.
+5. **Hoje ou sábado:** contar às 6 pessoas da primeira encomenda como os rostos foram conferidos e apagar os recortes; se quiser mostrar o vídeo em privado, pedir a autorização de cada uma.
+6. **Sábado, 12h:** decidir no portão; conferir se a empresa já tem livro de reclamações eletrônico (se for preciso registrar e houver custo, é gasto e pede o seu ok).
+7. **Sábado:** enviar a oferta, por mensagem direta.
+8. **A cada pedido:** recolher as autorizações, conferir os rostos duas vezes, entregar, emitir a fatura.
+9. **Em janeiro:** advogado; com o contabilista, a mudança do objeto da empresa.
+
+#### O que fica para janeiro
+
+| Assunto | Por que espera | Ficha ou entrega |
+|---|---|---|
+| Advogado revê termos, autorização e privacidade | Não há tempo antes do dia 24; condição para anúncio pago e venda a desconhecidos em volume | F9, E2b |
+| Alteração do objeto social da empresa para incluir vídeo (cerca de 200 €, não confirmado; só com o ok do dono e se o negócio continuar); faturar ao Brasil | A pergunta ao contabilista sai hoje; o registo dificilmente fecha antes do dia 24 | N2, seção 9 de `comercial.md` |
+| Nome do estúdio, perfil, domínio, site | O Sprint vende sem marca nova, por mensagem direta | F18, F17, E8, E10 |
+| Meios de pagamento automáticos (IfthenPay ou Eupago, Stripe) e venda ao Brasil | Pedem contrato e conta; no Sprint é transferência para a conta da empresa | F2, F11 |
+| Agenda automática, pedido com etapas, página do pedido | Com 2 a 4 vagas, uma lista de conferência basta | E4, E5, E7 |
+| Envio de fotos por canal próprio e exclusão automática | No Sprint é WhatsApp ou e-mail e exclusão manual com data marcada | F17, E6 |
+| Anúncio pago | Só com mais vagas do que pedidos e termos revistos | F5, E12 |
+| Seguro, comissões dos sócios, outros países | Não mudam a primeira venda; a dúvida "pessoa ou empresa" (F7) fica resolvida pela N2 | F8, F6, F10 |
+| Menores e conferência de rostos por IA externa | Risco alto sem advogado | F16, F19 |
+| Vídeos com fala (Surpresa, Postal), voz, vídeo de Natal de demonstração | A fala acerta 2 em 3 e a voz não está pronta | A7b, A8, B2, B3 |
+| Capacidade medida em 14 dias e preços revistos | O Sprint dá os primeiros números reais | E1, E13, F4, F13 |
+| Produção na nuvem | Ver nota abaixo | ficha própria |
+
+#### Nota: produção na nuvem (ideia do dono, para depois do Sprint)
+
+O dono disse em 2026-12-18: "se der certo depois subimos isso pra nuvem e deixamos gerando em algum servidor". Fica anotado, sem detalhar agora. O que já se sabe:
+- **O que pesa:** o vídeo (LTX-2.5) e o editor de imagem somam 37 GB de modelos e não cabem juntos nos 32 GB de RAM do PC; a geração começa só com 12 GB de RAM e 20 GB de memória de vídeo livres (`docs/viabilidade.md`). A placa do PC tem 24 GB. Um servidor para o mesmo fluxo pede uma placa de 24 GB ou mais e, sobretudo, 64 GB ou mais de RAM: o que nos atrasa hoje é a RAM, não a placa.
+- **Onde está o tempo:** mais da metade de um vídeo é a ampliação final (5 a 7 minutos por segundo de vídeo). É a primeira etapa a mandar para fora, porque não depende de conferência humana.
+- **O que muda de verdade:** a privacidade. Hoje a promessa é "processado no nosso computador". Na nuvem, as fotos das pessoas vão para um servidor de terceiros: muda o texto da autorização, pede contrato de tratamento de dados e região na União Europeia, e passa pelo advogado.
+- **O que não se sabe:** custo por vídeo, se o fluxo roda igual numa placa de outra marca (o PC usa AMD), e quanto o gargalo passa a ser a pessoa que confere os rostos.
+- **Quando:** ficha própria de dinheiro, depois do balanço (S6), se houver fila que o PC não atende.
 
 ### Fase A — Provar a qualidade (vídeo de Natal, 20–30 s, personagens inventados)
 
@@ -307,6 +469,8 @@ Se ele não disser, a sessão registra o motivo e o maestro abre uma ficha: corr
 ### Fase E — Venda e operação (acrescentada em 2026-12-18)
 
 Estratégia em [comercial.md](comercial.md) (oferta, divulgação, funil) e [operacao.md](operacao.md) (capacidade, agenda, pagamento, acompanhamento, privacidade). Fichas do dono em [decisoes.md](decisoes.md), F1 a F19.
+
+**Em pausa desde 2026-12-18:** o Sprint de Natal (acima) passa à frente. Ele puxa versões reduzidas da E2 (licenças, na S1), da E2b (papéis de privacidade, na S2), da E3 (prévia com marca d'água, na S3) e da E9 (piloto, na S5). O resto da fase E volta em janeiro, reordenado pelo balanço (S6). As regras abaixo foram escritas antes dessa decisão: onde dizem "depois da A8" ou "nenhuma venda antes da F1", vale agora o Sprint e as fichas N1 a N5.
 
 **Regras da fase:**
 - **Não atrasa a fase A.** Nenhuma entrega E começa antes da A8, salvo as marcadas "não usa a placa", que são só código, texto e ffmpeg e podem correr em paralelo. A placa é da fase A até a A8 fechar.
@@ -521,8 +685,12 @@ O plano anterior era uma fábrica de memes. As entregas abaixo foram feitas e co
 
 ## 7. Prompt da próxima sessão
 
-A7a, A7c e A7d feitas. Para a A8 faltam a voz (A7b) e a conferência de rosto e boca (D9).
+Sprint de Natal em curso (seção 5). Três entregas podem ser abertas já, cada uma numa sessão; os prompts completos estão em cada entrega:
 
-> Execute a entrega A7b de docs/plano.md (voz em pt-BR, com a fala nativa do LTX-2.5), modelo Opus. Leia antes `.claude/sessao.md`, o painel, a entrega A7 e a D8 em `docs/decisoes.md`. O Chatterbox depende da D7 (custom node): não instale. Porteiro e trava antes de cada geração, uma coisa por vez. Sem gastos; sem COMFY_API_KEY nem Comfy Cloud; não altere C:\Projects\youtubeGen. Ao terminar, atualize o painel, faça commit em main e push fast-forward.
+- **S1, licenças** (Sonnet, sem placa): "Execute a entrega S1 de docs/plano.md..."
+- **S2, kit de venda em texto** (Sonnet, sem placa): "Execute a entrega S2 de docs/plano.md..."
+- **S3, produção repetível do Dança** (Opus, usa a placa; só depois de a sessão da primeira encomenda terminar): "Execute a entrega S3 de docs/plano.md..."
 
-Fase E (venda e operação): só depois da A8. A primeira entrega que pode correr sem a placa é a E2 (licenças) ou a E2b (papéis de privacidade), uma de cada vez. Antes de qualquer entrega E que envolva dinheiro ou cliente, o dono responde às fichas de `docs/decisoes.md`, a começar pela F1 (quando começar a cobrar).
+S1 e S2 não tocam nos mesmos arquivos e podem correr ao mesmo tempo. Só uma sessão usa a placa. Antes de qualquer oferta com preço, o dono responde às fichas N1 a N5 de `docs/decisoes.md` e passa o portão de sábado, 19, às 12h.
+
+Em pausa: A7b (voz), A8 (vídeo de Natal de demonstração) e a fase E fora do Sprint. Voltam em janeiro, depois do balanço (S6).
