@@ -13,8 +13,8 @@ Em 2026-12-18 você decidiu que os vídeos personalizados são o produto princip
 
 **Calendário curto** (o detalhe fica no plano, seção "Sprint de Natal"):
 - sexta 18: decisões, mensagem ao contabilista, licenças lidas, textos prontos;
-- sábado 19, 12h: portão. A oferta só sai se a primeira encomenda estiver pronta, aprovada por você e cronometrada, e as licenças lidas;
-- sábado 19 e domingo 20: oferta por mensagem direta aos conhecidos; o primeiro pedido já é produzido;
+- sábado 19, 20h: portão. A oferta só sai se a primeira encomenda estiver pronta, aprovada por você e cronometrada, e as licenças lidas;
+- sábado à noite e domingo 20: oferta por mensagem direta aos conhecidos; produz-se o que já estiver completo;
 - segunda 21, 12h: fecha a entrada de pedidos para o Natal;
 - quarta 23, 22h: último vídeo entregue; quinta 24 é só folga para imprevisto.
 
@@ -22,7 +22,7 @@ Em 2026-12-18 você decidiu que os vídeos personalizados são o produto princip
 
 ### DECISÃO N1 — Começar a cobrar já, neste Natal (muda a regra "não vender ainda")
 
-**O que você está aprovando:** a partir de hoje o estúdio pode cobrar por vídeos personalizados, mesmo sem os termos revistos por advogado. Com quatro condições: (1) só o pacote Dança, só adultos, só gente que chega por você ou por indicação direta, sem anúncio e sem publicação aberta; (2) a oferta só é enviada depois de uma sessão ler as licenças de tudo o que entra no vídeo e de se trocar o que não permitir venda; (3) a oferta só é enviada depois de a primeira encomenda estar pronta, com a ampliação final, cronometrada e aprovada por você, até sábado, 19, ao meio-dia; se não estiver, neste Natal só há vídeos grátis para conhecidos; (4) cada cliente recebe, antes de encomendar, uma página de condições curta e responde por escrito que aceita. O advogado revê tudo em janeiro, antes de qualquer anúncio ou venda a desconhecidos.
+**O que você está aprovando:** a partir de hoje o estúdio pode cobrar por vídeos personalizados, mesmo sem os termos revistos por advogado. Com quatro condições: (1) só o pacote Dança, só adultos, só gente que chega por você ou por indicação direta, sem anúncio e sem publicação aberta; (2) a oferta só é enviada depois de uma sessão ler as licenças de tudo o que entra no vídeo e de se trocar o que não permitir venda; (3) a oferta só é enviada depois de a primeira encomenda estar pronta, com a ampliação final, cronometrada e aprovada por você, até sábado, 19, às 20h; se não estiver, neste Natal só há vídeos grátis para conhecidos; (4) cada cliente recebe, antes de encomendar, uma página de condições curta e responde por escrito que aceita. O advogado revê tudo em janeiro, antes de qualquer anúncio ou venda a desconhecidos.
 
 **Por que agora:** a regra em vigor (decisão D2, de 17 de dezembro) diz: "sem cobrar; venda só depois de provar qualidade, conferir licenças e revisar o termo com advogado". Enquanto ela valer, nada do Sprint pode ser cobrado. Um advogado não revê termos antes do dia 24.
 
@@ -52,7 +52,7 @@ Em 2026-12-18 você decidiu que os vídeos personalizados são o produto princip
   - Custo: a receita do Natal, que nas vagas propostas é de 138 a 276 €. Dá para voltar atrás? Sim.
 
 **Recomendação:** A. O risco maior (pessoa real sem autorização, cliente desconhecido) fica de fora, e os dois portões (licenças e primeira encomenda aprovada) fecham antes de qualquer oferta.
-**Segunda opinião (Fable):** concorda com A, com três correções que já entraram na ficha: licenças lidas antes da oferta e não antes da entrega; a frase de início imediato com renúncia aos 14 dias na página de condições; e a primeira encomenda inteira e cronometrada até sábado ao meio-dia, senão vale a opção C.
+**Segunda opinião (Fable):** concorda com A, com três correções que já entraram na ficha: licenças lidas antes da oferta e não antes da entrega; a frase de início imediato com renúncia aos 14 dias na página de condições; e a primeira encomenda inteira e cronometrada até sábado às 20h, senão vale a opção C.
 **Se você não responder:** as sessões preparam textos e ferramentas, mas nada é oferecido com preço.
 
 **Responda:** A, B ou C; e diga se a primeira encomenda é cobrada.
@@ -76,7 +76,7 @@ Em 2026-12-18 você decidiu que os vídeos personalizados são o produto princip
 **Contexto que você precisa saber:**
 - A empresa (fato: certidão permanente, lida pelo maestro): sociedade por quotas, você é o gerente e assina sozinho. O objeto é programação, consultoria e serviços de informática, portais web, consultoria de gestão e comércio de computadores e programas. A atividade principal é programação informática (código 62100) e há seis secundárias, todas de informática, consultoria ou comércio. **Não há atividade de produção de vídeo, e o objeto não fala de vídeo.**
 - Dá para faturar já mesmo assim? Leitura nossa, a confirmar com o contabilista: sim. A lei das sociedades (artigo 6.º do Código das Sociedades Comerciais) diz que o objeto não limita o que a empresa pode validamente contratar; ele obriga o gerente a não sair dele. A venda e a fatura valem, mas a situação tem de ser regularizada. A fatura deve dizer o que é ("produção de vídeo personalizado"); chamar de "serviço de informática" para caber nas atividades atuais seria forçar a descrição.
-- Acrescentar a atividade nas Finanças: é uma declaração de alterações, online, no Portal das Finanças. O código adequado é o de produção de filmes e vídeos (59110; a confirmar na tabela do INE). Numa empresa, quem a entrega é normalmente o contabilista certificado (não confirmado em fonte oficial).
+- Acrescentar a atividade nas Finanças: é uma declaração de alterações, online, no Portal das Finanças. O código adequado é o de produção de filmes e vídeos (59110; a confirmar na tabela do INE). Numa empresa, quem a entrega é o contabilista certificado.
 - As Finanças pedem que a atividade caiba no objeto social (fonte: guia sobre códigos de atividade de empresas). Por isso a pergunta ao contabilista é se, por agora, basta a atividade secundária. Se não bastar, o caminho completo é alterar o contrato da sociedade e registar, o que se pede online no serviço Empresa Online (fonte: gov.pt). Dificilmente fica pronto antes do dia 24 e, pela leitura acima, não precisa ficar para a primeira fatura sair.
 - IVA: desde julho de 2025 uma empresa também pode estar na isenção de pequenos negócios (até 15 000 € por ano; fonte: Ordem dos Contabilistas e Portal das Finanças). Com a receita de consultoria, a sua provavelmente passa desse valor e cobra 23 %. Nesse caso os 69 € já incluem o IVA e ficam cerca de 56 € por vídeo.
 - Fatura: é obrigatória mesmo para particular sem número fiscal ("consumidor final"), emitida até o 5.º dia útil depois da entrega. O programa certificado da empresa comunica às Finanças sozinho.
@@ -88,18 +88,19 @@ Em 2026-12-18 você decidiu que os vídeos personalizados são o produto princip
 
 **Opções:**
 - **A) Vender pela empresa; mensagem ao contabilista hoje; cobrar só depois de a prévia ser aprovada (recomendada).**
-  - Na prática: os pedidos entram já. Como o cliente só paga depois de aprovar a prévia (ficha N3), as primeiras faturas caem entre 21 e 23 de dezembro, e o contabilista tem até lá para responder.
+  - Na prática: os pedidos entram já, e o vídeo pode ser entregue antes de o contabilista responder. Duas datas não podem passar: **a fatura sai em até 5 dias úteis depois da entrega** (para uma entrega em 23 de dezembro, cerca de 2 de janeiro) e **a atividade nova é comunicada às Finanças em até 15 dias** (cerca de 5 de janeiro). Os dois prazos são de memória nossa e o contabilista confirma. Se ele estiver calado em 30 de dezembro, você decide com outro contabilista ou emite a fatura com a descrição verdadeira.
   - Ganho: nenhuma abertura nova; fatura, conta e contabilista já existem; o risco pessoal diminui.
-  - Riscos: o contabilista não responder antes da primeira cobrança (chance média; impacto médio: o vídeo é entregue e a fatura tem 5 dias úteis para sair). Faturar fora do objeto e ser notado antes da regularização (chance baixa; impacto baixo: falha de cadastro, que se corrige). Uma reclamação de imagem atingir a empresa de software, e você pessoalmente (chance baixa com as regras da ficha N4; impacto alto).
-  - Custo: 0 € agora; o IVA de cada venda, se a empresa o cobra. Dá para voltar atrás? Sim: para de faturar vídeos.
-- **B) Vender pela empresa só depois de o contabilista confirmar por escrito.**
-  - Ganho: nenhuma fatura sai sem o aval de quem responde pela contabilidade.
-  - Riscos: se ele só responder depois do Natal, os vídeos do Sprint são entregues sem cobrar (chance média).
-  - Custo: tempo. Dá para voltar atrás? Sim.
+  - Riscos: o contabilista não responder a tempo (chance média; impacto médio: você decide sem ele, dentro do prazo). Comunicar a atividade com atraso dá multa (chance baixa se a data acima for cumprida; valor não conferido). Uma reclamação de imagem atingir a empresa de software, e você pessoalmente (chance baixa com as regras da ficha N4; impacto alto). Uma queixa à autoridade de proteção de dados ficar no nome da empresa, à vista dos clientes de software (chance baixa, impacto médio).
+  - Custo: 0 € agora; o IVA de cada venda, se a empresa o cobra (cerca de 13 € por vídeo). Dá para voltar atrás? Sim: para de faturar vídeos.
+- **B) Como a A, e pedir já ao contabilista a mudança do objeto social, nesta semana.**
+  - Na prática: é uma ata do sócio e um pedido online, sem escritura; pode fechar em dias (não confirmado).
+  - Ganho: a empresa fica regular logo, e a atividade nova entra nas Finanças sem dúvida.
+  - Riscos: gastar cerca de 200 € (valor não confirmado) antes de saber se o negócio continua (certo); o contabilista não ter agenda na semana do Natal (chance média).
+  - Custo: cerca de 200 €, só com o seu ok. Dá para voltar atrás? O objeto mais largo não atrapalha a empresa.
 - **C) Deixar a empresa de fora:** abrir atividade em seu nome (sem IVA até 15 000 € por ano e a empresa isolada, mas o risco fica todo em você e são duas situações fiscais a manter), ou não cobrar nada em dezembro (sem risco fiscal e sem receita).
 
-**Recomendação:** A. A empresa já tem tudo o que demoraria a montar. A condição é a mensagem ao contabilista sair hoje.
-**Segunda opinião (Fable, às cegas, sobre esta versão):** concorda com A. Corrigiu três pontos, já incluídos: a empresa reduz o risco pessoal mas não o elimina; a mudança do objeto social fica para janeiro, e ao contabilista pergunta-se se por agora basta a atividade secundária; e a empresa provavelmente cobra 23 % de IVA.
+**Recomendação:** A. A empresa já tem tudo o que demoraria a montar. A condição é a mensagem ao contabilista sair hoje, com a pergunta se a mudança do objeto fecha nesta semana e quanto custa; com a resposta dele, você decide se passa para a B.
+**Segunda opinião (Fable, duas revisões às cegas desta versão):** as duas concordam em vender pela empresa. Correções já incluídas: a empresa reduz o risco pessoal mas não o elimina, porque quem faz o vídeo responde pelo uso indevido de imagem; a primeira versão tinha duas opções que eram a mesma, e agora a fatura e a comunicação às Finanças têm data-limite; a mudança do objeto social nesta semana virou a opção B, porque "fica para janeiro" é escolha, não obrigação.
 **Se você não responder:** nada é cobrado. Uma sessão deixa pronta a mensagem ao contabilista e o texto da fatura.
 
 **Responda:** A, B ou C, mais as quatro informações de "antes de responder".
@@ -110,14 +111,14 @@ Em 2026-12-18 você decidiu que os vídeos personalizados são o produto princip
 
 ### DECISÃO N3 — O que vender no Natal, por quanto, quantas vagas e como cobrar
 
-**O que você está aprovando:** neste Natal vende-se um produto só, o vídeo "Dança": 20 a 30 segundos, vertical, até 6 adultos de uma foto, cada um dançando 3 a 4 segundos, sem fala, com música original do estúdio e, se o cliente quiser, roupas de Natal ou fantasias originais. Preço: 69 €, com IVA incluído se a empresa o cobrar. **2 vagas firmes com entrega até quarta, 23 de dezembro, às 22h, e mais 2 que só abrem depois de um vídeo inteiro ter sido entregue no tempo previsto.** O pedido só entra na fila quando a foto e a autorização de cada pessoa chegaram; a entrada fecha na segunda, 21, às 12h. O cliente paga tudo depois de aprovar a prévia, e tem 12 horas para responder a ela. Uma rodada de ajustes na prévia. Quem chegar depois das vagas entra numa lista de reserva para janeiro, sem pagar nada agora (no máximo 4 nomes).
+**O que você está aprovando:** neste Natal vende-se um produto só, o vídeo "Dança": 20 a 30 segundos, vertical, até 6 adultos de uma foto, cada um dançando 3 a 4 segundos, sem fala, com música original do estúdio e, se o cliente quiser, roupas de Natal ou fantasias originais. Preço: 69 €, com IVA incluído se a empresa o cobrar. **2 vagas firmes com entrega até quarta, 23 de dezembro, às 22h, e mais 2 que só abrem no sábado se a primeira encomenda, cronometrada inteira, tiver custado até 5 horas de placa. Se ela tiver custado mais de 8 horas, fica 1 vaga só.** O pedido só entra na fila quando a foto e a autorização de cada pessoa chegaram; a entrada fecha na segunda, 21, às 12h. O cliente paga tudo depois de aprovar a prévia, e tem 12 horas para responder a ela. Uma rodada de ajustes na prévia. Quem chegar depois das vagas entra numa lista de reserva para janeiro, sem pagar nada agora (no máximo 4 nomes).
 
 **Por que agora:** sem produto, preço, número de vagas e prazo não há mensagem de oferta. E vender mais do que o PC entrega até o dia 24 é o erro que não tem conserto.
 
 **Contexto que você precisa saber:**
 - **Nenhum vídeo inteiro foi entregue ainda.** A primeira encomenda está sendo terminada nesta madrugada, e a ampliação final de um vídeo de dança nunca foi cronometrada. O erro das nossas estimativas pode chegar a 50 % (fato: `docs/operacao.md`).
 - A estimativa é de 4 horas de placa de vídeo por Dança, ou 6 horas se o erro for o máximo, mais 1h30 a 2h30 do seu tempo por pedido (não medido).
-- O cenário prudente do nosso próprio plano de operação é cerca de 4 horas vendáveis de placa por dia, com alguém presente: **um Dança por dia**. De sábado a quarta, isso dá 4 no melhor caso, e só se os pedidos não chegarem todos no fim.
+- O cenário prudente do nosso próprio plano de operação é cerca de 4 horas vendáveis de placa por dia, com alguém presente: **um Dança por dia**. De domingo a quarta, isso dá 4 no melhor caso, e só se os pedidos não chegarem todos no fim. O mais provável é o domingo ficar quase parado, à espera de autorizações, e os pedidos caírem juntos na segunda: cabe para 2, não para 4.
 - O que mais atrasa não é a placa: são as 6 autorizações por pedido e as respostas do cliente (uma prévia para aprovar). Se 4 pedidos ficarem completos só na segunda, são 16 a 24 horas de placa em dois dias.
 - A prévia é mostrada em resolução baixa, com marca d'água, antes da etapa mais cara (a ampliação, mais da metade do tempo). Depois da ampliação os rostos são conferidos outra vez, porque ela pode mudar a pele e os traços.
 - Vídeo com fala fica fora: a fala acerta 2 em cada 3 tentativas e a etapa de voz não está pronta (fato: decisão D9 e painel do plano). Por isso não entram o "Surpresa" nem o "Postal de Natal".
@@ -144,7 +145,7 @@ Em 2026-12-18 você decidiu que os vídeos personalizados são o produto princip
   - Riscos: duas faturas por cliente; dinheiro a devolver se o prazo falhar; a primeira fatura sai antes de o contabilista confirmar (chance média, impacto médio).
   - Pode ser combinada: responda "A + D" ou "C + D".
 
-**Recomendação:** A. Se a primeira encomenda mostrar tempos melhores do que a conta, as 2 vagas condicionais abrem já no sábado.
+**Recomendação:** A. O número de vagas fica preso ao tempo medido na primeira encomenda, e não à nossa conta.
 **Segunda opinião (Fable):** discordou da primeira versão desta ficha (4 vagas firmes, sinal de 50 %, vale-presente pago): "cabe com folga" não se sustentava, porque nenhum vídeo inteiro foi entregue e o cenário prudente é um Dança por dia. Propôs 2 vagas firmes mais 2 condicionais, cobrança só depois da prévia e reserva de janeiro sem dinheiro adiantado. A opção A já é essa proposta; só a hora de fecho ficou na segunda às 12h, e não no domingo às 20h como ele sugeriu, para dar tempo de recolher 6 autorizações.
 **Se você não responder:** os textos são escritos com a opção A e esperam o seu ok antes de irem a alguém.
 
@@ -166,8 +167,10 @@ Em 2026-12-18 você decidiu que os vídeos personalizados são o produto princip
 - Regra permanente do projeto: fotos só de adultos, ou de menores com autorização do responsável, e que aceitaram participar. A regra (1) é mais apertada que isso, de propósito, só para o Sprint.
 - Seis pessoas na foto são seis autorizações a recolher. É o que mais atrasa um pedido: por isso o prazo só conta com todas recebidas.
 - Hoje a conferência de rostos é feita por uma sessão do Claude, que recebe recortes dos rostos: é um serviço externo, e a assinatura é de uso individual (fato: `docs/operacao.md`). O conferidor automático que roda no PC não vê rosto trocado (0 de 6 nos testes). Conferir um Dança no olho custa a você 10 a 15 minutos por vídeo, duas vezes: na prévia e depois da ampliação (estimativa).
-- A regra (3) só vale com barreira técnica: os programas rodam sozinhos e geram para você uma folha com os rostos lado a lado, que você abre no PC; as sessões não leem essa pasta. Essa barreira é uma entrega do Sprint (S3) e tem de existir antes do primeiro pedido.
-- A primeira encomenda foi conferida pelo caminho antigo: recortes dos rostos dos seus 6 conhecidos foram vistos por uma sessão do Claude. Pedir o "ok" agora não conserta o que já aconteceu. O correto é contar a eles, apagar os recortes guardados e não repetir.
+- A regra (3) só vale com proteção de verdade, não com promessa: os pedidos de clientes ficam fora do projeto, os programas rodam sozinhos e geram para você uma página com os rostos lado a lado, as pastas do programa de geração são limpas ao fim de cada pedido, e as permissões do Claude passam a negar a pasta de clientes (você aplica essa regra; a sessão só a propõe). É uma entrega do Sprint (S3) e tem de existir antes do primeiro pedido.
+- Apagar em 30 dias é feito à mão neste Sprint: por volta de 22 de janeiro, com uma lista por pedido (PC, celular, conversas exportadas, e-mail). Sem essa lista, a promessa não se cumpre.
+- Se um rosto sair errado na conferência final, o vídeo não é entregue, mesmo na noite do dia 23.
+- A primeira encomenda tem dois problemas que estas regras proíbem daqui para a frente. A autorização veio pelo seu amigo, não de cada uma das 6 pessoas. E recortes dos rostos delas foram vistos por uma sessão do Claude, um serviço externo; o plano dela ainda prevê mais uma conferência assim antes da entrega. Pedir o "ok" depois não conserta o que já aconteceu. O correto: você decide hoje se confere essa entrega no olho; conta às 6 pessoas o que foi feito e pede a autorização de cada uma; e apaga as cópias guardadas no PC. O que já foi enviado ao serviço externo segue as regras de retenção dele: não dá para prometer que foi apagado.
 - Divulgação: usar o vídeo de um cliente como exemplo pede uma autorização à parte ("publicar"), de cada pessoa, pedida depois da entrega e sem desconto em troca.
 
 **Opções:**

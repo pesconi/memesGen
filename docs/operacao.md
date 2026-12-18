@@ -4,7 +4,9 @@ Versão 1, 2026-12-18. Complementa o [plano comercial](comercial.md) (oferta, me
 
 > **Aviso.** Os tempos de máquina vêm das medições do projeto (fonte ao lado de cada um). O que ainda não foi medido está marcado como **estimativa**. Preços e regras de terceiros foram pesquisados em 2026-12-18 e podem mudar. Nada aqui é parecer jurídico ou fiscal.
 
-> **Trava em vigor.** A decisão D2 continua valendo: sem cobrar até a fase A provar a qualidade, as licenças serem lidas e o termo ser revisto por advogado. Este documento prepara a operação; não autoriza venda (ficha F1).
+> **Atualização de 2026-12-18:** o dono decidiu vender ainda neste Natal. A trava abaixo é revista pela ficha N1 de `docs/decisoes.md`; enquanto ele não responder, ela vale. O plano do Sprint de Natal está em `docs/plano.md`, seção 5.
+
+> **Trava anterior.** A decisão D2 continua valendo: sem cobrar até a fase A provar a qualidade, as licenças serem lidas e o termo ser revisto por advogado. Este documento prepara a operação; não autoriza venda (ficha F1).
 
 ---
 
