@@ -6,7 +6,9 @@ Rumo (D5, 2026-12-17): estúdio local de vídeos curtos com qualidade profission
 
 ## 1. Painel
 
-**Atualização de 2026-12-18 (vídeo-prova: filme completo de 45 s, esperando o dono).** O plano-sequência inteiro está montado, com voz, música, efeitos, legendas e cartão: `cenas/prova/para-ver/video-prova-v2-celular.mp4` e `video-prova-v2-1080x1920.mp4` (fora do Git). Gasto: 26,58 de 28,09 US$. Refazer para outro cliente: cerca de 10 US$ se nada repetir, até 14 com repetições. **Falta:** o dono ver o filme, julgar a semelhança do cliente 1 e dizer se aprova. Nada mais está liberado para gerar. Detalhes em `projetos/natal/prova-quadros.md`, décima rodada.
+**Atualização de 2026-12-18 (vídeo-prova, versão 3: conserto pronto, esperando o dono).** Filme de 40 s com 14 cortes limpos: `cenas/prova/para-ver/video-prova-v3-celular.mp4` e `video-prova-v3-1080x1920.mp4` (fora do Git). Custou 5,30 US$ dos 7,00 liberados. O que foi resolvido e o que ficou, com o segundo exato, está em `projetos/natal/resultado-v3.md`. Próximo passo: o dono ver o filme, com som.
+
+**Substituída.** **Atualização de 2026-12-18 (vídeo-prova: filme completo de 45 s, esperando o dono).** O plano-sequência inteiro está montado, com voz, música, efeitos, legendas e cartão: `cenas/prova/para-ver/video-prova-v2-celular.mp4` e `video-prova-v2-1080x1920.mp4` (fora do Git). Gasto: 26,58 de 28,09 US$. Refazer para outro cliente: cerca de 10 US$ se nada repetir, até 14 com repetições. **Falta:** o dono ver o filme, julgar a semelhança do cliente 1 e dizer se aprova. Nada mais está liberado para gerar. Detalhes em `projetos/natal/prova-quadros.md`, décima rodada.
 
 **Substituída (2026-12-18, primeira versão do vídeo-prova).** Os 20 planos estão prontos, com voz, música original, efeitos, legendas e cartão. Falta dele: ver `cenas/prova/para-ver/video-prova-v1-celular.mp4` (fora do Git) e dizer o que mudar. Gasto da produção: 13,92 de 21 US$. **Depois do ok:** versão em inglês (refazer os planos 5, 8, 11, 13 e 16) e o que ele pedir. Método, custos e origem do som em `projetos/natal/prova-quadros.md`; montagem em `scripts/montagem-prova.ts`.
 

@@ -86,11 +86,10 @@ test('filme: 45 s sem buraco, último pedaço quase na velocidade normal e falas
 test('filme v3: cortes limpos, sem buraco, falas na velocidade normal e nada acima de 1,15 vez', async () => {
   const v3 = await import('../scripts/montagem-filme-v3.ts');
   const l = v3.linha();
-  for (let i = 1; i < l.length - 1; i++) assert.equal(l[i]!.em, l[i - 1]!.em + l[i - 1]!.n);
-  assert.equal(l.at(-1)!.em, l.at(-2)!.em + l.at(-2)!.n - v3.FUSAO);
+  for (let i = 1; i < l.length; i++) assert.equal(l[i]!.em, l[i - 1]!.em + l[i - 1]!.n);
   for (const { p } of l) assert.ok((p.v ?? 1) <= 1.15, p.id);
-  for (const id of ['t1b', 't2b', 't3a', 't3p', 't3b', 't4a']) assert.equal(v3.PLANOS.find((p) => p.id === id)!.v, undefined);
+  for (const id of ['n1', 'n2', 'pm', 'd', 't3p', 't3b', 't4a']) assert.equal(v3.PLANOS.find((p) => p.id === id)!.v, undefined);
   assert.equal(v3.PLANOS[0]!.id, 'e1'); // o Papai Noel entra antes de a luz acender
   assert.ok(v3.CARTAO < v3.TOTAL - 2);
-  assert.ok(Math.abs(v3.noFilme('t3a', 9.1) - v3.noFilme('t3a', 2.4) - 6.7) < 1e-9); // a tomada 3 segue inteira pelos três planos
+  assert.ok(Math.abs(v3.noFilme('t3b', 9.1) - v3.noFilme('t3p', 5.6) - 3.5) < 1e-9); // a confissão segue inteira pelos dois planos
 });

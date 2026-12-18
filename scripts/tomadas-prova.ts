@@ -88,7 +88,7 @@ The camera travels in one fluid curve: it glides backward and to the right aroun
  * (sem janela: recortar um quadro parado para imitar câmera foi o que deixou o Papai Noel parado na versão 2).
  * Sem fala, o plano vai no Kling 4 comum; com fala, no de voz fixa.
  */
-export interface PlanoV3 { de: string; ate: string; seg: number; fala?: true; prompt: string }
+export interface PlanoV3 { de: string; /** Sem quadro final, o clipe termina livre. */ ate?: string; seg: number; fala?: true; prompt: string }
 const PARADA = 'Locked-off static camera on a tripod: the framing never changes, no zoom, no pan, no cut. Warm Brazilian kitchen at night, the hanging lamp is on and the light never changes.';
 export const PLANOS_V3: Record<string, PlanoV3> = {
   // Começa na cozinha vazia: quem entra em cena começa fora do quadro (docs/fabrica.md 5.1)
@@ -98,6 +98,19 @@ The kitchen is empty and still. Then Santa Claus walks in from the right edge of
   delicia: { de: '3a', ate: '3b', seg: 5, fala: true, prompt: `${PARADA}
 Two men sit at the table with a plate of food between them. The shot opens already in motion: Santa, at the right, is pulling the fork out of his mouth, chewing with pleasure, eyes closed in bliss. He swallows, opens his eyes and says in Brazilian Portuguese, delighted: "Hmm... que delícia!" Then he closes his mouth, lowers the fork and lays it down on the table beyond the right edge of the frame, rests his hands on the table and slowly becomes quiet, looking down at his plate. The man at the left breathes, blinks and watches him with closed lips; his small smile slowly fades into attention. The plate, its food and the white card never move or change. Only these two people. ${FIXO}
 ${VOZ}` },
+  // Flagrante em planos limpos: começa no 1a, onde a entrada termina, para o clique da luz ligar os dois lados
+  'noel-flagrado': { de: '1a', ate: '1e', seg: 5, fala: true, prompt: `${PARADA}
+Santa, alone beside the counter, has just let go of the small green gift box. Immediately, in the first half second, the light catches him: he jumps in fright, both shoulders jerk up, he spins his head and body toward the left foreground, eyes very wide, and raises one open hand. He freezes for a moment, then gives an awkward nervous smile and says in Brazilian Portuguese, hesitating, guilty, with pauses: "Ho... ho... ho...?" Then he closes his mouth and waits, smiling nervously. He keeps holding the rope of the sack on his shoulder with his other hand. He looks at someone outside the frame at the left, never at the camera. He stays at the same spot. The gift box, the food and the furniture never move. Only one person in the kitchen. He has exactly two arms and two hands.
+${VOZ}` },
+  susto: { de: '1f', ate: '1g', seg: 4, prompt: `${PARADA.replace('the hanging lamp is on and ', '')}
+Close shot of one man in a navy t-shirt. The shot opens in the middle of his fright: he flinches and pulls his head back, blinks twice, staring wide-eyed at something outside the frame at the right. His mouth closes. After one second the fright melts: his shoulders drop, his eyebrows relax, the corners of his mouth rise, and he holds back a laugh with firmly closed lips, a small laugh through the nose that shakes his shoulders once, while his eyes lower to something at the lower right. His lips stay closed, no teeth, he never speaks. His face, hair, beard stubble, build and clothes stay exactly the same in the whole shot. He never looks at the camera. Only one person. Silent room, no music, no voice.` },
+  'pra-mim': { de: '2b', seg: 3, fala: true, prompt: `${PARADA}
+Santa, standing at the right end of the table, pats his own chest with his open hand, leans a little closer to the seated man and asks immediately, touched and incredulous, softly, in Brazilian Portuguese: "Pra mim?" Then he closes his mouth. The seated man looks up at him and slowly nods yes twice with a warm closed-lip smile. Santa's eyes light up and he looks down at the plate. The plate, its food, the white card, the fork, the napkin and the furniture never move or change. Only these two people. ${FIXO}
+${VOZ}` },
+  sentar: { de: '2e', ate: '2c', seg: 4, prompt: `${PARADA}
+Santa, at the right, sits down on his chair in one continuous movement, settles, picks up the fork together with the white napkin, the napkin goes down to his lap, he takes one piece of turkey from the plate with the fork and lifts it toward his mouth, eyes on the food, happy. There is only one fork. The man at the left stays seated, forearms on the table, following him with his eyes, small closed-lip smile. The plate and the white card never move. Nobody speaks, all lips closed. Only these two people. ${FIXO} Quiet room, the wooden chair creaks, no music, no voice.` },
+  ceia: { de: '4d', ate: '4d', seg: 5, prompt: `${PARADA}
+A family Christmas supper in full swing, the shot opens already in motion, nobody poses. Santa, at the right, shakes with a quiet belly laugh and nods to the man at the left; the man at the left laughs through his nose with closed lips, breathes and nods back; the older woman in the lilac robe turns her head to the man and then back, smiling; the younger woman in the coral top tilts her head toward Santa, amused. Small natural movements of heads, shoulders and breathing, steam rising from the food. Everybody stays seated in the same place the whole time, all lips closed, nobody speaks, nobody looks at the camera. The four plates, the clay dish, the white card and the forks never move, appear or disappear. Only these four people, each with exactly two arms and two hands. ${FIXO} No music, no voice.` },
 };
 
 /** Quadro de um clipe, no tamanho de envio. */
@@ -107,8 +120,8 @@ function tirar(clipe: string, t: number, saida: string) {
 
 if (import.meta.main && PLANOS_V3[process.argv[2]!]) {
   const nome = process.argv[2]!, p = PLANOS_V3[nome]!, prod = PRODUCOES.prova!, modelo = p.fala ? 'kling4voz' : 'kling4';
-  const [de, ate] = [preparar(p.de, true), preparar(p.ate, true)];
-  console.log(`${nome}: ${p.de} -> ${p.ate}, ${p.seg} s, ${modelo}, ${custoEstimado(MODELOS[modelo]!, p.seg, true).toFixed(2)} US$ (livro em ${gastoTotal(prod.livro).toFixed(2)} de ${prod.teto})\n\n${p.prompt}`);
+  const de = preparar(p.de, true), ate = p.ate && preparar(p.ate, true);
+  console.log(`${nome}: ${p.de} -> ${p.ate ?? 'livre'}, ${p.seg} s, ${modelo}, ${custoEstimado(MODELOS[modelo]!, p.seg, true).toFixed(2)} US$ (livro em ${gastoTotal(prod.livro).toFixed(2)} de ${prod.teto})\n\n${p.prompt}`);
   if (process.argv[3] === '--gerar') await gerar(prod, modelo, de, `${V4}/${nome}.mp4`, p.seg, p.prompt, true, undefined, ate, p.fala ? (JSON.parse(readFileSync(VOZ_NOEL, 'utf8')) as { id: string }).id : undefined);
 } else if (import.meta.main && PONTES[process.argv[2]!]) {
   const nome = process.argv[2]!, p = PONTES[nome]!, [a, b] = ['a', 'b'].map((x) => `${V4}/envio/${nome}-${x}.jpg`) as [string, string], clipe = (n: number) => `${V4}/tomada${n}.mp4`;
