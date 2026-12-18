@@ -17,7 +17,7 @@ export interface Quadro { id: string; pessoas: string[]; prompt: string;
   lugar: string;
   /** Mãos que têm de aparecer; as outras saem pela borda de baixo. */
   maos: number;
-  enquadramento: 'parede' | 'medio' | 'trio' | 'impacto' | 'corrida' | 'grupo';
+  enquadramento: 'parede' | 'medio' | 'trio' | 'impacto' | 'corrida' | 'grupo' | 'solo';
   /** Quadro pronto que serve de imagem 1 no lugar do fundo: mesmas pessoas e mesma câmera, só a pose muda. */
   base?: string;
   /** Pose final: a única em que ninguém precisa estar em movimento. */
@@ -32,7 +32,13 @@ export interface Clipe {
   fimLivre?: string;
   /** Feito na montagem, sem geração. */
   noPC?: boolean;
-  /** Clipe de dança: tem de render 2 ou 3 cortes. */
+  /** Vídeo-guia de onde vêm os passos (em cenas/cliente1/, uma pessoa, um só plano, 3 s ou mais). */
+  guia?: string;
+  /** De que vídeo livre e de que segundo sai o guia; licença e passo em projetos/cliente1-danca/guias.md. */
+  guiaDe?: { pagina: string; inicio: number; segundos: number };
+  /** Quanto a montagem acelera o clipe para cair nas 130 batidas (1 = não mexe). */
+  ritmo?: number;
+  /** Clipe de dança: uma pessoa, com vídeo-guia, em 1 a 3 cortes. */
   danca?: boolean;
 }
 /** Um pedaço do filme, em batidas da música (número inteiro: todo corte cai na batida). */
@@ -110,7 +116,7 @@ export function conferir(p: Plano): string[] {
     if (antes && antes.fonte === c.fonte && antes.tamanho === c.tamanho) erros.push(`${nome}: mesmo clipe e mesmo tamanho do anterior, vira pulo`);
     if (c.tamanho === 'detalhe' ? !q.has(c.fonte) : !origem) erros.push(`${nome}: fonte não existe`);
     if (origem && !origem.noPC) {
-      const seg = origem.segundosPagos, fim = (c.trecho ?? 0) + duracao(p, c);
+      const seg = origem.segundosPagos, fim = (c.trecho ?? 0) + duracao(p, c) * (origem.ritmo ?? 1);
       if (fim > seg + 0.01) erros.push(`${nome}: usa até ${fim.toFixed(2)} s de um clipe de ${seg}`);
     }
   });
@@ -118,8 +124,11 @@ export function conferir(p: Plano): string[] {
   for (const c of p.clipes) {
     const meus = p.cortes.filter((x) => x.fonte === c.id).sort((a, b) => (a.trecho ?? 0) - (b.trecho ?? 0));
     if (!meus.length) erros.push(`${c.id}: clipe que nenhum corte usa`);
-    if (c.danca && (meus.length < 2 || meus.length > 3)) erros.push(`${c.id}: clipe de dança rende ${meus.length} cortes; o plano pede 2 ou 3`);
-    meus.slice(1).forEach((x, i) => { if ((meus[i]!.trecho ?? 0) + duracao(p, meus[i]!) > (x.trecho ?? 0) + 0.01) erros.push(`${c.id}: o mesmo instante aparece duas vezes`); });
+    if (c.danca && meus.length > 3) erros.push(`${c.id}: clipe de dança rende ${meus.length} cortes; o plano pede no máximo 3`);
+    // Só com texto a dança saiu como trote (clipe E, 2026-12-18); e a documentação do modelo recomenda um vídeo-guia com uma só pessoa
+    if (c.danca && !c.guia) erros.push(`${c.id}: dança sem vídeo-guia`);
+    if (c.danca && q.get(c.primeiro ?? '')?.pessoas.length !== 1) erros.push(`${c.id}: dança com mais de uma pessoa`);
+    meus.slice(1).forEach((x, i) => { if ((meus[i]!.trecho ?? 0) + duracao(p, meus[i]!) * (c.ritmo ?? 1) > (x.trecho ?? 0) + 0.01) erros.push(`${c.id}: o mesmo instante aparece duas vezes`); });
   }
   // Rede social: quem passa o dedo decide no primeiro segundo
   const abre = clipe.get(p.cortes[0]?.fonte ?? '');
@@ -131,12 +140,13 @@ export function conferir(p: Plano): string[] {
     if (!parede) erros.push(`${n}: sem quadro de parede`);
     else if (!p.cortes.some((c) => c.tamanho === 'rosto' && clipe.get(c.fonte)?.primeiro === parede.id && duracao(p, c) >= 1)) erros.push(`${n}: quadro de parede por menos de 1 s`);
   }
+  for (const n of Object.keys(p.pessoas)) if (!p.clipes.some((c) => c.danca && q.get(c.primeiro ?? '')?.pessoas.join() === n)) erros.push(`${n}: sem dança própria`);
   for (const x of p.quadros) if (!usados.has(x.id)) erros.push(`${x.id}: quadro que nenhum clipe usa`);
   return erros;
 }
 
 export type Resolucao = 'kling4_720p' | 'kling4_1080p';
-export const custoClipe = (p: Plano, c: Clipe, r: Resolucao) => (c.noPC ? 0 : c.segundosPagos * p.precos[r]!);
+export const custoClipe = (p: Plano, c: Clipe, r: Resolucao) => (c.noPC ? 0 : c.segundosPagos * p.precos[c.guia ? 'kling3_guia_pro' : r]!);
 
 export function custo(p: Plano, r: Resolucao) {
   const quadros = p.quadros.length * p.precos.seedream45!;
@@ -160,7 +170,7 @@ export function pedidoAuditor(p: Plano): PedidoAuditoria {
   const idDe = (x: string) => x.split('/').at(-1)!.replace(/\.png$/, '');
   const cenarios = [...new Set(p.clipes.flatMap((x) => [x.primeiro, x.ultimo]).filter((x): x is string => !!x?.startsWith('cenario/')))];
   const f = (x: number) => x.toFixed(2).replace('.', ',');
-  const uso = (c: Clipe) => p.cortes.filter((x) => x.fonte === c.id).map((x) => `${f(segundo(p, x.de))} a ${f(segundo(p, x.ate))} s, ${x.tamanho}${x.foco ? ` de ${x.foco}` : ''}${c.noPC ? '' : ` (de ${f(x.trecho ?? 0)} a ${f((x.trecho ?? 0) + duracao(p, x))} s do clipe)`}`).join('; ');
+  const uso = (c: Clipe) => p.cortes.filter((x) => x.fonte === c.id).map((x) => `${f(segundo(p, x.de))} a ${f(segundo(p, x.ate))} s, ${x.tamanho}${x.foco ? ` de ${x.foco}` : ''}${c.noPC ? '' : ` (de ${f(x.trecho ?? 0)} a ${f((x.trecho ?? 0) + duracao(p, x) * (c.ritmo ?? 1))} s do clipe${c.ritmo ? `, acelerado ${f(c.ritmo)} vez na montagem` : ''})`}`).join('; ');
   const planos = p.clipes.map((c) => {
     const usado = p.cortes.filter((y) => y.fonte === c.id).reduce((s, y) => s + duracao(p, y), 0), segundos = c.segundosPagos || Math.round(usado * 100) / 100;
     return {
@@ -172,7 +182,7 @@ export function pedidoAuditor(p: Plano): PedidoAuditoria {
   const montagem = p.cortes.map((c, i) => `${i + 1}. ${f(segundo(p, c.de))} s: ${c.tamanho === 'detalhe' ? `detalhe parado tirado do quadro ${c.fonte}, que começa escuro e acende na batida, com luz e poeira da montagem` : `plano ${c.fonte}, ${c.tamanho}${c.foco ? ` de ${c.foco}` : ''}`} (${c.liga})`).join('\n');
   return {
     pedido: 'cliente1-danca-v2', comum: p.comum, pessoas: p.pessoas, alturaVideo: 1920, planos,
-    historia: `${p.historia}\n\nMontagem, corte a corte. O grave entra aos ${f(segundo(p, p.batidaDoGrave))} s. Os planos E, F e G são uma dança contínua cada um, e a montagem alterna pedaços deles de propósito; os tempos de cada plano são os do clipe gerado:\n${montagem}`,
+    historia: `${p.historia}\n\nMontagem, corte a corte. O grave entra aos ${f(segundo(p, p.batidaDoGrave))} s. Cada dança (D1 a D6) tem uma pessoa só e copia os passos de um vídeo-guia; os tempos de cada plano são os do clipe gerado:\n${montagem}`,
     quadros: [
       ...p.quadros.filter((x) => !FOTO_FINAL.partes.includes(x.id)).map((x) => ({ id: x.id, arquivo: `${QUADROS}/${x.id.toLowerCase()}.png`, pessoas: x.pessoas, pedido: `${LUGAR[x.lugar]!}. ${x.prompt}`, ...(ENGANOS[x.id] && { caixas: ENGANOS[x.id] }) })),
       { id: FOTO_FINAL.id, arquivo: FOTO_FINAL.arquivo, caixas: FOTO_FINAL.caixas, pessoas: Object.keys(p.pessoas), pedido: `${LUGAR['noite-centro']}. ${p.clipes.find((c) => c.id === FOTO_FINAL.id)!.acao}` },
@@ -191,7 +201,7 @@ const FUNDO: Record<Quadro['enquadramento'], string> = {
   parede: `Picture 1 is the dark blurred place far behind the person: same sky, same dark shapes. Keep it dark, out of focus and immense. ${SEM_CORTE}`,
   medio: `Picture 1 is the view far behind the people: same camera, same sky, same buildings, same column of light. ${SEM_CORTE}`,
   trio: `Picture 1 is the view far behind the people: same camera, same sky, same buildings, same column of light. ${SEM_CORTE}`,
-  corrida: `Picture 1 is the view far behind the people: same camera, same sky, same buildings, same column of light. ${SEM_CORTE}`, impacto: NO_CHAO, grupo: NO_CHAO,
+  corrida: `Picture 1 is the view far behind the people: same camera, same sky, same buildings, same column of light. ${SEM_CORTE}`, impacto: NO_CHAO, grupo: NO_CHAO, solo: NO_CHAO,
 };
 const CABECA = 'Every head is complete and bare inside the picture, with all of its hair, same hairline, length, texture and color as in that person\'s portrait.';
 const LUZ = 'The strongest light on each person comes from that person\'s own chest emblem, which glows warm gold whatever its metal or color: gold from below on chin, cheeks and collar, one side of the face brighter than the other, both eyes readable. The emblem is a soft warm lamp, its shape and metal still readable, not blown out to white. The very faint cool glow of a cloudy night sky, as soft as in a real night photograph, separates hair and shoulders from the dark background. The suit has no other lights: no neon, no glowing lines or edges on collar, beard, hair or armor. Skin color stays natural.';
@@ -202,6 +212,7 @@ const QUADRO: Record<Quadro['enquadramento'], string> = {
   impacto: `${UMA} Full bodies, from the hair to the boots, camera low, at knee height, close to them. The two are big: together they fill the whole width and the lower two thirds of the picture, shoulders overlapping a little, the one on the right half a step behind. Each head, hair included, is one sixth of the picture height; the tops of the heads are one third of the way down from the top, with the sky and the column of light above them. The low wall is several meters behind both of them, small, and crosses the picture behind their hips. The boots almost touch the bottom edge: hardly any empty floor in front of them.`,
   trio: `${UMA} Three people from mid-thigh up, filling the whole width of the picture, shoulders overlapping, camera at waist height looking slightly up. Each head, hair included, is one seventh of the picture height; the tops of the heads are one third of the way down from the top, with sky above them. The bottom edge of the picture cuts the legs at mid-thigh; knees and boots are out of the picture.`,
   corrida: `${UMA} Full bodies, from the hair to the boots, camera low, at knee height, close to them. The two fill the whole width and the whole height of the picture and overlap a little, the one on the right half a step behind. Each head, hair included, is one seventh of the picture height. Dust hides the ground around the boots.`,
+  solo: `${UMA} Full body of one single person, from the hair to the boots, in the center of the picture, camera at waist height. The body, hair to boots, takes 60 percent of the picture height, with wide clear space above the hair and at both sides and some floor under the boots, so that raised arms and wide steps never leave the picture.`,
   grupo: `${UMA} Full bodies, from the hair to the boots, camera at waist height. The three stand side by side on the same floor, shoulders almost touching, the one in the middle at the center of the picture; nobody touches the left or right edge. All three heads have the same size and height, the bodies fill the width of the picture.`,
 };
 
@@ -217,7 +228,7 @@ export function textoDoQuadro(p: Plano, x: Quadro): string {
   }).join(' ');
   const conta = `Exactly ${n} ${n > 1 ? 'people' : 'person'} and exactly ${x.maos || 'no'} ${x.maos === 1 ? 'hand' : 'hands'} visible in the whole picture.`;
   const quadro = x.enquadramento === 'parede' && x.maos ? QUADRO.parede.replace('stomach, belt and forearms are out of the picture', 'stomach and belt are out of the picture; one raised gloved hand is inside it, beside the shoulder') : QUADRO[x.enquadramento];
-  const vivo = x.parado ? '' : 'Caught in the middle of a movement, never standing still like a statue, never a posed smile.';
+  const vivo = x.parado ? '' : x.enquadramento === 'solo' ? 'About to start moving, weight on the front of the feet, never a posed smile.' : 'Caught in the middle of a movement, never standing still like a statue, never a posed smile.';
   const fundo = x.base ? 'Picture 1 is this same photograph one second earlier. Keep the camera, the framing, the sky, the city and the column of light, and keep every person in the same place, at the same size and height, with the same suit, face and hair. Change only the arms and the look.' : FUNDO[x.enquadramento];
   return [fundo, quadro, x.prompt, LUZ, vivo, quem, conta, `${p.identidade} ${CABECA}`, p.comum].filter(Boolean).join(' ');
 }

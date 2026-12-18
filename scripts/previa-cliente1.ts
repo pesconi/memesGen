@@ -15,10 +15,10 @@ export const quadrosDoCorte = (p: Plano, c: Pick<Corte, 'de' | 'ate'>) => Math.r
 
 /**
  * Clipes já gerados que entram no lugar da imagem parada: por batida de início, os trechos [quadro inicial, quadro final, quadros de saída] (24 por segundo, a partir de 1).
- * E: o quique do modelo dura 8,7 quadros e a batida, 11,1; a dança é desacelerada para o pé cair na batida. No salto a cabeça de P3 passa do topo: ali acelera.
+ * E: só o impacto e o erguer-se. No salto a cabeça de P3 passa do topo: ali acelera.
  */
 const FINURA = 5; // quadros interpolados por quadro do clipe
-export const RITMO: Record<string, Record<number, [number, number, number?][]>> = { E: { 33: [[1, 15, 17], [16, 24, 4], [25, 41]], 36: [[41, 57.5]], 50: [[66, 92.5]] } };
+export const RITMO: Record<string, Record<number, [number, number, number?][]>> = { E: { 33: [[1, 15, 17], [16, 24, 4], [25, 41]] } };
 /** Posição no clipe (quadros a partir de 0) de cada quadro de saída do corte. */
 export const passos = (trechos: [number, number, number?][], n: number): number[] => {
   const livre = n - trechos.reduce((s, t) => s + (t[2] ?? 0), 0);

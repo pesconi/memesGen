@@ -11,15 +11,15 @@ import { BASE, conferir, custoClipe, lerPlano, LIMITE_DONO, PEDIDO_AUDITOR, QUAD
 import { gerar, type Producao } from './video-pago.ts';
 
 /** Do mais arriscado ao mais barato de substituir: se o dinheiro acabar, o final é a imagem parada com luz e vento feitos no PC. */
-export const ORDEM = ['E', 'P1', 'P2', 'P3', 'G', 'F', 'P4', 'P5', 'P6', 'H1', 'H2'];
+export const ORDEM = ['E', 'D3', 'D5', 'D1', 'D4', 'D2', 'D6', 'P1', 'P3', 'P4', 'P5'];
 const MAX_BYTES = 10 * 1024 * 1024; // limite do Kling por imagem
 
-export interface Envio { id: string; imagem: string; fim?: string; seg: number; prompt: string; saida: string; usd: number }
+export interface Envio { id: string; imagem: string; fim?: string; guia?: string; seg: number; prompt: string; saida: string; usd: number }
 /** Os envios de vídeo do plano, com os mesmos caminhos que o auditor recebe. */
 export function envios(p: Plano): Envio[] {
   const arq = (x: string) => (x.startsWith('cenario/') ? `${BASE}/${x}` : `${QUADROS}/${x.toLowerCase()}.png`);
   const lista = p.clipes.filter((c) => !c.noPC).map((c) => ({
-    id: c.id, imagem: arq(c.primeiro!), ...(c.ultimo && { fim: arq(c.ultimo) }), seg: c.segundosPagos, prompt: c.movimento!, saida: `${BASE}/clipes/${c.id}.mp4`, usd: custoClipe(p, c, 'kling4_1080p'),
+    id: c.id, imagem: arq(c.primeiro!), ...(c.ultimo && { fim: arq(c.ultimo) }), ...(c.guia && { guia: `${BASE}/${c.guia}` }), seg: c.segundosPagos, prompt: c.movimento!, saida: `${BASE}/clipes/${c.id}.mp4`, usd: custoClipe(p, c, 'kling4_1080p'),
   }));
   return lista.sort((a, b) => ORDEM.indexOf(a.id) - ORDEM.indexOf(b.id));
 }
@@ -39,11 +39,12 @@ if (import.meta.main) {
   if (acao === 'gerar') {
     const e = todos.find((x) => x.id === id);
     if (!e) throw new Error(`clipe: use ${todos.map((x) => x.id).join(', ')}`);
+    if (e.guia) throw new Error('vídeo-guia ainda não ligado: falta o modelo de motion control em video-pago.ts e o guia no laudo do auditor');
     for (const i of [e.imagem, e.fim]) if (i && statSync(i).size > MAX_BYTES) throw new Error(`${i} passa de 10 MB`);
     await gerar(prod, 'kling4hd', e.imagem, e.saida, e.seg, e.prompt, false, undefined, e.fim);
   } else {
     for (const e of todos) {
-      const imagens = [e.imagem, ...(e.fim ? [e.fim] : [])], falta = imagens.filter((x) => !existsSync(x));
+      const imagens = [e.imagem, ...(e.fim ? [e.fim] : []), ...(e.guia ? [e.guia] : [])], falta = imagens.filter((x) => !existsSync(x));
       let trava = '';
       if (falta.length) trava = `falta ${falta.join(', ')}`;
       else try { exigirAuditoria(prod.auditoria!.pedido, prod.auditoria!.laudo, { imagens, prompt: e.prompt }); } catch (x) { trava = (x as Error).message; }

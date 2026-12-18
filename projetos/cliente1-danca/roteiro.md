@@ -45,16 +45,24 @@ Começo da noite. Uma luz dourada bate nos olhos de um homem no escuro. É uma *
 | 10,2 a 12,0 | **P4**: emblema, parede, dispara para o alto | poeira |
 | 12,0 a 13,8 | **P6**: emblema, parede, some em faíscas verdes | as faíscas caem no terraço |
 | 13,8 a 14,8 | A coluna ainda acesa se apaga em 0,35 s. **Meio segundo quase mudo**; os rastros dourados de P3 e P4 descem. **No PC** | os rastros batem no chão |
-| **14,8** a 17,5 | **GRAVE:** botas no piso → P3 e P4 pousando → P4 | o quique continua |
-| 17,5 a 20,3 | P1 e P5 saem da poeira na última passada, já dançando → P5 → mão da P2 com faíscas | da mão à dupla |
-| 20,3 a 23,1 | P2 e P6 saindo das faíscas → P6 → emblema do P3 na batida | do emblema à dança dele |
-| 23,1 a 27,2 | P3 e P4 no passinho, de corpo inteiro → P1 → P2, 1,4 s cada | faíscas azuis cruzam a tela |
-| 27,2 a 29,1 | Três baixam o punho na pose → os outros três | mesmo gesto |
+| **14,8** a 16,6 | **GRAVE:** botas no piso → P3 e P4 pousam e se erguem (vídeo já pronto) | P3 segue no mesmo lugar |
+| 16,6 a 19,4 | **P3** no chute baixo → **P4** abrindo as pernas com o braço no alto, 1,4 s cada | a poeira das botas cobre a tela |
+| 19,4 a 20,3 | P1 e P5 chegam de dentro da poeira. **No PC** | P1 segue |
+| 20,3 a 23,1 | **P1** marca ombro e peito → **P5** robô, 1,4 s cada | faíscas enchem a tela |
+| 23,1 a 24,0 | P2 e P6 saem das faíscas. **No PC** | P2 segue |
+| 24,0 a 27,2 | **P2** cruzando os pés de braços abertos (1,4 s) → **P6** no balanço (1,8 s, abrindo para o corpo inteiro) | faíscas verdes cruzam a tela |
+| 27,2 a 29,1 | Três de punho no alto → clarão → pose da foto; depois os outros três. **No PC** | mesmo gesto |
 | 29,1 a 31,2 | **Os seis**, parados na pose da foto, coluna atrás, "Feito com IA" pequeno. Imagem segurada até 31,2 s. **Sem vídeo** | fim |
 
 - **Direção:** quem corre vem para cima da câmera; quem voa sai por cima e chega de cima. A luz do chamado está atrás da câmera: correr para ela é correr para a luz.
 - **O conferidor mudou:** saiu a regra de 2,5 s. Agora recusa rosto abaixo de 1,4 s antes do grave e de 0,9 s depois, corte sem ligação ou fora da batida, dois cortes seguidos iguais, o mesmo instante usado duas vezes, clipe de dança que não rende 2 ou 3 cortes, falta da pausa, primeiro segundo sem ninguém, e pessoa sem quadro de parede por 1 s ou mais.
 - **Se faltar trecho bom de dança:** tira-se um compasso da música (28,4 s no total) ou desacelera-se até 1,15 vez.
+
+### Dança com vídeo-guia (2026-12-18)
+
+O primeiro vídeo mostrou que dança descrita só com texto sai como trote, com os dois iguais. O dono já tinha pedido "cada um no seu proprio estilo". Agora **cada um dança sozinho no quadro**, com um passo copiado de um vídeo de gente real (Kling 3.0 Motion Control). Duplas e trios ficam no pouso, nas chegadas, no punho e na foto final. Os passos vêm de quatro vídeos livres da Mixkit, um trecho por herói; a montagem os acelera 1,3 vez. Trechos, licença, ritmo e limites: [guias.md](guias.md). Porta 1 refeita no trecho novo, duas rodadas, só com texto: **0 graves**; os 6 médios da segunda foram corrigidos depois dela e voltam a ser lidos no laudo completo, antes de qualquer vídeo. Valem os passos de lá, não os da tabela de pessoas abaixo.
+
+Ordem: imagem e vídeo do **P3**, o teste; o dono julga rosto e passo; depois os outros cinco; por fim as partidas.
 
 ## As seis pessoas
 
@@ -88,7 +96,7 @@ Só existe uma foto, de 1271x715, com um ângulo e uma expressão por pessoa. Al
 
 ## Quadros
 
-15 quadros e a foto final. Nascem em 2304x4096, pelo mesmo preço: dá para imprimir e para tirar o detalhe do emblema. Ao vídeo vai a redução para 1440x2560.
+21 quadros (faltam D1 a D6) e a foto final. Nascem em 2304x4096, pelo mesmo preço: dá para imprimir e para tirar o detalhe do emblema. Ao vídeo vai a redução para 1440x2560.
 
 | Quadro | O que é | Mãos à vista |
 |---|---|---|
@@ -98,6 +106,7 @@ Só existe uma foto, de 1271x715, com um ângulo e uma expressão por pessoa. Al
 | G1 | P2 e P6 saindo das faíscas, dançando | 4 |
 | H1e, H1d | os dois trios de punho no alto | 6 cada |
 | H2e, H2d | os dois trios na pose da foto; cada um parte do H1 pronto e muda só os braços | 6 cada |
+| **D1 a D6** (por fazer) | cada um sozinho, corpo inteiro com folga, parado e pronto para dançar: é a imagem que o vídeo-guia move | 2 cada |
 | Je, Jd | os mesmos trios de corpo inteiro, para montar a foto final | 6 cada |
 | J | **os seis juntos**: montagem de Je e Jd no PC (`final-cliente1.py`) e uma passada do Seedream por cima (`storyboard-cliente1.ts final`) | 12 |
 
@@ -124,10 +133,12 @@ Pedido do dono: "o que vai dizer se é viável ou não é a continuidade entre a
 
 1. **Prova, 0,08 US$:** `P1-parede` (herói sozinho) e `E1` (dupla de corpo inteiro, onde moravam os erros de pés e cabelo). O dono julga o nível.
    **Feita em 2026-12-18, 0,24 US$** (6 imagens), com o ok do dono na sessão. P1 na 2ª versão: a 1ª tinha luz azul de neon e quadro aberto. E1 na 5ª: a 1ª era um agachamento espelhado, a 2ª pôs P3 em cima da mureta, a 3ª e a 4ª deram dedos à bota do P4; a 5ª é a 4ª com a bota refeita no PC, sem custo. **O dono aprovou as duas.** Depois os revisores acharam na E1 um braço do P4 que faltava, uma luazinha e um bloco escuro junto ao pescoço: os três saíram no PC.
-2. Com o sim dele, os outros 11 quadros. **Feitos em 2026-12-18**, mais Je, Jd e a foto final: 1,16 US$ (29 imagens). Esperando o julgamento dele.
+2. Com o sim dele, os outros 11 quadros. **Feitos em 2026-12-18**, mais Je, Jd e a foto final: 1,16 US$ (29 imagens). **Aprovados.**
 3. Portas 2 e 3 do auditor, duas rodadas, com rostos cobertos no PC.
 4. O dono julga semelhança e olhar na folha do storyboard.
-5. Com o sim dele, os clipes, na ordem de `scripts/filme-cliente1.ts`. Primeiro **E** (0,94): tem pés, dupla e dança. Se não servir, para-se ali.
+5. Vídeo **E** (0,94): feito; o pouso serve, a dança não.
+6. **Teste do P3** com vídeo-guia (0,54). Antes: imagem D3, auditor e o modelo ligado em `video-pago.ts`.
+7. Com o sim dele, o resto, na ordem de `scripts/filme-cliente1.ts`.
 
 ## A trava do vídeo
 
@@ -185,17 +196,17 @@ Passagens mais arriscadas: H2 para a foto final (o céu muda), G para H1 (o embl
 
 Gerado em 2026-12-18 por 0,94 US$. Conferido quadro a quadro com rostos cobertos: roupas, emblemas, luvas, pés e luz iguais nos 97 quadros; a câmera recua como pedido; ninguém a mais. Defeitos: a cabeça de P3 passa do topo por 0,25 s no salto (a montagem acelera esse pedaço) e **a dança saiu como um trote no lugar, quase igual nos dois**, não como passinho. O quique do modelo é mais rápido que a música; `previa-cliente1.ts` desacelera para o pé cair na batida. O dono julga rosto e dança antes dos outros dez.
 
-Gasto 5,42; os outros dez custam 7,52; sobra 0,06. Refazer o pouso custa 0,94 e só cabe trocando H1 e H2 pelas imagens paradas (libera 1,41).
+Do clipe entra só o pouso e o erguer-se, 1,4 s. A dança foi descartada (ver "Dança com vídeo-guia").
 
 ## Riscos
 
 | Plano | Risco | O que fazer |
 |---|---|---|
-| E, F, G | **alto:** dança sem vida ou fora da batida | E é gerado primeiro; usar o melhor trecho |
-| E | médio: rosto perto do tamanho mínimo no plano aberto | o aberto dura 1,4 s e vem logo o corte fechado |
+| D1 a D6 | **alto:** o rosto muda quando o corpo copia o guia; nunca testado com rosto real | testar só P3; reforço de rosto com o retrato aprovado; o dono julga |
+| D1 a D6 | médio: passo rápido devolve vídeo mais curto | passos de uma batida, marcados |
+| F, G, H1, H2, P2, P6 | médio: imagem parada entre vídeos parece foto | no máximo 0,9 s (P2 e P6, 1,4 s), com poeira, faíscas e luz na batida |
 | P1 e P5 | médio: rosto deforma ao passar rente à câmera | cortar antes; a montagem completa o escuro |
 | P3 e P4 | médio: ele flutua em vez de disparar | aceleração e poeira na montagem |
-| H1, H2 | médio: seis rostos pequenos no fim | usar a imagem parada, com luz e vento do PC, sem custo |
 
 ## Custo
 
@@ -203,12 +214,15 @@ Gasto 5,42; os outros dez custam 7,52; sobra 0,06. Refazer o pouso custa 0,94 e 
 
 | Etapa | US$ |
 |---|---|
-| Já gasto no storyboard inteiro (com o pouso, 5,42) | 4,48 |
-| Seis partidas, 3 s cada | 4,23 |
-| Três danças, 4 s cada | 2,82 |
-| Os dois trios, 3 s cada | 1,41 |
-| **Total, uma passagem** | **12,94** |
-| Sobra para refazer | **0,06** |
+| Já gasto, com o storyboard e o pouso | 5,42 |
+| **Teste: imagem e dança do P3** | **0,54** |
+| Outros cinco: imagem e dança | 2,72 |
+| Partidas de P1, P3, P4 e P5 | 2,82 |
+| Sumiços de P2 e P6, chegadas, punho, foto final | 0, no PC |
+| **Total, uma passagem** | **11,50** |
+| Sobra para refazer | **1,50** |
 
-- **Não há sobra para refazer um clipe.** O storyboard custou mais que o previsto (29 imagens em vez de 11). Os trios são os últimos: se algum clipe precisar ser refeito, o final usa as imagens paradas e libera 1,41.
+- **A sobra paga** duas danças refeitas, com imagem nova (1,09). Se a fal.ai cobrar 4 s por cada dança de 3, o total sobe 1,01 e sobra 0,49: o teste mostra qual é o caso.
+- **Se sobrar no fim:** P2 e P6 voltam a ser vídeo (1,41). São elas que mais perdem com a imagem parada.
+- **Se faltar:** P3 e P4 também decolam no PC, a partir da imagem (libera 1,41).
 - Passou disso, para-se e pergunta-se. O programa recusa envio acima de 13.

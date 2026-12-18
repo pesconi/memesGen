@@ -23,31 +23,37 @@ test('cliente 1: recusa corte curto demais, sem ligação, fora da batida, repet
   c[0]!.liga = '';
   c[3]!.ate = 8; // rosto de 1 batida antes do grave
   c[16]!.de = 33.5;
-  c[17]!.tamanho = 'geral';
-  c[17]!.trecho = 0.5;
+  c[24]!.tamanho = 'geral';
+  c[25]!.tamanho = 'geral';
+  c[25]!.trecho = 0.5;
   p.clipes.find((x) => x.id === 'S')!.noPC = false;
   const erros = conferir(p).join('\n');
   assert.match(erros, /corte 1 \(O\): corte sem ligação/);
   assert.match(erros, /corte 4 \(P1\): 0\.46 s, curto demais/);
   assert.match(erros, /corte 5 \(P3-parede\): buraco de tempo/);
   assert.match(erros, /corte 17 \(E\): fora da batida/);
-  assert.match(erros, /corte 18 \(E\): mesmo clipe e mesmo tamanho/);
-  assert.match(erros, /E: o mesmo instante aparece duas vezes/);
+  assert.match(erros, /corte 26 \(D6\): mesmo clipe e mesmo tamanho/);
+  assert.match(erros, /D6: o mesmo instante aparece duas vezes/);
   assert.match(erros, /falta a pausa antes do grave/);
 });
 
 test('cliente 1: um herói aparece no primeiro segundo, sem quadro novo', () => {
   const p = ler();
-  assert.equal(p.quadros.length, 15);
+  assert.equal(p.quadros.length, 21);
   p.cortes.shift();
   assert.match(conferir(p).join('\n'), /ninguém aparece no primeiro segundo/);
 });
 
-test('cliente 1: segura antes do grave e explode depois; cada clipe de dança rende 2 ou 3 cortes', () => {
+test('cliente 1: segura antes do grave e explode depois; cada um dos seis dança sozinho, com vídeo-guia', () => {
   const p = ler();
   assert.ok(Math.abs(segundo(p, p.batidaDoGrave) - 14.77) < 0.01);
-  p.cortes = p.cortes.filter((x) => !(x.fonte === 'F' && x.foco));
-  assert.match(conferir(p).join('\n'), /F: clipe de dança rende 1 cortes/);
+  assert.equal(p.clipes.filter((x) => x.danca).length, 6);
+  assert.ok(p.clipes.filter((x) => x.danca).every((x) => x.guiaDe && x.guiaDe.segundos === x.segundosPagos));
+  delete p.clipes.find((x) => x.id === 'D3')!.guia;
+  p.clipes.find((x) => x.id === 'D5')!.danca = false;
+  const erros = conferir(p).join('\n');
+  assert.match(erros, /D3: dança sem vídeo-guia/);
+  assert.match(erros, /P5: sem dança própria/);
 });
 
 test('cliente 1: o clipe pronto enche o corte inteiro, sem voltar no tempo', () => {
@@ -74,7 +80,7 @@ test('cliente 1: cada um dos seis tem o seu quadro de parede, com luz do emblema
 });
 
 test('cliente 1: pés na frente da mureta, mãos contadas, e só a pose final fica parada', () => {
-  for (const id of ['E1', 'Je', 'Jd']) assert.match(texto(id), /in FRONT of the low stone wall/, id);
+  for (const id of ['E1', 'Je', 'Jd', 'D3']) assert.match(texto(id), /in FRONT of the low stone wall/, id);
   for (const id of ['P1-parede', 'F1', 'H1e', 'H1d']) assert.match(texto(id), /cut only by the bottom edge/, id);
   for (const id of ['G1', 'H2e', 'H2d']) assert.match(texto(id), /Change only the arms/, id);
   assert.match(texto('E1'), /Exactly 2 people and exactly 4 hands visible/);
