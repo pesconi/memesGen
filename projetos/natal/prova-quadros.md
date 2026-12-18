@@ -36,6 +36,13 @@ O dono gostou dos quadros; o 2 e o 12 eram os que menos pareciam com o cliente 1
 
 Uma tentativa por clipe. Semelhança, sotaque e emoção são do dono. Para as variantes: olhos na abertura natural, rosto mais frontal e a foto séria como referência principal; a foto sorridente puxava um meio sorriso para o plano 4.
 
+## Terceira rodada (2026-12-18): clipe 14 aprovado e variantes de fotos novas
+
+- **Clipe 14 aprovado** pelo cliente 1, que se reconheceu em movimento. Não gerar de novo; na montagem, usar o trecho de olhos abertos. A receita dele (laço) vale para todos os planos parados do cliente 1.
+- Mais 2 variantes do plano 2 e 2 do 12, a partir de fotos com a expressão e o ângulo certos: 0,16 US$. Total da produção: **5,75** de 21 US$.
+- O nome da família no cartão vem de `cenas/prova/pedido.json` (`{"familia": "..."}`), fora do Git. Sem o arquivo, sai o exemplo "Silva". Textos em português e inglês em `cartaoFinal`.
+- Os prompts em pt-BR dos clipes estão em `CLIPES` (`scripts/quadros-prova.ts`). `clipes` lista o que falta e o custo, sem gerar: 14 clipes, 46 s, **7,22 US$** numa passagem. `clipe <id>` gera um só, e apenas se o plano estiver liberado em `PRODUCOES.prova`.
+
 ## Rosto do cliente: regras que funcionaram
 
 - Sempre a partir das fotos originais, nunca de um quadro já gerado. Para início e fim do mesmo plano, a mesma semente e o texto inteiro, não edição.

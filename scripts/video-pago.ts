@@ -259,7 +259,7 @@ async function executar(m: Modelo, p: Pedido, saida: string, aoEnviar: () => voi
   return res.id ?? '';
 }
 
-async function gerar(prod: Producao, nome: string, imagem: string, saida: string, seg: number, prompt: string, audio: boolean, guia?: string, fim?: string) {
+export async function gerar(prod: Producao, nome: string, imagem: string, saida: string, seg: number, prompt: string, audio: boolean, guia?: string, fim?: string) {
   exigirVideoLiberado(prod, saida);
   const m = MODELOS[nome];
   if (!m) throw new Error(`modelo desconhecido: ${nome} (use: ${Object.keys(MODELOS).join(', ')})`);

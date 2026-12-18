@@ -8,11 +8,13 @@
 //   node scripts/quadros-prova.ts recortar 4 12           fecha o quadro por corte (sem custo)
 //   node scripts/quadros-prova.ts quadros 1 1F 2 ...      quadros iniciais e finais (F); sem lista = todos
 //   node scripts/quadros-prova.ts animatic [esbocos|quadros]
+//   node scripts/quadros-prova.ts clipes                  clipes que faltam e custo de cada um (não gera)
+//   node scripts/quadros-prova.ts clipe 4                 gera UM clipe pago, se o dono já o liberou
 //   node scripts/quadros-prova.ts contato                 folha de contato numerada
 // Para refazer um quadro, mude o nome do antigo (ex.: 5.v1.png) e rode de novo: o que existe não é pago outra vez.
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, renameSync, writeFileSync } from 'node:fs';
-import { PRODUCOES, lote, type PedidoImagem } from './video-pago.ts';
+import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { MODELOS, PRODUCOES, custoEstimado, gerar, lote, type PedidoImagem } from './video-pago.ts';
 
 const BASE = 'cenas/prova';
 const Q = `${BASE}/quadros`;
@@ -199,6 +201,58 @@ const FOLHAS: PedidoImagem[] = [
   { modelo: 'nano2', saida: `${Q}/marcia.png`, prompt: `Reference photograph, chest up, frontal, neutral relaxed face, lips closed, plain neutral grey background: ${MARCIA}. Ordinary natural-looking person, not a model. ${ESTILO}` },
 ];
 
+interface Clipe {
+  seg: number;
+  /** Quadro final: o mesmo id = laço (o rosto volta ao ponto de partida). */
+  fim?: string;
+  prompt: string;
+}
+
+// Receita aprovada no plano 14: Seedream das fotos originais, mesma imagem no início e no fim, um movimento pequeno.
+const MUDO = (pron: 'He' | 'She', pos: 'His' | 'Her') => `${pron} does not speak. ${pos} lips do not move the whole time. No dialogue, no voice. ${pos} identity, age and facial features stay the same; only the described small movement happens, then ${pron.toLowerCase()} rests in the same position. The background does not change.`;
+const VOZ = 'Natural lip sync. His voice is a deep, warm, slightly gravelly baritone of a man in his late sixties, soft-spoken and gentle. Voice only: no music, no background sound.';
+
+/** Clipes do Kling 4 (pt-BR). Planos sem clipe (6, 7b, 10) são imagem com movimento na montagem; o 17 sai do fim do 15b. */
+export const CLIPES: Record<string, Clipe> = {
+  1: { seg: 3, fim: '1F', prompt: 'Static camera. Santa sneaks one slow exaggerated tiptoe step to the left, balancing the sack, then suddenly freezes mid-step, pulls his arm in and only his eyes turn to the far left. No speech, no music.' },
+  2: { seg: 3, fim: '2', prompt: `Static camera. The man stands still, startled, staring to the right, and blinks once quickly. ${MUDO('He', 'His')}` },
+  3: { seg: 3, fim: '3F', prompt: `Static camera. Santa slowly turns his eyes and head a little to the left, forces a weak nervous smile and lets out a hesitant, breathy Santa laugh, almost a question: "Ho… ho…?" ${VOZ}` },
+  4: { seg: 3, fim: '4', prompt: `Static camera. Serious and unsmiling, the man gives one small firm nod of his chin toward the right, as if pointing at a chair. ${MUDO('He', 'His')}` },
+  5: { seg: 4, prompt: `Static camera. Santa looks to the left and says softly in Brazilian Portuguese, apologetic: "Eu só vim deixar um presentinho…" His arms and the sack do not move. ${VOZ}` },
+  '7a': { seg: 3, prompt: 'Static camera. Santa chews slowly with full cheeks, mouth closed and eyes closed, and gives a small happy nod. His hands stay flat on the table; the plate does not move. No speech, no music.' },
+  8: { seg: 4, prompt: `Static camera. Santa straightens up a little and says politely in Brazilian Portuguese, a bit embarrassed: "Filho, eu tenho o mundo inteiro pra visitar." His hand stays on the sack; the stack of plates does not move. ${VOZ}` },
+  9: { seg: 3, fim: '9', prompt: `Static camera. The man holds the skeptical stare to the right and lifts the raised eyebrow a little higher once. His arms stay crossed. ${MUDO('He', 'His')}` },
+  11: { seg: 4, prompt: `Static camera. Santa swallows, keeps looking down and says quietly in Brazilian Portuguese: "Nas outras casas, tá todo mundo dormindo." Then he closes his mouth. No hand movement; the plates do not move. ${VOZ}` },
+  12: { seg: 3, fim: '12', prompt: `Static camera. The man listens, completely still, breathes calmly and blinks once quickly. He does not smile. ${MUDO('He', 'His')}` },
+  13: { seg: 5, fim: '13F', prompt: `Very slow push-in. Santa, looking down, says very quietly in Brazilian Portuguese: "Ninguém nunca fez um prato pra mim." Then he closes his mouth and slowly raises his eyes to the left. No hand movement. ${VOZ}` },
+  14: { seg: 3, fim: '14', prompt: `Static camera. The man keeps the small warm closed-lip smile, breathes calmly, blinks once and gives one tiny nod. ${MUDO('He', 'His')}` },
+  '15a': { seg: 3, fim: '15a', prompt: `Static camera. The woman stands frozen in disbelief, looking to the right, and blinks once quickly. ${MUDO('She', 'Her')}` },
+  '15b': { seg: 3, fim: '17', prompt: 'Static camera. The woman stares to the right in amazement for one second, then her face slowly relaxes into a small amused closed-lip smile. She does not speak. Her lips stay closed the whole time. No dialogue, no voice. Her identity, age and facial features stay the same. The background does not change.' },
+  16: { seg: 4, prompt: `Static camera. Santa looks to the left and, while nodding his chin toward the empty chair, says warmly in Brazilian Portuguese, like friendly advice: "Senta aí, que daqui ninguém sai sem comer." His hands stay flat on the table; the plates do not move. ${VOZ}` },
+  18: { seg: 3, fim: '18', prompt: `Static camera. The man in the foreground keeps the small closed-lip smile, looking to the right, and blinks once slowly. In the blurred background, Santa and the two women barely move. ${MUDO('He', 'His')}` },
+};
+
+/** Lista o que falta gerar, com o custo de uma tentativa. Não gera nada. */
+function listarClipes() {
+  let total = 0;
+  for (const [id, c] of Object.entries(CLIPES).sort(([a], [b]) => parseInt(a) - parseInt(b) || a.localeCompare(b))) {
+    const feito = existsSync(`${BASE}/clipes/${id}.mp4`);
+    const usd = custoEstimado(MODELOS.kling4, c.seg, true);
+    if (!feito) total += usd;
+    console.log(`${id}\t${c.seg} s\t${usd.toFixed(2)} US$\t${feito ? 'feito' : 'falta'}\t${c.fim === id ? 'laço' : c.fim ? `fim: ${c.fim}` : 'início fixo'}`);
+  }
+  console.log(`falta: ${total.toFixed(2)} US$ numa passagem`);
+}
+
+/** Textos do cartão final. O nome da família vem do pedido, fora do Git; "Silva" é só o exemplo. */
+export function cartaoFinal(idioma: 'pt' | 'en' = 'pt', pedido = `${BASE}/pedido.json`): { texto: string; aviso: string } {
+  const lido = existsSync(pedido) ? (JSON.parse(readFileSync(pedido, 'utf8')) as { familia?: string }) : {};
+  const familia = lido.familia?.trim() || 'Silva';
+  return idioma === 'pt'
+    ? { texto: `Sempre cabe mais um prato.\nFeliz Natal da família ${familia}`, aviso: 'Feito com IA' }
+    : { texto: `There's always room for one more plate.\nMerry Christmas from the ${familia} family`, aviso: 'Made with AI' };
+}
+
 const FONTE = 'C\\:/Windows/Fonts/arialbd.ttf';
 
 /** Monta os tempos do roteiro com um quadro por plano (final na segunda metade, quando existe) e as legendas. */
@@ -206,6 +260,7 @@ function animatic(fonte: 'esbocos' | 'quadros') {
   const pasta = `${BASE}/${fonte}`;
   const tmp = `${BASE}/tmp`;
   mkdirSync(tmp, { recursive: true });
+  const cartao = cartaoFinal();
   const entradas: string[] = [];
   const filtros: string[] = [];
   let n = 0;
@@ -224,8 +279,8 @@ function animatic(fonte: 'esbocos' | 'quadros') {
         f += `,drawtext=fontfile='${FONTE}':textfile='${arq}':x=(w-text_w)/2:y=h-230:fontsize=42:fontcolor=white:borderw=4:bordercolor=black:line_spacing=10:text_align=C`;
       }
       if (p.id === '18') {
-        writeFileSync(`${tmp}/cartao.txt`, 'Sempre cabe mais um prato.\nFeliz Natal da família Silva');
-        f += `,drawtext=fontfile='${FONTE}':textfile='${tmp}/cartao.txt':enable='gte(t,1.4)':x=(w-text_w)/2:y=150:fontsize=42:fontcolor=white:borderw=4:bordercolor=black:line_spacing=12:text_align=C,drawtext=fontfile='${FONTE}':text='Feito com IA':enable='gte(t,1.4)':x=(w-text_w)/2:y=h-70:fontsize=24:fontcolor=white:borderw=2:bordercolor=black`;
+        writeFileSync(`${tmp}/cartao.txt`, cartao.texto);
+        f += `,drawtext=fontfile='${FONTE}':textfile='${tmp}/cartao.txt':enable='gte(t,1.4)':x=(w-text_w)/2:y=150:fontsize=42:fontcolor=white:borderw=4:bordercolor=black:line_spacing=12:text_align=C,drawtext=fontfile='${FONTE}':text='${cartao.aviso}':enable='gte(t,1.4)':x=(w-text_w)/2:y=h-70:fontsize=24:fontcolor=white:borderw=2:bordercolor=black`;
       }
       filtros.push(`${f},format=yuv420p[v${n}]`);
       n++;
@@ -284,6 +339,11 @@ if (import.meta.main) {
       faltam = faltam.filter((p) => !prontos.includes(p));
     }
   } else if (cmd === 'animatic') animatic(a[0] === 'quadros' ? 'quadros' : 'esbocos');
-  else if (cmd === 'contato') contato(a[0], a.length > 1 ? a.slice(1) : undefined);
+  else if (cmd === 'clipes') listarClipes();
+  else if (cmd === 'clipe') {
+    const c = CLIPES[a[0]!];
+    if (!c) throw new Error(`plano sem clipe: ${a[0]}`);
+    await gerar(prod, 'kling4', `${Q}/${a[0]}.png`, `${BASE}/clipes/${a[0]}.mp4`, c.seg, c.prompt, true, undefined, c.fim && `${Q}/${c.fim}.png`);
+  } else if (cmd === 'contato') contato(a[0], a.length > 1 ? a.slice(1) : undefined);
   else console.log('uso: esbocos | folhas | quadros [ids] [--modelo m] | animatic [esbocos|quadros] | contato [saida ids...]');
 }
