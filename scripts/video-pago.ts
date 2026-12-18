@@ -96,6 +96,12 @@ export const MODELOS: Record<string, Modelo> = {
     usdPorSeg: { audio: 0.157, mudo: 0.157 }, duracoes: [3, 4, 5, 6, 7, 8, 9, 10], aceitaFim: true,
     corpo: (p) => ({ start_image_url: p.img, ...(p.fim && { end_image_url: p.fim }), prompt: p.prompt, duration: p.seg, resolution: '720p' }),
   },
+  kling4hd: {
+    // O mesmo kling4 em 1080p, a 0,235 US$/s (som incluído, descartado na montagem)
+    servico: 'fal', endpoint: 'kling/v4/image-to-video',
+    usdPorSeg: { audio: 0.235, mudo: 0.235 }, duracoes: [3, 4, 5, 6, 7, 8, 9, 10], aceitaFim: true,
+    corpo: (p) => ({ start_image_url: p.img, ...(p.fim && { end_image_url: p.fim }), prompt: p.prompt, duration: p.seg, resolution: '1080p' }),
+  },
   kling4voz: {
     // Mesmo preço do kling4 quando não há vídeo de referência; mantém a voz do personagem de um clipe para o outro.
     // Voz junto com quadros intermediários: o esquema publicado aceita, ainda não foi testado

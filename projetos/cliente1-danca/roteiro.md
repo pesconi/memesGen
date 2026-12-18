@@ -64,8 +64,8 @@ O plano H é gerado em **duas metades do mesmo terraço**, P1 a P3 e P4 a P6, co
 | **P1** | homem, barba, óculos pretos; armadura escura com cobre, cinto marrom | hexágono vazado de bronze | correndo | ombro e peito marcados, mãos no cinto | mãos na cintura |
 | **P2** | mulher, cabelo chanel azul-petróleo, franja, batom vermelho; armadura azul-petróleo e preta, capa | gota azul-petróleo | teleporte, faísca azul | onda com os braços, capa balançando | mãos à frente, brilho azul |
 | **P3** | homem, cabelo curto escuro; armadura azul e dourada, cinto dourado | losango dourado | voando | passinho: joelhos cruzando, braços soltos | braços ao lado, sorriso aberto |
-| **P4** | homem jovem, cabelo cacheado preto; armadura roxa e preta com dourado | anel dourado | voando | pulo no lugar, braços cruzados que se abrem | braços cruzados |
-| **P5** | homem, cabelo curto preto; armadura azul-escura e prata | três barras de prata | correndo | robô: travadas secas de braço | punhos fechados ao lado |
+| **P4** | homem jovem, cabelo cacheado preto; armadura roxa e preta com dourado | disco dourado liso | voando | pulo no lugar, braços cruzados que se abrem | braços cruzados |
+| **P5** | homem, cabelo curto preto; armadura azul-escura e prata | placa de prata lisa | correndo | robô: travadas secas de braço | punhos fechados ao lado |
 | **P6** | mulher, cabelo castanho longo, óculos pretos; armadura verde e bronze | folha de bronze | teleporte, faísca verde | balanço com a mão na cintura e estalo de dedos | mão na cintura, brilho verde |
 
 - **Muda em relação à foto:** o raio do P1 e o traje vermelho e prata do P4, como na versão anterior, e agora **os seis emblemas**. Os outros lembravam raio, letra ou estrela de personagens conhecidos, inclusive a estrela que tínhamos posto no P1. O coldre do P1 vira bolsa de cinto: sem armas.
@@ -180,5 +180,5 @@ Um revisor leu só estes textos, sem conhecer a conversa, e apontou 12 pontos; o
 - **Dentro dos 13 US$:** sobra para refazer metade das imagens e **3 clipes**. Repetir metade de tudo daria 13,31 e **não cabe**: depois do terceiro clipe repetido, para-se e pergunta-se.
 - **Para economizar 0,71:** gerar os seis de uma vez, ou usar a imagem final parada (1,41 a menos).
 - **Por que 1080p:** o cliente reclamou de rosto borrado, e é o que leva o rosto das duplas acima de 250 px.
-- **Antes do vídeo:** o `scripts/video-pago.ts` tem o Kling 4 com primeiro e último quadro, mas só em 720p. Falta a opção de 1080p, a fazer quando a prova-continua soltar o arquivo.
+- **Envio do vídeo:** modelo `kling4hd` em `scripts/video-pago.ts` (Kling 4 em 1080p, primeiro e último quadro). Pronto, nunca usado.
 - Livro e teto em `cenas/cliente1/` (`gastos.jsonl`, `teto.json`), fora do Git.

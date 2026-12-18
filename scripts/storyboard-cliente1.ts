@@ -13,12 +13,12 @@ const DESTINO: Record<string, string> = { cenarios: 'cenario', figurino: 'figuri
 const LUZ = 'Use picture 1 only for the light, the sky colors and the style of the invented city: dusk, deep violet-blue sky with a thin warm band on the horizon, soft light from the front right. Photorealistic film still, vertical 9:16, 50 mm lens, camera at chest height and level. Completely empty: no people, no animals, no text, no signs, no logos, no recognizable building.';
 export const CENARIOS: Record<string, string> = {
   rua: `A quiet clean city street between low buildings, seen straight along the street, wide dry sidewalk in front, no moving cars. ${LUZ}`,
-  laje: `A plain flat low rooftop above the street, bare concrete floor, low parapet behind, plenty of open sky in the upper half. ${LUZ}`,
-  varanda: `An open balcony high on a building, simple metal railing across the back, city far below and open sky behind. ${LUZ}`,
+  laje: `Standing on the flat roof of a two-story building: bare concrete roof floor fills the whole lower part of the picture up to the bottom edge, a low parapet across the back, the tops of other low buildings behind it, plenty of open sky in the upper half. No street, no road, no lane markings. ${LUZ}`,
+  varanda: `Standing outdoors on a wide open balcony high on a building, light stone floor up to the bottom edge, a simple metal railing across the whole back, city far below and open sky behind, the floor and railing evenly lit by soft dusk light. No door, no window, no walls, no ceiling, not seen from inside a room. ${LUZ}`,
 };
 
 export const textoFigurino = (p: Plano, n: string) => [
-  'Costume reference photo: one complete empty suit standing upright on an invisible mannequin, front view, whole suit from collar to boots, arms slightly away from the body, gloves and boots included. No head, no neck, no face, no hair, no person.',
+  'Costume reference photo: one complete empty suit standing upright on an invisible mannequin, front view, the whole suit from collar to boots small enough to fit entirely in the picture, empty space above the open empty collar, arms slightly away from the body, gloves and boots included. No head, no neck, no face, no hair, no person.',
   `Picture 1 shows the suit: keep its design, materials and colors. The wearer is described only so you know the colors and the emblem; draw nothing but the clothes: ${p.pessoas[n]}.`,
   'Replace the chest emblem of picture 1 with exactly the plain one described: one simple flat shape, with no letter, star, heart, symbol or drawing inside or around it.',
   'Plain light gray background, even soft light, photorealistic, vertical. No text, no logos, no weapons.',

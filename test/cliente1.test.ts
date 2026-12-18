@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { conferir, custo, LIMITE_DONO, textoDoQuadro, type Plano } from '../scripts/cliente1.ts';
+import { custoEstimado, MODELOS } from '../scripts/video-pago.ts';
 import { quadrosDoPlano } from '../scripts/previa-cliente1.ts';
 
 const ler = () => JSON.parse(readFileSync('projetos/cliente1-danca/quadros.json', 'utf8')) as Plano;
@@ -41,4 +42,11 @@ test('cliente 1: na prévia, todo corte cai a menos de um quadro da batida', () 
     soma += quadrosDoPlano(c) / 30;
     assert.ok(Math.abs(soma - c.ate) < 1 / 30, c.id);
   }
+});
+
+test('cliente 1: o envio em 1080p cobra o mesmo preço do plano', () => {
+  const p = ler();
+  const m = MODELOS.kling4hd!;
+  assert.equal(custoEstimado(m, 1, false), p.precos.kling4_1080p);
+  assert.deepEqual(m.corpo({ img: 'a', fim: 'b', prompt: 'x', seg: 5, audio: false }), { start_image_url: 'a', end_image_url: 'b', prompt: 'x', duration: 5, resolution: '1080p' });
 });
