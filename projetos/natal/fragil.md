@@ -51,6 +51,19 @@ Escrito em 2026-12-18. Conceito escolhido pelo dono em `conceitos-piloto.md`, se
 | 9 | figura de proa de um triciclo: vento, cidade caindo atrás, cara de quem não devia estar ali |
 | 16 | ainda subindo, um ombro mais alto, papel preso no cabelo |
 
+### O que saiu (2026-12-18)
+
+**Gasto: 1,48 de 1,50 US$**, 29 imagens. As versões de cada cena sem o cliente caíram de 2 para 1, para pagar os consertos.
+
+| Problema | Saída |
+|---|---|
+| O Seedream não sabe desenhar triciclo de carga: fez bicicleta com a caixa em cima | Nano Banana 2, descrevendo um veículo conhecido (triciclo de sorveteiro); depois o Seedream só refez em alta a partir da imagem pronta |
+| "Luz azul no outro lado do rosto" virou mancha azul na pele | tirada no computador; nos pedidos novos, "a pele mantém a cor natural" |
+| Cliente com o Papai Noel ao fundo: o segundo virou outro homem ou ganhou pele branca na roupa | o plano 9 ficou só com o cliente |
+| Cliente "dentro da caixa" saía atrás ou em cima de um carro | recorte; no 16, a caixa fica abaixo do quadro |
+
+**Auditor, com rostos cobertos.** Primeira rodada: 2 graves (pernas sem corpo no 1; no 9, o texto pedia uma tampa que ninguém segura). Consertados no computador e no texto. Segunda rodada, nas três partes: nenhum grave apontado pelos revisores. **O laudo ainda trava o vídeo** por um grave medido pelo programa: o rosto do Papai Noel é pequeno demais no plano 4. Depois do laudo, os quadros 9 e 10 levaram limpeza leve. Antes de pagar vídeo: fechar o enquadramento do 4, simplificar os textos (uma ação por plano) e refazer o laudo.
+
 ## 3. Como o dono julga
 
 Folha para celular, com letras, e os dois quadros de parede em tela cheia. Três perguntas: **"Sou eu?" "Eu poria na parede?" "Eu pagaria?"** Antes disso, auditor e conferência a olho; nada com defeito visível vai a ele.

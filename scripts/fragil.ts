@@ -3,6 +3,7 @@
 //   node scripts/fragil.ts                           mostra etapas, pedidos e custo; não envia nada
 //   node scripts/fragil.ts roteiro                   pacote da porta 1 do auditor (só texto)
 //   node scripts/fragil.ts conferir                  valida as respostas da porta 1 e lista graves e médios
+//   node scripts/fragil.ts auditar                   grava o pedido das portas 2 e 3 (prova e quadro de parede 16) para scripts/auditor.ts
 //   node scripts/fragil.ts enviar <etapa...>         gera; só com o ok do dono anotado em cenas/fragil/teto.json
 //   node scripts/fragil.ts escolher <papel> <img>    grava a imagem escolhida como referência das etapas seguintes
 //
@@ -17,7 +18,7 @@ import { IMAGENS, lote, type PedidoImagem, type Producao } from './video-pago.ts
 
 interface Etapa { modelo: 'nano2' | 'seedream'; papel: string; versoes: number; refs: string[]; prompt: string }
 interface Filme extends Pick<PedidoAuditoria, 'historia' | 'comum' | 'pessoas' | 'planos'> {
-  quadros: { id: string; pessoas: string[]; pedido: string }[];
+  quadros: { id: string; pessoas: string[]; pedido: string; caixas?: number[][] }[];
   cliente: { refs: string[]; texto: string };
   textos: Record<string, string>;
   etapas: Record<string, Etapa>;
@@ -83,7 +84,7 @@ export function pedidoAuditoria(f: Filme, planos?: string[]): PedidoAuditoria {
   const ids = new Set(usados.flatMap((p) => p.quadros));
   const p: PedidoAuditoria = {
     pedido: 'fragil', historia: f.historia, comum: f.comum, pessoas: f.pessoas, alturaVideo: 1920, planos: usados,
-    quadros: f.quadros.filter((q) => ids.has(q.id)).map((q) => ({ ...q, arquivo: referencia(q.id) })),
+    quadros: f.quadros.filter((q) => ids.has(q.id)).map((q) => ({ ...q, ficticias: q.pessoas.filter((n) => n !== 'Cliente').length, arquivo: referencia(q.id) })),
   };
   conferirPedido(p);
   return p;
@@ -106,6 +107,12 @@ function conferir() {
     console.log(`\n${arq}: ${n('grave')} graves, ${n('media')} médios, ${n('leve')} leves`);
     for (const a of r.achados.filter((x) => x.gravidade !== 'leve')) console.log(`- [${a.gravidade}] plano ${a.alvo}: ${a.vejo} | ${a.problema} | ${a.conserto.como}`);
   }
+}
+
+function auditar() {
+  mkdirSync(AUDITORIA, { recursive: true });
+  writeFileSync(`${AUDITORIA}/pedido.json`, JSON.stringify(pedidoAuditoria(filme(), [...PROVA, '16']), null, 1));
+  console.log(`${AUDITORIA}/pedido.json`);
 }
 
 /** Cópia única em JPEG: é ela que segue como referência, é auditada e vira o primeiro quadro do vídeo, byte a byte. */
@@ -139,6 +146,7 @@ if (import.meta.main) {
   const [cmd, ...a] = process.argv.slice(2);
   if (cmd === 'roteiro') roteiro();
   else if (cmd === 'conferir') conferir();
+  else if (cmd === 'auditar') auditar();
   else if (cmd === 'escolher' && a.length === 2) escolher(a[0], a[1]);
   else if (cmd === 'enviar') await enviar(a);
   else mostrar();
