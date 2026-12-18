@@ -96,28 +96,28 @@ Regras: barba de verdade, nunca máscara nem barba postiça brilhante; lã baça
 
 ## 5. Lista de planos
 
-Serviços: **K3** = Kling 3.0 Pro (imagem para vídeo); **K4g** = Kling 4 com vídeo-guia; **Veo** = Veo 3.1 com fala nativa; **Act2** = Runway Act-Two (plano B das falas, ver seção 6). "Cliente" = o plano tem rosto de cliente e é refeito a cada pedido.
+Serviços: **K4** = Kling 4 (imagem para vídeo), em todos os planos sem fala, porque foi o que o dono achou mais natural ("Gostei do Kling 4, foi o que me pareceu mais natural até agora"); **K4g** = Kling 4 com vídeo-guia; **Veo** = Veo 3.1 com fala nativa; **Act2** = Runway Act-Two (plano B das falas, ver seção 6). "Cliente" = o plano tem rosto de cliente e é refeito a cada pedido.
 
 | # | Tempo | Plano e câmera | Ação | Fala pt-PT | Fala pt-BR | Som | Serviço | Cliente | Ligação ao plano seguinte |
 |---|---|---|---|---|---|---|---|---|---|
 | 1a | 0,0–1,5 | Geral da cozinha às escuras, câmera parada à altura da mesa | O Pai Natal, de perfil, avança em bicos de pés para a mesa, saco às costas | — | — | tábua a ranger, sininho abafado; sem música | K4g | não | corte seco no **clique** do interruptor, mesmo enquadramento |
-| 1b | 1,5–2,5 | O mesmo enquadramento, luz acesa | Ele congela a meio do passo; só os olhos vão para a esquerda | — | — | clique; silêncio | K3 | não | o olhar dele para a esquerda leva ao contraplano |
-| 2 | 2,5–4,5 | Plano médio da avó à porta, à esquerda | De roupão, um braço ainda esticado para o interruptor, sobrancelha levantada, nada assustada | — | — | relógio de parede; entra pizzicato baixinho | K3 | **sim** | ela olha para a direita; corta para quem ela vê |
-| 3 | 4,5–6,5 | Close do Pai Natal, três quartos | Vira a cabeça devagar para ela e tenta um sorriso | "Ho… ho…?" | "Ho… ho…?" | voz fraca, a interrogar | K3 com áudio | não | pergunta sem resposta: corta para ela |
+| 1b | 1,5–2,5 | O mesmo enquadramento, luz acesa | Ele congela a meio do passo; só os olhos vão para a esquerda | — | — | clique; silêncio | K4 | não | o olhar dele para a esquerda leva ao contraplano |
+| 2 | 2,5–4,5 | Plano médio da avó à porta, à esquerda | De roupão, um braço ainda esticado para o interruptor, sobrancelha levantada, nada assustada | — | — | relógio de parede; entra pizzicato baixinho | K4 | **sim** | ela olha para a direita; corta para quem ela vê |
+| 3 | 4,5–6,5 | Close do Pai Natal, três quartos | Vira a cabeça devagar para ela e tenta um sorriso | "Ho… ho…?" | "Ho… ho…?" | voz fraca, a interrogar | K4 | não | pergunta sem resposta: corta para ela |
 | 4 | 6,5–10,0 | Close da avó | Séria, olha-o de alto a baixo e pergunta | "A estas horas? E já jantaste?" | "A essa hora? E já jantou?" | voz firme de avó | Veo | **sim** | a pergunta fica no ar |
-| 5 | 10,0–11,5 | Close do Pai Natal | Baixa os olhos e abana a cabeça, como um miúdo apanhado | — | — | fungadela | K3 | não | a resposta dele provoca a ordem dela |
+| 5 | 10,0–11,5 | Close do Pai Natal | Baixa os olhos e abana a cabeça, como um miúdo apanhado | — | — | fungadela | K4 | não | a resposta dele provoca a ordem dela |
 | 6 | 11,5–13,0 | Plano médio da avó, a mesa a entrar no quadro à direita | Aponta a cadeira com o queixo | "Senta-te." | "Senta aí." | cadeira a arrastar no fim | Veo | **sim** | o arrastar da cadeira lança a música e a montagem |
-| 7a | 13,0–14,2 | Inserção de cima: a mesa, um prato fundo com vapor | Só o vapor se mexe; aproximação lenta | — | — | música cheia; prato pousado na batida | K3 | não (Moderado: sim) | corte na batida |
-| 7b | 14,2–15,4 | Plano médio do Pai Natal sentado, guardanapo de pano ao pescoço | Bochechas cheias, olhos fechados de prazer, mastiga | — | — | "hmmm" | K3 | não | corte na batida |
-| 7c | 15,4–16,6 | A mesma inserção de 7a | Agora dois pratos vazios empilhados e a travessa de rabanadas ao lado | — | — | louça na batida | K3 | não (Moderado: sim) | corte na batida |
+| 7a | 13,0–14,2 | Inserção de cima: a mesa, um prato fundo com vapor | Só o vapor se mexe; aproximação lenta | — | — | música cheia; prato pousado na batida | K4 | não (Moderado: sim) | corte na batida |
+| 7b | 14,2–15,4 | Plano médio do Pai Natal sentado, guardanapo de pano ao pescoço | Bochechas cheias, olhos fechados de prazer, mastiga | — | — | "hmmm" | K4 | não | corte na batida |
+| 7c | 15,4–16,6 | A mesma inserção de 7a | Agora dois pratos vazios empilhados e a travessa de rabanadas ao lado | — | — | louça na batida | K4 | não (Moderado: sim) | corte na batida |
 | 7d | 16,6–19,3 | Plano médio da avó de pé junto à mesa, travessa nas mãos, parada | Inclina-se um pouco para ele, carinhosa e mandona | "Só mais um bocadinho. Estás tão magrinho!" | "Só mais um pouquinho. Você tá tão magrinho!" | música por baixo | Veo | **sim** | "magrinho" corta para a barriga dele |
-| 7e | 19,3–20,3 | Close do Pai Natal, bochechas cheias | Arregala os olhos para a travessa; atrás dele, quatro pratos empilhados | — | — | última batida; a música corta a seco | K3 | não | o silêncio abre o clímax |
+| 7e | 19,3–20,3 | Close do Pai Natal, bochechas cheias | Arregala os olhos para a travessa; atrás dele, quatro pratos empilhados | — | — | última batida; a música corta a seco | K4 | não | o silêncio abre o clímax |
 | 8 | 20,3–24,8 | Close do Pai Natal, aproximação muito lenta | Para de mastigar, olha para o prato, engole; os olhos enchem-se; fala baixo, sem olhar para ela | "Deixam-me leite e bolachas. Um prato quente… nunca." | "Me deixam leite e biscoito. Prato quente… nunca." | só o relógio; uma nota de guitarra no fim | Veo (ou Act2) | não | ele levanta os olhos para ela |
 | 9 | 24,8–28,3 | Close da avó, aproximação muito lenta | O primeiro sorriso dela no filme; fala de mansinho | "Então para o ano vens mais cedo." | "Então ano que vem você vem mais cedo." | a guitarra continua | Veo | **sim** | fora de campo, uma porta abre: ela não se vira |
 | 10 | 28,3–30,8 | Plano médio da porta: filha e genro de pijama, despenteados | Parados, de boca aberta; ela fala | "Mãe?!" | "Mãe?!" | a música prende a respiração | Veo | **sim** (2 rostos) | corta para o que eles veem |
 | 11 | 30,8–33,3 | Plano de dois: a avó de pé em primeiro plano, de costas para a porta; o Pai Natal sentado ao fundo | Ela fala por cima do ombro; ele, de boca cheia, levanta a mão num aceno tímido | "Vai buscar mais dois pratos." | "Pega mais dois pratos." | a música abre, sinos | Veo | **sim** | a ordem dela cumpre-se no plano seguinte |
-| 12 | 33,3–35,8 | Geral: os quatro à mesa, visto de fora pela janela, afastamento lento | Todos a rir, o Pai Natal ao meio, o saco no chão; ninguém se toca | — | — | risos, música cheia | K3 | **sim** (3 rostos) | funde para a soleira |
-| 13 | 35,8–38,0 | Inserção: a soleira da porta, o saco e, por cima, a marmita | Portugal: tacho atado num pano de cozinha aos quadrados, neve miúda. Brasil: pote de sorvete liso com elástico, noite quente, grilos | — | — | acorde final, sininho | K3 | não (Moderado: sim) | cartão por cima da imagem |
+| 12 | 33,3–35,8 | Geral: os quatro à mesa, visto de fora pela janela, afastamento lento | Todos a rir, o Pai Natal ao meio, o saco no chão; ninguém se toca | — | — | risos, música cheia | K4 | **sim** (3 rostos) | funde para a soleira |
+| 13 | 35,8–38,0 | Inserção: a soleira da porta, o saco e, por cima, a marmita | Portugal: tacho atado num pano de cozinha aos quadrados, neve miúda. Brasil: pote de sorvete liso com elástico, noite quente, grilos | — | — | acorde final, sininho | K4 | não (Moderado: sim) | cartão por cima da imagem |
 
 **Cartão final (montagem, por cima do plano 13):**
 - pt-PT: "Cá em casa, ninguém sai sem jantar." / "Feliz Natal da família Silva" / pequeno, em baixo: "Feito com IA"
@@ -153,6 +153,8 @@ Cada plano responde ao anterior: o clique acende a luz, o olhar dele mostra quem
 | 11 | `Two-shot: [AVÓ] standing in the left foreground, waist up, body facing right toward the table, head turned slightly over her shoulder; in the right background [PAI NATAL] seated at the table with the napkin at his collar and full cheeks, one hand just above the table. [COZINHA]. [ESTILO]` | `Static camera. Without turning around, she says matter-of-factly over her shoulder in European Portuguese: «Vai buscar mais dois pratos.» In the background the seated man gives a small shy wave with full cheeks.` (BR: `«Pega mais dois pratos.»`) |
 | 12 | `Wide shot from outside through the window with fairy lights around the frame: inside [COZINHA], four people seated around the table laughing, [PAI NATAL] in the middle with [AVÓ] beside him, [FILHA] and [GENRO] on the other side, each on their own chair, nobody touching, plates on the table, [SACO] on the floor. Warm inside, cold blue night outside with light fog on the glass. [ESTILO]` (BR: `open window, warm night, no fog`) | `Slow pull-back from the window. Inside, everyone laughs and talks with small natural movements; hands stay on the table.` |
 | 13 | `Close shot at ground level of a stone doorstep at night: [SACO] and, on top of it, a small cooking pot wrapped in a red-and-white checked kitchen cloth tied with a knot; light snow falling, warm light from the half-open door. [ESTILO]` (BR: `a tiled doorstep, on top of the sack a plain unlabeled plastic tub closed with a rubber band, warm night, no snow`) | `Very slow push-in. Only the snow falls.` (BR: `Only a moth circles the light.`) |
+
+**Regra das falas curtas.** Cada clipe leva uma frase só, de até 8 palavras. As duas falas de duas frases (planos 7d e 8) geram-se primeiro inteiras; se a língua ou o sotaque derraparem no fim, partem-se em dois clipes a partir do mesmo quadro, com corte na pausa (no plano 8, o corte cai nas reticências). A história e as falas não mudam.
 
 **Falas: plano A e plano B.** Plano A é o Veo 3.1 com fala nativa, uma frase por plano. O sotaque de Portugal no Veo ainda não foi aprovado pelo dono (há um clipe de teste da sessão qualidade-rotas). Se o sotaque ou a atuação não servirem, sobretudo no plano 8, que é o coração do filme, o plano B é o **Act-Two**: uma pessoa grava a fala ao telemóvel, com a interpretação certa, e o serviço passa essa atuação para o personagem. É o caminho mais barato por segundo e o que dá mais controlo sobre a emoção; a voz gravada é depois trocada por uma voz fixa do personagem.
 
@@ -207,25 +209,25 @@ As falas devem ser lidas por um português e por um brasileiro antes de produzir
 
 ## 10. Custo e tempo
 
-**Preços usados** (dólares por segundo gerado, tabela de `scripts/video-pago.ts`, 2026-12-18): Kling 3.0 Pro 0,12 sem som e 0,17 com som; Kling 4 com guia 0,19; Veo 3.1 0,40 com fala; Veo 3.1 rápido 0,15 com fala; Act-Two 0,05. O serviço cobra a duração gerada, que tem mínimo (3 s no Kling, 4 s no Veo), mesmo quando o plano usa menos na montagem. Tentativa falhada também se paga.
+**Preços usados** (dólares por segundo gerado, tabela de `scripts/video-pago.ts`, 2026-12-18): Kling 4 0,157 (0,79 por 5 s); Kling 4 com guia 0,19; Seedance 2.5 pelo fal.ai 0,473 (2,37 por 5 s); Veo 3.1 0,40 com fala; Veo 3.1 rápido 0,15 com fala; Act-Two 0,05. O serviço cobra a duração gerada, que tem mínimo (3 s no Kling, 4 s no Veo), mesmo quando o plano usa menos na montagem. Tentativa falhada também se paga.
 
 **Uma passagem, tudo a acertar à primeira (uma versão):**
 
 | Grupo | Planos | Segundos gerados | Custo |
 |---|---|---|---|
-| Kling 3.0 Pro sem som | 1b, 2, 5, 7a, 7b, 7c, 7e, 12, 13 | 9 × 3 s = 27 s | 3,24 |
-| Kling 3.0 Pro com som | 3 | 3 s | 0,51 |
+| Kling 4 | 1b, 2, 3, 5, 7a, 7b, 7c, 7e, 12, 13 | 10 × 3 s = 30 s | 4,71 |
 | Kling 4 com guia | 1a | 3 s | 0,57 |
 | Veo 3.1 com fala | 4, 6, 7d, 9, 10, 11 (4 s cada) e 8 (6 s) | 30 s | 12,00 |
-| **Total** | 18 planos | 63 s | **16,32 US$** |
+| **Total** | 18 planos | 63 s | **17,28 US$** |
 
-**Estimativa realista do vídeo-modelo (inferência nossa, não medida):** 2 tentativas por plano sem fala e 2,5 por plano com fala dão cerca de **39 US$** em vídeo. Quadros-chave (4 folhas, 2 quadros-mestre e 18 quadros, com cerca de 3 tentativas cada): preço por imagem **não medido** pela sessão das rotas; supondo 0,05 a 0,10 US$, são 4 a 7 US$. Música e voz: poucos dólares, não medidos.
-- **Uma versão: cerca de 45 US$** (entre 20, se quase tudo acertar à primeira, e 60).
-- **As duas versões (Portugal e Brasil): cerca de 85 a 90 US$.** A cozinha e as pessoas mudam, por isso quase nada se reaproveita de uma para a outra, a não ser as folhas do Pai Natal.
+**Estimativa realista do vídeo-modelo (inferência nossa, não medida):** 2 tentativas por plano sem fala e 2,5 por plano com fala dão cerca de **41 US$** em vídeo. Quadros-chave (4 folhas, 2 quadros-mestre e 18 quadros, com cerca de 3 tentativas cada): preço por imagem **não medido** pela sessão das rotas; supondo 0,05 a 0,10 US$, são 4 a 7 US$. Música e voz: poucos dólares, não medidos.
+- **Uma versão: cerca de 47 US$** (entre 21, se quase tudo acertar à primeira, e 62).
+- **As duas versões (Portugal e Brasil): cerca de 90 a 95 US$.** A cozinha e as pessoas mudam, por isso quase nada se reaproveita de uma para a outra, a não ser as folhas do Pai Natal.
 - **Para gastar menos:** fazer os rascunhos das falas no Veo 3.1 rápido (0,15 em vez de 0,40) e repetir no Veo 3.1 só os planos aprovados baixa uma versão para cerca de 30 US$. Se o Act-Two servir para as falas, baixa mais.
+- **Se as falas forem para o Seedance 2.5** (ver o risco do sotaque, seção 11): a passagem das falas sobe de 12,00 para 14,19 US$ e uma versão fica em cerca de 52 US$.
 - O teto aprovado pelo dono para testes pagos foi 20 €, e a sessão das rotas já usou quase tudo. **Produzir o vídeo-modelo precisa de uma autorização de gasto nova.**
 
-**Por pedido de cliente (Simples, 8 planos refeitos):** uma passagem custa 10,32 US$ (0,72 em Kling e 9,60 em Veo). Com as mesmas tentativas e os quadros, **cerca de 25 US$ com o Veo 3.1, ou cerca de 10 US$ com o Veo 3.1 rápido**. A oferta atual estima 5 a 20 € de serviços no Simples: com o Veo 3.1 em todas as falas, este roteiro fica acima disso. O preço de 69 € deixa 54,81 € antes dos serviços, portanto há margem nos dois casos, mas a conta da oferta deve ser refeita quando o primeiro vídeo for medido.
+**Por pedido de cliente (Simples, 8 planos refeitos):** uma passagem custa 10,54 US$ (0,94 em Kling 4 e 9,60 em Veo). Com as mesmas tentativas e os quadros, **cerca de 27 US$ com o Veo 3.1, ou cerca de 12 US$ com o Veo 3.1 rápido**. A oferta atual estima 5 a 20 € de serviços no Simples: com o Veo 3.1 em todas as falas, este roteiro fica acima disso. O preço de 69 € deixa 54,81 € antes dos serviços, portanto há margem nos dois casos, mas a conta da oferta deve ser refeita quando o primeiro vídeo for medido.
 
 **Tempo de produção (estimativa nossa; cada geração levou de 1 min 20 s a 4 min 45 s nos testes):**
 - vídeo-modelo, primeira versão: 2 a 3 h de quadros-chave, 2 a 3 h de gerações (cerca de 45, acompanhadas), 1 a 2 h a escolher e 2 a 3 h de montagem, som e legendas. **Um dia a um dia e meio de trabalho**;
@@ -234,7 +236,7 @@ As falas devem ser lidas por um português e por um brasileiro antes de produzir
 
 ## 11. O que ainda não está provado
 
-- **Sotaque de Portugal e atuação nas falas** do Veo 3.1: não aprovados pelo dono. Plano B escrito na seção 6.
+- **Sotaque de Portugal nas falas: é o maior risco.** O que o dono ouviu até agora (2026-12-18): no **Kling 3.0 Pro** a fala saiu boa, mas trocou para italiano no fim da frase ("otra vece"), por isso este roteiro não o usa em nenhuma fala; um clipe da mesa de Natal, **provavelmente o Seedance 2.5 pelo fal.ai** (a confirmar qual era), saiu com o sotaque certo. O **Veo 3.1**, que este roteiro indica nas falas, ainda não tem veredito do dono. Antes de produzir: uma fala curta de teste ("E já jantaste?") no Veo 3.1 e no Seedance 2.5, ouvida pelo dono; ganha o que acertar o sotaque. Como o erro apareceu no fim da frase, valem a regra das falas curtas e o plano B da fala gravada (seção 6). O Seedance pela Runway recusou rostos nos testes; pelo fal.ai, não.
 - **Rosto de cliente real a falar:** nunca testado na rota nova. Vale a regra do plano: sem esse teste aprovado, não se vende.
 - **O mesmo personagem em 8 planos** pelos quadros-chave com referência: é o método certo, mas ainda não foi feito num vídeo inteiro.
 - **A comida:** tende a mudar de forma. Por isso só aparece em inserções quase paradas e nunca na mão de ninguém.
