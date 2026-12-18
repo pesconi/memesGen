@@ -90,38 +90,38 @@ Gerado por `node scripts/fragil.ts continuidade` a partir de `fragil.json`; não
 
 | | |
 |---|---|
-| Começa | A tampa um palmo acima da borda; na fresta, os olhos abertos do cliente e as pontas dos dedos sob a beira da tampa. |
-| Papai Noel | tapado pela tampa no começo e pelo corpo do cliente no fim; só o braço, subindo por trás, à esquerda, agarra a tampa (montagem) |
-| Cliente | agachado, depois de pé; mãos na tampa, depois na borda; a mesma roupa; cabelo curto; olhos abertos |
-| Caixa | mesma caixa; a tampa sobe com laço e etiqueta e sai por cima; frente vermelha com a fita no meio |
+| Começa | A tampa um palmo acima da borda, erguida pelo cliente; na fresta, os olhos abertos dele e os dedos sob a beira da tampa. |
+| Papai Noel | tapado pela tampa no começo; quando ela sobe, aparece atrás, desfocado, à esquerda; apanha a tampa já solta com a mão direita dele |
+| Cliente | agachado, depois de pé; é ele quem empurra a tampa, com as duas mãos; depois, mãos na borda; a mesma roupa; cabelo curto; olhos abertos |
+| Caixa | mesma caixa; a tampa sobe com laço e etiqueta e fica na mão do Papai Noel, no canto esquerdo do alto; frente vermelha com a fita no meio |
 | Triciclo | não se vê; tudo treme junto |
 | Luz | poste âmbar à esquerda, encosta iluminada atrás, céu azul |
 | Movimento | vem para a câmera; ele sobe, a câmera recua |
-| Termina | O cliente de pé na caixa, mãos na borda, rindo de olhos abertos; a tampa na mão do Papai Noel, acima do quadro. É a primeira imagem do 9. |
+| Termina | O cliente de pé na caixa, mãos na borda, rindo de olhos abertos; atrás, desfocado, o Papai Noel sério com a tampa erguida no canto esquerdo do alto. É a primeira imagem do 9. |
 | **Corte** | O movimento termina onde o 9 começa; a música abre quando a tampa salta. Método: a última imagem do 7 é o primeiro quadro real do 9. |
 
 ## 9 ★ (10,0 a 13,0 s)
 
 | | |
 |---|---|
-| Começa | O cliente de pé, mãos na borda, rindo de olhos abertos. |
-| Papai Noel | escondido atrás do cliente; a tampa na mão, acima do quadro |
+| Começa | O cliente de pé, mãos na borda, rindo de olhos abertos; o Papai Noel atrás, desfocado, com a tampa erguida à esquerda. |
+| Papai Noel | atrás do cliente, desfocado e sério, à esquerda da tela; mão direita segura a tampa erguida; no fim começa a trazê-la |
 | Cliente | de pé; mãos na borda; sobretudo cinza-chumbo, tricô creme; cabelo curto |
-| Caixa | aberta, sem tampa; frente vermelha com a fita no meio; papelão pardo por dentro |
+| Caixa | aberta; a tampa na mão do Papai Noel, no canto esquerdo do alto; frente vermelha com a fita no meio; papelão pardo por dentro |
 | Triciclo | não se vê; tudo treme junto |
 | Luz | poste âmbar passa à esquerda; encosta atrás |
 | Movimento | vem para a câmera |
-| Termina | O cliente de olhos abertos para a câmera, mãos na borda, a sombra da tampa descendo. |
+| Termina | O cliente de olhos abertos para a câmera, mãos na borda; o Papai Noel atrás, a tampa avançando do canto esquerdo do alto, a sombra dela descendo. |
 | **Corte** | Causa e efeito: a sombra cai sobre ele, ele olha para trás; a sombra é uma só e continua no 9b. Método: o 9b nasce do último quadro real do 9. |
 
 ## 9b (13,0 a 14,5 s)
 
 | | |
 |---|---|
-| Começa | Exatamente o último quadro do 9: de pé, mãos na borda, olhos abertos. |
-| Papai Noel | escondido atrás do cliente e da parede da caixa; a tampa na mão, acima do quadro |
+| Começa | Exatamente o último quadro do 9: de pé, mãos na borda, olhos abertos; o Papai Noel atrás, com a tampa. |
+| Papai Noel | atrás do cliente, desfocado, com a tampa erguida, até a parede da caixa o tapar |
 | Cliente | olha para trás, por cima do ombro esquerdo da tela; fecha a boca, agacha; as mãos saem da borda por último; mesma roupa |
-| Caixa | aberta, sem tampa; a frente vermelha cobre a tela |
+| Caixa | aberta; a tampa na mão do Papai Noel; a frente vermelha cobre a tela |
 | Triciclo | não se vê |
 | Luz | a mesma do 9; a sombra da tampa, feita na montagem, é uma só, do fim do 9 ao fim do 9b |
 | Movimento | ele e a câmera descem |

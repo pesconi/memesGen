@@ -5,10 +5,11 @@
 import json, math, os, random, subprocess, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
+import fragil_noel
 
 B, W, H, FPS = 'cenas/fragil/', 1080, 1920, 24
 TMP = B + 'para-ver/tmp-previa/'
-CLIPES = {'1': ('p1', .35), '2': ('p2-l', .2), '4': ('p4', .9), '9': ('p9-l', .04), '10': ('p10', 1.5)}  # arquivo, início
+CLIPES = {'1': ('p1', .35), '2': ('p2-l', .2), '4': ('p4', .9), '9': ('p9-n', .04), '10': ('p10', 1.5)}  # arquivo, início
 LEGENDA = {'6': 'Frágil. Ronca.', '7': 'Chega atrasado.', '12': 'Dona Lúcia?', '13': 'Entrega.', '17': 'Assina aqui. Sem devolução.'}
 PLANOS = json.load(open('projetos/natal/fragil.json', encoding='utf8'))['planos']
 
@@ -105,7 +106,11 @@ TRICICLO = [(.52,.205),(.62,.215),(.69,.29),(.66,.34),(.73,.375),(.76,.41),(.86,
 CAIXA = [(.178,.545),(.36,.532),(.36,.50),(.67,.50),(.70,.532),(.84,.54),(.85,.605),(.825,.615),(.82,.85),(.63,.868),(.20,.858),(.20,.615),(.178,.61)]
 LUVA = [(.02,.64),(.05,.60),(.18,.585),(.27,.61),(.28,.635),(.33,.67),(.40,.705),(.37,.72),(.33,.715),(.30,.745),(.11,.74),(.10,.675),(.03,.665)]
 LUVA14 = [(0,.24),(.05,.15),(.30,.12),(.45,.18),(.47,.24),(.55,.30),(.66,.38),(.62,.42),(.55,.41),(.50,.48),(.17,.47),(.15,.33),(0,.31)]
-i9, f9, q2, q4, q4n, n2, q16, perfil = (abre(x) for x in ('ref/q9i.jpg', 'ref/q9b.jpg', 'ref/q2.jpg', 'ref/q4.jpg', 'q4n-1.png', 'noel-2.png', 'ref/q16.jpg', 'perfil-1.png'))
+_v = fragil_noel.quadros('clipes/p9-l.mp4')
+i9, f9, LUZ = Image.fromarray(_v[0]), Image.fromarray(_v[72]), fragil_noel.ganhos(_v[:73])[[0, 72]]  # sem o Papai Noel, para recortar o cliente
+del _v
+I9, F9 = abre('ref/q9i.jpg'), abre('ref/q9b.jpg')  # com ele atrás: os quadros de verdade do filme
+q2, q4, q4n, n2, q16, perfil = (abre(x) for x in ('ref/q2.jpg', 'ref/q4.jpg', 'q4n-1.png', 'noel-2.png', 'ref/q16.jpg', 'perfil-1.png'))
 noel, caixa, luva, tri = peca(n2, NOEL, 2), peca(q4, CAIXA, 2), peca(q2, LUVA, 3), peca(q4n, TRICICLO, 2)
 
 
@@ -167,7 +172,9 @@ def faz_tampa(larg=1180):
     return r
 
 
-braco = peca(abre('ref/q10.jpg'), [(.19,.50),(.25,.455),(.40,.45),(.40,.475),(.35,.49),(.37,.53),(.45,.60),(.40,.66),(.28,.60),(.20,.555)], 3)
+antebraco = peca(i9, escala([(0,340),(60,335),(110,352),(92,395),(66,432),(42,452),(3,457)]), 3).transpose(Image.ROTATE_180)  # a mão do cliente, virada para cima
+def com_noel(fundo, t, luz, giro, com_tampa=True):
+    a = fragil_noel.atras(t, giro, luz, com_tampa=com_tampa); return Image.fromarray(fragil_noel.compoe(np.asarray(fundo), a, Image.new('L', (W, H))))
 RUA, TAG, TAMPA = faz_rua(), etiqueta(), faz_tampa()
 
 
@@ -216,18 +223,22 @@ def p6(t):
 
 
 def p7(t):
-    if t >= 1.8: return camera(i9, 1 + .75 * (1 - fase(t, 1.0, 2.2)), .5, .5 + .085 * (1 - fase(t, 1.0, 2.2)))  # chega ao primeiro quadro real do 9
-    sobe, rec, x = fase(t, 1.05, 1.8), fase(t, 1.0, 2.2), .30 * fase(t, 1.0, 1.35) + .70 * fase(t, 1.5, 1.85)
-    im = vazio0.copy()
-    if sobe < 1:
+    rec = fase(t, 1.0, 2.2)
+    if t >= 1.95: return camera(I9, 1 + .75 * (1 - rec), .5, .5 + .085 * (1 - rec))  # chega ao primeiro quadro real do 9
+    sobe, x = fase(t, 1.05, 1.85), fase(t, 1.0, 1.55)
+    pega = fase(t, 1.5, 1.8)  # a tampa sai das mãos do cliente para a do Papai Noel, atrás dele
+    im = com_noel(vazio0, t, LUZ[0], 20 + 42 * pega, t > 1.5)
+    if sobe < .6:
         d = Image.new('L', (W, H))
-        ImageDraw.Draw(d).rectangle((0, 1060 - 900 * x, W, 1240), fill=round(215 * (1 - sobe)))
+        ImageDraw.Draw(d).rectangle((0, 1060 - 500 * x, W, 1240), fill=round(215 * (1 - sobe / .6)))
         im.paste((6, 5, 8), (0, 0), borra(d, 18))
-    ty = 925 + 5 * math.sin(t * 30) - 1500 * x
-    if x > .02: poe(im, braco, 345 - 130 * x, ty + 355 + 500 * (1 - fase(t, 1.05, 1.35)), 330)  # sobe por trás do cliente e agarra a tampa
+    ty, baixa = 925 + 5 * math.sin(t * 30) - 1000 * x, 900 * fase(t, 1.5, 1.7)
+    if t < 1.7:  # é ele quem empurra: as duas mãos por baixo da tampa
+        poe(im, antebraco.transpose(Image.FLIP_LEFT_RIGHT), 285, ty + 250 + baixa, 250, -6)
+        poe(im, antebraco, 800, ty + 235 + baixa, 250, 6)
     im.paste(h0, (0, round(690 * (1 - sobe))), h0)
     im.paste(i9, (0, 0), FRENTE)
-    poe(im, TAMPA, 540 - 70 * x, ty - 120, None, 2.5 + 16 * x)
+    if t <= 1.5: poe(im, TAMPA, 540, ty - 120, None, 2.5 + 3 * x)
     a, b = treme(t, 1 - rec)
     return camera(im, 1 + .75 * (1 - rec), .5, .5 + .085 * (1 - rec), dx=a, dy=b)
 
@@ -240,7 +251,7 @@ def sombra(im, k):
 
 def p9b(t):
     x = fase(t, .45, 1.4)
-    im = (vazio72 if t > .4 else f9).copy()  # começa no último quadro real do 9
+    im = F9.copy() if t <= .4 else com_noel(vazio72, 3.04 + t, LUZ[1], 28 - 28 * fase(t, .3, .9))  # começa no último quadro real do 9
     if t > .4:
         im.paste(h72, (0, round(760 * fase(t, .4, 1.15))), h72)
         im.paste(f9, (0, 0), FRENTE)

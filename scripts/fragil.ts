@@ -135,11 +135,11 @@ export function tabela(f: Filme): string {
   ].join('\n');
 }
 
-/** Quadros reais do clipe 9 já pago: o 7 chega ao primeiro e o 9b nasce do último. */
+/** Quadros reais do clipe 9 já pago, com o Papai Noel posto atrás (scripts/fragil_noel.py): o 7 chega ao primeiro e o 9b nasce do último. */
 function quadros() {
   mkdirSync(`${BASE}/ref`, { recursive: true });
   for (const [papel, n] of [['q9i', 0], ['q9b', 72]] as const) {
-    execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', `${BASE}/clipes/p9-l.mp4`, '-vf', `select=eq(n\\,${n})`, '-frames:v', '1', '-q:v', '1', referencia(papel)]);
+    execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', `${BASE}/clipes/p9-n.mp4`, '-vf', `select=eq(n\\,${n})`, '-frames:v', '1', '-q:v', '1', referencia(papel)]);
   }
 }
 

@@ -110,14 +110,15 @@ O dono, ao aprovar a prova: "Mudou de nível, agora o que vai dizer se é viáve
 | 1 | o adesivo FRÁGIL está na face da frente | no triciclo e na porta, essa face fica virada para longe |
 | 4 | etiqueta parda à direita; pano do reboque é cinza | etiqueta sempre à direita; pano cinza no 19 |
 | 1 a 10 | luz âmbar mais forte à esquerda | regra para todos |
-| 9 | gola deitada; cabelo curto; ninguém atrás do cliente | o 16 precisa de gola deitada e cabelo mais curto: conserto antes do vídeo dele |
-| 10 | a tampa na mão direita dele, à esquerda da tela | é desse lado que o braço a agarra (7) e que o cliente olha (9b) |
+| 9 | gola deitada; cabelo curto; ninguém atrás do cliente: com ele de pé, o Papai Noel sumia | o Papai Noel entra atrás dele, desfocado, no PC; o 16 precisa de gola deitada e cabelo mais curto: conserto antes do vídeo dele |
+| 10 | a tampa na mão direita dele, à esquerda da tela | é desse lado que ele a segura (7, 9 e 9b) e que o cliente olha (9b) |
 
 ### As passagens difíceis
 
 | Passagem | Solução |
 |---|---|
-| A tampa levanta e ele se ergue | 7 e 8 viraram **uma tomada só, sem corte**: começa nos olhos pela fresta e chega ao primeiro quadro real da descida. O braço do Papai Noel agarra a tampa na montagem |
+| A tampa levanta e ele se ergue | 7 e 8 viraram **uma tomada só, sem corte**: começa nos olhos pela fresta e chega ao primeiro quadro real da descida. Quem empurra a tampa é o cliente, por dentro, com as duas mãos; o Papai Noel só a apanha, já solta |
+| O Papai Noel sumia do 7 ao 9b | aparece atrás do cliente, desfocado e sério, no guidão, com a tampa erguida, e começa a trazê-la quando a sombra cai. É a imagem dele do plano 10, posta no PC (`scripts/fragil_noel.py`), sem custo. **Mexe no 9 aprovado só no fundo: o cliente não é tocado, e o clipe antigo continua guardado** |
 | Olhos abertos na descida | o clipe pago tinha mais: volta a olhar para nós no fim. O trecho aprovado entra inteiro, com mais 0,8 s depois. Com o plano novo, passa de 1 s seguido de olhos abertos |
 | Ele se abaixa antes de a tampa fechar | plano novo, 9b: nasce do último quadro real da descida; a sombra cai, ele olha para trás e se abaixa; a parede vermelha cobre a tela e o corte some nela |
 | Mesma caixa e roupa na entrega | 16 e 18 são a mesma tomada de 4 s; caixa, fita, etiqueta e lados fixados na tabela |
@@ -148,7 +149,7 @@ Quatro cenas seguidas, 8,5 s: a tampa levanta e ele se ergue (7) > ri (9, pago) 
 | Uma repetição, a mais cara | 0,94 |
 | **Teto** | **0,50 em imagens e 2,60 em vídeo: 3,10** |
 
-**Passa se**, vendo as quatro cenas em sequência, não houver nenhuma troca visível de roupa, cabelo, objeto, luz ou lugar, com no máximo uma repetição. Se não passar, o filme para aqui.
+**Passa se**, vendo as quatro cenas em sequência, o Papai Noel estiver sempre lá quando a caixa está aberta e não houver nenhuma troca visível de roupa, cabelo, objeto, luz ou lugar, com no máximo uma repetição. Se não passar, o filme para aqui.
 
 Ordem: 9b primeiro (não precisa de imagem nova: nasce do clipe pago), depois a imagem do 7, auditor, e o 7.
 
