@@ -1,0 +1,65 @@
+{
+  "nota": "Família fictícia, sem fotos reais. Os ids de foto entram em `arquivos` depois do registro de consentimento; custos: imagem 0,08 US$, Kling 4 a 0,157 US$/s.",
+  "pedido": {
+    "titulo": "Natal da família Silva",
+    "uso": "privado",
+    "pecas": [
+      {
+        "chave": "historia", "tipo": "historia", "custoUsd": 0,
+        "conteudo": {
+          "paragrafo": "O pai procura as chaves do carro na noite de Natal, a mãe já está na porta, e quem aparece com elas é o Papai Noel.",
+          "cenas": {
+            "c1": { "imagem": "Sala à noite. O pai revira as almofadas do sofá, a mãe espera de casaco na porta.", "fala": "" },
+            "c2": { "imagem": "A lareira solta fuligem e o Papai Noel sai dela com as chaves na mão.", "fala": "Alguém perdeu isto?" },
+            "c3": { "imagem": "Os três riem juntos ao lado da árvore.", "fala": "Feliz Natal, família Silva!" }
+          }
+        }
+      },
+      { "chave": "pessoa:pai", "tipo": "pessoa", "custoUsd": 0.24, "conteudo": { "papel": "pai", "real": true, "adulto": true, "arquivos": [], "visual": "camisa vermelha" } },
+      { "chave": "pessoa:mae", "tipo": "pessoa", "custoUsd": 0.24, "conteudo": { "papel": "mãe", "real": true, "adulto": true, "arquivos": [], "visual": "casaco verde" } },
+      { "chave": "pessoa:noel", "tipo": "pessoa", "custoUsd": 0.24, "conteudo": { "papel": "Papai Noel", "real": false, "visual": "barba branca, casaco vinho" } },
+      {
+        "chave": "cenario", "tipo": "cenario", "custoUsd": 0,
+        "conteudo": { "lugar": "sala com lareira e árvore", "planta": "sofá à esquerda, lareira ao fundo, porta à direita; câmera sempre do lado da janela", "objetos": ["chaves do carro"] }
+      },
+      {
+        "chave": "quadro:1a", "tipo": "quadro", "custoUsd": 0.08, "conteudo": { "mostra": "pai no sofá, mãe na porta" },
+        "depende": [{ "de": "historia", "parte": "cenas.c1.imagem" }, { "de": "cenario" }, { "de": "pessoa:pai", "parte": "visual" }, { "de": "pessoa:mae", "parte": "visual" }]
+      },
+      {
+        "chave": "quadro:1b", "tipo": "quadro", "custoUsd": 0.08, "conteudo": { "mostra": "os dois olham para a lareira" },
+        "depende": [{ "de": "historia", "parte": "cenas.c1.imagem" }, { "de": "cenario" }, { "de": "pessoa:pai", "parte": "visual" }, { "de": "pessoa:mae", "parte": "visual" }]
+      },
+      {
+        "chave": "quadro:2a", "tipo": "quadro", "custoUsd": 0.08, "conteudo": { "mostra": "Papai Noel mostra as chaves ao casal" },
+        "depende": [{ "de": "historia", "parte": "cenas.c2.imagem" }, { "de": "cenario" }, { "de": "pessoa:pai", "parte": "visual" }, { "de": "pessoa:mae", "parte": "visual" }, { "de": "pessoa:noel", "parte": "visual" }]
+      },
+      {
+        "chave": "quadro:3a", "tipo": "quadro", "custoUsd": 0.08, "conteudo": { "mostra": "os três riem ao lado da árvore" },
+        "depende": [{ "de": "historia", "parte": "cenas.c3.imagem" }, { "de": "cenario" }, { "de": "pessoa:pai", "parte": "visual" }, { "de": "pessoa:mae", "parte": "visual" }, { "de": "pessoa:noel", "parte": "visual" }]
+      },
+      {
+        "chave": "tomada:1", "tipo": "tomada", "custoUsd": 1.256, "conteudo": { "ordem": 1, "segundos": 8, "quadros": ["quadro:1a", "quadro:1b"] },
+        "depende": [{ "de": "quadro:1a" }, { "de": "quadro:1b" }, { "de": "historia", "parte": "cenas.c1.fala" }]
+      },
+      {
+        "chave": "tomada:2", "tipo": "tomada", "custoUsd": 1.57, "conteudo": { "ordem": 2, "segundos": 10, "quadros": ["quadro:1b", "quadro:2a"] },
+        "depende": [{ "de": "quadro:1b" }, { "de": "quadro:2a" }, { "de": "historia", "parte": "cenas.c2.fala" }]
+      },
+      {
+        "chave": "tomada:3", "tipo": "tomada", "custoUsd": 1.256, "conteudo": { "ordem": 3, "segundos": 8, "quadros": ["quadro:2a", "quadro:3a"] },
+        "depende": [{ "de": "quadro:2a" }, { "de": "quadro:3a" }, { "de": "historia", "parte": "cenas.c3.fala" }]
+      },
+      {
+        "chave": "montagem", "tipo": "montagem", "custoUsd": 0, "conteudo": { "musica": "tema próprio", "legendas": true, "cartao": "Feito com IA" },
+        "depende": [{ "de": "tomada:1" }, { "de": "tomada:2" }, { "de": "tomada:3" }]
+      }
+    ]
+  },
+  "trocaDeQuadro": { "chave": "quadro:1b", "opcoes": 3, "escolha": "B" },
+  "mudancaDeHistoria": {
+    "cena": "c3",
+    "imagem": "Os três saem para o quintal e a neve começa a cair.",
+    "fala": "Feliz Natal, família Silva!"
+  }
+}

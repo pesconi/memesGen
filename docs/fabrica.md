@@ -158,3 +158,92 @@ A regra de hoje é "paga depois da prévia, sem sinal". A palavra "prévia" agor
 | C. Paga um sinal antes de começar | quase nada | mais difícil de convencer, porque a marca é nova |
 
 Não bloqueia as fases 1 e 2. Precisa estar decidida antes da fase 4 e, se for a A, a página de venda muda o texto de "prévia".
+
+---
+
+## Parte 4. A base construída (2026-12-18)
+
+O dono aprovou começar ("Sim, pode começar"). Esta parte registra o que já existe em código, sem página web, sem geração e sem ligação com as ferramentas do vídeo-prova. As decisões técnicas são do maestro.
+
+### 4.1 Onde está
+
+| Arquivo | O que faz |
+|---|---|
+| `src/pedido.ts` | o pedido como árvore de peças com versões, estados, dependências, efeito da mudança e autorização das fotos |
+| `src/gastos.ts` | livro de gastos e teto por pedido |
+| `src/orcamento.ts`, `dados/orcamento.json` | custo, preço e sobra por duração; cada número com a origem (medido, publicado, suposto ou do dono) |
+| `scripts/orcamento.ts` | mostra as tabelas: `node scripts/orcamento.ts [pessoas] [idiomas] [BR\|US] [cartao\|pix]` |
+| `dados/exemplos/pedido-silva.json` | pedido fictício da família Silva, com a troca de quadro e a mudança de história |
+| `test/pedido.test.ts`, `gastos.test.ts`, `orcamento.test.ts` | as provas |
+
+### 4.2 Regras do pedido
+
+1. **Mudança nasce como candidata.** A versão aprovada continua valendo até a pessoa aprovar a nova. Desistir no meio não estraga nada.
+2. **Dependência pode ser de uma parte.** Uma tomada depende da fala da cena dela, não da história inteira. Por isso, mudar uma fala não refaz quadro nenhum, e mandar mais fotos sem mudar o visual não refaz nada.
+3. **O efeito é mostrado antes e conferido depois.** `prever` diz o que se refaz, o que se aproveita e quanto custa; `propor` só aceita a previsão que a pessoa viu. Se o pedido mudou nesse intervalo, a tela mostra de novo.
+4. **Versão gravada não muda.** O próprio banco recusa alterar conteúdo, resultado, quem aprovou e quando. Uma versão substituída passa a "vencida", mas guarda a aprovação.
+5. **Uma porta só para produzir:** `iniciar`. Recusa se falta aprovar a peça anterior, se há uma mudança em aberto que tornaria o trabalho inútil, se falta a autorização de alguém ou se passa do teto.
+6. **Fotos:** a porta percorre todas as pessoas de quem a peça depende, mesmo de longe (a tomada leva o rosto pelos quadros), e devolve a lista das fotos liberadas. Quem envia ao fornecedor só pode usar essa lista. Uma autorização retirada no meio do pedido para as etapas seguintes.
+7. **Dinheiro:** reserva antes da chamada, em milionésimos de dólar. Sem teto definido, nada se gasta. Falha sem certeza da cobrança conta como cobrada.
+
+No exemplo da família Silva, trocar um quadro antes do vídeo custa 0,24 US$ (3 opções) e não perde nada pronto. Mudar o final da história com o filme pronto refaz 1 quadro, 1 tomada e a montagem: 1,34 US$, contra cerca de 5 US$ para refazer tudo.
+
+### 4.3 Orçamento por duração
+
+3 pessoas, 1 idioma, cliente no Brasil, cartão, **hipótese prudente de impostos** (IVA de 23 % mais 10,5 % do imposto brasileiro de 2027). Valores em US$.
+
+| Filme | Tomadas | Geração | Custo | **Preço (custo × 2)** | Em R$ | Taxas | Impostos | **Sobra** | Preço de empate | Preço para a sobra ser igual ao custo |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 15 s | 2 | 25 min | 6,18 | **12,37** | 70,76 | 1,17 | 3,61 | **1,40** | 10,24 | 19,66 |
+| 30 s | 3 | 35 min | 10,33 | **20,66** | 118,19 | 1,60 | 6,03 | **2,70** | 16,56 | 32,29 |
+| 45 s | 5 | 50 min | 14,36 | **28,71** | 164,24 | 2,01 | 8,38 | **3,96** | 22,69 | 44,55 |
+| 60 s | 6 | 59 min | 18,50 | **37,00** | 211,66 | 2,44 | 10,80 | **5,26** | 29,00 | 57,18 |
+| 90 s | 9 | 1,4 h | 26,67 | **53,34** | 305,14 | 3,28 | 15,57 | **7,81** | 41,44 | 82,07 |
+| 5 min | 28 | 4,1 h | 84,22 | **168,44** | 963,59 | 9,21 | 49,18 | **25,83** | 129,11 | 257,39 |
+| 2 h | 655 | 93,7 h | 1.972,44 | **3.944,88** | 22.567,32 | 203,70 | 1.151,87 | **616,87** | 3.005,26 | 6.009,70 |
+
+- **O dobro do custo não deixa 100 % livres.** Taxas e impostos levam de 36 a 39 % do preço nos filmes de até 45 s. Num filme de 45 s sobram 3,96 US$, ou 6,97 US$ para cliente nos Estados Unidos. Ainda faltam o imposto sobre o lucro e o tempo do dono.
+- **O cliente no Brasil paga mais 3,5 % de IOF** por cima do preço.
+- **Geração** é só a máquina trabalhando, uma tomada por vez, com a metade repetida. Não inclui conferência, espera pelo cliente nem montagem.
+- **Nada acima de 45 s foi feito.** As linhas longas são só a mesma conta esticada. O filme de 2 h são 655 tomadas para conferir, e o rosto e a história teriam de se manter por todas elas.
+
+**Falta confirmar ou medir:** IVA de 23 % ou 0 % (contabilista); imposto brasileiro de 2027, com base, isenção e quem recolhe (contador no Brasil); Pix liberado na conta (Stripe); repetição de quadros e tomadas, parte refeita por idioma, tempo por imagem, custo do roteiro e custo fixo (5 primeiros pedidos); 4 min por tomada, que foi medido uma vez só.
+
+### 4.4 Reserva no cartão e cobrança pequena (Stripe)
+
+Documentação lida em 2026-12-18; as páginas não mostram data de atualização. Nenhuma conta ou chave foi criada.
+
+| Pergunta | Resposta | Página |
+|---|---|---|
+| Dá para reservar agora e cobrar depois? | Sim, no cartão. Na compra feita pelo cliente na página, a reserva dura **7 dias**; depois é cancelada e o dinheiro volta | [reserva](https://docs.stripe.com/payments/place-a-hold-on-a-payment-method) |
+| Dá para cobrar só uma parte? | Sim, uma vez; em geral o resto da reserva é solto | a mesma |
+| E mais de 7 dias? | Até 30, conforme a bandeira, mas o recurso é dos planos de taxa detalhada (IC+); no plano comum é preciso pedir ao suporte | [reserva estendida](https://docs.stripe.com/payments/extended-authorization) |
+| Funciona com Pix? | **Não.** O Pix não aceita reserva | [Pix](https://docs.stripe.com/payments/pix) |
+| Vale para conta de Portugal? | O Pix lista Portugal entre os países aceitos. Para a reserva estendida, a página diz não haver restrição de região. Para a reserva comum, não achamos restrição na página lida | as duas acima |
+| Soltar a reserva custa? | Cancelar antes de concluir não tem custo. **Devolver depois de cobrar não devolve a taxa** | [devoluções](https://docs.stripe.com/refunds) |
+| Menor valor aceito | 0,50 em dólar, real ou euro | [moedas](https://docs.stripe.com/currencies) |
+| Taxas em Portugal | Cartão de fora da Europa: 3,15 % + 0,25 €. Pix: 2 % + 1,5 %. Conversão: mais 2 % | [cartão](https://stripe.com/pt-pt/pricing), [Pix](https://stripe.com/pt-pt/pricing/local-payment-methods) |
+
+Quanto fica de uma cobrança pequena, com os impostos da hipótese prudente e antes do custo do roteiro:
+
+| Cobrança | Cartão, Brasil | Pix, Brasil | Cartão, Estados Unidos |
+|---|---|---|---|
+| 2 US$ (R$ 11,44) | taxa 0,37 (19 %), ficam **1,05** | taxa 0,11 (6 %), ficam **1,31** | taxa 0,37 (19 %), ficam **1,26** |
+| R$ 19,90 (3,48 US$) | taxa 0,45 (13 %), ficam **2,02** | taxa 0,19 (6 %), ficam **2,27** | — |
+
+**Conclusão técnica:** duas cobranças separadas, e não reserva. A reserva não existe no Pix, vence em 7 dias e exigiria saber o preço antes de existir roteiro. Com duas cobranças, a segunda sai com o preço calculado sobre a história aprovada.
+
+### 4.5 O que os 2 US$ pagam
+
+O que fica deles (1,05 a 1,31 US$) cobre o texto do roteiro, estimado em 0,10 a 0,20 US$. **Não cobre os rostos e o storyboard,** que em 45 s custam perto de 3,10 US$ nesta conta. Então o segundo pagamento vem antes do storyboard, e a pessoa paga o filme **sem ainda ter se visto nele**. Isso muda a opção A da seção 3.7 (pagar depois da prévia). Saídas possíveis para o dono escolher: incluir na primeira cobrança um teste de rosto de uma pessoa (cerca de 0,48 US$), ou cobrar R$ 19,90. O cálculo está pronto para qualquer uma.
+
+### 4.6 Pontos de ligação para a próxima entrega
+
+Nada abaixo foi tocado, porque o vídeo-prova ainda usa estes arquivos:
+
+- `scripts/video-pago.ts`: `exigirVerba` e o livro em `.jsonl` passam a chamar `Livro.reservar` antes do envio e `cobrar` ou `cancelar` depois. `gerar` e o lote de imagens recebem só as fotos devolvidas por `Pedidos.iniciar`.
+- `scripts/ensaio-prova.ts`: `QUADROS`, `CADEIA` e `TOMADAS` viram peças num arquivo de pedido, no formato do exemplo.
+- `scripts/tomadas-prova.ts`: `tomada(n)` e as pontes viram conteúdo das peças "tomada".
+- `scripts/montagem-sequencia.ts` e `som-prova.ts`: leem a peça "montagem".
+- Falta no modelo: acrescentar, tirar ou reordenar cenas depois de o pedido existir (hoje é recusado com aviso); apagar o pedido em 30 dias; limite de mudanças por nível.
+- O teto acompanha os dois pagamentos: pequeno até o segundo, depois o custo previsto do filme.

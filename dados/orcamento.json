@@ -1,0 +1,30 @@
+{
+  "lidoEm": "2026-12-18",
+  "parametros": {
+    "videoUsdPorSegundo": { "valor": 0.157, "origem": "medido", "fonte": "Kling 4 com voz: 1,73 US$ por 11 s no vídeo-prova" },
+    "segundosPorTomada": { "valor": 11, "origem": "medido", "fonte": "tomada 1 do vídeo-prova; a 2 a 4 ainda por gerar" },
+    "minutosPorTomada": { "valor": 4, "origem": "medido", "fonte": "uma tomada de até 11 s, uma por vez; medida em uma só tomada" },
+    "imagemUsd": { "valor": 0.08, "origem": "medido", "fonte": "faixa de 0,04 a 0,08 no vídeo-prova; usado o maior" },
+    "minutosPorImagem": { "valor": 0.5, "origem": "suposto", "fonte": "falta medir" },
+    "quadrosPorSegundo": { "valor": 0.3111, "origem": "medido", "fonte": "14 quadros para 45 s no vídeo-prova" },
+    "imagensDeRostoPorPessoa": { "valor": 6, "origem": "suposto", "fonte": "3 expressões em 2 versões, docs/fabrica.md parte 2, etapa 3" },
+    "folgaImagem": { "valor": 0.5, "origem": "suposto", "fonte": "metade dos quadros feita duas vezes; medir nos 5 primeiros pedidos" },
+    "folgaVideo": { "valor": 0.5, "origem": "suposto", "fonte": "metade das tomadas feita duas vezes, docs/fabrica.md parte 2; medir nos 5 primeiros pedidos" },
+    "parteRefeitaPorIdioma": { "valor": 0.5, "origem": "suposto", "fonte": "parte do filme com fala, refeita em cada idioma a mais; na 1ª versão eram 5 de 20 planos, mas tomadas longas juntam mais falas" },
+    "roteiroUsd": { "valor": 0.1, "origem": "suposto", "fonte": "conversa e roteiro por API de IA ainda não contratada (ficha C6)" },
+    "roteiroUsdPorMinuto": { "valor": 0.05, "origem": "suposto", "fonte": "texto a mais em filme longo; falta medir" },
+    "fixoPorPedidoUsd": { "valor": 0.5, "origem": "suposto", "fonte": "servidor, guarda dos arquivos, voz, transcrição" },
+    "multiplicador": { "valor": 2, "origem": "dono", "fonte": "'cobraremos 100% a mais pelo trabalho que estamos fazendo' (2026-12-18)" },
+    "roteiroPrecoUsd": { "valor": 2, "origem": "dono", "fonte": "'o cliente paga só 2usd para construir o roteiro' (2026-12-18)" },
+    "precoMinimoUsd": { "valor": null, "origem": "dono", "fonte": "em aberto: o dono ainda não definiu" },
+    "cartaoPercentual": { "valor": 0.0315, "origem": "publicado", "fonte": "stripe.com/pt-pt/pricing: cartão de fora da Europa" },
+    "cartaoFixoEur": { "valor": 0.25, "origem": "publicado", "fonte": "stripe.com/pt-pt/pricing" },
+    "pixPercentual": { "valor": 0.035, "origem": "publicado", "fonte": "stripe.com/pt-pt/pricing/local-payment-methods: 2 % + 1,5 % internacional", "confirmar": "se o Pix é liberado na conta" },
+    "conversaoPercentual": { "valor": 0.02, "origem": "publicado", "fonte": "stripe.com/pt-pt/pricing" },
+    "ivaPortugal": { "valor": 0.23, "origem": "suposto", "fonte": "venda/natal/combos/06-vender-brasil-eua.md, 2: 23 % mesmo para cliente de fora", "confirmar": "contabilista: 23 % ou 0 %" },
+    "impostoBrasil2027": { "valor": 0.105, "origem": "suposto", "fonte": "mesmo arquivo, 3: CBS de 2027, sobre o preço, só cliente no Brasil", "confirmar": "contador no Brasil: alíquota, base, isenção e quem recolhe" },
+    "iofCliente": { "valor": 0.035, "origem": "publicado", "fonte": "docs.stripe.com/payments/pix e Decreto 6.306/2007: pago pelo cliente no Brasil por cima do preço" },
+    "usdPorEur": { "valor": 1.0711, "origem": "publicado", "fonte": "Banco Central Europeu, 17/12/2026" },
+    "brlPorEur": { "valor": 6.1274, "origem": "publicado", "fonte": "Banco Central Europeu, 17/12/2026" }
+  }
+}
