@@ -39,7 +39,7 @@ O cliente escolhe **um vídeo-modelo** e **um nível** de personalização. Não
 - **Supervisão direta do dono:** nenhum vídeo sai sem ele o ver e aprovar.
 - **Declaração do cliente:** quem encomenda declara por escrito que pede expressamente o vídeo, que tem direito ao material que envia e que assume a responsabilidade pelo pedido e pelo uso (texto na landing page, secção "Condições").
 - **Autorização de cada pessoa retratada (N4):** a declaração do cliente não a substitui. Só adultos; cada pessoa envia do seu telemóvel a autorização escrita e um áudio; o dono confere os rostos.
-- **Privacidade (mudou):** as fotos **são enviadas a fornecedores de serviços de IA**, só para gerar o vídeo; cada pessoa autoriza isso por escrito; as fotos e os ficheiros intermédios são apagados 30 dias depois da entrega, nos nossos sistemas e nos dos fornecedores. O texto novo e o que o dono tem de conferir em cada fornecedor estão em `05-privacidade-fornecedores.md`. **Nenhuma foto de cliente segue para um fornecedor antes dessa conferência** (ficha M2).
+- **Privacidade (mudou):** as fotos **são enviadas a fornecedores de serviços de IA**, só para gerar o vídeo; cada pessoa autoriza isso por escrito; as fotos e os ficheiros intermédios são apagados dos nossos sistemas até 30 dias depois da entrega, e no mesmo prazo pede-se o apagamento a cada fornecedor. O texto novo e o que o dono tem de conferir em cada fornecedor estão em `05-privacidade-fornecedores.md`. **Nenhuma foto de cliente segue para um fornecedor antes dessa conferência** (ficha M2).
 - **Prévia antes de pagar:** o cliente vê a prévia com marca de água e só paga se aprovar. O link de pagamento (Stripe) é enviado pelo dono nesse momento.
 - **Prazo:** até 72 horas depois da aprovação total (fotos, autorizações de todos e, conforme o nível, cenas, roteiro e quadros). O tempo de resposta do cliente não conta.
 - **Aviso de Natal:** pedidos até 23 ou 24 de dezembro; quem pede perto do Natal pode receber depois do dia 25. Diz-se a data prevista antes de começar.
@@ -51,7 +51,7 @@ O cliente escolhe **um vídeo-modelo** e **um nível** de personalização. Não
 - **Já não há limite de placa.** Os serviços geram um clipe em minutos e fazem vários pedidos ao mesmo tempo. O que limita é a supervisão do dono, que vê todos os vídeos: 1 h 30 a 3 h 30 por pedido (estimativa).
 - **O que continua publicado, porque foi aprovado e não mudou:** **5 vagas** e **72 horas** depois da aprovação total. Cinco vídeos Simples pedem 7 h 30 a 10 h do dono.
 - **O motivo dito ao cliente muda:** deixa de ser "fazemos um vídeo de cada vez"; passa a ser "cada vídeo é acompanhado por uma pessoa do princípio ao fim, por isso aceitamos poucos pedidos".
-- **Proposta para aumentar (ficha M1 em `docs/decisoes.md`, à espera do dono):** depois de o primeiro pedido pela rota nova ser entregue com o tempo do dono medido, subir para 8 ou 12 vagas, no máximo 2 ou 3 pedidos novos por dia, conforme as horas que ele puder dar. As 72 horas ficam: a folga serve para refazer uma cena e para a conferência, não para esperar pela máquina.
+- **Proposta para aumentar (ficha M1 em `docs/decisoes.md`, à espera do dono):** depois de o primeiro pedido pela rota nova ser entregue com o tempo do dono medido, subir para 8 vagas, no máximo 2 pedidos novos por dia. É provável que esse degrau só chegue depois de 23 de dezembro: na prática, este Natal são 5. As 72 horas ficam: a folga serve para refazer uma cena e para a conferência, não para esperar pela máquina.
 - A página passa a "Esgotado para este Natal" quando as vagas acabam (`vagas.total` em `landing/config.js`); os botões abrem a lista de janeiro.
 
 ## 4. Dinheiro: três cenários (contas simples, não previsão)
@@ -60,9 +60,9 @@ O cliente escolhe **um vídeo-modelo** e **um nível** de personalização. Não
 |---|---|---|---|---|---|---|
 | Fraco | 2 Simples | 138 € | ~110 € | 10 a 40 € | 60 € | 3 a 4 h |
 | Médio (as 5 vagas) | 3 Simples, 1 Moderado, 1 Freedom | 455 € | ~362 € | 38 a 128 € | 60 € | 9 a 12 h |
-| Se a ficha M1 abrir 10 vagas | 6 Simples, 2 Moderados, 2 Freedom | 910 € | ~724 € | 76 a 256 € | 60 € | 18 a 24 h |
+| Se a ficha M1 abrir 8 vagas | 5 Simples, 2 Moderados, 1 Freedom | 692 € | ~550 € | 56 a 196 € | 60 € | 14 a 18 h 30 |
 
-A produção dos vídeos-modelo também se paga (inferência nossa: 15 a 25 dólares cada, uma vez). Este Natal prova se o produto vende e a que custo; é a prioridade que o dono deu ("provar que isso é viável").
+**Risco novo de "só paga se gostar":** uma prévia recusada custava só eletricidade; agora custa os serviços já pagos (5 a 40 €, conforme o nível) e o tempo do dono. Não há sinal no pedido (decisão do dono na ficha C2b). A produção dos vídeos-modelo também se paga (inferência nossa: 15 a 25 dólares cada, uma vez). Este Natal prova se o produto vende e a que custo; é a prioridade que o dono deu ("provar que isso é viável").
 
 ## 5. O que tem de estar provado antes de vender
 

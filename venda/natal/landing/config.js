@@ -24,6 +24,10 @@ const CONFIG = {
   // conferência de venda/natal/combos/05-privacidade-fornecedores.md (ficha M2).
   fornecedores: '[LISTA DOS FORNECEDORES DE IA E PAÍSES]',
   fornecedores_conferidos: false,
+  // true só depois de o dono aprovar um vídeo-modelo COMPLETO feito na rota nova, com as mesmas
+  // pessoas em todas as cenas. Enquanto for false, a página esconde essa promessa e mantém a
+  // faixa de rascunho.
+  modelo_completo_aprovado: false,
   apagar_dias: 30,
   fecho_pedidos: { pt: 'quarta, 23 de dezembro', br: 'quarta, 23 de dezembro' }, // o dono decide entre 23 e 24
   precos_provisorios: false,                 // C2b respondida em 2026-12-18 (opção A)

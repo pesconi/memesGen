@@ -5,7 +5,7 @@
 ## 1. Quem vende
 
 - **Prestador:** [NOME DA EMPRESA], NIF [NIF DA EMPRESA], com sede em [MORADA DA EMPRESA], Portugal.
-- **Contato:** [E-MAIL DE CONTATO] · [TELEMÓVEL DE CONTATO].
+- **Contacto:** [E-MAIL DE CONTATO] · [TELEMÓVEL DE CONTATO].
 - O vídeo é feito à medida, um a um: uma pessoa dirige e confere o trabalho, feito com várias ferramentas profissionais de inteligência artificial.
 
 ## 2. O que recebe
@@ -48,11 +48,11 @@ Até aprovar a prévia pode desistir a qualquer momento, sem custo, porque ainda
 
 ## 7. Privacidade (resumo)
 
-- **Responsável pelo tratamento:** [NOME DA EMPRESA], NIF [NIF DA EMPRESA], contato [E-MAIL DE CONTATO].
+- **Responsável pelo tratamento:** [NOME DA EMPRESA], NIF [NIF DA EMPRESA], contacto [E-MAIL DE CONTATO].
 - **Para quê:** só para produzir o seu vídeo e para guardar a prova das autorizações e do pedido. Fundamento: o consentimento de cada pessoa retratada e a execução do contrato.
 - **Para onde vão as fotos:** para fazer o vídeo, as fotos e as imagens de trabalho são enviadas a fornecedores de serviços de inteligência artificial que trabalham por conta do prestador. Alguns ficam fora da União Europeia, incluindo nos Estados Unidos; nesses casos a transferência é feita com as garantias que a lei prevê (cláusulas contratuais-tipo). O prestador só usa fornecedores obrigados por contrato a tratar as imagens apenas para gerar o vídeo, a não as usar para treinar os seus modelos e a apagá-las. Lista dos fornecedores e dos países: [LISTA DOS FORNECEDORES DE IA E PAÍSES]. Se a lista mudar antes de o seu vídeo ser feito, o prestador avisa.
 - **Outras cópias:** as fotos podem passar pelos serviços que usa para as enviar (por exemplo, a aplicação de mensagens) e ficar em cópias no seu telemóvel e nas cópias de segurança dele, que o prestador não controla.
-- **Quanto tempo:** as fotos, os recortes e os vídeos intermédios são apagados **até 30 dias depois da entrega**, nos sistemas do prestador e nos dos fornecedores. Guardamos apenas o registo do pedido (identificação, autorizações, aceitação destas condições, dados da fatura) pelo prazo exigido pela lei fiscal e para nos defendermos.
+- **Quanto tempo:** as fotos, os recortes e os vídeos intermédios são apagados dos sistemas do prestador **até 30 dias depois da entrega**; no mesmo prazo o prestador pede o apagamento a cada fornecedor (o prazo de guarda de cada um está na lista). Guardamos apenas o registo do pedido (identificação, autorizações, aceitação destas condições, dados da fatura) pelo prazo exigido pela lei fiscal e para nos defendermos.
 - **Direitos:** acesso, retificação, apagamento, oposição, retirar a autorização a qualquer momento (sem justificar e sem prejuízo) e portabilidade, por mensagem para [E-MAIL DE CONTATO]. Pode reclamar junto da CNPD (Comissão Nacional de Proteção de Dados, www.cnpd.pt).
 
 ## 8. Reclamações e litígios

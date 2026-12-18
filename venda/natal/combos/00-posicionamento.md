@@ -25,10 +25,10 @@ O dono pediu (resposta à ficha C1): "de um jeito que não seja possível o cara
 | Numa aplicação de IA, sozinho | No estúdio |
 |---|---|
 | um clipe solto de poucos segundos | um filme curto com princípio, meio e fim (até 30 segundos, várias cenas) |
-| as pessoas mudam de cara de um clipe para o outro | as mesmas pessoas, reconhecíveis, em todas as cenas |
+| manter as mesmas pessoas de cena para cena dá muitas tentativas | as mesmas pessoas, reconhecíveis, em todas as cenas (só se diz depois de provado; secção 6) |
 | uma ferramenta para tudo | várias ferramentas profissionais, cada uma na etapa em que é a melhor, combinadas pelo nosso sistema |
 | o cliente escreve as instruções, tenta, falha e paga cada tentativa | nós fazemos as tentativas e deitamos fora as que não prestam; o cliente só vê a boa |
-| sem falas certas, sem música própria, sem legendas | falas no sotaque certo, música original, legendas, som e cor acabados |
+| falas, música, legendas e montagem ficam por conta de quem pede, noutras aplicações | falas, música original, legendas, som e cor acabados, tudo entregue num ficheiro |
 | ninguém confere | uma pessoa confere rostos, mãos, texto e o aviso de IA antes da entrega |
 | o cuidado com as pessoas fica por conta de quem pede | autorização de cada pessoa, fotos apagadas depois, fatura, condições escritas |
 | paga-se a subscrição antes de saber se sai bem | prévia primeiro; só se paga se se gostar |
@@ -45,6 +45,7 @@ O dono pediu (resposta à ficha C1): "de um jeito que não seja possível o cara
 - **Dizer:** "estúdio", "feito à medida", "um a um", "várias ferramentas profissionais de inteligência artificial", "uma pessoa acompanha e confere", "prévia antes de pagar", "feito com IA".
 - **Não dizer:** nomes de fornecedores ou de modelos de IA no anúncio, nos Reels, na landing ou nas mensagens de venda. Razões: (1) as regras de uso de marca de cada fornecedor não foram conferidas; (2) os fornecedores mudam, e o dono quer "sempre o que há de melhor no mercado"; (3) citar a ferramenta convida o cliente a ir fazer sozinho.
 - **Exceção obrigatória:** no aviso de privacidade e na autorização de cada pessoa, a lei pede que se diga a quem os dados são enviados (os destinatários ou as categorias de destinatários; RGPD, artigo 13.º). Aí a lista dos fornecedores aparece com nome, numa página própria que o dono mantém atualizada (`05-privacidade-fornecedores.md`).
+- **Não dizer mal das aplicações de IA:** elas já fazem fala e mantêm personagens razoavelmente; dizer "não conseguem" é desmentível. O argumento é o trabalho (tentativas, montagem, conferência), não a incapacidade da ferramenta.
 - **Não prometer:** "qualidade de cinema", "igual a uma filmagem", "parecença garantida", "equipa" (é uma pessoa e um sistema), "as fotos não saem do nosso computador" (deixou de ser verdade), entrega antes do Natal sem data conferida.
 - **Dizer sempre:** que é feito com IA; que só aparecem adultos; que cada pessoa autoriza; que as fotos são enviadas a fornecedores de IA só para fazer o vídeo e apagadas depois.
 - **Tratamento:** pt-PT por "vocês" (e "tu" em mensagem direta a conhecidos); pt-BR por "você". "Pai Natal", "consoada", "prendas", "telemóvel" em Portugal; "Papai Noel", "ceia", "presentes", "celular" no Brasil.
@@ -65,4 +66,7 @@ O dono pediu (resposta à ficha C1): "de um jeito que não seja possível o cara
 - **Rosto real de cliente:** o teste com um rosto real a falar na rota nova não foi feito. Até lá vale a regra do plano: sem esse teste aprovado, não se vendem o Simples e o Moderado dos vídeos com fala.
 - **Custo por vídeo inteiro:** só há preço por clipe (secção 1 de `01-oferta-combos.md`). A margem real sai da medição da sessão que compara as rotas.
 - **Fornecedores:** nenhuma foto de cliente é enviada a um fornecedor antes de o dono conferir a lista de `05-privacidade-fornecedores.md` e de responder à ficha M2.
+- **A autorização do kit foi escrita para o Dança** (só imagem, uma foto). Para os vídeos com fala há um texto novo, a parte A2 de `../saida/05-autorizacao-pessoa.md`, ainda sem revisão de jurista.
+- **Dois regimes de condições:** o kit (Dança, mensagem direta, transferência) e a landing (3 níveis, Stripe). Em pedidos da landing valem as condições da landing (`../README.md`). Falta gerar as condições completas para os 3 níveis.
+- **Português de Portugal:** a landing pt-PT usa "pré-visualização" e "guião"; o kit ainda tem brasileirismos ("rodada", "checar", "exclusão") por corrigir.
 - **Venda a quem mora no Brasil:** não está decidida. O kit de Natal diz "não oferecer a quem mora no Brasil neste Natal" (lei, moeda e impostos diferentes). A página em pt-BR fala a brasileiros, vende em euros e pela lei portuguesa; anunciar no Brasil pede uma decisão própria.

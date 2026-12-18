@@ -9,14 +9,14 @@
       ola: a => 'Olá! Quero um vídeo de Natal: ' + a + '.', vim: 'vim de',
       resta1: 'Resta 1 vaga para este Natal', restam: n => 'Restam ' + n + ' vagas para este Natal',
       esgotado: 'Esgotado para este Natal', lista: 'Entrar na lista de janeiro', listaAssunto: 'lista de janeiro',
-      faltaPrecos: 'preços por aprovar (ficha C2b)', faltaVideos: 'vídeos de exemplo', faltaForn: 'fornecedores de IA por conferir (ficha M2)'
+      faltaPrecos: 'preços por aprovar (ficha C2b)', faltaVideos: 'vídeos de exemplo', faltaForn: 'fornecedores de IA por conferir (ficha M2)', faltaModelo: 'vídeo-modelo completo por aprovar'
     },
     br: {
       semvideo: t => 'Exemplo de "' + t + '" em preparação', exemplo: 'Exemplo: ',
       ola: a => 'Oi! Quero um vídeo de Natal: ' + a + '.', vim: 'vim de',
       resta1: 'Resta 1 vaga para este Natal', restam: n => 'Restam ' + n + ' vagas para este Natal',
       esgotado: 'Esgotado para este Natal', lista: 'Entrar na lista de janeiro', listaAssunto: 'lista de janeiro',
-      faltaPrecos: 'preços por aprovar (ficha C2b)', faltaVideos: 'vídeos de exemplo', faltaForn: 'fornecedores de IA por conferir (ficha M2)'
+      faltaPrecos: 'preços por aprovar (ficha C2b)', faltaVideos: 'vídeos de exemplo', faltaForn: 'fornecedores de IA por conferir (ficha M2)', faltaModelo: 'vídeo-modelo completo por aprovar'
     }
   }[L];
 
@@ -26,6 +26,9 @@
   document.querySelectorAll('[data-txt]').forEach(e => { const v = valor(e.dataset.txt); e.textContent = v == null ? '' : String(v); });
   document.querySelectorAll('[data-email]').forEach(e => { e.textContent = CONFIG.email; e.href = 'mailto:' + CONFIG.email; });
   document.querySelectorAll('[data-href]').forEach(e => { const u = CONFIG[e.dataset.href]; if (u && /^https:\/\//.test(u)) e.href = u; else e.remove(); });
+
+  // Promessas que só aparecem depois de provadas (campo booleano em CONFIG).
+  document.querySelectorAll('[data-se]').forEach(e => { if (!CONFIG[e.dataset.se]) e.remove(); });
 
   // Vídeos de exemplo: ficheiro local ou um cartaz enquanto não existe.
   document.querySelectorAll('[data-video]').forEach(e => {
@@ -66,6 +69,7 @@
   for (const k of ['empresa', 'nif', 'morada', 'registo', 'email', 'ral', 'fornecedores']) if (/^\[/.test(CONFIG[k])) faltas.push(k);
   if (CONFIG.precos_provisorios) faltas.push(TXT.faltaPrecos);
   if (!CONFIG.fornecedores_conferidos) faltas.push(TXT.faltaForn);
+  if (!CONFIG.modelo_completo_aprovado) faltas.push(TXT.faltaModelo);
   if (!Object.values(CONFIG.videos).some(Boolean)) faltas.push(TXT.faltaVideos);
   if (faltas.length) { document.getElementById('faltas').textContent = faltas.join(', '); document.getElementById('rascunho').hidden = false; }
   else document.querySelector('meta[name=robots]').remove();

@@ -2,6 +2,12 @@
 
 **Estado:** rascunho para o dono ler; segue as decisões N1 a N5 (opção A) já aprovadas, com a privacidade trocada em 2026-12-18 (fornecedores de IA) e o posicionamento de `combos/00-posicionamento.md`. **Nada foi enviado, publicado ou cobrado.** Sem revisão de advogado nem do contabilista: ver `saida/12-perguntas-advogado.md`.
 
+## Dois regimes de venda: qual vale
+
+- **Este kit** foi escrito para a venda direta do vídeo **Dança** a conhecidos (decisões N1 a N5): vagas e datas de `parametros.json`, transferência bancária, uma ronda de ajustes, desconto por atraso.
+- **A landing e a oferta em combos** (`combos/`, `landing/`) são o regime novo (decisões C1 a C6): 3 níveis, 5 vagas, 72 horas, pagamento por link, devolução total em caso de atraso.
+- **Num pedido que chega pela landing valem as condições da landing.** Deste kit usam-se o aviso (`04`), a autorização (`05`), a prova e as fotos (`06`) e a lista de conferência (`10`). **Pendente:** gerar uma versão das condições (`03`) para os 3 níveis; até lá, a página de condições do kit só serve para o Dança vendido por mensagem direta.
+
 ## O que tem aqui
 
 | Arquivo (em `saida/`) | Para quê |
@@ -32,8 +38,8 @@ node venda/natal/gerar.ts
 
 `node venda/natal/gerar.ts --verificar` só confere (nenhuma promessa proibida, valores só os dos parâmetros, nenhum número fiscal).
 
-### Se mudar vagas ou prazo (por exemplo, com máquinas na nuvem)
-O dono disse que "demanda alta não é problema" e o maestro avalia máquinas na nuvem. Se isso virar capacidade real:
+### Se mudar vagas ou prazo
+Desde 2026-12-18 a capacidade depende do tempo de supervisão do dono, não de máquinas (ficha M1). Se as vagas ou o prazo mudarem:
 1. Mude `vagas_firmes`, `entrada_fecha`, `regra_de_parada` e `entrega_ate` em `parametros.json` e rode `gerar.ts`. Todos os textos mudam juntos.
 2. Releia à mão: `03` secção 4 (o prazo prometido), `07` ("Preciso para amanhã" e "Quanto tempo demora") e `10` (os passos com hora-limite).
 3. **Não prometa um prazo menor que o do plano** (ficha N3) sem ter medido a produção. Vender mais do que se entrega não tem conserto.
@@ -62,7 +68,7 @@ O gerador **recusa** gravar dados reais dentro do repositório. Os campos entre 
 
 ## Regras internas (não vão ao cliente)
 
-- **Vagas condicionais** (`vagas_condicionais`): abrem no portão de sábado só se a primeira encomenda, cronometrada inteira, tiver custado até 5 horas de placa (regra do plano). A oferta fala só das vagas firmes.
+- **Vagas condicionais** (`vagas_condicionais`): abrem no portão de sábado só se a primeira encomenda, cronometrada inteira, tiver custado até 5 horas de placa (regra do plano, da rota local; desde 2026-12-18 o limite é o tempo de supervisão do dono, ficha M1). A oferta fala só das vagas firmes.
 - **Regra de parada** (`regra_de_parada`): o pedido que não cabe é avisado.
 - **Nenhuma sessão envia, publica ou cobra.** Quem envia é o dono.
 - **Mudanças em relação ao plano:** a regra "12 horas sem resposta, vai para o fim da fila" foi acrescentada por este kit (o plano só dá as 12 horas); confira.

@@ -2,6 +2,8 @@
 
 Escrito em 2026-12-18. **Este arquivo não repete o roteiro.** A história, as 8 cenas, as fichas das personagens, o cenário, as falas em pt-PT e a ordem de trabalho estão em [`roteiro-pt.md`](roteiro-pt.md) (versão Portugal, da entrega A8), que por sua vez reaproveita [`roteiro.md`](roteiro.md) (versão Brasil, o Papai Noel). Aqui fica só o que a versão portuguesa precisa **para ser vendida em níveis** (ficha C2b de `docs/decisoes.md`) e como entra o resultado dos dois testes em curso (sotaque pt-PT e troca de rosto).
 
+> **Nota de 2026-12-18:** a produção saiu do PC local para serviços de IA de mercado. O que este arquivo diz sobre placa, LTX, FLUX e "nenhuma foto vai a IA externa" descreve a rota antiga. Na rota nova, as fotos de clientes seguem para fornecedores de IA com autorização de cada pessoa, e só para fornecedores conferidos (`venda/natal/combos/05-privacidade-fornecedores.md`, ficha M2). As secções 2 a 4 (papéis, o que muda no Moderado, diferenças de Portugal) continuam a valer para a venda.
+
 **Estado:** por produzir. Bloqueado pelos testes T1 e T2 abaixo. Não usa a placa enquanto a entrega A8 a estiver a usar.
 
 ## 1. O que os testes decidem

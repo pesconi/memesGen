@@ -14,15 +14,19 @@
 >
 > **Autorização.** Cada pessoa que aparece autoriza, por escrito e por áudio, o uso da sua imagem e este envio. Sem a autorização de todas, não começamos.
 >
-> **Apagamento.** As fotos, os recortes e os vídeos intermédios são apagados até 30 dias depois da entrega, nos nossos sistemas e nos dos fornecedores. Guardamos só o registo do pedido e das autorizações, pelo prazo que a lei exige.
+> **Apagamento.** As fotos, os recortes e os vídeos intermédios são apagados dos nossos sistemas até 30 dias depois da entrega; no mesmo prazo pedimos o apagamento a cada fornecedor (o prazo de guarda de cada um está na lista). Guardamos só o registo do pedido e a prova das autorizações, pelo prazo que a lei exige.
 >
 > **Aviso de IA.** O vídeo é feito com inteligência artificial e leva um aviso visível a dizê-lo. Alguns fornecedores acrescentam ainda uma marca invisível que identifica o vídeo como gerado por IA.
 
 ### 2.2 Na autorização de cada pessoa (substitui o ponto "IA externa: não autorizo")
 
+(Nos vídeos com fala, a autorização tem ainda o ponto "imagem e falas criadas por IA": ver `../saida/05-autorizacao-pessoa.md`, parte A2.)
+
 > **Fornecedores de IA:** autorizo que a minha foto seja enviada aos fornecedores de serviços de inteligência artificial indicados na lista que recebi, alguns fora da União Europeia (incluindo os Estados Unidos), **só para gerar este vídeo**. **Não autorizo** que a minha imagem seja usada para treinar modelos de inteligência artificial nem para qualquer outro fim.
 
 ### 2.3 O que estas frases obrigam a cumprir
+
+*Corrigido depois da revisão às cegas: a primeira versão prometia "apagado nos sistemas dos fornecedores em 30 dias", o que nenhum fornecedor pesquisado garante por omissão (há registos de abuso guardados 55 dias, históricos de 90 dias, e a conta comum da Runway fala em até 3 anos para rostos). O texto promete agora o que depende de nós: apagar do nosso lado e pedir o apagamento.*
 
 Cada frase é uma promessa. Só são verdadeiras se: houver contrato de tratamento de dados com cada fornecedor; o fornecedor não treinar com as imagens; houver forma de apagar e o dono a usar; a lista de fornecedores existir e for entregue. **Enquanto um destes pontos falhar para um fornecedor, esse fornecedor não recebe fotos de clientes** (ou o texto não pode ser usado).
 

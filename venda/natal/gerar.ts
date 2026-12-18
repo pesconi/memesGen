@@ -86,6 +86,7 @@ const proibidas: [RegExp, string][] = [
   [/n(ã|a)o v(ão|ai) para serviços de IA de terceiros/i, 'promete que as fotos não vão a IA de terceiros'],
   [/processad[oa]s? n(o|um) computador do (prestador|responsável)/i, 'promete processamento local'],
   [/n(ã|a)o autorizo\*{0,2} o envio da minha foto/i, 'autorização antiga (sem IA externa)'],
+  [/processadas só no meu computador/i, 'promete processamento local'],
 ]
 const eurosOk = new Set([String(P.preco_total_eur), eur(semIva), eur(ivaValor), T.PRECO_ATRASO])
 for (const [nome, s] of Object.entries(saidas)) {

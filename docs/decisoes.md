@@ -2,6 +2,107 @@
 
 ## Pendentes
 
+### Marketing depois da troca de rota: 2 decisões novas (M1 e M2), escritas em 2026-12-18
+
+**Estado: as duas à espera do dono.** Vêm da revisão do marketing para o posicionamento "customização total e simplificada", depois de a produção sair do PC local. A M2 trava a venda com fotos de clientes; a M1 pode esperar pelo primeiro pedido. Os textos de venda já foram reescritos e seguem, por agora, o que estava aprovado (5 vagas, 72 horas) e a regra mais prudente (nenhuma foto de cliente enviada a fornecedor não conferido).
+
+### DECISÃO M2 — Para que serviços de IA podem ir as fotos dos clientes, e com que texto de autorização
+
+**O que você está aprovando:** (1) o texto novo de privacidade e de autorização, que diz a cada pessoa que a foto dela é enviada a fornecedores de serviços de IA, alguns fora da União Europeia, só para gerar o vídeo, sem uso para treinar modelos, apagada dos nossos sistemas até 30 dias depois da entrega e com pedido de apagamento a cada fornecedor no mesmo prazo; (2) a regra "nenhuma foto de cliente é enviada a um fornecedor antes de ele passar a lista de conferência"; (3) qual o caminho de fornecedores para os vídeos com pessoas reais (opções abaixo).
+
+**Por que agora:** todos os textos de venda prometiam "as fotos não saem do nosso computador". Com a produção nos serviços de mercado isso deixou de ser verdade, e você já tinha registado que os textos e a autorização tinham de mudar. Sem esta decisão não se pode aceitar nenhum pedido com fotos de clientes. Ela trava também a publicação da página de venda e o anúncio: a página mantém a faixa "RASCUNHO" enquanto os fornecedores não estiverem conferidos. Os vídeos-modelo com personagens inventadas não dependem dela.
+
+**São três coisas numa ficha porque dependem umas das outras** (o texto só é verdadeiro com o fornecedor certo). Pode responder a cada uma em separado: "texto sim; regra sim; caminho A".
+
+**Contexto que você precisa saber:**
+- **A nossa chave de testes é de uma conta comum da Runway**, e é por ela que chegam também o Kling, o Veo e o Seedance (fato: registo da sessão que compara as rotas).
+- **Runway, conta comum (leitura nossa das páginas públicas em 18/12, não confirmada por jurista nem pela Runway):**
+  - os termos gerais (11/05/2026, ponto 4.4) permitem à Runway usar o que enviamos e o que é gerado para treinar e melhorar os modelos dela;
+  - o acordo de tratamento de dados (o contrato que a lei europeia de proteção de dados, o RGPD, exige com quem trata dados por nossa conta) existe, mas só faz parte do contrato "Enterprise" (o plano empresarial, negociado com a equipa de vendas);
+  - a política de privacidade diz que dados de rosto e de voz podem ficar guardados até 3 anos;
+  - os dados ficam nos Estados Unidos, e os modelos de terceiros que ela revende passam por empresas em Singapura;
+  - não encontrámos termos próprios da API (a ligação entre o nosso sistema e o serviço) nem forma de desligar o treino fora do Enterprise.
+  - **Conclusão nossa: com a conta de hoje, enviar rostos de clientes à Runway não cumpre o texto de autorização novo.** O contrato Enterprise proíbe o treino e inclui o acordo; preço e mínimo de compra: não encontrados.
+- **fal.ai (outro revendedor dos mesmos modelos; leitura nossa):** o acordo de tratamento de dados vem incluído automaticamente nos termos, com as cláusulas contratuais-tipo (o modelo de contrato da Comissão Europeia para enviar dados para fora da UE). Dá para desligar o histórico e apagar por comando. Dados nos Estados Unidos. **Dois pontos fracos:** não há frase clara a dizer que não treinam com as imagens (os termos deixam usar dados "anonimizados ou agregados" para desenvolver modelos), e os termos falam em uso "pessoal ou interno do negócio", sem dizer claramente que os vídeos podem ser vendidos. Nos testes, a fal aceitou um rosto que a Runway recusou num dos modelos (fato: registo da sessão das rotas).
+- **Google Vertex AI (o serviço empresarial da Google, onde está o Veo; leitura nossa):** acordo de tratamento de dados incluído no contrato; não treina com os dados sem permissão; há pontos de acesso na Europa (não confirmámos se o Veo está lá nem se garantem que os dados não saem da UE); apagamento a pedido; todos os vídeos levam uma marca invisível de IA. É o enquadramento mais sólido dos três. **Limites:** só dá os modelos da Google (o Kling, que você achou "ótimo", não está lá); pede configurar uma conta Google Cloud; a voz teria de ser contratada à parte (a ElevenLabs tem acordo de tratamento de dados próprio).
+- **Kling direto:** dados em Singapura; a política diz que não usa para treino, mas não fala do RGPD nem de acordo de tratamento. Sem mais garantias, é o caminho mais fraco para rostos de clientes europeus.
+- **Apagamento:** nenhum dos fornecedores pesquisados apaga tudo em 30 dias por omissão (a Google guarda registos de abuso 55 dias; a fal guarda o histórico 90 dias, se não for desligado; a conta comum da Runway fala em até 3 anos para rostos). Por isso o texto promete o que depende de nós: apagar do nosso lado em 30 dias e pedir o apagamento a cada fornecedor.
+- **Não é só o vídeo:** os quadros parados (a imagem de cada cena) e a música também passam por serviços. Os quadros levam o rosto do cliente, logo o fornecedor de imagem tem de passar a mesma conferência; ainda não está escolhido. A música não leva dados de pessoas.
+- **Vídeos com fala:** a autorização antiga cobria só a imagem, num vídeo de dança. Para o Pai Natal e o Papai Noel escrevi um ponto novo (a pessoa autoriza aparecer a falar com uma voz criada por IA, que não é a dela). Vai ao advogado em janeiro.
+- **O que já está decidido e continua:** só adultos; autorização escrita e áudio de cada pessoa; você confere os rostos; fotos apagadas em 30 dias; a chave partilhada é trocada por uma própria antes de vender.
+- **Quem já autorizou com o texto antigo** (a primeira encomenda, 6 pessoas) autorizou "sem IA externa". Essas fotos não podem ir a fornecedores sem uma autorização nova de cada pessoa. Se o vídeo delas não for refeito, não é preciso pedir nada de novo por causa desta mudança.
+- **O que não foi verificado:** a certificação de cada fornecedor no acordo UE–EUA de proteção de dados; o que cada modelo de terceiros faz com as imagens quando chega por um revendedor; se a lei pede uma avaliação de impacto por se tratar de rostos (pergunta para o advogado).
+- Tabela completa com as fontes e a lista de 10 pontos a conferir: `venda/natal/combos/05-privacidade-fornecedores.md`.
+
+**Opções:**
+- **A) Fotos de clientes só por fornecedores com contrato que cumpre o texto: Google Vertex AI para o vídeo e voz contratada à parte; Runway e fal ficam para personagens inventadas (recomendada).**
+  - Ganho: o texto de autorização fica verdadeiro já; não depende de negociação; a qualidade do Veo foi uma das que você aprovou.
+  - Riscos: os vídeos com clientes ficam sem o Kling, que foi o melhor na dança (chance certa; impacto médio: o Dança com rostos reais pode ficar pior ou esperar). Configurar a Vertex e confirmar a região europeia leva tempo, talvez dias (chance média; impacto alto para este Natal). O Veo recusa crianças e figuras públicas e pode recusar algum rosto (chance baixa a média). **O pior caso, dito às claras:** faltam 5 dias para o fecho dos pedidos, a Vertex não está configurada e nenhum rosto real foi testado no Veo; se isso não ficar pronto a tempo, a opção A dá, neste Natal, o mesmo resultado que a D (sem vídeos com fotos de clientes).
+  - Custo: 0 € fixos; paga-se por clipe (preço na Vertex não medido por nós). Dá para voltar atrás? Sim.
+- **B) Pedir por escrito à fal.ai que confirme "não treinamos com as entradas" e "os vídeos podem ser vendidos"; com a resposta, usar a fal para tudo.**
+  - Ganho: mantém todos os modelos (Kling, Veo, Seedance) numa só conta, com acordo de dados automático e apagamento por comando.
+  - Riscos: a resposta pode demorar ou não vir (chance média; impacto: sem fotos de clientes até lá). Mesmo com a resposta da fal, os modelos de terceiros (Kling, em Singapura) têm regras próprias que a fal pode não cobrir (chance média; impacto médio a alto). Dados sempre nos Estados Unidos.
+  - Custo: 0 €; uma mensagem sua ao suporte. Dá para voltar atrás? Sim.
+- **C) Contratar o Runway Enterprise.**
+  - Ganho: tudo pela conta que já usamos, com treino proibido e acordo de dados.
+  - Riscos: preço e compra mínima desconhecidos, provavelmente altos para quem ainda não vendeu (chance alta; impacto alto); negociação de semanas; os modelos de terceiros continuam a passar por Singapura.
+  - Custo: desconhecido. Dá para voltar atrás? Depende do contrato.
+- **D) Neste Natal, não aceitar fotos de clientes: vender só o que se faz sem rosto real, ou adiar a venda com pessoas reais para janeiro, depois do advogado.**
+  - Ganho: risco legal zero; tempo para escolher bem.
+  - Riscos: o produto aprovado é exatamente "a vossa família no vídeo"; sem rostos reais quase não há o que vender neste Natal (chance certa; impacto alto).
+  - Custo: as vendas deste Natal. Dá para voltar atrás? Sim.
+
+**Recomendação:** A, com a B em paralelo. A A deixa o texto verdadeiro sem esperar por ninguém; a B, se a fal responder bem, devolve o Kling para os vídeos de dança. Em qualquer opção, aprovar o texto novo e a regra "não conferido, não recebe fotos".
+**Segunda opinião (Fable, revisão às cegas):** concorda com A e B em paralelo, com ressalvas: a A é o único caminho em que o texto pode ser verdadeiro, mas a poucos dias do Natal pode equivaler à D; e o preço por clipe na Vertex é desconhecido, com os preços de venda já fixos. Já corrigido a partir da revisão: a promessa de apagamento passou de "apagado nos fornecedores em 30 dias" para "apagado do nosso lado e pedido a cada fornecedor"; entrou que a ficha trava também a página e o anúncio; entraram os quadros parados, os vídeos com fala e as 6 pessoas da primeira encomenda.
+**Se você não responder:** nenhuma foto de cliente é enviada a nenhum fornecedor. A produção dos vídeos-modelo com personagens inventadas continua. As páginas de venda ficam com a faixa "RASCUNHO".
+
+**Responda:** A, B, C ou D, ou uma letra com ajuste ("A e B"), ou "explica melhor".
+
+---
+
+### DECISÃO M1 — Quantos pedidos aceitar por semana e que prazo prometer, agora que o limite é o seu tempo
+
+**O que você está aprovando:** quantas vagas a página publica e que prazo promete, sabendo que a placa de vídeo deixou de ser o limite e que quem limita agora é você, que vê e aprova todos os vídeos.
+
+**Por que agora:** as "5 vagas" e as "72 horas depois da aprovação" foram aprovadas por causa das horas da placa (4 a 5 horas por vídeo). Os serviços de mercado (a "rota nova") geram um clipe em 2 a 5 minutos e vários ao mesmo tempo. Se o anúncio converter, as 5 vagas podem ser poucas; se você não tiver horas, mais vagas viram atrasos.
+
+**Contexto que você precisa saber:**
+- **O seu tempo por pedido nunca foi medido.** Estimativa do plano de operação: 1 h 30 a 2 h num Simples, 2 h a 2 h 30 num Moderado, 2 h 30 a 3 h 30 num Freedom (conversa, conferir autorizações e rostos, ver a prévia, entregar, faturar).
+- **Nenhum vídeo inteiro foi feito ainda pela rota nova** (há clipes soltos que você aprovou). O tempo de montagem e de novas tentativas também não foi medido.
+- **Custo dos serviços (estimativa nossa a partir dos testes de 18/12, não medida num vídeo inteiro):** 0,15 a 0,90 dólares por clipe; 5 a 20 € por vídeo Simples, 8 a 28 € por Moderado, 15 a 40 € por Freedom. Antes, a placa custava só eletricidade. A sobra do Simples (54,81 € depois do IVA e da taxa de pagamento) passa a cerca de 35 a 50 €, ou 25 a 40 € se o anúncio custar os 10 € por pedido previstos. **Não proponho mexer nos preços agora:** a medição do custo de um vídeo inteiro está a ser feita por outra sessão; se mostrar margem ruim ou folga, vem numa ficha própria.
+- **O que as vagas pedem de si:** 5 Simples são 7 h 30 a 10 h suas; 8 são 12 a 16 h; 12 são 18 a 24 h, tudo numa semana em que também há o Natal.
+- **O teste de anúncio aprovado** considera "converteu" 6 pedidos pagos, mais do que as 5 vagas. Com 5 vagas, o 6.º pedido conta como sinal mesmo que fique na lista de janeiro.
+- **Prévia recusada agora custa dinheiro:** antes custava eletricidade; agora os serviços já foram pagos (5 a 40 € por vídeo, estimativa). Você decidiu "só paga depois da prévia, sem sinal"; mais vagas são também mais prévias em risco.
+- **Os serviços podem falhar ou estar fora do ar** num dia (nos testes houve recusas e erros): as 72 horas dão folga para isso.
+- **Os textos de venda já mudaram o motivo:** em vez de "fazemos um vídeo de cada vez", dizem "cada vídeo é acompanhado por uma pessoa do princípio ao fim, por isso aceitamos poucos pedidos". Os números (5 e 72 horas) não mudaram.
+- **Depende da M2:** sem fornecedores conferidos não há pedidos com fotos, com quaisquer vagas.
+
+**Opções:**
+- **A) Manter 5 vagas e 72 horas até o primeiro pedido pela rota nova estar entregue e cronometrado; depois subir para 8 (o "degrau"), com no máximo 2 pedidos novos por dia (recomendada).**
+  - Ganho: não promete o que nunca foi medido; nada muda no que você aprovou; o degrau para 8 já fica decidido e não precisa de outra ficha.
+  - Riscos: se o anúncio trouxer mais de 5 pedidos antes do degrau, perde-se venda (chance baixa a média; impacto: 1 a 3 vídeos, 70 a 300 €). O primeiro pedido pode demorar e o degrau chegar depois de 23 de dezembro (chance alta): na prática, neste Natal seriam 5 vagas, e o degrau serviria para janeiro.
+  - Custo: 0 €. Dá para voltar atrás? Sim.
+- **B) Publicar já 8 vagas, 72 horas, no máximo 2 pedidos novos por dia.**
+  - Ganho: mais receita possível neste Natal (até cerca de 550 a 800 € com IVA).
+  - Riscos: 12 a 16 horas suas numa semana, sem medição (chance média de não caber; impacto alto: atraso de um vídeo de Natal não tem conserto).
+  - Custo: 0 €. Dá para voltar atrás? Baixar vagas é fácil; pedidos já aceites, não.
+- **C) Publicar 12 vagas e baixar o prazo para 48 horas.**
+  - Ganho: aproveita a velocidade dos serviços; argumento de venda forte perto do Natal.
+  - Riscos: 18 a 24 horas suas; 48 horas não deixam folga para refazer uma cena nem para um serviço fora do ar (chance média a alta; impacto alto).
+  - Custo: 0 €. Dá para voltar atrás? Com custo: prazo prometido é prazo devido.
+- **D) Sem número de vagas na página; você aceita ou recusa cada pedido na conversa, dizendo a data.**
+  - Ganho: flexibilidade total; não perde venda por um número.
+  - Riscos: sem "vagas limitadas" o anúncio perde urgência; é fácil aceitar demais no calor da conversa (chance média; impacto médio a alto).
+  - Custo: 0 €. Dá para voltar atrás? Sim.
+
+**Recomendação:** A. O limite verdadeiro (o seu tempo por pedido) nunca foi medido, e errar num vídeo de Natal custa a confiança de um cliente e o anúncio. Um pedido cronometrado basta para subir com segurança.
+**Segunda opinião (Fable, revisão às cegas):** concorda com A: nada foi medido, e um atraso no Natal não tem conserto. Aponta que o degrau para 8 provavelmente só chega depois do fecho dos pedidos (já escrito na opção) e sugere dizer ao cliente, na conversa, se o pedido dele chega antes do Natal, em vez de confiar só no número de vagas (a página e as condições já pedem que se diga a data prevista antes de começar). Já corrigido a partir da revisão: entraram o custo das prévias recusadas e a conta dos 6 pedidos contra as 5 vagas.
+**Se você não responder:** ficam as 5 vagas e as 72 horas que você já aprovou.
+
+**Responda:** A, B, C ou D, ou diga quantas horas por dia pode dar aos pedidos entre 19 e 24 de dezembro, que eu faço a conta das vagas.
+
+---
+
 ### DECISÃO R1 — Qual história vira o vídeo-modelo de Natal (o roteiro novo, depois da reprovação do anterior)
 
 **Estado: à espera do dono.** Escrita em 2026-12-18 pela sessão do roteiro. Nada foi gerado nem gasto.
@@ -1205,6 +1306,7 @@ As licenças não verificadas (ACE-Step, RIFE) não impedem o uso próprio. Prec
 
 | Data | Assunto | Decisão | Quem decidiu |
 |---|---|---|---|
+| 2026-12-18 | Landing em duas línguas | A página de venda passa a ter `index.html` (pt-PT) e `br.html` (pt-BR) com `config.js`, `pagina.js` e `estilo.css` partilhados, para os números ficarem num só lugar. A página fica como rascunho enquanto os fornecedores de IA não estiverem conferidos e não houver vídeo-modelo completo aprovado. O gerador do kit recusa as promessas antigas de processamento local. | técnica — decidida pelo maestro |
 | 2026-12-18 | Produção de vídeo sai do PC local | Para de gerar vídeo no PC local. A produção passa a usar os melhores serviços de mercado (Runway, Veo, Kling, Seedance, ElevenLabs e outros), combinados pelo nosso sistema. O produto vendido é **customização total e simplificada**. O PC fica só com tarefas leves (montagem, legenda, fila). Consequências: os textos que prometiam "as fotos não saem do PC" precisam mudar (autorização de cada pessoa para envio a fornecedores e acordo de tratamento de dados com cada um); o custo por vídeo passa a ser variável por chamada; a capacidade deixa de depender da placa. Chaves em `.env.local`: a da Runway é a mesma do youtubeGen durante a validação e será trocada antes de vender. Palavras do usuário: "parar qualquer uso da máquina local pra gerar video, é impossível se tornar viável. vamos usar o que temos de melhor no mercado, assim sempre estaremos no auge de produção. O que vendemos é customização total e simplificada, vamos usar diversas ferramentas de IA que juntas entregam o resultado final pelo nosso sistema." | usuário |
 | 2026-12-18 | Qualidade acima do PC local; teste de modelos pagos | O dono reprovou a qualidade da venda 1 (rostos borrados, dança sem vida; "anos luz" da referência em `docs/referencia-realista.md`). Autorizou testar modelos pagos de vídeo (Kling, Veo, Seedance e similares) com **teto de 20 €** neste teste, além da rota local com guia de dança e da GPU alugada. Fotos de pessoas reais de clientes não vão a serviço externo neste teste: usar rostos inventados. Palavras do usuário: "Pode testar, quero o melhor resultado e que ainda faça o produto ser viável, usar meu PC era uma tentativa de maximixar o lucro, mas se não tiver qualidade, não existe venda, muito menos lucro." A regra "sem gasto" do perfil fica suspensa só até esse teto | usuário |
 | 2026-12-18 | C1 — vender ao público, com anúncio | Venda aberta ao público, sempre com supervisão direta do dono; o cliente declara que pediu expressamente o vídeo e assume a responsabilidade; a base "só o nome da família" sai: tudo é personalizado e com qualidade profissional. A N4 continua (autorização de cada pessoa retratada). "C1 - todos os videos terão minha supervisão direta, a pessoa tem que declarar que tem total responsabilidade sobre o vídeo, o sistema é quem criou o vídeo porém após expresso pedido do usuário final que assume responsabilidade por isso. Vamos seguir assim e depois analisamos melhor, uma imagem com o nome da familia não vai vender, tem que ser algo personalizavel, de um jeito que não seja possível o cara ir ao gemini e pedir um igual, tem que mostrar que trabalhamos e tornamos aquele video um video único com qualidade profissional. Isso atrai cliente, qualidade, profissionalizmo, carinho com o que está sendo feito." | usuário |

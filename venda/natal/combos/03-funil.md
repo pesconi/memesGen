@@ -77,13 +77,14 @@ Não há compra direta na página: todos os vídeos têm pessoas reais, e por is
 
   > Um vídeo destes não sai de um botão. 🎬
   >
-  > Tem roteiro, [N] cenas, as mesmas pessoas do princípio ao fim, falas, música original e legendas. Cada parte é feita com a ferramenta de IA mais indicada para ela, e uma pessoa confere tudo antes de sair.
+  > Tem roteiro, [N] cenas, música original e acabamento. Cada parte é feita com a ferramenta de IA mais indicada para ela, e uma pessoa confere tudo antes de sair.
   >
   > Vocês só escolhem, mandam as fotos e aprovam. Link na bio.
   >
   > Feito com inteligência artificial. As pessoas deste exemplo não existem.
   > #natal #bastidores #videodenatal #natalemfamilia
 
+- "As mesmas pessoas do princípio ao fim" e "falas no sotaque certo" só entram na legenda depois de um vídeo-modelo completo, com isso mesmo, aprovado pelo dono.
 - **[N] e qualquer outro número** (tentativas, etapas, horas) só entram com a contagem real da produção do vídeo-modelo. Sem contagem, a frase sai sem número.
 
 **Stories:** "como funciona" em 4 ecrãs (escolhem, autorizam, veem a prévia, pagam e recebem); um ecrã com os 3 níveis; um ecrã com o prazo e o aviso de Natal; um ecrã "as vossas fotos" (só adultos, cada pessoa autoriza, usadas só para o vídeo, apagadas depois).
@@ -95,7 +96,7 @@ Não há compra direta na página: todos os vídeos têm pessoas reais, e por is
 - **Ficheiros:** `venda/natal/landing/index.html` (pt-PT) e `br.html` (pt-BR), com `estilo.css`, `pagina.js` e `config.js` ao lado. Sem dependências externas, sem cookies, sem pedidos a terceiros.
 - **Estrutura:** promessa → vídeos-modelo → os 3 níveis com preço → "porque não fazer sozinho numa aplicação" → como funciona → prazo (72 h e aviso de Natal) → IA e as vossas fotos → condições (com a declaração do cliente e a autorização de cada pessoa) → perguntas.
 - **A versão pt-BR** fala a brasileiros (em Portugal ou com família em Portugal), com o Papai Noel em primeiro lugar. Os preços são em euros e as condições são as mesmas, pela lei portuguesa. Anunciar a quem mora no Brasil não está decidido (`00-posicionamento.md`, secção 6).
-- **O que o dono preenche**, em `config.js` (um só lugar para as duas línguas): dados da empresa, entidade de resolução de litígios, link do livro de reclamações, WhatsApp (opcional), Instagram, data de fecho dos pedidos (23 ou 24), vagas, preços, a lista dos fornecedores de IA (para a secção de privacidade) e os ficheiros dos vídeos de exemplo. Os preços já são os aprovados (ficha C2b, opção A). Enquanto faltar alguma coisa, a página mostra a faixa amarela "RASCUNHO, NÃO PUBLICAR" e pede aos motores de busca que não a indexem. **A faixa também fica enquanto os fornecedores não estiverem conferidos** (`fornecedores_conferidos: false`, ficha M2).
+- **O que o dono preenche**, em `config.js` (um só lugar para as duas línguas): dados da empresa, entidade de resolução de litígios, link do livro de reclamações, WhatsApp (opcional), Instagram, data de fecho dos pedidos (23 ou 24), vagas, preços, a lista dos fornecedores de IA (para a secção de privacidade) e os ficheiros dos vídeos de exemplo. Os preços já são os aprovados (ficha C2b, opção A). Enquanto faltar alguma coisa, a página mostra a faixa amarela "RASCUNHO, NÃO PUBLICAR" e pede aos motores de busca que não a indexem. **A faixa também fica enquanto os fornecedores não estiverem conferidos** (`fornecedores_conferidos: false`, ficha M2) **e enquanto não houver um vídeo-modelo completo aprovado** (`modelo_completo_aprovado: false`; até lá a página esconde a frase "as mesmas pessoas em todas as cenas").
 - **Todos os botões abrem uma conversa** (WhatsApp, se houver número; senão e-mail), já com o nível escolhido no texto. Com as vagas a 0, passam a "Entrar na lista de janeiro".
 - **Dados da empresa não entram no repositório:** o dono preenche uma cópia fora do projeto e publica essa cópia, com os MP4 ao lado.
 - **Onde publicar** (o dono cria a conta): alojamento de ficheiros estáticos que permita uso comercial. `docs/operacao.md` (secção 8) sugere o Cloudflare Pages, com a ressalva de confirmar os termos; o GitHub Pages e o plano grátis da Vercel não permitem uso comercial. Se a empresa já tem site, o mais rápido é uma pasta lá.
@@ -114,7 +115,7 @@ Junto ao pagamento, o cliente confirma: "Peço que o meu vídeo seja entregue j�
 
 ## 4. Teste de anúncio em Portugal (ficha C4, aprovada: "Sim, vamos a isso")
 
-**Só liga depois de os vídeos-modelo estarem aprovados pelo dono** e de a landing page estar publicada sem a faixa de rascunho.
+**Só liga depois de os vídeos-modelo estarem aprovados pelo dono** e de a landing page estar publicada sem a faixa de rascunho. A faixa só sai com os fornecedores conferidos: **a ficha M2 trava também o anúncio.**
 
 | Item | Valor |
 |---|---|
@@ -152,7 +153,7 @@ Destino do conjunto 2: `br.html`. Botão: "Enviar mensagem" ou "Saber mais". Nen
 | Momento | Resultado | O que se faz |
 |---|---|---|
 | 30 € gastos | nenhuma conversa aberta | **parar**: trocar o vídeo ou o primeiro segundo |
-| **60 € gastos** | **6 ou mais pedidos pagos** | **converteu**: mais do que as 5 vagas publicadas; é o sinal para abrir mais vagas (ficha M1: quantas horas de supervisão o dono dá) |
+| **60 € gastos** | **6 ou mais pedidos pagos** | **converteu**: mais do que as 5 vagas publicadas; é o sinal para abrir mais vagas (ficha M1: quantas horas de supervisão o dono dá). Com 5 vagas, o 6.º pedido conta mesmo que fique na lista de janeiro |
 | 60 € gastos | 3 a 5 pedidos | as vagas enchem; não se gasta mais em anúncio neste Natal |
 | 60 € gastos | 0 a 2 pedidos | não converteu: desligar; rever preço, vídeo e página em janeiro |
 
