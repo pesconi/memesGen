@@ -336,18 +336,20 @@ Nota às cegas: revisor Fable, 8 quadros por clipe e recortes do rosto, sem sabe
 | T2 | Veo 3.1 completo (Runway) | 6 | 720×1280, som | 2,40 | 2 min 17 s | 4.º | limpo, mas não melhor que o Fast |
 | T2 | Seedance 2.5 (fal.ai) | 5 | 722×1276, som | 2,37 | 2 min 1 s | 1.º | olha para a câmera do princípio ao fim; caro |
 | T2 pt-PT | **Kling 3.0 Pro** (fal.ai), avó "Então e o Zé?…" | 5 | 1072×1928, som | 0,84 | **10 min 55 s** | – | rosto 7/10 (dentes inventados, rejuvenesce); **no fim da frase muda de português para italiano** ("otra vece", ouvido pelo dono) |
-| T2 pt-PT | **Kling 4** (fal.ai), a mesma avó e fala | 5 | 716×1280, som | 0,79 | 4 min 21 s | – | expressão contida; nos quadros, rosto muito próximo do original (olhado só por esta sessão); **sotaque por ouvir** |
+| T2 pt-PT | **Kling 4** (fal.ai), a mesma avó e fala | 5 | 716×1280, som | 0,79 | 4 min 21 s | – | expressão contida; nos quadros, rosto muito próximo do original (olhado só por esta sessão); **sotaque reprovado pelo dono** |
+| T2 pt-BR | **Kling 4** (fal.ai), a mesma avó, "A essa hora? E já jantou?" | 4 | 716×1280, som | 0,63 | 3 min 38 s | – | rosto 6/10: ao sorrir parece 5 a 10 anos mais nova e deriva até o fim; **um cliente exigente não aceitaria** |
+| T2 en-US | **Kling 4** (fal.ai), a mesma avó, "At this hour? Have you eaten yet?" | 4 | 716×1280, som | 0,63 | 3 min 22 s | – | rosto 7,5/10: estável nos 4 s; olhos mais arregalados que no original; aceitável com ressalvas |
 | Grupo | Kling 3.0 Pro (fal.ai), 3 pessoas | 5 | 1072×1928, som | 0,84 | 3 min 49 s | – | homem 8/10, avó 6/10, mulher do meio 5/10 (num instante parece outra pessoa); **não aceitável sem refazer** |
 
 Falharam: Act-Two com corpo inteiro (2 vezes, "No face found": exige rosto grande no quadro); Seedance 2.5 na Runway (2 vezes, moderação recusou o rosto; na fal.ai aceitou); Wan 3 na Runway (2 vezes, erro de parâmetro); Kling 4 na Runway (2 vezes HTTP 400: campo a mais no vídeo-guia e JPEG com nome `.png`, ambos corrigidos no script).
 
-Gasto anotado: 19,37 US$ (cerca de 18,4 €, teto de 20 €), contando 3,60 US$ de falhas que talvez tenham sido estornadas (não confirmado). Os tempos são de uma amostra por clipe. As notas de rosto são de um revisor Fable em quadros parados.
+Gasto anotado: 20,63 US$ (cerca de 19,6 €, teto de 20 €; encerrado), contando 3,60 US$ de falhas que talvez tenham sido estornadas (não confirmado). Os tempos são de uma amostra por clipe. As notas de rosto são de um revisor Fable em quadros parados.
 
 ### Resposta às perguntas
 - **Dança com vídeo-guia:** Kling 4 com vídeo de referência. Manteve corpo inteiro, os passos do guia e a pessoa reconhecível; o revisor deu 5/10 ao rosto (mais velho e sério). O Act-Two é 4 vezes mais barato, mas trocou o rosto e só serve da cintura para cima.
 - **Dança só com texto:** Kling 4 (preferência do dono e 3.º às cegas). O revisor preferiu o Hailuo 3, mais barato (0,105 US$/s); vale como segunda opção.
-- **Fala pt-PT:** o dono aprovou o sotaque do "avô" (pelo conteúdo, o clipe do Seedance 2.5 na fal.ai; confirmar qual foi). O Kling 3.0 Pro trocou de idioma no fim da frase. O Kling 4 está por ouvir. Para reduzir o risco: frases curtas, "European Portuguese from Portugal" no pedido, a fala entre aspas, e ouvir cada clipe até ao fim. Essa receita ainda não está provada.
-- **Fala pt-BR:** não testada nestes serviços.
+- **Fala pt-PT:** saiu do produto (decisão do dono de 2026-12-18: vender em pt-BR e inglês americano). Fica registrado: o Kling 3.0 Pro trocou de idioma no fim da frase e o Kling 4 foi reprovado no sotaque.
+- **Fala pt-BR e en-US:** um clipe de cada no Kling 4, com o idioma pedido no prompt. O sotaque não foi avaliado por nós, que não ouvimos o som; o dono decidiu não gastar mais com teste de sotaque.
 - **Veo completo ou Fast:** o completo custou 2,7 vezes mais e ficou só uma posição acima do Fast da Runway e abaixo do Fast da fal.ai. Não compensa.
 - **Troca de roupa e cenário na foto:** FLUX Kontext (fal.ai, 0,04 US$) manteve a pose; rosto 6/10 (parece mais velha), no limite do aceitável.
 - **Fidelidade do rosto:** é o ponto fraco de todos, na dança e no grupo. **Nenhum rosto real foi testado**: estes resultados são de pessoas inventadas. Prever 2 a 3 tentativas por tomada e a conferência do dono.
@@ -355,6 +357,8 @@ Gasto anotado: 19,37 US$ (cerca de 18,4 €, teto de 20 €), contando 3,60 US$ 
 - **GPU alugada (rota C):** não estimada; os serviços pagos já resolvem a qualidade.
 
 ### Custo e margem com os preços aprovados
+
+**Atenção: feito antes de duas decisões de 2026-12-18.** (1) O mercado passa a ser o Brasil, e estes preços são em euros, com IVA português. (2) Rosto de cliente não fala, e aqui 6 dos 8 planos refeitos do Simples têm fala; o roteiro precisa ser refeito. Se os mesmos 8 planos ficarem sem fala (3 s cada, 2 tentativas), o Simples cai de ~12 € para ~9 € no Kling 4. Refazer a conta com a medição do vídeo-prova.
 
 **É cálculo, não medição de um vídeo inteiro.** Base: roteiro v2 (`projetos/natal/roteiro-v2.md`), que refaz 8 planos por cliente no Simples: 2 sem fala (3 s) e 6 com fala (4 s), 30 s gerados. Suposições: 2 tentativas por plano sem fala e 2,5 com fala; 3 quadros a 0,06 US$ por plano; 1 € = 1,05 US$. Receita líquida: preço sem IVA de 23% e sem a taxa de pagamento (1,5% + 0,25 €).
 
@@ -380,14 +384,14 @@ A sobra não desconta o tempo do dono, os anúncios, os impostos sobre o lucro n
 ### Cadeia de produção recomendada (só serviços de mercado)
 1. **Quadro de cada plano:** FLUX Pro Ultra para cena nova; FLUX Kontext para trocar roupa e cenário na foto, conferindo o rosto antes de gerar o vídeo.
 2. **Planos sem fala e dança:** Kling 4. Para passos exatos, Kling 4 com vídeo-guia de licença livre ou gravado por nós (na Runway, 0,19 US$/s).
-3. **Fala pt-PT:** Kling 4, **se o dono aprovar o sotaque do clipe da avó**. Se reprovar, Seedance 2.5, caro mas com o sotaque provavelmente já aprovado. O Veo 3.1 Fast é a alternativa barata, com o sotaque ainda por confirmar.
-4. **Fala pt-BR:** mesma ordem, depois de um teste curto.
+3. **Regra da voz (dono, 2026-12-18):** personagem feito a partir do rosto de uma pessoa real **não fala**: aparece, reage, dança e posa. Só personagem inventado tem voz. No pedido ao modelo, dizer quem fala e que os outros ficam calados, de boca fechada.
+4. **Fala de personagem inventado, pt-BR e en-US:** Kling 4, com frase curta entre aspas e o idioma nomeado no prompt ("Brazilian Portuguese", "American English"). Reserva: Veo 3.1 Fast, de custo parecido [não testado nestes dois idiomas]. Ouvir cada clipe até o fim, porque um modelo já trocou de idioma no meio da frase.
 5. **Grupo:** sem rota aprovada. O Kling 3.0 Pro não manteve os 3 rostos e o Kling 4 não foi testado em grupo. Até haver prova, planos de 1 ou 2 pessoas e grupo só de longe ou por pouco tempo.
 6. **Voz e música:** voz nativa do modelo de vídeo; ElevenLabs para voz à parte e música [não testado]. Montagem, legenda e som final no PC com ffmpeg (`scripts/acabamento.ts`).
 7. **Fotos de clientes:** vale a resposta do dono à ficha M2 (2026-12-18): o cliente confirma no pedido que tem autorização de cada pessoa, e o serviço é escolhido pela qualidade. Com o mesmo modelo, usar a fal.ai: o preço é praticamente igual ao da Runway, cuja conta comum permite treinar com as imagens.
 
 **Consentimento, dado novo (lido em 2026-12-18):** os termos da API da fal.ai (https://fal.ai/legal/api-services, "Use of Client Content") dizem que ela não usa o conteúdo do cliente para criar ou treinar produtos. Ficam de fora os modelos marcados "Pending Enterprise Ready", aos quais o acordo de dados também não se aplica, e nos modelos de terceiros o conteúdo é transferido a esse terceiro. Não verificámos se o Kling tem essa marca; por isso os textos de venda continuam sem prometer "sem treino".
 
-**Antes de aceitar o primeiro pedido, falta provar:** sotaque do Kling 4, um rosto real autorizado, um plano de grupo e a fala pt-BR. Precisa de novo valor autorizado, porque o teto de 20 € está quase gasto.
+**Falta provar:** um rosto real autorizado e um plano de grupo. A próxima prova é o vídeo completo de ponta a ponta, com valor novo que o dono ainda vai definir; o teto deste teste está encerrado.
 
 Ferramenta: `scripts/video-pago.ts` (Runway, fal.ai, Gemini e ElevenLabs; teto de gasto; chaves só em `.env.local`).
