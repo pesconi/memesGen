@@ -14,12 +14,12 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { join } from 'node:path';
 import { conferirPedido, lerResposta, type PedidoAuditoria } from '../src/auditor.ts';
 import { AUDITAR_ROTEIRO, textoPedido } from '../src/auditor-perguntas.ts';
-import { IMAGENS, lote, type PedidoImagem, type Producao } from './video-pago.ts';
+import { custoEstimado, gerar, IMAGENS, lote, MODELOS, type PedidoImagem, type Producao } from './video-pago.ts';
 
 interface Etapa { modelo: 'nano2' | 'seedream'; papel: string; versoes: number; refs: string[]; prompt: string }
 interface Filme extends Pick<PedidoAuditoria, 'historia' | 'comum' | 'pessoas' | 'planos'> {
   quadros: { id: string; pessoas: string[]; pedido: string; caixas?: number[][] }[];
-  cliente: { refs: string[]; texto: string };
+  cliente: { refs: string[]; sorriso: string; texto: string };
   textos: Record<string, string>;
   etapas: Record<string, Etapa>;
 }
@@ -28,8 +28,8 @@ export const BASE = 'cenas/fragil';
 const TETO = `${BASE}/teto.json`;
 const AUDITORIA = `${BASE}/auditoria`;
 const PORTA1 = `${BASE}/porta1`;
-/** Valores pedidos ao dono; um teto.json maior não vale. */
-export const MAXIMO = { imagens: 1.5, video: 5 } as const;
+/** Imagens: 1,50 pedidos ao dono mais 1,50 para refazer (ele liberou sem valor; o limite é nosso). Um teto.json maior não vale. */
+export const MAXIMO = { imagens: 3, video: 5 } as const;
 /** Planos dos segundos de prova; nenhum outro vídeo é liberado. */
 export const PROVA = ['1', '2', '4', '9', '10'];
 
@@ -48,11 +48,12 @@ export function pedidos(f: Filme, nomes = Object.keys(f.etapas)): PedidoImagem[]
     const e = f.etapas[nome];
     if (!e) throw new Error(`etapa ${nome}: use ${Object.keys(f.etapas).join(', ')}`);
     const prompt = e.prompt.replace(/\{(\w+)\}/g, (_, k: string) => {
-      const t = k === 'cliente' ? f.cliente.texto : f.textos[k];
+      // rindo, só vale a parte do texto sobre rosto e roupa
+      const t = k === 'cliente' ? (e.refs.includes('sorriso') ? f.cliente.texto.replace(' Mouth closed, no teeth.', '') : f.cliente.texto) : f.textos[k];
       if (!t) throw new Error(`etapa ${nome}: texto {${k}} não existe`);
       return t;
     });
-    const refs = e.refs.flatMap((r) => (r === 'cliente' ? f.cliente.refs : [referencia(r)]));
+    const refs = e.refs.flatMap((r) => (r === 'cliente' ? f.cliente.refs : r === 'sorriso' ? [f.cliente.sorriso] : [referencia(r)]));
     return Array.from({ length: e.versoes }, (_, i) => ({
       modelo: e.modelo === 'nano2' ? 'nano2' : 'fragil', saida: `${BASE}/${nome}-${i + 1}.png`, prompt, refs, seed: 9100 + i,
     }));
@@ -133,6 +134,39 @@ async function enviar(nomes: string[]) {
   await lote(prod, lista);
 }
 
+// A voz fixa só estava registrada a 720p; o mesmo serviço aceita 1080p, ao preço do kling4hd. Vale só para este filme.
+MODELOS.kling4vozhd = { ...MODELOS.kling4voz, usdPorSeg: MODELOS.kling4hd.usdPorSeg, corpo: (p) => ({ ...MODELOS.kling4voz.corpo(p), resolution: '1080p' }) };
+
+const FILME = 'Photorealistic live-action film footage with natural motion and real weight. Faces, hands and objects keep their shape; nothing appears or disappears. No cut, no slow motion, no writing. Sound: only the real sounds of the scene, no music.';
+const VOZ = 'Natural lip sync. He speaks with the voice of @Voice1: very deep, rough, low and commanding, unhurried.';
+export interface Clipe { id: string; modelo: string; imagem: string; seg: number; prompt: string; saida: string; voz?: string }
+
+/** Clipes da prova: o texto leva o movimento auditado, palavra por palavra, mais o estilo comum. */
+export function clipes(f: Filme, ids = PROVA): Clipe[] {
+  return ids.map((id) => {
+    const p = f.planos.find((x) => x.id === id);
+    if (!p?.movimento) throw new Error(`plano ${id} sem texto de movimento`);
+    const fala = p.movimento.includes('Sossega');
+    return {
+      id, modelo: fala ? 'kling4vozhd' : 'kling4hd', imagem: referencia(p.quadros[0]), seg: p.segundos, saida: `${BASE}/clipes/p${id}.mp4`,
+      prompt: [p.movimento, ...(fala ? [VOZ] : []), FILME].join(' '), ...(fala && { voz: JSON.parse(readFileSync('cenas/prova/voz-noel.json', 'utf8')).id as string }),
+    };
+  });
+}
+export const custoClipes = (l: Clipe[]) => l.reduce((s, c) => s + custoEstimado(MODELOS[c.modelo], c.seg, true), 0);
+
+async function video(ids: string[]) {
+  const l = clipes(filme(), ids.length ? ids : PROVA);
+  if (!ids.length) {
+    for (const c of l) console.log(`p${c.id.padEnd(3)} ${c.modelo.padEnd(12)} ${c.seg} s  ${custoClipes([c]).toFixed(3)} US$`);
+    return console.log(`total ${custoClipes(l).toFixed(2)} de ${MAXIMO.video.toFixed(2)} US$. Nada foi enviado; para enviar, diga os planos.`);
+  }
+  const prod = producao(existsSync(TETO) ? JSON.parse(readFileSync(TETO, 'utf8')) : null, 'video');
+  mkdirSync(`${BASE}/clipes`, { recursive: true });
+  // Um de cada vez: o teto é conferido no livro, que só cresce quando o clipe termina
+  for (const c of l) await gerar(prod, c.modelo, c.imagem, c.saida, c.seg, c.prompt, true, undefined, undefined, c.voz);
+}
+
 function mostrar() {
   const f = filme();
   for (const [nome, e] of Object.entries(f.etapas)) {
@@ -149,5 +183,6 @@ if (import.meta.main) {
   else if (cmd === 'auditar') auditar();
   else if (cmd === 'escolher' && a.length === 2) escolher(a[0], a[1]);
   else if (cmd === 'enviar') await enviar(a);
+  else if (cmd === 'video') await video(a);
   else mostrar();
 }

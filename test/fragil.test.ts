@@ -12,7 +12,7 @@ test('Frágil: pedidos cabem no teto e o rosto do cliente vem só das fotos orig
     const refs = pedidos(f, [nome])[0].refs!;
     if (e.refs.includes('cliente')) assert.deepEqual(refs.slice(0, 3), f.cliente.refs);
     else assert.ok(refs.every((r) => r.startsWith('cenas/fragil/ref/')));
-    for (const r of e.refs) assert.ok(r === 'cliente' || papeis.has(r), `${nome}: nenhuma etapa produz ${r}`);
+    for (const r of e.refs) assert.ok(['cliente', 'sorriso'].includes(r) || papeis.has(r), `${nome}: nenhuma etapa produz ${r}`);
   }
   assert.throws(() => pedidos(f, ['outra']));
 });
@@ -26,7 +26,7 @@ test('Frágil: 20 planos, 25,2 s, e a prova tem de 6 a 7 s com texto em todos os
 
 test('Frágil: sem o ok do dono nada é enviado; vídeo exige também as imagens aprovadas', () => {
   const ok = { usd: 1.5, frase: 'libero' };
-  for (const t of [null, {}, { imagens: { usd: 1.5 } }, { imagens: { usd: 1.5, frase: ' ' } }, { imagens: { usd: 1.51, frase: 'ok' } }, { imagens: { usd: 0, frase: 'ok' } }]) {
+  for (const t of [null, {}, { imagens: { usd: 1.5 } }, { imagens: { usd: 1.5, frase: ' ' } }, { imagens: { usd: 3.01, frase: 'ok' } }, { imagens: { usd: 0, frase: 'ok' } }]) {
     assert.throws(() => producao(t, 'imagens'), /não liberado/);
   }
   assert.deepEqual(producao({ imagens: ok }, 'imagens').video, []);

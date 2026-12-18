@@ -64,6 +64,10 @@ Escrito em 2026-12-18. Conceito escolhido pelo dono em `conceitos-piloto.md`, se
 
 **Auditor, com rostos cobertos.** Primeira rodada: 2 graves (pernas sem corpo no 1; no 9, o texto pedia uma tampa que ninguém segura). Consertados no computador e no texto. Segunda rodada, nas três partes: nenhum grave apontado pelos revisores. **O laudo ainda trava o vídeo** por um grave medido pelo programa: o rosto do Papai Noel é pequeno demais no plano 4. Depois do laudo, os quadros 9 e 10 levaram limpeza leve. Antes de pagar vídeo: fechar o enquadramento do 4, simplificar os textos (uma ação por plano) e refazer o laudo.
 
+### Segunda leva, a pedido do dono (2026-12-18)
+
+Imagens: 2,52 US$ no total, limite de 3,00. O Papai Noel passou a ser o clássico, grande e imponente, com pelo branco, gorro e barba longa, sem arma. Na descida, a caixa esconde as pernas e o cliente ri na ventania. Na saída, a caixa tem tamanho para um adulto. **O auditor achou 3 graves** nas cenas "Sossega" (caixa pequena) e da tampa (caixa do avesso e cenário errado): as duas serão refeitas antes de qualquer vídeo.
+
 ## 3. Como o dono julga
 
 Folha para celular, com letras, e os dois quadros de parede em tela cheia. Três perguntas: **"Sou eu?" "Eu poria na parede?" "Eu pagaria?"** Antes disso, auditor e conferência a olho; nada com defeito visível vai a ele.
