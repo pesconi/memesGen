@@ -322,6 +322,12 @@ Fontes e pesquisa completa: `venda/natal/combos/06-vender-brasil-eua.md`. Custos
 
 ### DECISÃO V2 — Quem é o anfitrião do estúdio (o personagem que entrevista, apresenta o storyboard e assina a entrega)
 
+**Ideia do dono para revisão futura (2026-12-18): o anfitrião é ele mesmo.** Palavras dele: "Anota aí pra revisão futura, pensei em me fotografar de vários angulos, bem como alguns videos, reproduzimos minha voz, e assim consigo fazer propagandas, participar de videos promocionais. e o butler que aparece nos vídeos tecendo o sonho da pessoa, serei eu mesmo." Ainda não é decisão final. Ao rever esta ficha:
+- esta opção vem antes do mascote e do mestre alfaiate, porque dá um rosto e uma voz verdadeiros ao estúdio;
+- a regra da voz não é quebrada: é a voz real dele, com autorização dele;
+- nome, figurino e cenário do mordomo precisam ser originais, sem "Galahad", Savile Row nem o visual dos filmes Kingsman;
+- a decidir: material a gravar (fotos em vários ângulos, vídeos curtos, áudio limpo), serviço e custo da voz, onde guardar esses arquivos (fora do Git) e o efeito de ligar o rosto dele à marca por muito tempo (ver a V1).
+
 **O que você está aprovando:** o personagem que dá rosto ao estúdio. A ideia que você trouxe é o "Galahad Hawthorne", alfaiate e diretor britânico de Savile Row, de terno impecável, com o slogan "Peça ao Galahad. Ele realiza seu sonho." A ideia do anfitrião e do "alfaiate da imaginação" é boa; a pergunta é qual personagem. Aprovar aqui autoriza só escrever a ficha do personagem e, em janeiro, alguns desenhos de teste que custam centavos; nenhum vídeo.
 
 **Em 3 linhas:** a ideia do anfitrião "alfaiate da imaginação" é boa. O Galahad como está lembra demais os filmes Kingsman e contraria a sua regra de personagens originais. Proponho um mascote desenhado, o pássaro-alfaiate, ou um mestre alfaiate português; os dois guardam a ideia.
