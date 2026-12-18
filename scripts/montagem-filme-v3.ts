@@ -8,9 +8,9 @@ import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { LUFS_ALVO } from '../src/acabamento.ts';
 import { V4 } from './ensaio-prova.ts';
 import { quebrar, volume } from './montagem-prova.ts';
-import { FONTE, NOITE, TRILHA, ambiente, curva, passo } from './montagem-sequencia.ts';
+import { FONTE, NOITE, TRILHA, curva, passo } from './montagem-sequencia.ts';
 import { cartaoFinal } from './quadros-prova.ts';
-import { Faixa, TAU, acaso, arrasto, onda, parciais, trilha } from './som-prova.ts';
+import { Faixa, TAU, acaso, onda, parciais, trilha } from './som-prova.ts';
 
 const TMP = 'cenas/prova/tmp/filme-v3', SAIDA = 'cenas/prova/para-ver', FPS = 24;
 /** A lâmpada apagada antes do clique, no quadro inteiro da cozinha (câmera parada): centro e raios do vidro. */
@@ -43,7 +43,7 @@ export const PLANOS: Plano[] = [
   { id: 'st2', arq: `${V4}/sentar.mp4`, de: 65, ate: 94, filtro: GARFO }, // a garfada
   { id: 'd', arq: `${V4}/delicia.mp4`, de: 0, ate: 120 }, // come, "Hmm… que delícia!"
   { id: 't3p', arq: `${V4}/tomada3.mp4`, de: 127, ate: 211, filtro: PERTO }, // "É sempre leite com biscoito…", de perto
-  { id: 't3b', arq: `${V4}/tomada3.mp4`, de: 211, ate: 286 }, // "Ninguém nunca fez um prato pra mim."; a porta range e corta
+  { id: 't3b', arq: `${V4}/tomada3.mp4`, de: 211, ate: 286 }, // "Ninguém nunca fez um prato pra mim."
   { id: 't4a', arq: `${V4}/tomada4.mp4`, de: 1, ate: 101 }, // a família na porta, "Senta aí…"
   { id: 'p4a', arq: `${V4}/ponte4b.mp4`, de: 0, ate: 56, v: 1.15, filtro: ENTRAM }, // elas entram
   { id: 'c', arq: `${V4}/ceia.mp4`, de: 0, ate: 121 }, // mais tarde, todos à mesa; cartão
@@ -106,20 +106,24 @@ function acabar(entrada: string, som: string, largura: number, saida: string) {
 /** Passos do Papai Noel na entrada e o presente no balcão, em segundos do clipe da entrada. */
 const PASSOS_ENTRADA = [1.45, 1.8, 2.15, 2.5], PRESENTE = 3.2;
 
-/** Uma camada só do começo ao fim: ambiente e música atravessam todos os cortes; só a voz vem dos clipes. */
+/** Ar da sala bem baixo, só para o silêncio não virar buraco. */
+function ar(f: Faixa) {
+  let a = 0, b = 0; const r = acaso(3);
+  f.somar(0, onda(TOTAL, (x) => { a += 0.02 * ((r() * 2 - 1) - a); b += 0.2 * ((r() * 2 - 1) - b); return (a * 4 + b * 0.25) * Math.min(1, (TOTAL - x) / 0.6); }), 0.009);
+}
+
+/** Uma camada só do começo ao fim: ar da sala e música atravessam todos os cortes; só a voz vem dos clipes. */
 function som(saida: string) {
+  // Todo efeito tem causa visível na cena. Saíram em 2026-12-18, a pedido do dono: o rangido da porta e as cadeiras
+  // (sintetizados, soavam como corneta), o relógio, os grilos, a louça da ceia e os sininhos do cartão.
   const f = new Faixa(TOTAL), rnd = acaso(21), clique = inicio('n1');
-  ambiente(f, rnd, TOTAL, clique);
+  ar(f);
+  f.somar(clique, onda(0.06, (x) => (rnd() * 2 - 1) * Math.exp(-420 * x) + 0.7 * Math.sin(TAU * 1900 * x) * Math.exp(-150 * x) + 0.6 * Math.sin(TAU * 320 * x) * Math.exp(-90 * x)), 0.42, -0.5);
   for (const t of PASSOS_ENTRADA) passo(f, rnd, noFilme('e1', t));
   f.somar(noFilme('e1', PRESENTE), onda(0.12, (x) => ((rnd() * 2 - 1) * 0.4 + Math.sin(TAU * 150 * x)) * Math.exp(-45 * x)), 0.2, 0.4);
-  f.somar(noFilme('st1', 0.35), arrasto(0.5, rnd), 0.35, 0.3); // a cadeira
   const louca = parciais(0.4, [[1240, 0.5, 22], [2780, 0.5, 18], [4330, 0.3, 22], [6100, 0.15, 30]]);
   for (const [id, t, g] of [['st2', 2.8, 0.12], ['d', 1.7, 0.08]] as const) f.somar(noFilme(id, t), louca, g, 0.3);
-  // A porta range no fim da confissão: o som puxa o corte para a família
-  { let fase = 0; f.somar(inicio('t4a') - 1.15, onda(1.1, (x) => { fase += (300 + 190 * Math.sin(2.6 * x) + 25 * Math.sin(TAU * 11 * x)) / 48000; const d = fase % 1; return (d * 2 - 1) * Math.sin(Math.PI * x / 1.1) ** 0.7 * (0.6 + 0.4 * Math.sin(TAU * 23 * x)); }), 0.05, -0.6); }
   for (const t of [0.7, 1.3, 1.9]) passo(f, rnd, noFilme('p4a', t), 0.12);
-  f.somar(inicio('c') - 0.45, arrasto(0.4, rnd), 0.16, 0); f.somar(inicio('c') + 0.5, louca, 0.07, -0.2); // cadeiras e louça levam à ceia
-  for (let k = 0; k < 4; k++) f.somar(CARTAO + 0.4 + k * 0.08, parciais(1.8, [[[1175, 1568, 1976, 3136][k]! / 2, 0.6, 3], [[1175, 1568, 1976, 3136][k]! * 1.38, 0.3, 5]]), 0.05, k * 0.2 - 0.3);
   f.sala(0.4);
   f.gravar(`${TMP}/efeitos.wav`);
   // Uma música só, com duas voltas de 4 compassos (9,6 s) que não se notam; o ponto de partida no arquivo é escolhido

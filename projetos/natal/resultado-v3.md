@@ -45,3 +45,12 @@ Saltos medidos no filme inteiro (todo salto acima de 0,10 é um dos 14 cortes), 
 - Primeiro quadro igual ao último do clipe anterior faz o corte do clique da luz encaixar.
 - Primeiro e último quadro com a mesma câmera e o rosto das fotos: o rosto não mudou em nenhum dos clipes.
 - Quando o modelo pula um gesto (o garfo surgir na mão), um corte para mais perto naquele quadro esconde sem pagar de novo.
+
+## Versão 3b: só o som (2026-12-18)
+
+O dono ouviu a v3 e notou uma "corneta" na fala "Ninguém nunca fez um prato pra mim" e de novo quando a família chega. Eram efeitos sintetizados por nós: o rangido da porta (27,6 a 28,7 s), uma nota de 310 a 490 Hz com todos os harmônicos e vibrato, e a cadeira arrastando (34,5 s), um zumbido grave. As falas dos clipes estão limpas e não foram tocadas.
+
+- **Saíram:** rangido, as duas cadeiras (13,7 e 34,5 s), relógio, grilos, louça da ceia e sininhos do cartão. Nenhum tinha causa visível, ou soava artificial.
+- **Ficaram:** passos e presente da entrada, clique da luz, garfo no prato (duas vezes), passos das duas mulheres e ar da sala.
+- Arquivos: `video-prova-v3b-celular.mp4`, `video-prova-v3b-1080x1920.mp4` e `comparacao-som.mp3`. Imagem idêntica à v3, bit a bit. Sem gasto.
+- **Regra:** efeito com altura definida (onda dente de serra, trem de pulsos) soa como instrumento. Só entra efeito com causa visível na cena, e o espectrograma de cada camada é conferido sozinho antes de mostrar.
