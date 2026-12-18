@@ -306,3 +306,88 @@ A fazer, se a A8 pedir: dosar o realce (misturar o resultado com o lanczos antes
 1. Usar a conferência como primeira peneira, barata (~1 min): legenda sempre; `--objeto` para objeto que deve ficar parado.
 2. Rosto e boca: recortes a 8 q/s olhados por uma sessão do Claude, como na A4, e o olhar do usuário no fim.
 3. Um modelo de visão maior ou um detector de rosto exigiriam download ou custom node: não testado, precisa de ok.
+
+
+## Comparação de rotas para qualidade comercial (2026-12-18)
+
+Motivo: o dono reprovou a primeira encomenda (rostos borrados, dança sem vida). Pergunta: que rota chega ao nível de `docs/referencia-realista.md` e mantém o produto viável. Pessoas inventadas, 9:16. Duas cenas: T1 dança (4 a 8 s) e T2 fala em pt-PT à mesa de Natal (5 a 6 s). Clipes em `cenas/qualidade/` (fora do Git); custo por chamada em `cenas/qualidade/gastos.jsonl`.
+
+**Veredito do dono:** "Pronto a qualidade online é infinitamente melhor." e, sobre o Kling 3.0 Pro na dança, "o segundo clipe é ótimo". Depois: "Gostei do Kling 4, foi o que me pareceu mais natural até agora." **O Kling 4 passa a ser a referência, à frente do Kling 3.0 Pro.** A produção de vídeo sai do PC. O Wan Animate 2 local ficou sem resultado: foi interrompido por essa decisão no meio da primeira geração.
+
+### Clipes
+
+Nota às cegas: revisor Fable, 8 quadros por clipe e recortes do rosto, sem saber a ferramenta. Ele não ouve o som nem vê o movimento contínuo. "Posição" é a ordem dele dentro de cada cena.
+
+| Cena | Modelo (serviço) | Seg. | Tamanho | Custo US$ | Espera | Posição às cegas | Observação |
+|---|---|---|---|---|---|---|---|
+| T1 | LTX-2.5 local 0,3 MP (controle, rota antiga) | 5 | 384×704 | 0 | 2 min 32 s | 8.º de 9 | imagem mole, passo tímido, cabelo muda |
+| T1 | Runway Gen-4.5 | 5 | 720×1280, mudo | 0,60 | 1 min 26 s | 4.º | movimento bonito, mas vira outra pessoa |
+| T1 | Runway Act-Two + guia do Gen-4.5 | 3 | 720×1280, mudo | 0,15 | 1 min 20 s | 7.º | só da cintura para cima; careta |
+| T1 | Runway Act-Two + guia do Pexels | 8 | 720×1280, mudo | 0,40 | 2 min 23 s | 9.º | copia os passos, troca o rosto |
+| T1 | **Kling 3.0 Pro** (Runway) | 5 | 1080×1912, som | 0,85 | 3 min 1 s | 5.º | **aprovado pelo dono**; o mais vivo; num quadro o rosto vira careta |
+| T1 | **Kling 4 + guia do Pexels** (Runway) | 8 | 732×1296, som | 1,52 | 2 min 9 s | 6.º | corpo inteiro e os mesmos passos do guia; rosto mais sério |
+| T1 | Kling 4 sem guia (Runway) | 5 | 720p, som | 0,79 | 4 min 44 s | 3.º | giro completo; braço defeituoso num quadro |
+| T1 | Hailuo 3 (Runway) | 5 | 768p | 0,53 | 2 min 17 s | 1.º | o mais equilibrado para o revisor |
+| T1 | Veo 3.1 Fast (Runway) | 6 | 720×1280, som | 0,90 | 53 s | 2.º | limpo; acaba de costas |
+| T2 | LTX-2.5 local 0,6 MP (controle) | 5 | 576×1024 | 0 | 2 min 42 s | 6.º de 6 | **reprovado**: legenda errada queimada na imagem |
+| T2 | Kling 3.0 Pro (Runway) | 5 | 1080p, som | 0,85 | 2 min 34 s | 3.º | rosto fiel; acaba de perfil |
+| T2 | Veo 3.1 Fast (fal.ai) | 6 | 720×1280, som | 0,90 | 57 s | 2.º | rosto, mão e taça bons |
+| T2 | Veo 3.1 Fast (Runway) | 6 | 720×1280, som | 0,90 | 1 min 7 s | 5.º | pessoas novas aparecem no fundo |
+| T2 | Veo 3.1 completo (Runway) | 6 | 720×1280, som | 2,40 | 2 min 17 s | 4.º | limpo, mas não melhor que o Fast |
+| T2 | Seedance 2.5 (fal.ai) | 5 | 722×1276, som | 2,37 | 2 min 1 s | 1.º | olha para a câmera do princípio ao fim; caro |
+| T2 pt-PT | **Kling 3.0 Pro** (fal.ai), avó "Então e o Zé?…" | 5 | 1072×1928, som | 0,84 | **10 min 55 s** | – | rosto 7/10 (dentes inventados, rejuvenesce); **no fim da frase muda de português para italiano** ("otra vece", ouvido pelo dono) |
+| T2 pt-PT | **Kling 4** (fal.ai), a mesma avó e fala | 5 | 716×1280, som | 0,79 | 4 min 21 s | – | expressão contida; nos quadros, rosto muito próximo do original (olhado só por esta sessão); **sotaque por ouvir** |
+| Grupo | Kling 3.0 Pro (fal.ai), 3 pessoas | 5 | 1072×1928, som | 0,84 | 3 min 49 s | – | homem 8/10, avó 6/10, mulher do meio 5/10 (num instante parece outra pessoa); **não aceitável sem refazer** |
+
+Falharam: Act-Two com corpo inteiro (2 vezes, "No face found": exige rosto grande no quadro); Seedance 2.5 na Runway (2 vezes, moderação recusou o rosto; na fal.ai aceitou); Wan 3 na Runway (2 vezes, erro de parâmetro); Kling 4 na Runway (2 vezes HTTP 400: campo a mais no vídeo-guia e JPEG com nome `.png`, ambos corrigidos no script).
+
+Gasto anotado: 19,37 US$ (cerca de 18,4 €, teto de 20 €), contando 3,60 US$ de falhas que talvez tenham sido estornadas (não confirmado). Os tempos são de uma amostra por clipe. As notas de rosto são de um revisor Fable em quadros parados.
+
+### Resposta às perguntas
+- **Dança com vídeo-guia:** Kling 4 com vídeo de referência. Manteve corpo inteiro, os passos do guia e a pessoa reconhecível; o revisor deu 5/10 ao rosto (mais velho e sério). O Act-Two é 4 vezes mais barato, mas trocou o rosto e só serve da cintura para cima.
+- **Dança só com texto:** Kling 4 (preferência do dono e 3.º às cegas). O revisor preferiu o Hailuo 3, mais barato (0,105 US$/s); vale como segunda opção.
+- **Fala pt-PT:** o dono aprovou o sotaque do "avô" (pelo conteúdo, o clipe do Seedance 2.5 na fal.ai; confirmar qual foi). O Kling 3.0 Pro trocou de idioma no fim da frase. O Kling 4 está por ouvir. Para reduzir o risco: frases curtas, "European Portuguese from Portugal" no pedido, a fala entre aspas, e ouvir cada clipe até ao fim. Essa receita ainda não está provada.
+- **Fala pt-BR:** não testada nestes serviços.
+- **Veo completo ou Fast:** o completo custou 2,7 vezes mais e ficou só uma posição acima do Fast da Runway e abaixo do Fast da fal.ai. Não compensa.
+- **Troca de roupa e cenário na foto:** FLUX Kontext (fal.ai, 0,04 US$) manteve a pose; rosto 6/10 (parece mais velha), no limite do aceitável.
+- **Fidelidade do rosto:** é o ponto fraco de todos, na dança e no grupo. **Nenhum rosto real foi testado**: estes resultados são de pessoas inventadas. Prever 2 a 3 tentativas por tomada e a conferência do dono.
+- **fal.ai ou Runway:** preço praticamente igual no Kling 4 (0,157 US$/s a 720p), no Kling 3.0 Pro (0,168 e 0,17) e no Veo Fast. A espera varia muito: o Kling 3.0 Pro na fal levou de 3 min 49 s a 10 min 55 s; o Kling 4, 4 min 21 s na fal e 4 min 44 s na Runway. A fal aceitou no Seedance um rosto que a Runway recusou.
+- **GPU alugada (rota C):** não estimada; os serviços pagos já resolvem a qualidade.
+
+### Custo e margem com os preços aprovados
+
+**É cálculo, não medição de um vídeo inteiro.** Base: roteiro v2 (`projetos/natal/roteiro-v2.md`), que refaz 8 planos por cliente no Simples: 2 sem fala (3 s) e 6 com fala (4 s), 30 s gerados. Suposições: 2 tentativas por plano sem fala e 2,5 com fala; 3 quadros a 0,06 US$ por plano; 1 € = 1,05 US$. Receita líquida: preço sem IVA de 23% e sem a taxa de pagamento (1,5% + 0,25 €).
+
+**Simples (69 €, líquido 54,81 €), conforme o modelo usado nas falas** (os planos sem fala ficam sempre no Kling 4):
+
+| Modelo das falas | Tudo à primeira | Esperado | Pior caso (3 e 4 tentativas) | Sobra no esperado |
+|---|---|---|---|---|
+| Kling 4 (0,157 US$/s) | 5,9 € | **12,1 €** | 18,4 € | 42,7 € |
+| Veo 3.1 Fast (0,15) | 5,7 € | **11,7 €** | 17,8 € | 43,1 € |
+| Veo 3.1 completo (0,40) | 11,4 € | 26,0 € | 40,6 € | 28,8 € |
+| Seedance 2.5 (0,473) | 13,1 € | 30,2 € | 47,3 € | 24,6 € |
+
+**Os três níveis, com Kling 4 em tudo:**
+
+| Nível | Receita líquida | Suposição | Custo esperado | Sobra |
+|---|---|---|---|---|
+| Simples 69 € | 54,81 € | 8 planos | ~12 € | ~43 € |
+| Moderado 99 € | 78,75 € | os 8 mais 3 planos sem fala (2 cenas alteradas) | ~15 € | ~63 € |
+| Freedom 149 € | 118,65 € | 12 planos novos (8 com fala), 44 s gerados, 3 tentativas, música 0,50 US$ [estimativa] | ~22 € | ~96 € |
+
+A sobra não desconta o tempo do dono, os anúncios, os impostos sobre o lucro nem o custo de produzir o vídeo-modelo. O que mais pesa é o modelo das falas: com o Seedance em tudo, o Simples continua positivo, mas no pior caso sobram só 7,5 €.
+
+### Cadeia de produção recomendada (só serviços de mercado)
+1. **Quadro de cada plano:** FLUX Pro Ultra para cena nova; FLUX Kontext para trocar roupa e cenário na foto, conferindo o rosto antes de gerar o vídeo.
+2. **Planos sem fala e dança:** Kling 4. Para passos exatos, Kling 4 com vídeo-guia de licença livre ou gravado por nós (na Runway, 0,19 US$/s).
+3. **Fala pt-PT:** Kling 4, **se o dono aprovar o sotaque do clipe da avó**. Se reprovar, Seedance 2.5, caro mas com o sotaque provavelmente já aprovado. O Veo 3.1 Fast é a alternativa barata, com o sotaque ainda por confirmar.
+4. **Fala pt-BR:** mesma ordem, depois de um teste curto.
+5. **Grupo:** sem rota aprovada. O Kling 3.0 Pro não manteve os 3 rostos e o Kling 4 não foi testado em grupo. Até haver prova, planos de 1 ou 2 pessoas e grupo só de longe ou por pouco tempo.
+6. **Voz e música:** voz nativa do modelo de vídeo; ElevenLabs para voz à parte e música [não testado]. Montagem, legenda e som final no PC com ffmpeg (`scripts/acabamento.ts`).
+7. **Fotos de clientes:** vale a resposta do dono à ficha M2 (2026-12-18): o cliente confirma no pedido que tem autorização de cada pessoa, e o serviço é escolhido pela qualidade. Com o mesmo modelo, usar a fal.ai: o preço é praticamente igual ao da Runway, cuja conta comum permite treinar com as imagens.
+
+**Consentimento, dado novo (lido em 2026-12-18):** os termos da API da fal.ai (https://fal.ai/legal/api-services, "Use of Client Content") dizem que ela não usa o conteúdo do cliente para criar ou treinar produtos. Ficam de fora os modelos marcados "Pending Enterprise Ready", aos quais o acordo de dados também não se aplica, e nos modelos de terceiros o conteúdo é transferido a esse terceiro. Não verificámos se o Kling tem essa marca; por isso os textos de venda continuam sem prometer "sem treino".
+
+**Antes de aceitar o primeiro pedido, falta provar:** sotaque do Kling 4, um rosto real autorizado, um plano de grupo e a fala pt-BR. Precisa de novo valor autorizado, porque o teto de 20 € está quase gasto.
+
+Ferramenta: `scripts/video-pago.ts` (Runway, fal.ai, Gemini e ElevenLabs; teto de gasto; chaves só em `.env.local`).

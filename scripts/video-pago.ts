@@ -9,7 +9,7 @@
 //   node scripts/video-pago.ts gasto | precos | chaves
 import { execFileSync } from 'node:child_process';
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { dirname, extname } from 'node:path';
+import { dirname } from 'node:path';
 
 export const TETO_EUR = 20; // teto do dono
 export const EUR_USD = 1.05; // câmbio conservador (o real em dez/2026 é maior), para o teto em US$ nunca passar de 20 €
@@ -36,6 +36,12 @@ export const MODELOS: Record<string, Modelo> = {
     servico: 'fal', endpoint: 'fal-ai/kling-video/v3/pro/image-to-video',
     usdPorSeg: { audio: 0.168, mudo: 0.112 }, duracoes: [3, 4, 5, 6, 7, 8, 9, 10],
     corpo: (p) => ({ start_image_url: p.img, prompt: p.prompt, duration: String(p.seg), generate_audio: p.audio }),
+  },
+  kling4: {
+    // 0,157 US$/s a 720p (0,235 a 1080p); o som vem sempre incluído, sem opção de desligar
+    servico: 'fal', endpoint: 'kling/v4/image-to-video',
+    usdPorSeg: { audio: 0.157, mudo: 0.157 }, duracoes: [3, 4, 5, 6, 7, 8, 9, 10],
+    corpo: (p) => ({ start_image_url: p.img, prompt: p.prompt, duration: p.seg, resolution: '720p' }),
   },
   veo31fast: {
     servico: 'fal', endpoint: 'fal-ai/veo3.1/fast/image-to-video',
@@ -152,10 +158,17 @@ async function pedir(url: string, h: Record<string, string>, init: RequestInit =
   return txt ? JSON.parse(txt) : {};
 }
 
+/** Tipo pelo conteúdo, não pelo nome: a fal.ai devolve JPEG mesmo quando o arquivo é gravado como .png. */
+export function tipoMidia(b: Buffer): string {
+  if (b.subarray(0, 4).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47]))) return 'image/png';
+  if (b.subarray(0, 2).equals(Buffer.from([0xff, 0xd8]))) return 'image/jpeg';
+  if (b.subarray(4, 8).toString('latin1') === 'ftyp') return 'video/mp4';
+  throw new Error('arquivo não é PNG, JPEG nem MP4');
+}
+
 function dataUri(caminho: string): string {
-  const ext = extname(caminho).toLowerCase();
-  const tipo = ext === '.png' ? 'image/png' : ext === '.mp4' ? 'video/mp4' : 'image/jpeg';
-  return `data:${tipo};base64,${readFileSync(caminho).toString('base64')}`;
+  const b = readFileSync(caminho);
+  return `data:${tipoMidia(b)};base64,${b.toString('base64')}`;
 }
 
 function duracaoVideo(caminho: string): number {
