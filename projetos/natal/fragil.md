@@ -53,7 +53,7 @@ Escrito em 2026-12-18. Conceito escolhido pelo dono em `conceitos-piloto.md`, se
 
 ### O que saiu (2026-12-18)
 
-**Gasto: 1,48 de 1,50 US$**, 29 imagens. As versões de cada cena sem o cliente caíram de 2 para 1, para pagar os consertos.
+**Gasto: 1,48 de 1,50 US$**, 30 imagens. As versões de cada cena sem o cliente caíram de 2 para 1, para pagar os consertos.
 
 | Problema | Saída |
 |---|---|
