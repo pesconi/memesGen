@@ -2,6 +2,69 @@
 
 ## Pendentes
 
+### DECISÃO R1 — Qual história vira o vídeo-modelo de Natal (o roteiro novo, depois da reprovação do anterior)
+
+**Estado: à espera do dono.** Escrita em 2026-12-18 pela sessão do roteiro. Nada foi gerado nem gasto.
+
+**O que você está aprovando:** a história do vídeo-modelo de Natal, que substitui "O Pai Natal da família" (o tio de máscara), reprovado por você com as palavras "o roteiro ta bem fraco, não tem conexão entre as cenas, cara e cheiro de video de IA barato que não é mais aceito no mercado". O vídeo é vertical, tem 38 segundos e duas versões: Pai Natal na consoada portuguesa e Papai Noel na ceia brasileira. Aprovar a história **não** autoriza gasto: a produção é outra etapa.
+
+**Por que agora:** sem a história escolhida não se produz o vídeo-modelo, e sem ele não há o que mostrar no anúncio nem na página de venda.
+
+**Por que o anterior parecia IA barata (diagnóstico):** a piada era gasta e a máscara de borracha dava ar de fantasia de loja; ninguém na história queria nada; eram três closes de espanto seguidos, cada um uma cabeça isolada a falar; as falas explicavam a imagem; o ritmo era igual do princípio ao fim; e a família do cliente era figurante.
+
+**Os 3 conceitos:**
+
+**A) "Já jantaste?" (Brasil: "Já jantou?")**
+- Premissa: a avó apanha o Pai Natal na cozinha a meio da noite e, em vez de se assustar, senta-o à mesa e não o deixa sair sem comer.
+- Gancho: cozinha às escuras, ele em bicos de pés; a luz acende-se e ele congela. À porta, a avó de roupão, nada impressionada: "A estas horas? E já jantaste?"
+- Final: depois de uma montagem de pratos a empilhar ("Só mais um bocadinho. Estás tão magrinho!"), ele para e diz baixinho: "Deixam-me leite e bolachas. Um prato quente… nunca." Ela: "Então para o ano vens mais cedo." A filha e o genro aparecem de pijama: "Mãe?!" Ela, sem se virar: "Vai buscar mais dois pratos." Último plano: o saco dele à porta com uma marmita por cima. Cartão: "Cá em casa, ninguém sai sem jantar. Feliz Natal da família ___."
+
+**B) "Desculpe a demora"**
+- Premissa: o Pai Natal traz ao avô a prenda que ele pediu em criança e nunca recebeu.
+- Gancho: luvas brancas pousam um embrulho de papel amarelecido diante de um homem de 75 anos.
+- Final: é um pião de madeira. "Eu tinha sete anos." O Pai Natal: "A carta chegou. Eu é que me atrasei." O avô ri como um miúdo. Cartão: "Para quem sempre deu tudo."
+
+**C) "Apanhados"**
+- Premissa: três adultos da casa descem às escondidas para apanhar o Pai Natal e apanham-se uns aos outros a fazer de Pai Natal.
+- Gancho: uma lanterna acende-se num rosto de barrete, com um embrulho nos braços: "Apanhei-te!"
+- Final: o Pai Natal verdadeiro, à janela, vê que ali não faz falta. Cartão: "Nesta casa, o Pai Natal somos nós."
+
+**Contexto que você precisa saber:**
+- **Onde entra a família do cliente no A** (o nível Simples, 69 €, troca 2 ou 3 rostos): o rosto principal é "a pessoa da família que dá de comer a toda a gente" (avó, mãe, avô, tia); os outros dois são os que aparecem à porta e à mesa no fim. São 8 planos refeitos por pedido; os outros 10 (o Pai Natal sozinho e a comida) fazem-se uma vez e servem a todos os clientes. No Moderado (99 €) entram o prato da casa, a frase da avó e a frase do cartão: é o que faz o cliente dizer "isto é mesmo a nossa casa". O B fica guardado como história do Freedom (149 €).
+- **Só adultos** em todos os conceitos, personagens inventados, Pai Natal genérico, sem marcas (suas regras).
+- **Custo de produzir o vídeo-modelo A** (preços por segundo medidos em 18/12 pela sessão que compara os serviços; o número de tentativas é estimativa nossa): cerca de 45 dólares por versão, entre 20 e 60; as duas versões, cerca de 85 a 90 dólares. Dá para baixar para cerca de 30 por versão fazendo os rascunhos das falas no serviço mais barato. O teto que você aprovou para testes foi 20 € e já foi quase todo usado: **produzir precisa de um valor novo seu.**
+- **Custo por pedido de cliente no Simples** (estimativa): cerca de 10 a 25 dólares em serviços, conforme o serviço usado nas falas. Os 69 € deixam 54,81 € antes dos serviços. A oferta atual estimava 5 a 20 €: a conta deve ser refeita quando o primeiro vídeo for medido.
+- **Tempo** (estimativa): um dia a um dia e meio para a primeira versão, mais meio dia a um dia para a segunda; cerca de 2 horas por pedido de cliente.
+- **O que não está provado:** o sotaque de Portugal e a atuação nas falas geradas (você ainda não aprovou um clipe de fala em pt-PT); rosto de cliente real a falar; o mesmo personagem igual em 8 planos num vídeo inteiro. O roteiro tem plano B para as falas: uma pessoa grava a fala ao telemóvel e o serviço passa essa atuação para o personagem.
+- O roteiro completo do A (ficha dos personagens, 18 planos com câmera, fala nas duas variantes, som, ligação entre planos, serviço e quadro inicial de cada um, música e custo) está em `projetos/natal/roteiro-v2.md`.
+
+**Opções:**
+
+**A) "Já jantaste?"** — produz-se este como vídeo-modelo; o roteiro completo já está escrito.
+- + É o de melhor fio (cada plano responde ao anterior), faz rir e emociona, funciona igual em Portugal e no Brasil, e metade do filme é reaproveitada entre clientes.
+- − Riscos: a comida pode sair deformada (chance média, impacto médio; por isso só aparece parada e nunca na mão de ninguém). A fala do clímax depende de boa atuação (chance média, impacto alto; há o plano B da fala gravada). Só um rosto do cliente é protagonista (chance alta, impacto baixo; os outros dois ganharam fala e o plano final à mesa).
+- Custo: cerca de 45 dólares por versão. Dá para voltar atrás? Sim; perde-se o que já tiver sido gasto.
+
+**B) "Desculpe a demora"** — a homenagem ao avô; o roteiro completo teria de ser escrito (meio dia).
+- + É o que mais comove; "A carta chegou. Eu é que me atrasei." é a melhor fala dos três.
+- − Riscos: os planos principais (luvas, cordel, pião, família debruçada) são o que a IA faz pior (chance alta, impacto alto). Só serve a famílias com avô ou avó vivos (chance alta, impacto médio).
+- Custo: parecido, com mais tentativas. Dá para voltar atrás? Sim.
+
+**C) "Apanhados"** — a família é a estrela em todos os planos; roteiro por escrever.
+- + Os 3 rostos do cliente aparecem do princípio ao fim.
+- − Riscos: lembra os "três closes de espanto" do roteiro reprovado (chance alta, impacto alto). Cenas escuras pioram a parecença dos rostos (chance alta, impacto alto). É o mais caro por pedido, porque todos os planos têm rosto de cliente.
+- Custo: o maior dos três por cliente. Dá para voltar atrás? Sim.
+
+**D) Nenhum** — diga o que faltou e escrevemos mais 3 conceitos (meio dia, sem gasto). Custo de adiar: cada dia a menos antes do Natal.
+
+**Recomendação: A.** É o único dos três que junta riso e aperto na garganta com planos que a IA faz bem, e é o que deixa mais margem no Simples.
+
+**Segunda opinião (dois revisores independentes, um Opus e um Fable, às cegas, sem saber a nossa preferência):** os dois recomendaram o A. Notas de 1 a 10 (Opus / Fable), em originalidade, emoção, clareza com o som desligado e viabilidade com IA: A = 7/7, 7/8, 8/7, 7/7; B = 6/6, 8/8, 7/8, 4/3; C = 4/4, 4/5, 4/8, 3/5. Os dois pediram para descartar o C e guardar o B para o nível Freedom. As correções deles às falas já estão no roteiro.
+
+**Se você não responder:** nada é produzido nem gasto; o roteiro A fica pronto à espera.
+
+**Responda:** A, B, C ou D, ou a letra com um ajuste (por exemplo, uma fala que queira mudar). Se quiser já autorizar a produção, junte o valor máximo: "A, até 60 €".
+
 ### DECISÃO C2b — Preços dos 3 níveis (Simples, Moderado e Avançado "Freedom")
 
 **Estado: respondida em 2026-12-18, opção A** (a resposta está no fim da ficha e na tabela "Decididas").
