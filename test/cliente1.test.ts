@@ -57,3 +57,9 @@ test('cliente 1: de corpo inteiro, todos pisam na frente da mureta; último quad
   delete p.clipes[1]!.fimLivre;
   assert.match(conferir(p).join('\n'), /B: quadro null não existe/);
 });
+
+test('cliente 1: o texto liga cada pessoa às suas próprias imagens', () => {
+  const p = ler();
+  const q = p.quadros.find((x) => x.id === 'H2e')!;
+  assert.match(textoDoQuadro(p, q), /face and hair of P3 come only from pictures 8 and 9, suit of P3 only from picture 10\./);
+});

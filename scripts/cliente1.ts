@@ -100,7 +100,12 @@ function enquadramento(x: Quadro): string {
 
 export function textoDoQuadro(p: Plano, x: Quadro): string {
   const n = x.pessoas.length;
-  const quem = x.pessoas.map((i) => `${i} is ${p.pessoas[i]}.`).join(' ');
+  // Dizer de quem é cada imagem: sem isso, o modelo trocou lados e cabeças entre pessoas (storyboard v1)
+  const numero = (arq: string) => x.refs.indexOf(arq) + 1;
+  const quem = x.pessoas.map((i) => {
+    const n = i.toLowerCase();
+    return `${i} is ${p.pessoas[i]}; face and hair of ${i} come only from pictures ${numero(`rosto-mestre/aprovado/${n}.png`)} and ${numero(`recortes/${n}-rosto.png`)}, suit of ${i} only from picture ${numero(`figurino/${n}.png`)}.`;
+  }).join(' ');
   const conta = n ? `Exactly ${n} ${n > 1 ? 'people' : 'person'} and exactly ${x.maos} ${x.maos > 1 ? 'hands' : 'hand'} visible in the whole picture.` : '';
   const vivo = n && !x.parado ? 'Caught in the middle of a movement, never standing still like a statue.' : '';
   return [n ? FUNDO[x.enquadramento] : '', n ? enquadramento(x) : '', x.prompt, vivo, quem, conta, n ? `${p.identidade} ${CABECA}` : '', n ? p.comum : 'Photorealistic, vertical 9:16, no text, no logos.'].filter(Boolean).join(' ');

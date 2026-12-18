@@ -12,10 +12,10 @@
   "kling4_720p": 0.157,
   "kling4_1080p": 0.235
  },
- "comum": "Photorealistic cinematic film still, vertical 9:16, natural skin with real texture, 50 mm lens, not a selfie. Dusk, deep violet-blue sky with a thin warm band on the horizon behind them, soft key light from the front right, same light in every frame. Generic invented city, no recognizable building. All people are adults. No text, no letters, no logos, no weapons, no masks, no lightning bolts, no stars. Only the named people are in the picture; nobody else at the edges or in the background. Every visible hand belongs to an arm that is visible up to the shoulder; an arm that hangs down stays close to the body and leaves the picture only at the bottom edge. Anatomically correct hands with five fingers.",
+ "comum": "Photorealistic cinematic film still, vertical 9:16, natural skin with real texture, 50 mm lens, not a selfie. Dusk, deep violet-blue sky with a thin warm band on the horizon behind them, soft key light from the front right, same light in every frame. Generic invented city, no recognizable building. All people are adults. Everyone wears the gloves of the suit on both hands, no bare hands. No text, no letters, no logos, no weapons, no holsters, no pistol grips, no masks, no lightning bolts, no stars. Only the named people are in the picture; nobody else at the edges or in the background. Every visible hand belongs to an arm that is visible up to the shoulder; an arm that hangs down stays close to the body and leaves the picture only at the bottom edge. Anatomically correct hands with five fingers.",
  "identidade": "The face of each person comes only from that person's face photos: keep the same facial features, age, skin tone, hair and glasses; eyes at natural opening; head turned at most 30 degrees from the camera. The costume pictures define only the clothes. If a background or framing picture shows people, ignore their faces.",
  "pessoas": {
-  "P1": "the bearded man with short dark hair and black-framed glasses, dark armored suit with copper-orange accents, plain hollow bronze hexagon on the chest, brown utility belt with pouches",
+  "P1": "the bearded man with short dark hair and black-framed glasses, dark armored suit with copper-orange accents, plain hollow bronze hexagon on the chest, brown utility belt with closed pouches, plain trousers without holsters",
   "P2": "the woman with the teal-blue bob haircut with bangs and red lipstick, teal and black armored suit, long teal cape, plain teal drop-shaped emblem on the chest",
   "P3": "the man with short styled dark hair and short beard, blue and gold armored suit, plain solid gold diamond on the chest, gold belt",
   "P4": "the young man with a full head of thick curly black hair, clean-shaven, deep purple and black armored suit with gold trim, plain gold disc on the chest; no red, no silver",
@@ -234,7 +234,7 @@
     "recortes/p6-rosto.png",
     "figurino/p6.png"
    ],
-   "prompt": "P5, the man in the blue suit, stands on the LEFT side of the picture; P6, the woman in the green suit, stands on the RIGHT side of the picture. Both raise the right hand above the head at the same time, elbow bent, left arm down, eyes and chin slightly up, smiling, P6 with the mouth closed. Chest emblems still glowing softly gold.",
+   "prompt": "P5, the man in the blue suit, stands on the LEFT side of the picture; P6, the woman in the green suit, stands on the RIGHT side of the picture. Both raise the right hand above the head at the same time, elbow bent, left arm down, eyes and chin slightly up, smiling, P6 with the mouth closed. Chest emblems still glowing softly gold. Same arm for everybody: the right arm of each person is the one at the left side of that person as seen by the viewer.",
    "maos": 2,
    "enquadramento": "perto"
   },
@@ -272,7 +272,7 @@
     "recortes/p4-rosto.png",
     "figurino/p4.png"
    ],
-   "prompt": "P3 at the left is in the middle of a light footwork dance step, one foot crossing in front of the other, right hand pointing up to the upper left at head height with the elbow bent, left arm low; P4 at the right bounces on bent knees with both fists at chest height, curls in motion, both smiling. Chest emblems still glowing softly gold.",
+   "prompt": "P3 at the left is in the middle of a light footwork dance step, one foot crossing in front of the other, his right arm, the one nearer the left edge of the picture, pointing up and away toward the upper left corner, not across his head; his other arm low and attached close to his body; P4 at the right bounces on bent knees with both fists at chest height, curls in motion, both smiling. Chest emblems still glowing softly gold.",
    "maos": 4,
    "enquadramento": "inteiro"
   },
@@ -306,7 +306,7 @@
     "recortes/p2-rosto.png",
     "figurino/p2.png"
    ],
-   "prompt": "P1 on the left and P2 on the right raise the right fist beside the head at the same time, elbow bent, left arm down, one shoulder of P1 popped forward, cape of P2 swinging, confident closed-mouth smiles. Chest emblems still glowing softly gold.",
+   "prompt": "P1 on the left and P2 on the right raise the right fist beside the head at the same time, elbow bent, left arm down, one shoulder of P1 popped forward, cape of P2 swinging, confident closed-mouth smiles. Chest emblems still glowing softly gold. Same arm for everybody: the right arm of each person is the one at the left side of that person as seen by the viewer.",
    "maos": 2,
    "enquadramento": "perto"
   },
@@ -329,7 +329,7 @@
     "recortes/p3-rosto.png",
     "figurino/p3.png"
    ],
-   "prompt": "Three people in a line, left to right P1, P2, P3. All three, P2 included, raise the right fist beside the head with the elbow bent, only one fist per person is raised; the left arm of each one hangs straight down with the open hand beside the thigh, smiling at the camera; P2 wears her long cape.",
+   "prompt": "Three people in a line, left to right P1, P2, P3. All three, P2 included, raise the right fist beside the head with the elbow bent, only one fist per person is raised; the left arm of each one hangs straight down with the open hand beside the thigh, smiling at the camera; P2 wears her long cape. Same arm for everybody: the right arm of each person is the one at the left side of that person as seen by the viewer.",
    "maos": 6,
    "enquadramento": "inteiro"
   },
@@ -376,7 +376,7 @@
     "recortes/p6-rosto.png",
     "figurino/p6.png"
    ],
-   "prompt": "Three people in a line, left to right P4, P5, P6. Each one raises only the right fist beside the head with the elbow bent, only one fist per person is raised; the left arm of each one hangs straight down with the open hand beside the thigh, smiling at the camera.",
+   "prompt": "Three people in a line, left to right P4, P5, P6. Each one raises only the right fist beside the head with the elbow bent, only one fist per person is raised; the left arm of each one hangs straight down with the open hand beside the thigh, smiling at the camera. Same arm for everybody: the right arm of each person is the one at the left side of that person as seen by the viewer.",
    "maos": 6,
    "enquadramento": "inteiro"
   },

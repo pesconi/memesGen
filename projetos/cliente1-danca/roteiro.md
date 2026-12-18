@@ -128,6 +128,10 @@ Sim, seria: o vídeo parte desses quadros. **Causa:** não houve colagem; as ima
 | C1, D1 | trocados sem custo pela versão 1: em C1, corpo inteiro acima do chão, na frente da mureta; em D1, cortado pela borda |
 | E1, E2, F1, F2, G1, G2, H1e, H2e, H1d, H2d | **refazer** com os fundos novos: 10 x 0,04 = 0,40 US$, mais 0,02 para ampliar o terraço |
 
+**Achados do auditor, corrigidos sem custo:** o figurino do P1 tinha coldre com cabo de pistola (refeito no PC, versão 2); P1 e P3 trocaram de cabelo, e P5 e P6 de lado, porque o texto não dizia qual imagem era de quem (agora diz, pelo número); luvas em todos, nas duas mãos; o gesto agora diz de que lado da tela fica o braço. B1, C1 e D1 mostram mãos sem luva: **refazer também**, ou aceitar mãos nuas em todo o filme.
+
+**Em espera:** nenhuma imagem paga até chegar o guia de direção (`docs/direcao.md`). O dono quer ritmo de trailer, e o número e a duração dos planos devem mudar.
+
 E1 e F2 tinham corpo certo, mas precisam do mesmo fundo do seu par. B e C ficam só com o primeiro quadro: o fundo deles não é idêntico ao do cenário vazio, e o corte cai no clarão.
 
 ## Música
