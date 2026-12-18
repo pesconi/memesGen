@@ -31,7 +31,7 @@ export function textoVestido(p: Plano, n: string): string {
 
 const arquivo = (n: string, v: string) => `${PASTA}/vestidos/${n.toLowerCase()}-v${v}.png`;
 
-/** Folha para celular: duas pessoas por linha, cada uma com o retrato aprovado à esquerda e o resultado, do peito para cima, à direita. */
+/** Folha para celular: duas pessoas por linha, retrato aprovado à esquerda e rosto do resultado à direita; e outra com as imagens inteiras. */
 function folha(versoes: string[]): void {
   const [w, h] = [480, 620];
   const args = ['-v', 'error', '-y'];
@@ -39,7 +39,7 @@ function folha(versoes: string[]): void {
   const posicoes: string[] = [];
   versoes.forEach((v, k) => {
     const n = `P${k + 1}`;
-    const celulas = [[`${PASTA}/rosto-mestre/aprovado/p${k + 1}.png`, `${n} retrato`, ''], [arquivo(n, v), `${n} no filme`, 'crop=iw:iw*1.2:0:0,']] as const;
+    const celulas = [[`${PASTA}/rosto-mestre/aprovado/p${k + 1}.png`, `${n} retrato`, ''], [arquivo(n, v), `${n} no filme`, 'crop=iw*0.53:iw*0.63:iw*0.245:iw*0.125,']] as const;
     celulas.forEach(([arq, nome, corte], c) => {
       const i = filtros.length;
       args.push('-i', arq);
@@ -49,7 +49,10 @@ function folha(versoes: string[]): void {
   });
   const saida = `${PASTA}/para-ver/vestidos.jpg`;
   execFileSync('ffmpeg', [...args, '-filter_complex', `${filtros.join(';')};${filtros.map((_, i) => `[c${i}]`).join('')}xstack=inputs=${filtros.length}:layout=${posicoes.join('|')}`, '-frames:v', '1', '-q:v', '2', saida]);
-  console.log(saida);
+  const inteiras = `${PASTA}/para-ver/vestidos-inteiras.jpg`;
+  execFileSync('ffmpeg', ['-v', 'error', '-y', ...versoes.flatMap((v, k) => ['-i', arquivo(`P${k + 1}`, v)]), '-filter_complex',
+    `${versoes.map((_, k) => `[${k}:v]scale=640:-2,format=rgb24[c${k}]`).join(';')};${versoes.map((_, k) => `[c${k}]`).join('')}xstack=inputs=6:layout=0_0|w0_0|w0+w1_0|0_h0|w0_h0|w0+w1_h0`, '-frames:v', '1', '-q:v', '3', inteiras]);
+  console.log(saida, inteiras);
 }
 
 if (import.meta.main) {
