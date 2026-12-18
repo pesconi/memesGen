@@ -3,6 +3,7 @@
 //
 //   node scripts/tomadas-prova.ts 1            mostra quadros, duração, custo e prompt; grava os quadros no tamanho de envio
 //   node scripts/tomadas-prova.ts 1 --gerar    gera (pago; só o que PRODUCOES libera)
+//   node scripts/tomadas-prova.ts ponte2a [--gerar]    clipe curto que liga os dois lados de um corte
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync } from 'node:fs';
 import { CADEIA, FIM, TOMADAS, V4 } from './ensaio-prova.ts';
@@ -11,7 +12,7 @@ import { MODELOS, PRODUCOES, custoEstimado, gastoTotal, gerar } from './video-pa
 
 const VOZ_NOEL = 'cenas/prova/voz-noel.json';
 /** A cozinha é gerada acesa do começo ao fim: a noite e o clique da lâmpada entram na montagem. */
-const PLANO = `One single continuous shot in a warm Brazilian kitchen at night, filmed in one take by a camera on a smooth slider: slow constant speed, the camera never stops, no cut, no dissolve, no zoom jump, no shake. The hanging lamp is on and the light never changes.`;
+const PLANO = `One single continuous shot in a warm Brazilian kitchen at night, filmed in one take by a camera on a smooth slider: slow constant speed, the camera never stops, absolutely no cut and no change of shot: every new framing is reached by moving the camera, no dissolve, no zoom jump, no shake. The hanging lamp is on and the light never changes.`;
 const FIXO = `The man in the navy t-shirt always stays on the left; he keeps his lips closed the whole time, never speaks, and his face, hair, beard stubble, build and clothes stay exactly the same in the whole shot. Every person has exactly two arms and two hands.`;
 const PROMPTS: Record<number, string> = {
   1: `One single continuous shot in a warm Brazilian kitchen at night, filmed in one take by a camera on a smooth slider: slow constant speed, no cut, no dissolve, no zoom jump, no shake. The hanging lamp is on and the light never changes.
@@ -64,7 +65,33 @@ function preparar(id: string) {
   execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', `${V4}/${id}.png`, '-vf', `${recorte},scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,setsar=1`, '-frames:v', '1', '-q:v', '2', `${V4}/envio/${id}.jpg`], { stdio: ['ignore', 'inherit', 'inherit'] });
 }
 
-if (import.meta.main) {
+/**
+ * Pontes: quando o modelo corta no meio de uma tomada, um clipe curto liga o quadro de antes ao de depois do corte.
+ * Custa menos do que repetir a tomada e guarda a parte boa dela.
+ */
+export interface Ponte { tomada: number; de: number; /** Tomada do quadro final, quando não é a mesma. */ tomadaFim?: number; ate: number; seg: number; prompt: string }
+export const PONTES: Record<string, Ponte> = {
+  ponte2a: { tomada: 2, de: 4.1, ate: 4.7, seg: 3, prompt: `${PLANO}
+The camera glides backward and to the left in one fluid movement, the plate and the white card staying in view, and gradually reveals at the left end of the table the man in the navy t-shirt, who has been sitting there all the time, forearms on the table, looking up at Santa with a closed-lip smile. Santa stays standing at the right end of the table and turns his eyes from the card to the man. Nobody speaks. The food, the card and the furniture never move. ${FIXO}` },
+  ponte2b: { tomada: 2, de: 7.4, ate: 9.2, seg: 3, prompt: `${PLANO}
+In one fluid movement the camera drifts backward while Santa, at the right end of the table, takes the fork from the napkin, sits down on his chair and brings the fork to the food on the plate. The man in the navy t-shirt stays seated at the left end, forearms on the table, following him with a closed-lip smile. Nobody speaks. The plate, its food, the card and the furniture never move. ${FIXO}` },
+  ponte34: { tomada: 3, de: 11.9, tomadaFim: 4, ate: 0, seg: 3, prompt: `${PLANO}
+The two men seated at the table hear the door and both turn their heads toward the back of the kitchen. In one fluid movement the camera glides backward and to the left, past the shoulder of the man in the navy t-shirt, and the dark doorway at the back left comes into view, where two startled women in nightclothes stand still: an older one with white curly hair in a lilac robe, hand on her chest, and a younger one with dark wavy hair behind her. Nobody speaks, all lips closed. The plate of food and the white card stay on the table. ${FIXO}` },
+  // A primeira versão (6,9 a 9,3 s, 3 s) cortou: o Papai Noel muda de lado na tela e o prompt não dizia que é a câmera que gira
+  ponte4b: { tomada: 4, de: 4.2, ate: 9.1, seg: 5, prompt: `${PLANO}
+The camera travels in one fluid curve: it glides backward and to the right around the near corner of the table, turning slightly to the left, until it looks along the table from its near end. Because of this curve Santa, who never leaves his chair, slides gradually from the middle to the right side of the frame, lowering his arms, and the man in the navy t-shirt, who never leaves his chair, stays at the left side; the table with the supper gradually fills the foreground. Meanwhile the two women walk out of the doorway at the back left, go behind the table and sit down side by side between the two men, the older one in the lilac robe on the left, the younger one in the coral top on the right. Everybody smiles with closed lips, nobody speaks, nobody looks at the camera. Only one white card on the table. Only these four people. ${FIXO}` },
+};
+/** Quadro de um clipe, no tamanho de envio. */
+function tirar(clipe: string, t: number, saida: string) {
+  execFileSync('ffmpeg', ['-y', '-v', 'error', '-ss', String(t), '-i', clipe, '-frames:v', '1', '-vf', 'scale=1080:1920:flags=lanczos', '-q:v', '2', saida], { stdio: ['ignore', 'inherit', 'inherit'] });
+}
+
+if (import.meta.main && PONTES[process.argv[2]!]) {
+  const nome = process.argv[2]!, p = PONTES[nome]!, [a, b] = ['a', 'b'].map((x) => `${V4}/envio/${nome}-${x}.jpg`) as [string, string], clipe = (n: number) => `${V4}/tomada${n}.mp4`;
+  tirar(clipe(p.tomada), p.de, a); tirar(clipe(p.tomadaFim ?? p.tomada), p.ate, b);
+  console.log(`${nome}: ${custoEstimado(MODELOS.kling4voz!, p.seg, true).toFixed(2)} US$`);
+  if (process.argv[3] === '--gerar') await gerar(PRODUCOES.prova!, 'kling4voz', a, `${V4}/${nome}.mp4`, p.seg, p.prompt, true, undefined, b, (JSON.parse(readFileSync(VOZ_NOEL, 'utf8')) as { id: string }).id);
+} else if (import.meta.main) {
   const n = Number(process.argv[2]), t = tomada(n), prod = PRODUCOES.prova!, ids = [t.de, ...t.meio, t.ate];
   ids.forEach(preparar);
   console.log(`tomada ${n}: ${ids.join(' -> ')}, ${t.seg} s, ${custoEstimado(MODELOS.kling4voz!, t.seg, true).toFixed(2)} US$ (livro em ${gastoTotal(prod.livro).toFixed(2)} de ${prod.teto})\n\n${t.prompt}`);

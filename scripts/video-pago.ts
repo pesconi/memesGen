@@ -34,7 +34,7 @@ export interface Producao {
 export const PRODUCOES: Record<string, Producao> = {
   qualidade: { livro: 'cenas/qualidade/gastos.jsonl', teto: TETO_USD, video: true },
   // Vídeo-prova de Natal: o dono somou até 10 US$ aos 18,09 já gastos para as tomadas 2 a 4 no Kling 4 (2026-12-18).
-  // Uma tomada por vez: a seguinte só entra na lista depois de a anterior ser conferida.
+  // Filme completo em 26,58; nada mais está liberado sem novo ok.
   prova: { livro: 'cenas/prova/gastos.jsonl', teto: 28.09, video: [], modelosVideo: ['kling4voz'] },
 };
 

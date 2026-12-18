@@ -18,7 +18,8 @@ export const TRILHA = 'cenas/a7/audio/trilha_s7102.flac'; // original do estúdi
 const L = 720, A = 1280, FPS = 24;
 /** Cor da cozinha antes de a luz acender. */
 export const NOITE = ['eq=brightness=-0.13:contrast=0.85:saturation=0.45', 'colorbalance=rs=-0.14:bs=0.16:rm=-0.14:bm=0.14'];
-const CLIQUE = 5.9, CARTAO = 41.9;
+const CLIQUE = 5.9;
+export const CARTAO = 41.9;
 export const TOTAL = 45;
 
 /** Janela da câmera sobre um quadro: centro em fração do quadro e aproximação (1 = quadro inteiro). */
@@ -179,10 +180,8 @@ function imagem(saida: string) {
   ff([...entradas, '-filter_complex', f.join(';'), '-map', '[v]', '-t', String(TOTAL), '-r', String(FPS), '-c:v', 'libx264', '-crf', '21', '-preset', 'medium', saida]);
 }
 
-export function montar(saida: string) {
-  mkdirSync(TMP, { recursive: true });
-  imagem(`${TMP}/imagem.mp4`);
-  efeitos(`${TMP}/efeitos.wav`);
+/** A trilha dos 45 s, com o acorde final no cartão (41,9 s). */
+export function musica(saida: string) {
   // Uma música só: 4 compassos (9,6 s) repetem a mesma harmonia, então as duas voltas não se notam.
   // Começa no segundo 5,1 do arquivo para o acorde final (28,2) cair junto com o cartão
   const volta = 9.6, desvio = 5.1, e1 = 14.302, e2 = 19.102, x = 0.03;
@@ -190,7 +189,14 @@ export function montar(saida: string) {
     { em: 0, de: desvio, dur: e1 - desvio + x, entra: 0.8, sai: x },
     { em: e1 - desvio, de: e1 - volta, dur: e2 - e1 + volta + x, entra: x, sai: x },
     { em: e2 - desvio + volta, de: e2 - volta, dur: 30 - e2 + volta, entra: x, sai: 0.8 },
-  ], TOTAL, `${TMP}/musica.wav`);
+  ], TOTAL, saida);
+}
+
+export function montar(saida: string) {
+  mkdirSync(TMP, { recursive: true });
+  imagem(`${TMP}/imagem.mp4`);
+  efeitos(`${TMP}/efeitos.wav`);
+  musica(`${TMP}/musica.wav`);
   // Volume por trechos, em dB, ligado em linha reta: baixinho no escuro, abre no prato, recolhe na confissão, cresce no convite
   const pontos: [number, number][] = [[0, -24], [5.8, -22], [6.6, -17], [12.5, -15], [20, -14], [26, -19], [34.5, -19], [37.5, -15], [41.5, -9], [TOTAL, -9]];
   const nivel = pontos.slice(1).reduceRight((resto, [t1, v1], k) => { const [t0, v0] = pontos[k]!; return `if(lt(t,${t1}),${v0}+(${v1 - v0})*(t-${t0})/${t1 - t0},${resto})`; }, String(pontos.at(-1)![1]));

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { CADEIA, FIM, QUADROS, TOMADAS, TRECHOS, pedido } from '../scripts/ensaio-prova.ts';
 import { CAMERAS, PECAS, TOTAL, casar } from '../scripts/montagem-sequencia.ts';
+import { PEDACOS, linha, noFilme } from '../scripts/montagem-filme.ts';
 import { tomada } from '../scripts/tomadas-prova.ts';
 import { MODELOS, PRODUCOES, custoEstimado, exigirVideoLiberado } from '../scripts/video-pago.ts';
 
@@ -70,4 +71,14 @@ test('na conexão, o ponto de interesse fica no mesmo lugar da tela nos dois qua
   const tela = (j: typeof b, p: number, e: 'x' | 'y') => (p - j[e]) * j.z;
   assert.ok(Math.abs(tela(a, 0.55, 'x') - tela(b, 0.45, 'x')) < 1e-9);
   assert.ok(Math.abs(tela(a, 0.52, 'y') - tela(b, 0.6, 'y')) < 1e-9);
+});
+
+test('filme: 45 s sem buraco, último pedaço quase na velocidade normal e falas sem aceleração', () => {
+  const l = linha();
+  for (let i = 1; i < l.length; i++) assert.equal(l[i]!.em, l[i - 1]!.em + l[i - 1]!.n);
+  assert.equal(l.at(-1)!.em + l.at(-1)!.n, TOTAL * 24);
+  const fim = l.at(-1)!;
+  assert.ok((fim.p.ate - fim.p.de) / fim.n > 0.7 && (fim.p.ate - fim.p.de) / fim.n <= 1);
+  for (const id of ['t1b', 't2b', 't3b', 't4a']) assert.equal(PEDACOS.find((p) => p.id === id)!.v, undefined);
+  assert.ok(Math.abs(noFilme('t3b', 3.25) - noFilme('t3b', 2.25) - 1) < 1e-9);
 });

@@ -6,7 +6,7 @@ Rumo (D5, 2026-12-17): estúdio local de vídeos curtos com qualidade profission
 
 ## 1. Painel
 
-**Atualização de 2026-12-18 (vídeo-prova: tomadas 2 a 4 liberadas, paradas por falta de saldo na fal.ai).** O dono viu a tomada 1 e liberou até 10 US$ para o resto (livro em 18,09, máximo 28,09). A conta da fal.ai respondeu saldo esgotado; nada foi cobrado. A tomada 1 ganhou montagem nova, sem custo: `cenas/prova/para-ver/tomada1-celular.mp4` (fora do Git). **Falta:** o dono recarregar a conta; depois, 2 quadros e 2 retoques, as tomadas 2 a 4, uma por vez, e a montagem de 45 s. Detalhes em `projetos/natal/prova-quadros.md`, nona rodada.
+**Atualização de 2026-12-18 (vídeo-prova: filme completo de 45 s, esperando o dono).** O plano-sequência inteiro está montado, com voz, música, efeitos, legendas e cartão: `cenas/prova/para-ver/video-prova-v2-celular.mp4` e `video-prova-v2-1080x1920.mp4` (fora do Git). Gasto: 26,58 de 28,09 US$. Refazer para outro cliente: cerca de 10 US$ se nada repetir, até 14 com repetições. **Falta:** o dono ver o filme, julgar a semelhança do cliente 1 e dizer se aprova. Nada mais está liberado para gerar. Detalhes em `projetos/natal/prova-quadros.md`, décima rodada.
 
 **Substituída (2026-12-18, primeira versão do vídeo-prova).** Os 20 planos estão prontos, com voz, música original, efeitos, legendas e cartão. Falta dele: ver `cenas/prova/para-ver/video-prova-v1-celular.mp4` (fora do Git) e dizer o que mudar. Gasto da produção: 13,92 de 21 US$. **Depois do ok:** versão em inglês (refazer os planos 5, 8, 11, 13 e 16) e o que ele pedir. Método, custos e origem do som em `projetos/natal/prova-quadros.md`; montagem em `scripts/montagem-prova.ts`.
 

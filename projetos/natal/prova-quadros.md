@@ -194,3 +194,25 @@ Gasto: **zero** (total 18,09, máximo liberado 28,09). Os cinco pedidos de image
 - **2b e 4d:** textos novos em `scripts/ensaio-prova.ts`. No 2b ele senta na ponta esquerda, com a câmera do 2c; no 4d ninguém olha para a câmera, a ave inteira vira fatias e o bilhete fica na mesa. **Ainda não gerados:** os antigos viraram `2b.v3` e `4d.v3`, e a folha e o animatic não rodam até os novos existirem.
 - **Revisão da cadeia:** o bilhete some do 3a em diante, e o prato cheio do 3c aparece pela metade no 4b. Dois retoques prontos em `cenas/prova/v4/retoques.json` (fora do Git); entra só a região da mesa, sem tocar nos rostos.
 - **Tomadas 2 a 4:** prompts em `scripts/tomadas-prova.ts`. Nenhum clipe está na lista de liberados do programa: cada um entra depois de conferido o anterior.
+
+## Décima rodada (2026-12-18): tomadas 2 a 4 e o filme de 45 s
+
+Gasto: **8,49 US$** (total **26,58 de 28,09**), pelo preço publicado; a fatura da fal.ai não foi consultada.
+
+| O que | US$ |
+|---|---|
+| Tomadas 2, 3 e 4 | 5,34 |
+| Pontes: 4 de 3 s e 1 de 5 s (uma das de 3 s ficou fora do filme) | 2,67 |
+| Imagens: 3 no Seedream 4.5 e 4 retoques no Nano Banana 2 | 0,44 |
+| Transcrições | 0,04 |
+
+- **Quadros:** 2b com ele na ponta esquerda; 4d sem ninguém olhando para a câmera (o cliente veio da versão anterior, com a mesma câmera); mesmo prato e bilhete do 2c ao 4d.
+- **Tomada 2:** fala "Pra mim?" certa. O modelo fez dois cortes secos (4,5 e 7,6 s) e um tranco (2,4 s).
+- **Tomada 3:** sem corte, três falas certas, rosto estável. É a que tinha os quadros mais parecidos entre si.
+- **Tomada 4:** fala certa. Abriu direto no 4b, pulando o 3c, e cortou em 7,2 s.
+- **Pontes** (`PONTES` em `scripts/tomadas-prova.ts`): a 2a e a 34 saíram contínuas. A 2b e as duas da tomada 4 cortaram de novo, quando alguém muda de lugar na tela. Nesses pontos, e no tranco da tomada 2, 8 a 10 quadros são feitos por deformação entre os dois lados (programas em `cenas/prova/v4/*-une.py`, fora do Git).
+- **Montagem** (`scripts/montagem-filme.ts`): só os trechos sem fala aceleram, de 1,15 a 1,7 vez, para caber em 45 s. Na ponte 34 a janela sobe por 1,5 s, porque o modelo criou um segundo prato.
+- **Nitidez na emenda 1 → 2:** a aproximação de 1,12 não aparece na medida (206 antes, 190 depois).
+- **Defeitos que ficam:** o Papai Noel não é visto entrando; giro rápido em 40,2 s, com o Papai Noel borrado por 0,4 s; tranco leve em 12 e em 18 s; o cliente 1 ri com dentes em 8 s; a tigela de maionese some da mesa em 12 s e o garfo some depois da garfada; o prato quase não diminui; o gorro ora tem pompom, ora não; as travessas aparecem na mesa quando a câmera recua no fim; a letra do bilhete treme nas uniões.
+- **Regra para as próximas:** quadros vizinhos com a mesma câmera ou quase, e ninguém trocando de lado na tela. Foi isso que separou a tomada 3 das outras.
+- **Custo para outro cliente:** cerca de **10 US$** numa passagem (tomadas 7,07; pontes 2,2; imagens 0,8) e até **14** com duas repetições. O tempo de geração foi de cerca de 4 minutos por clipe.
