@@ -21,19 +21,26 @@ test('cliente 1: recusa corte curto demais, sem ligação, fora da batida, repet
   const p = ler();
   const c = p.cortes;
   c[0]!.liga = '';
-  c[2]!.ate = 8; // rosto de 1 batida antes do grave
-  c[15]!.de = 33.5;
-  c[16]!.tamanho = 'geral';
-  c[16]!.trecho = 0.5;
+  c[3]!.ate = 8; // rosto de 1 batida antes do grave
+  c[16]!.de = 33.5;
+  c[17]!.tamanho = 'geral';
+  c[17]!.trecho = 0.5;
   p.clipes.find((x) => x.id === 'S')!.noPC = false;
   const erros = conferir(p).join('\n');
-  assert.match(erros, /corte 1 \(A\): corte sem ligação/);
-  assert.match(erros, /corte 3 \(P1\): 0\.46 s, curto demais/);
-  assert.match(erros, /corte 4 \(P3-parede\): buraco de tempo/);
-  assert.match(erros, /corte 16 \(E\): fora da batida/);
-  assert.match(erros, /corte 17 \(E\): mesmo clipe e mesmo tamanho/);
+  assert.match(erros, /corte 1 \(O\): corte sem ligação/);
+  assert.match(erros, /corte 4 \(P1\): 0\.46 s, curto demais/);
+  assert.match(erros, /corte 5 \(P3-parede\): buraco de tempo/);
+  assert.match(erros, /corte 17 \(E\): fora da batida/);
+  assert.match(erros, /corte 18 \(E\): mesmo clipe e mesmo tamanho/);
   assert.match(erros, /E: o mesmo instante aparece duas vezes/);
   assert.match(erros, /falta a pausa antes do grave/);
+});
+
+test('cliente 1: um herói aparece no primeiro segundo, sem quadro novo', () => {
+  const p = ler();
+  assert.equal(p.quadros.length, 13);
+  p.cortes.shift();
+  assert.match(conferir(p).join('\n'), /ninguém aparece no primeiro segundo/);
 });
 
 test('cliente 1: segura antes do grave e explode depois; cada clipe de dança rende 2 ou 3 cortes', () => {

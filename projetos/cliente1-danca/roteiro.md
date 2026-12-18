@@ -14,14 +14,14 @@ Seis adultos autorizados, aqui P1 a P6, da esquerda para a direita na foto. Ning
 
 ## A história
 
-Começo da noite. Num terraço vazio acende uma **coluna de luz dourada**: é o chamado. O pulso varre a cidade e acende, um a um, o emblema de seis heróis. Cada um ergue os olhos para a luz e parte do seu jeito: dois correndo, dois voando, duas sumindo em faíscas. A coluna se apaga e o som prende por meio segundo. **No grave ela volta**, e eles chegam como partiram: pousam, entram na corrida, saem das faíscas. Já chegam dançando funk, cada um no seu estilo. No fim baixam o punho e param na pose da foto, os seis juntos.
+Começo da noite. Uma luz dourada bate nos olhos de um homem no escuro. É uma **coluna de luz** que acendeu num terraço vazio: o chamado. O pulso varre a cidade e acende, um a um, o emblema de seis heróis. Cada um ergue os olhos para a luz e parte do seu jeito: dois correndo, dois voando, duas sumindo em faíscas. A coluna se apaga e o som prende por meio segundo. **No grave ela volta**, e eles chegam como partiram: pousam, entram na corrida, saem das faíscas. Já chegam dançando funk, cada um no seu estilo. No fim baixam o punho e param na pose da foto, os seis juntos.
 
 ## O que mudou da terceira versão
 
 | Antes | Agora | Por quê |
 |---|---|---|
 | Partida em duplas | **Uma partida por pessoa**, e cada uma é um **quadro de parede** | rosto grande, luz do emblema, câmera baixa, fundo escuro |
-| 8 planos de 2,5 a 4,6 s | 29 cortes: média de 1,0 s; até o grave um compasso por pessoa, depois alternando as duplas | "segura e explode" |
+| 8 planos de 2,5 a 4,6 s | 30 cortes: média de 1,0 s; até o grave um compasso por pessoa, depois alternando as duplas | "segura e explode" |
 | Sem pausa antes do grave | meio segundo quase mudo | é o que dá força ao grave |
 | 4 a 5 ações por clipe de dança | uma: dançar no lugar. Entradas e saídas ficam no quadro ou no corte | o modelo pula ação |
 | Clipe inteiro no filme | cada clipe de dança vira **3 cortes**, com mudança de tamanho; as três duplas se alternam | ritmo sem clipe novo |
@@ -36,8 +36,9 @@ Começo da noite. Num terraço vazio acende uma **coluna de luz dourada**: é o 
 
 | Tempo (s) | O que se vê | Ligação com o seguinte |
 |---|---|---|
-| 0 a 2,8 | Terraço escuro e vazio; a coluna acende e cresce. **No PC** | o pulso varre a cidade e cobre a tela |
-| 2,8 a 4,6 | Emblema do **P1** acende (0,46 s) → **parede P1** (1,4 s) → ele arranca e passa rente à câmera | o ombro dele enche a tela |
+| **0 a 0,9** | Os olhos do **P1** no escuro; uma luz dourada sobe no rosto dele. **No PC**, do quadro de parede dele | o que ele viu? |
+| 0,9 a 2,8 | A coluna de luz subindo do terraço, com a cidade em volta. **No PC** | um anel de luz corre sobre os prédios e cobre a tela |
+| 2,8 a 4,6 | Emblema do **P1** acende (0,46 s) → **parede P1** (1,4 s) → ele arranca para cima da câmera | o ombro dele enche a tela |
 | 4,6 a 6,5 | **P3**, igual: emblema, parede, dispara para o alto | a poeira cobre a tela |
 | 6,5 a 8,3 | **P2**: emblema, parede, some em faíscas azuis | as faíscas enchem a tela |
 | 8,3 a 10,2 | **P5**: emblema, parede, arranca | o corpo enche a tela |
@@ -51,8 +52,8 @@ Começo da noite. Num terraço vazio acende uma **coluna de luz dourada**: é o 
 | 27,2 a 29,1 | Três baixam o punho na pose → os outros três | mesmo gesto |
 | 29,1 a 30,2 | **Os seis**, parados na pose da foto, coluna atrás, "Feito com IA" pequeno. **No PC** | fim |
 
-- **Direção:** quem corre vem para a câmera e sai pela direita; quem voa sai por cima e chega de cima. A luz do chamado está atrás da câmera: correr para ela é correr para a luz.
-- **O conferidor mudou:** saiu a regra de 2,5 s. Agora recusa rosto abaixo de 1,4 s antes do grave e de 0,9 s depois, corte sem ligação ou fora da batida, dois cortes seguidos iguais, o mesmo instante usado duas vezes, clipe de dança que não rende 2 ou 3 cortes, falta da pausa, e pessoa sem quadro de parede por 1 s ou mais.
+- **Direção:** quem corre vem para cima da câmera; quem voa sai por cima e chega de cima. A luz do chamado está atrás da câmera: correr para ela é correr para a luz.
+- **O conferidor mudou:** saiu a regra de 2,5 s. Agora recusa rosto abaixo de 1,4 s antes do grave e de 0,9 s depois, corte sem ligação ou fora da batida, dois cortes seguidos iguais, o mesmo instante usado duas vezes, clipe de dança que não rende 2 ou 3 cortes, falta da pausa, primeiro segundo sem ninguém, e pessoa sem quadro de parede por 1 s ou mais.
 - **Se faltar trecho bom de dança:** tira-se um compasso da música (28,4 s no total) ou desacelera-se até 1,15 vez.
 
 ## As seis pessoas
@@ -163,7 +164,9 @@ Três revisores diferentes, cada um lendo só o texto do pedido, sem conhecer a 
 | 2 | 1 | 24 | trios pedidos ao mesmo tempo de corpo inteiro e em plano médio |
 | 3 | **0** | 8 | — |
 
-Dos 8 médios finais, 4 foram corrigidos no texto depois da rodada (P1, P5, o rastro dourado que liga a decolagem ao pouso, e o emblema do P3), sem nova leitura. Ficam para a montagem: escolher o trecho de H1 e H2 pelo gesto, e aproximar os dois trios na imagem final. Ficam como risco: os braços cruzados do P4, que são a pose da foto, e os rostos pequenos no último segundo. Na porta 2 o roteiro é lido de novo, junto com as imagens.
+Dos 8 médios finais, 4 foram corrigidos no texto depois da rodada (P1, P5, o rastro dourado que liga a decolagem ao pouso, e o emblema do P3), sem nova leitura. Ficam para a montagem: escolher o trecho de H1 e H2 pelo gesto, e aproximar os dois trios na imagem final. Ficam como risco: os braços cruzados do P4, que são a pose da foto, e os rostos pequenos no último segundo. **Abertura com rosto (pedido de 2026-12-18):** antes, o primeiro rosto só vinha aos 3,2 s. Releitura só dos planos O, A e P1: 0 graves, 4 médios, corrigidos no texto sem nova leitura (luz que vinha de baixo, distância da coluna, o anel que sumia no corte, corrida longa demais). A pausa, o grave e os 13 quadros não mudaram.
+
+Na porta 2 o roteiro é lido de novo, junto com as imagens.
 
 ## Riscos
 

@@ -29,14 +29,14 @@ if (import.meta.main) {
       const [e, d] = ['H2e', 'H2d'].map(quadro);
       ffmpeg('-i', `${base}/cenario/noite-centro.png`, '-i', e!, '-i', d!, '-filter_complex',
         `[0]${encher},gblur=30[f];[1]scale=${W}:-2[e];[2]scale=${W}:-2[d];[e][d]hstack[g];[f][g]overlay=0:(H-h)/2`, '-frames:v', '1', saida);
-    } else ffmpeg('-i', clipe?.noPC ? `${base}/cenario/${c.fonte === 'A' ? 'noite-centro' : 'centro'}.png` : quadro(clipe?.primeiro ?? c.fonte), '-vf', `${encher}${c.fonte === 'S' ? ',eq=brightness=-0.45' : ''}`, '-frames:v', '1', saida);
+    } else ffmpeg('-i', clipe?.noPC && !clipe.primeiro ? `${base}/cenario/${c.fonte === 'A' ? 'noite-centro' : 'centro'}.png` : quadro(clipe?.primeiro ?? c.fonte), '-vf', `${encher}${c.fonte === 'S' ? ',eq=brightness=-0.45' : c.fonte === 'O' ? ',eq=brightness=-0.15' : ''}`, '-frames:v', '1', saida);
     return saida;
   };
   // Recorte de cada tamanho: [ampliação, centro x, centro y]; o detalhe procura o emblema (parede), as botas (E1) ou a mão (G1)
   const recorte = (c: Corte): [number, number, number] => {
     if (c.tamanho === 'detalhe') return c.fonte === 'E1' ? [2, 0.3, 0.85] : c.fonte === 'G1' ? [2.2, 0.3, 0.35] : [2, 0.5, 0.82];
     if (c.foco) { const dupla = p.quadros.find((x) => x.id === p.clipes.find((y) => y.id === c.fonte)!.primeiro)!.pessoas; return [1.5, dupla.indexOf(c.foco) ? 0.67 : 0.33, c.fonte === 'E' ? 0.6 : 0.35]; }
-    return [1, 0.5, 0.5];
+    return c.fonte === 'O' ? [1.6, 0.5, 0.3] : [1, 0.5, 0.5];
   };
   const partes = p.cortes.map((c, i) => {
     const n = quadrosDoCorte(p, c), [z, x, y] = recorte(c), arq = `c${i}.mp4`;

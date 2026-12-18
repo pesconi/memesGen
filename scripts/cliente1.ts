@@ -101,7 +101,8 @@ export function conferir(p: Plano): string[] {
     const explode = c.de >= p.batidaDoGrave;
     if (c.de !== (antes ? antes.ate : 0)) erros.push(`${nome}: buraco de tempo antes dele`);
     if (!Number.isInteger(c.de) || (c.ate === null ? i !== p.cortes.length - 1 : !Number.isInteger(c.ate))) erros.push(`${nome}: fora da batida`);
-    if (duracao(p, c) * p.bpm / 60 < MINIMO[explode ? 'explode' : 'segura'][c.tamanho] - 1e-6) erros.push(`${nome}: ${duracao(p, c).toFixed(2)} s, curto demais`);
+    // A primeira imagem é só um olhar parado: 2 batidas bastam
+    if (duracao(p, c) * p.bpm / 60 < (i === 0 ? 2 : 0) || i > 0 && duracao(p, c) * p.bpm / 60 < MINIMO[explode ? 'explode' : 'segura'][c.tamanho] - 1e-6) erros.push(`${nome}: ${duracao(p, c).toFixed(2)} s, curto demais`);
     if (!c.liga) erros.push(`${nome}: corte sem ligação`);
     if (antes && antes.fonte === c.fonte && antes.tamanho === c.tamanho) erros.push(`${nome}: mesmo clipe e mesmo tamanho do anterior, vira pulo`);
     if (c.tamanho === 'detalhe' ? !q.has(c.fonte) : !origem) erros.push(`${nome}: fonte não existe`);
@@ -117,6 +118,9 @@ export function conferir(p: Plano): string[] {
     if (c.danca && (meus.length < 2 || meus.length > 3)) erros.push(`${c.id}: clipe de dança rende ${meus.length} cortes; o plano pede 2 ou 3`);
     meus.slice(1).forEach((x, i) => { if ((meus[i]!.trecho ?? 0) + duracao(p, meus[i]!) > (x.trecho ?? 0) + 0.01) erros.push(`${c.id}: o mesmo instante aparece duas vezes`); });
   }
+  // Rede social: quem passa o dedo decide no primeiro segundo
+  const abre = clipe.get(p.cortes[0]?.fonte ?? '');
+  if (!q.get(abre?.primeiro ?? '')?.pessoas.length) erros.push('ninguém aparece no primeiro segundo');
   const pausa = p.cortes.find((c) => c.ate === p.batidaDoGrave);
   if (!pausa || !clipe.get(pausa.fonte)?.noPC) erros.push('falta a pausa antes do grave');
   for (const n of Object.keys(p.pessoas)) {
@@ -151,7 +155,7 @@ export function pedidoAuditor(p: Plano): PedidoAuditoria {
   const planos = p.clipes.map((c) => {
     const usado = p.cortes.filter((y) => y.fonte === c.id).reduce((s, y) => s + duracao(p, y), 0), segundos = c.segundosPagos || Math.round(usado * 100) / 100;
     return {
-      id: c.id, segundos, ...(usado < segundos && { noFilme: Math.round(usado * 100) / 100 }), acao: c.acao, movimento: c.movimento ?? '',
+      id: c.id, segundos, ...(usado < segundos - 0.01 && { noFilme: Math.round(usado * 100) / 100 }), acao: c.acao, movimento: c.movimento ?? '',
       saida: `${c.saida}. No filme: ${uso(c)}`,
       quadros: [c.primeiro, c.ultimo].filter((y): y is string => !!y).map(idDe), ...(p.quadros.find((y) => y.id === c.ultimo)?.parado && { parado: true }),
     };
