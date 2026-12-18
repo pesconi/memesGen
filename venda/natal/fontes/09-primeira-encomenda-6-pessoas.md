@@ -1,19 +1,19 @@
 # Mensagem às {{MAX_PESSOAS}} pessoas da primeira encomenda
 
 **Antes de enviar (o dono faz, e confirma):**
-1. Apagar os recortes de rosto da primeira encomenda que foram mostrados a uma sessão do Claude (pasta indicada na entrega S3).
-2. Confirmar por escrito, a si próprio, que apagou (data).
+1. Apagar as cópias locais dos recortes de rosto da primeira encomenda (pasta indicada na entrega S3) e anotar a data.
+2. Lembrar que isso **não apaga** o que foi enviado ao serviço de IA (retenção própria dele) nem os registros locais das sessões, que também podem guardar imagens. Por isso o texto abaixo não diz que "foram apagados" sem mais.
 3. Se a primeira encomenda **foi paga**, avisar o contabilista (ver `11`).
 
-**Texto (adapte ao tom de cada um):**
+**Rascunho (o dono lê, decide e envia; adapte ao tom de cada um):**
 
 > Olá [NOME]! Uma coisa sobre o vídeo de dança em que apareces, quero ser transparente contigo.
 >
-> **Como confirmei que os rostos estavam parecidos:** para conferir a semelhança, mostrei pequenos recortes dos rostos a um assistente de IA (um serviço de terceiros), numa conversa de trabalho. Fiz isso antes de ter pedido autorização formal a cada um. Não devia ter sido assim, e peço desculpa.
+> **O que aconteceu:** para conferir se os rostos ficaram parecidos, mostrei recortes dos rostos (o teu incluído) a um serviço de inteligência artificial externo, o Claude, da Anthropic, numa conversa de trabalho. Fiz isso sem te pedir autorização tua para isso. Não devia ter sido assim, e peço desculpa.
 >
-> **O que já fiz:** apaguei esses recortes. [CONFIRME ANTES DE ENVIAR: "apaguei" só se for verdade]. A partir de agora, as fotos são processadas só no meu computador e os rostos são conferidos por mim.
+> **O que já fiz:** apaguei as nossas cópias dos recortes [CONFIRME ANTES DE ENVIAR]. **Não consigo apagar o que foi enviado ao serviço:** isso segue as regras de retenção dele, e os registos locais das sessões de trabalho também podem ter guardado imagens. A partir de agora, as fotos são processadas só no meu computador e os rostos são conferidos por mim.
 >
-> **O que te peço:** se concordas que o vídeo foi feito com a tua imagem, manda-me, do teu telemóvel, a autorização escrita (texto abaixo) e um áudio curto com o teu nome. Se **não** concordas, diz-me e apago tudo o que tenho de ti, e o vídeo é retirado.
+> **O que te peço:** a autorização que existe veio da pessoa que encomendou, não de ti. Se concordas que o vídeo foi feito com a tua imagem, manda-me, do teu telemóvel, a tua autorização escrita (texto abaixo) **e** um áudio curto com o teu nome. Se **não** concordas, diz-me e apago tudo o que tenho de ti nas nossas cópias, e o vídeo é retirado.
 >
 > [colar aqui o texto de autorização do ficheiro `05`, parte A]
 >
