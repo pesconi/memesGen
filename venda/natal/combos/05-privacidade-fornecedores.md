@@ -2,33 +2,45 @@
 
 *Escrito em 2026-12-18. A produção saiu do PC local (decisão do dono); por isso **todo o texto que prometia "as fotos não saem do nosso computador" ou "não são enviadas a IA de terceiros" foi trocado**. Este arquivo tem: (1) a cláusula nova; (2) o que as políticas públicas de cada fornecedor dizem; (3) a lista do que o dono tem de conferir. **Não é parecer jurídico.** Nenhuma conta foi criada, nenhum termo foi aceite e nada foi enviado a nenhum fornecedor por esta sessão.*
 
-## 1. A regra de operação (vale já)
+## 0. Decisão do dono (resposta à ficha M2, 2026-12-18)
 
-**Nenhuma foto, recorte ou quadro de um cliente é enviado a um fornecedor que não tenha passado a lista da secção 4.** Até lá, a rota nova só trabalha com personagens inventadas. A decisão é do dono (ficha M2 em `docs/decisoes.md`).
+Palavras dele: "não adianta ficar batendo na questão legal disso, o usuário vai confirmar que temos autorização para passar a imagem que ele mandou pra IA. Use o que temos de melhor".
 
-## 2. A cláusula nova
+Como se aplica:
+- **O cliente confirma, no pedido, que tem autorização de cada pessoa** para as imagens serem enviadas a serviços externos de IA. A confirmação é simples e obrigatória: sem ela, não se gera.
+- **A escolha do serviço é pela qualidade.**
+- **Os textos dizem claramente que as fotos vão para serviços externos de IA** e deixam de prometer o que esses serviços não garantem (em especial "sem uso para treinar modelos", "obrigados por contrato" e "apagado nos fornecedores").
+- **Mantém-se:** só adultos; apagamento do nosso lado em 30 dias; aviso de IA; o texto de autorização que cada pessoa envia (decisão N4), agora sem promessas sobre os serviços.
+- **Escolha técnica do maestro:** entre serviços com o mesmo modelo e a mesma qualidade, as fotos de clientes vão pela fal.ai e não pela conta comum da Runway, porque a fal já inclui o acordo de tratamento de dados nos termos.
+- **Risco que fica, dito às claras:** a confirmação do cliente não substitui a autorização de cada pessoa nem as obrigações da empresa perante a lei de proteção de dados; quem faz o vídeo responde mesmo que o cliente tenha confirmado. Fica para o advogado em janeiro (`../saida/12-perguntas-advogado.md`, pontos 16 a 21).
+
+As secções 3 e 4 abaixo (o que as políticas dizem e o que conferir) ficam como informação: ajudam a escolher entre serviços equivalentes e a responder ao advogado; **já não são condição para aceitar pedidos**.
+
+## 2. A cláusula (versão depois da decisão)
 
 ### 2.1 Nas condições e na landing (o cliente lê)
 
-> **Para onde vão as fotos.** Para fazer o vídeo, enviamos as fotos e as imagens de trabalho a fornecedores de serviços de inteligência artificial que trabalham por nossa conta. Alguns ficam fora da União Europeia, incluindo nos Estados Unidos; nesses casos a transferência é feita com as garantias que a lei prevê (cláusulas contratuais-tipo). Só usamos fornecedores obrigados por contrato a tratar as imagens apenas para gerar o vídeo, a não as usar para treinar os seus modelos e a apagá-las. A lista dos fornecedores e dos países é entregue com este texto e avisamos se mudar antes de o vosso vídeo ser feito.
+> **Para onde vão as fotos.** Para fazer o vídeo, as fotos e as imagens de trabalho são enviadas a serviços externos de inteligência artificial, alguns fora da União Europeia (por exemplo, nos Estados Unidos e na Ásia). Cada serviço trata as imagens segundo as suas próprias regras, que não controlamos: pode guardá-las durante algum tempo e usá-las para melhorar os seus sistemas. A lista dos serviços e dos países acompanha este texto.
 >
-> **Autorização.** Cada pessoa que aparece autoriza, por escrito e por áudio, o uso da sua imagem e este envio. Sem a autorização de todas, não começamos.
+> **A vossa confirmação.** Ao encomendar, confirmam que todas as pessoas que aparecem são adultas e que têm autorização de cada uma para as imagens serem enviadas a esses serviços. Sem essa confirmação, não fazemos o vídeo.
 >
-> **Apagamento.** As fotos, os recortes e os vídeos intermédios são apagados dos nossos sistemas até 30 dias depois da entrega; no mesmo prazo pedimos o apagamento a cada fornecedor (o prazo de guarda de cada um está na lista). Guardamos só o registo do pedido e a prova das autorizações, pelo prazo que a lei exige.
+> **Apagamento.** Do nosso lado, as fotos, os recortes e os vídeos intermédios são apagados até 30 dias depois da entrega. O que cada serviço externo guarda segue as regras dele.
 >
-> **Aviso de IA.** O vídeo é feito com inteligência artificial e leva um aviso visível a dizê-lo. Alguns fornecedores acrescentam ainda uma marca invisível que identifica o vídeo como gerado por IA.
+> **Aviso de IA.** O vídeo é feito com inteligência artificial e leva um aviso visível a dizê-lo.
 
-### 2.2 Na autorização de cada pessoa (substitui o ponto "IA externa: não autorizo")
+### 2.2 A confirmação obrigatória do cliente (frase a acrescentar à declaração do pedido)
 
-(Nos vídeos com fala, a autorização tem ainda o ponto "imagem e falas criadas por IA": ver `../saida/05-autorizacao-pessoa.md`, parte A2.)
+> "Confirmo que tenho autorização de cada pessoa que aparece para as imagens que envio serem passadas a serviços externos de inteligência artificial para fazer o vídeo."
 
-> **Fornecedores de IA:** autorizo que a minha foto seja enviada aos fornecedores de serviços de inteligência artificial indicados na lista que recebi, alguns fora da União Europeia (incluindo os Estados Unidos), **só para gerar este vídeo**. **Não autorizo** que a minha imagem seja usada para treinar modelos de inteligência artificial nem para qualquer outro fim.
+### 2.3 Na autorização de cada pessoa (ponto 3)
 
-### 2.3 O que estas frases obrigam a cumprir
+> **Serviços externos de IA:** autorizo que a minha foto seja enviada aos serviços externos de inteligência artificial indicados no aviso que recebi, alguns fora da União Europeia, para gerar este vídeo. Sei que cada serviço trata a imagem segundo as suas próprias regras, que o responsável não controla.
 
-*Corrigido depois da revisão às cegas: a primeira versão prometia "apagado nos sistemas dos fornecedores em 30 dias", o que nenhum fornecedor pesquisado garante por omissão (há registos de abuso guardados 55 dias, históricos de 90 dias, e a conta comum da Runway fala em até 3 anos para rostos). O texto promete agora o que depende de nós: apagar do nosso lado e pedir o apagamento.*
+(Nos vídeos com fala há ainda o ponto "imagem e falas criadas por IA": `../saida/05-autorizacao-pessoa.md`, parte A2.)
 
-Cada frase é uma promessa. Só são verdadeiras se: houver contrato de tratamento de dados com cada fornecedor; o fornecedor não treinar com as imagens; houver forma de apagar e o dono a usar; a lista de fornecedores existir e for entregue. **Enquanto um destes pontos falhar para um fornecedor, esse fornecedor não recebe fotos de clientes** (ou o texto não pode ser usado).
+### 2.4 Porque é que os textos já não prometem mais
+
+A primeira versão prometia fornecedores "obrigados por contrato a não treinar e a apagar". A pesquisa da secção 3 mostra que isso não é verdade para todos os serviços que dão a melhor qualidade. O dono escolheu a qualidade; por isso o texto diz só o que é verdade com qualquer serviço: as fotos vão para fora, cada serviço tem as suas regras, e nós apagamos do nosso lado.
 
 ## 3. O que as políticas públicas dizem (pesquisa de 2026-12-18)
 
@@ -47,7 +59,7 @@ Lido nas páginas públicas por um agente de pesquisa, com o endereço de cada f
 | Uso comercial dos vídeos | Permitido | termos gerais, ponto 4.4 |
 | **Não confirmado** | se a API tem termos próprios (as páginas que procurámos não existem); o que os modelos de terceiros revendidos fazem com as imagens; se há endpoint de apagamento; marca de origem nos vídeos | |
 
-**Leitura nossa:** com a conta comum, enviar rostos de clientes à Runway **não cumpre** a cláusula da secção 2 (pode treinar; sem acordo de tratamento; rosto guardado até 3 anos). Para usar a Runway com fotos de clientes é preciso o contrato Enterprise, ou uma resposta escrita da Runway a dizer o contrário.
+**Leitura nossa:** a conta comum da Runway é a que dá menos garantias (pode treinar; sem acordo de tratamento; rosto guardado até 3 anos). Por isso, para o mesmo modelo, prefere-se a fal.ai (secção 0).
 
 ### fal.ai
 
@@ -85,12 +97,12 @@ Lido nas páginas públicas por um agente de pesquisa, com o endereço de cada f
 
 | Caminho | Contrato de dados | Treino | Leitura nossa |
 |---|---|---|---|
-| Runway, conta comum (o que temos hoje) | não encontrado | **permitido pelos termos** | **não serve para fotos de clientes** |
+| Runway, conta comum (o que temos hoje) | não encontrado | **permitido pelos termos** | a que dá menos garantias; usar só quando o modelo não existir noutro lado |
 | Runway Enterprise | sim | proibido | serve; preço e mínimo desconhecidos, pede negociação |
-| fal.ai | sim, automático | sem frase clara | falta esclarecer treino e uso comercial por escrito |
+| fal.ai | sim, automático | sem frase clara | **a preferida para fotos de clientes** quando tem o mesmo modelo; falta esclarecer treino e uso comercial por escrito |
 | Google Vertex AI + voz contratada à parte | sim | proibido | o enquadramento mais sólido; dá mais trabalho técnico e tem menos modelos |
 
-## 4. O que o dono tem de conferir em cada fornecedor (antes da primeira foto de cliente)
+## 4. O que vale a pena conferir em cada fornecedor (informação; já não trava os pedidos)
 
 Para **cada** fornecedor que vá receber fotos (e para cada modelo de terceiros que ele revenda):
 
@@ -105,7 +117,7 @@ Para **cada** fornecedor que vá receber fotos (e para cada modelo de terceiros 
 9. **Marca de IA:** o fornecedor põe marca invisível ou metadados de origem? Não a retirar na montagem.
 10. **Conta e chave próprias deste projeto**, em nome da empresa, separadas das de outros projetos (a chave de testes é partilhada e será trocada antes de vender, como já ficou decidido).
 
-**Depois da conferência, o dono:** escreve a lista de fornecedores e países que acompanha a autorização; regista no sistema de consentimento que cada pessoa autorizou o envio a fornecedores (o registo já tem esse campo); leva ao advogado, em janeiro, as perguntas novas (`../saida/12-perguntas-advogado.md`, pontos 16 a 19).
+**Em qualquer caso, o dono:** escreve a lista de serviços e países que acompanha os textos (campo `fornecedores` de `landing/config.js` e `FORNECEDORES` do kit); regista no sistema de consentimento que cada pessoa autorizou o envio a fornecedores (o registo já tem esse campo); leva ao advogado, em janeiro, as perguntas novas (`../saida/12-perguntas-advogado.md`, pontos 16 a 21).
 
 ## 5. O que fica para o advogado
 

@@ -9,14 +9,14 @@
       ola: a => 'Olá! Quero um vídeo de Natal: ' + a + '.', vim: 'vim de',
       resta1: 'Resta 1 vaga para este Natal', restam: n => 'Restam ' + n + ' vagas para este Natal',
       esgotado: 'Esgotado para este Natal', lista: 'Entrar na lista de janeiro', listaAssunto: 'lista de janeiro',
-      faltaPrecos: 'preços por aprovar (ficha C2b)', faltaVideos: 'vídeos de exemplo', faltaForn: 'fornecedores de IA por conferir (ficha M2)', faltaModelo: 'vídeo-modelo completo por aprovar'
+      faltaPrecos: 'preços por aprovar (ficha C2b)', faltaVideos: 'vídeos de exemplo', faltaModelo: 'vídeo-modelo completo por aprovar'
     },
     br: {
       semvideo: t => 'Exemplo de "' + t + '" em preparação', exemplo: 'Exemplo: ',
       ola: a => 'Oi! Quero um vídeo de Natal: ' + a + '.', vim: 'vim de',
       resta1: 'Resta 1 vaga para este Natal', restam: n => 'Restam ' + n + ' vagas para este Natal',
       esgotado: 'Esgotado para este Natal', lista: 'Entrar na lista de janeiro', listaAssunto: 'lista de janeiro',
-      faltaPrecos: 'preços por aprovar (ficha C2b)', faltaVideos: 'vídeos de exemplo', faltaForn: 'fornecedores de IA por conferir (ficha M2)', faltaModelo: 'vídeo-modelo completo por aprovar'
+      faltaPrecos: 'preços por aprovar (ficha C2b)', faltaVideos: 'vídeos de exemplo', faltaModelo: 'vídeo-modelo completo por aprovar'
     }
   }[L];
 
@@ -68,7 +68,6 @@
   const faltas = [];
   for (const k of ['empresa', 'nif', 'morada', 'registo', 'email', 'ral', 'fornecedores']) if (/^\[/.test(CONFIG[k])) faltas.push(k);
   if (CONFIG.precos_provisorios) faltas.push(TXT.faltaPrecos);
-  if (!CONFIG.fornecedores_conferidos) faltas.push(TXT.faltaForn);
   if (!CONFIG.modelo_completo_aprovado) faltas.push(TXT.faltaModelo);
   if (!Object.values(CONFIG.videos).some(Boolean)) faltas.push(TXT.faltaVideos);
   if (faltas.length) { document.getElementById('faltas').textContent = faltas.join(', '); document.getElementById('rascunho').hidden = false; }

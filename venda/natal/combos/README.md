@@ -1,6 +1,6 @@
 # Natal em combos: oferta e funil
 
-Estado em 2026-12-18: rascunho para o dono; nada publicado, cobrado nem gasto. Segue as decisões C1 a C6 de `docs/decisoes.md` e a decisão "Produção de vídeo sai do PC local"; preços aprovados na ficha C2b (69 € / 99 € / 149 €). Fichas à espera do dono: M1 (vagas e prazo) e M2 (fornecedores e privacidade).
+Estado em 2026-12-18: rascunho para o dono; nada publicado, cobrado nem gasto. Segue as decisões C1 a C6 de `docs/decisoes.md` e a decisão "Produção de vídeo sai do PC local"; preços aprovados na ficha C2b (69 € / 99 € / 149 €). Ficha M2 (fornecedores e privacidade) respondida pelo dono em 2026-12-18; ficha M1 (vagas e prazo) à espera.
 
 | Arquivo | Para quê |
 |---|---|

@@ -47,4 +47,4 @@ Se abriu:
 > O pagamento é por transferência para a conta da empresa que passa a fatura. Não aceito pagamentos no meu número pessoal.
 
 ## "As minhas fotos ficam guardadas?"
-> São usadas só para fazer o teu vídeo. Para isso envio-as a fornecedores de serviços de IA que trabalham por minha conta, com contrato para não as usarem em mais nada nem para treinar modelos; a lista vai no aviso de privacidade. Apago-as do meu sistema até {{APAGAR_DIAS}} dias depois da entrega e, no mesmo prazo, peço o apagamento a cada fornecedor. Não controlo as cópias que ficam no teu telemóvel e nas cópias de segurança do WhatsApp.
+> Uso-as só para fazer o teu vídeo. Para isso envio-as a serviços externos de inteligência artificial (a lista vai no aviso de privacidade); cada serviço tem as suas regras, que eu não controlo. Do meu lado, apago-as até {{APAGAR_DIAS}} dias depois da entrega. Por isso te peço que confirmes que toda a gente que aparece sabe e autoriza. Não controlo as cópias que ficam no teu telemóvel e nas cópias de segurança do WhatsApp.

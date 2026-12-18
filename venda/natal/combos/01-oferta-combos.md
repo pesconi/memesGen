@@ -30,6 +30,7 @@ O cliente escolhe **um vídeo-modelo** e **um nível** de personalização. Não
 **De onde vêm os números dos serviços (preliminares, não medidos num vídeo inteiro):**
 - Preço por clipe nos primeiros testes pagos de 18/12 (registo da sessão que compara as rotas): cerca de 0,15, 0,60 e 0,90 dólares por clipe, conforme a ferramenta. Tentativa falhada também se paga (2 falhas custaram 0,60 dólares).
 - Inferência nossa: o Simples refaz 4 a 8 cenas, com até 3 tentativas por cena (12 a 24 clipes); o Moderado soma 2 cenas novas; o Freedom é um vídeo novo de 8 cenas mais os pedidos de mudança. Voz e música somam pouco.
+- **Estimativa mais recente do Simples: 12 a 27 dólares por vídeo** (`projetos/natal/roteiro-v2.md`, secção 10: 8 planos refeitos; 12 com a versão rápida do modelo de fala, 27 com a completa). **Ainda não medido.** Fica acima dos 5 a 20 € da tabela; com 27 dólares, a sobra do Simples desce para cerca de 30 € antes do anúncio. Não se muda preço nem se abre ficha por agora (indicação do maestro).
 - **A preencher** quando a sessão das rotas registar o custo de um vídeo inteiro em `docs/testes-qualidade.md`. Até lá não se muda preço: se a medição mostrar margem ruim ou folga, isso vai ao dono numa ficha.
 - O tempo do dono por pedido (conversa, conferir autorizações e rostos, ver a prévia, entregar e faturar) nunca foi medido.
 - Se o anúncio trouxer os pedidos ao custo previsto (10 € cada), desconta-se mais 10 € por vídeo.
@@ -39,7 +40,7 @@ O cliente escolhe **um vídeo-modelo** e **um nível** de personalização. Não
 - **Supervisão direta do dono:** nenhum vídeo sai sem ele o ver e aprovar.
 - **Declaração do cliente:** quem encomenda declara por escrito que pede expressamente o vídeo, que tem direito ao material que envia e que assume a responsabilidade pelo pedido e pelo uso (texto na landing page, secção "Condições").
 - **Autorização de cada pessoa retratada (N4):** a declaração do cliente não a substitui. Só adultos; cada pessoa envia do seu telemóvel a autorização escrita e um áudio; o dono confere os rostos.
-- **Privacidade (mudou):** as fotos **são enviadas a fornecedores de serviços de IA**, só para gerar o vídeo; cada pessoa autoriza isso por escrito; as fotos e os ficheiros intermédios são apagados dos nossos sistemas até 30 dias depois da entrega, e no mesmo prazo pede-se o apagamento a cada fornecedor. O texto novo e o que o dono tem de conferir em cada fornecedor estão em `05-privacidade-fornecedores.md`. **Nenhuma foto de cliente segue para um fornecedor antes dessa conferência** (ficha M2).
+- **Privacidade (mudou; resposta do dono à ficha M2):** as fotos **são enviadas a serviços externos de IA** para gerar o vídeo, e os textos dizem-no claramente, sem prometer o que esses serviços fazem com elas. **O cliente confirma no pedido que tem autorização de cada pessoa para esse envio** (obrigatório). Do nosso lado, as fotos e os ficheiros intermédios são apagados até 30 dias depois da entrega. O serviço escolhe-se pela qualidade; com o mesmo modelo, usa-se a fal.ai, que já inclui acordo de dados (`05-privacidade-fornecedores.md`).
 - **Prévia antes de pagar:** o cliente vê a prévia com marca de água e só paga se aprovar. O link de pagamento (Stripe) é enviado pelo dono nesse momento.
 - **Prazo:** até 72 horas depois da aprovação total (fotos, autorizações de todos e, conforme o nível, cenas, roteiro e quadros). O tempo de resposta do cliente não conta.
 - **Aviso de Natal:** pedidos até 23 ou 24 de dezembro; quem pede perto do Natal pode receber depois do dia 25. Diz-se a data prevista antes de começar.
@@ -69,7 +70,7 @@ O cliente escolhe **um vídeo-modelo** e **um nível** de personalização. Não
 1. **Um vídeo-modelo completo feito pela rota nova e aprovado pelo dono** (até agora há clipes soltos aprovados).
 2. **Rosto real com fala:** um rosto real, com autorização, parecido e com a boca certa, na rota nova. Sem isso, o Simples e o Moderado dos vídeos de Natal não se vendem; ficam o Dança e o Freedom sem falas de pessoas reais.
 3. **Sotaque de Portugal** na voz. Se falhar, o Pai Natal pt-PT sai sem falas (decisão do dono). Não se imita a voz de nenhuma pessoa real.
-4. **Fornecedores conferidos** (ficha M2): acordo de tratamento de dados, onde ficam os dados, não usar as imagens para treinar, como apagar; e a chave de produção própria deste projeto.
+4. **A confirmação do cliente e a lista de serviços** nos textos (ficha M2, respondida), e a chave de produção própria deste projeto.
 5. **Termos comerciais** de cada serviço lidos (uso comercial dos vídeos) e resposta do contabilista (condições que já vinham de antes).
 
 ## 6. O vídeo enviado é o anúncio

@@ -47,7 +47,7 @@ O dono pediu (resposta à ficha C1): "de um jeito que não seja possível o cara
 - **Exceção obrigatória:** no aviso de privacidade e na autorização de cada pessoa, a lei pede que se diga a quem os dados são enviados (os destinatários ou as categorias de destinatários; RGPD, artigo 13.º). Aí a lista dos fornecedores aparece com nome, numa página própria que o dono mantém atualizada (`05-privacidade-fornecedores.md`).
 - **Não dizer mal das aplicações de IA:** elas já fazem fala e mantêm personagens razoavelmente; dizer "não conseguem" é desmentível. O argumento é o trabalho (tentativas, montagem, conferência), não a incapacidade da ferramenta.
 - **Não prometer:** "qualidade de cinema", "igual a uma filmagem", "parecença garantida", "equipa" (é uma pessoa e um sistema), "as fotos não saem do nosso computador" (deixou de ser verdade), entrega antes do Natal sem data conferida.
-- **Dizer sempre:** que é feito com IA; que só aparecem adultos; que cada pessoa autoriza; que as fotos são enviadas a fornecedores de IA só para fazer o vídeo e apagadas depois.
+- **Dizer sempre:** que é feito com IA; que só aparecem adultos; que cada pessoa autoriza; que as fotos são enviadas a serviços externos de IA para fazer o vídeo e que, do nosso lado, são apagadas depois. **Não prometer** o que esses serviços fazem com as imagens (por exemplo, que não as usam para melhorar os seus sistemas): resposta do dono à ficha M2.
 - **Tratamento:** pt-PT por "vocês" (e "tu" em mensagem direta a conhecidos); pt-BR por "você". "Pai Natal", "consoada", "prendas", "telemóvel" em Portugal; "Papai Noel", "ceia", "presentes", "celular" no Brasil.
 
 ## 5. O que muda em cada texto
@@ -65,7 +65,7 @@ O dono pediu (resposta à ficha C1): "de um jeito que não seja possível o cara
 - **Um vídeo inteiro pela rota nova ainda não existe.** Há clipes soltos aprovados pelo dono. A promessa "as mesmas pessoas em todas as cenas" e "falas no sotaque certo" só entra em público depois de um vídeo-modelo completo aprovado por ele.
 - **Rosto real de cliente:** o teste com um rosto real a falar na rota nova não foi feito. Até lá vale a regra do plano: sem esse teste aprovado, não se vendem o Simples e o Moderado dos vídeos com fala.
 - **Custo por vídeo inteiro:** só há preço por clipe (secção 1 de `01-oferta-combos.md`). A margem real sai da medição da sessão que compara as rotas.
-- **Fornecedores:** nenhuma foto de cliente é enviada a um fornecedor antes de o dono conferir a lista de `05-privacidade-fornecedores.md` e de responder à ficha M2.
+- **Fornecedores (ficha M2, respondida):** o cliente confirma no pedido que tem autorização de cada pessoa para o envio das imagens a serviços externos de IA; o serviço escolhe-se pela qualidade. O risco legal que fica está em `05-privacidade-fornecedores.md`, secção 0.
 - **A autorização do kit foi escrita para o Dança** (só imagem, uma foto). Para os vídeos com fala há um texto novo, a parte A2 de `../saida/05-autorizacao-pessoa.md`, ainda sem revisão de jurista.
 - **Dois regimes de condições:** o kit (Dança, mensagem direta, transferência) e a landing (3 níveis, Stripe). Em pedidos da landing valem as condições da landing (`../README.md`). Falta gerar as condições completas para os 3 níveis.
 - **Português de Portugal:** a landing pt-PT usa "pré-visualização" e "guião"; o kit ainda tem brasileirismos ("rodada", "checar", "exclusão") por corrigir.

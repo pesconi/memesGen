@@ -14,7 +14,7 @@
 >
 > **O que o vídeo não tem:** fala nem voz; música famosa (a música é original); marcas, logos ou personagens conhecidos (as fantasias são desenhos originais); crianças ou adolescentes (só adultos aparecem).
 >
-> **As fotos:** para fazer o vídeo, a foto é enviada a fornecedores de serviços de IA, só para isso, e apagada 30 dias depois da entrega. Cada pessoa autoriza isso no texto que eu mando.
+> **As fotos:** para fazer o vídeo, a foto é enviada a serviços externos de inteligência artificial; do meu lado, apago em até 30 dias depois da entrega. Peço que você confirme que tem autorização de cada pessoa para isso, e cada uma recebe o texto de autorização que eu mando.
 >
 > **Importante:** o vídeo é feito com IA e leva um aviso dizendo isso. Não posso prometer um resultado exato: você vê a prévia, pode pedir 1 rodada de ajustes, e só paga se gostar.
 >

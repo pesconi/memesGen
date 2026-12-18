@@ -22,3 +22,4 @@ Os textos de Natal foram escritos sem revisão jurídica, a partir do rascunho d
 18. **Apagamento nos fornecedores.** A promessa "apagado até 30 dias depois da entrega, nos nossos sistemas e nos dos fornecedores" é cumprível com pedidos de apagamento, e que prova guardar?
 20. **Vídeos com fala.** O texto de autorização A2 (imagem com falas ditas por voz criada por IA, que não é a da pessoa) é suficiente? Pôr palavras na boca de uma pessoa real pede algo mais?
 19. **Lista de fornecedores.** Basta entregar a lista com a autorização e avisar das mudanças, ou cada mudança pede nova autorização?
+21. **Confirmação do cliente (resposta do dono à ficha M2, 2026-12-18).** O cliente confirma por escrito que tem autorização de cada pessoa para o envio das imagens a serviços externos de IA, e os textos dizem que cada serviço segue as suas próprias regras. Isto chega perante a lei de proteção de dados e o direito à imagem de cada pessoa? O que mais é preciso?

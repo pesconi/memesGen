@@ -42,7 +42,7 @@ Até aprovar a prévia pode desistir a qualquer momento, sem custo, porque ainda
 ## 6. As pessoas que aparecem no vídeo
 
 - **Só aparecem adultos.** Fotos com crianças ou adolescentes são recusadas.
-- **Cada pessoa autoriza por si**, do seu telemóvel: um texto fixo, por escrito, e um áudio curto com o nome e a frase "sou maior de idade e autorizo". A autorização inclui o envio da foto aos fornecedores de IA da secção 7. Quem encomenda não pode autorizar por outra pessoa.
+- **Cada pessoa autoriza por si**, do seu telemóvel: um texto fixo, por escrito, e um áudio curto com o nome e a frase "sou maior de idade e autorizo". A autorização inclui o envio da foto aos serviços externos de IA da secção 7. Quem encomenda não pode autorizar por outra pessoa.
 - Quem encomenda **recebe o ficheiro e pode partilhá-lo**. Se uma pessoa retirar depois a autorização, o prestador apaga as suas cópias, mas **não consegue recolher o vídeo que já foi entregue** a quem encomendou.
 - Por favor, **não envie fotos de pessoas que não sabem que estão a ser fotografadas para este fim.**
 
@@ -50,9 +50,10 @@ Até aprovar a prévia pode desistir a qualquer momento, sem custo, porque ainda
 
 - **Responsável pelo tratamento:** {{EMPRESA}}, NIF {{NIF}}, contacto {{EMAIL}}.
 - **Para quê:** só para produzir o seu vídeo e para guardar a prova das autorizações e do pedido. Fundamento: o consentimento de cada pessoa retratada e a execução do contrato.
-- **Para onde vão as fotos:** para fazer o vídeo, as fotos e as imagens de trabalho são enviadas a fornecedores de serviços de inteligência artificial que trabalham por conta do prestador. Alguns ficam fora da União Europeia, incluindo nos Estados Unidos; nesses casos a transferência é feita com as garantias que a lei prevê (cláusulas contratuais-tipo). O prestador só usa fornecedores obrigados por contrato a tratar as imagens apenas para gerar o vídeo, a não as usar para treinar os seus modelos e a apagá-las. Lista dos fornecedores e dos países: {{FORNECEDORES}}. Se a lista mudar antes de o seu vídeo ser feito, o prestador avisa.
+- **Para onde vão as fotos:** para fazer o vídeo, as fotos e as imagens de trabalho **são enviadas a serviços externos de inteligência artificial**, alguns fora da União Europeia (por exemplo, nos Estados Unidos e na Ásia). Cada serviço trata as imagens segundo as suas próprias regras, que o prestador não controla: pode guardá-las durante algum tempo e usá-las para melhorar os seus sistemas. Serviços usados e países: {{FORNECEDORES}}.
+- **A sua confirmação:** ao encomendar, confirma que tem autorização de cada pessoa que aparece para as suas imagens serem enviadas a esses serviços (secção 9). Sem essa confirmação, o pedido não é feito.
 - **Outras cópias:** as fotos podem passar pelos serviços que usa para as enviar (por exemplo, a aplicação de mensagens) e ficar em cópias no seu telemóvel e nas cópias de segurança dele, que o prestador não controla.
-- **Quanto tempo:** as fotos, os recortes e os vídeos intermédios são apagados dos sistemas do prestador **até {{APAGAR_DIAS}} dias depois da entrega**; no mesmo prazo o prestador pede o apagamento a cada fornecedor (o prazo de guarda de cada um está na lista). Guardamos apenas o registo do pedido (identificação, autorizações, aceitação destas condições, dados da fatura) pelo prazo exigido pela lei fiscal e para nos defendermos.
+- **Quanto tempo:** as fotos, os recortes e os vídeos intermédios são apagados dos sistemas do prestador **até {{APAGAR_DIAS}} dias depois da entrega**; O que cada serviço externo guarda segue as regras dele. Guardamos apenas o registo do pedido (identificação, autorizações, aceitação destas condições, dados da fatura) pelo prazo exigido pela lei fiscal e para nos defendermos.
 - **Direitos:** acesso, retificação, apagamento, oposição, retirar a autorização a qualquer momento (sem justificar e sem prejuízo) e portabilidade, por mensagem para {{EMAIL}}. Pode reclamar junto da CNPD (Comissão Nacional de Proteção de Dados, www.cnpd.pt).
 
 ## 8. Reclamações e litígios
@@ -64,4 +65,4 @@ Até aprovar a prévia pode desistir a qualquer momento, sem custo, porque ainda
 
 ## 9. Aceitação
 
-Para o pedido entrar na fila, responda por mensagem: **"Li as condições e aceito"**, mais a frase da secção 5. O prestador guarda a versão, a data e a hora.
+Para o pedido entrar na fila, responda por mensagem: **"Li as condições e aceito. Confirmo que todas as pessoas que aparecem são adultas e que tenho autorização de cada uma para as imagens que envio serem passadas a serviços externos de inteligência artificial para fazer o vídeo."**, mais a frase da secção 5. O prestador guarda a versão, a data e a hora.

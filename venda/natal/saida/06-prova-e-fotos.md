@@ -9,11 +9,11 @@ Para cada pedido, uma pasta **fora do repositório e fora das pastas de trabalho
 3. **A foto original recebida** e a **data e hora** em que chegou.
 4. O **registo de consentimento do sistema** (entrada de cada pessoa em `docs/consentimento.md`: adulto, imagem, uso privado, **envio a fornecedores de IA autorizado**, validade de 12 meses, prova, versão do texto assinado). **Sem esse registo, o pedido não gera.**
 5. A **lista de fornecedores** que foi enviada a cada pessoa (versão e data) e **o que foi enviado a cada fornecedor** (que fotos, em que dia), para poder apagar depois.
-6. A **data de exclusão** do pedido: entrega + 30 dias. Ponha-a no calendário no dia da entrega. Nesse dia apaga-se no PC **e** em cada fornecedor (pelo painel, pelo endpoint ou por pedido escrito), e guarda-se a prova do apagamento.
+6. A **data de exclusão** do pedido: entrega + 30 dias. Ponha-a no calendário no dia da entrega. Nesse dia apaga-se no PC; nos serviços externos apaga-se o que o serviço deixar apagar (não é promessa feita ao cliente).
 
 Nunca cole nada disto numa sessão do Claude. As sessões só leem o texto que os comandos devolvem. As fotos seguem para os fornecedores de vídeo pelo sistema, não por conversas com assistentes.
 
-**Antes do primeiro pedido:** os fornecedores têm de estar conferidos (lista em `combos/05-privacidade-fornecedores.md`, secção 4). Sem isso, nenhuma foto de cliente é enviada.
+**Antes de gerar:** o cliente tem de ter confirmado por escrito que tem autorização de cada pessoa para o envio das imagens a serviços externos de IA (resposta do dono à ficha M2). Entre serviços com o mesmo modelo, usa-se o que tem acordo de dados incluído (`combos/05-privacidade-fornecedores.md`).
 
 ## B. Cuidado com as fotos no telemóvel
 

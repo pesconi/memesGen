@@ -2,9 +2,150 @@
 
 ## Pendentes
 
+### Visão de produto: 3 decisões novas (V1, V2 e V3), escritas em 2026-12-18
+
+**Estado: as três à espera do dono. Nenhuma trava o Natal.** Vêm da análise da conversa do dono com o Gemini (fluxo entrevista → esboço → vídeo, marca, anfitrião "Galahad" e anúncio do casamento). A análise completa, com o roteiro em fases, está em `docs/visao-produto.md`. Nada foi gerado nem gasto. O nome real da empresa não está escrito aqui, de propósito: aparece como **[MARCA]**.
+
+### DECISÃO V1 — Com que nome o estúdio aparece em público
+
+**O que você está aprovando:** o nome que vai no anúncio, no Instagram, no site e na assinatura dos vídeos a partir de janeiro. A proposta que você trouxe é usar o nome da sua própria empresa, com o lema "Onde ideias selvagens ganham direção de cinema." Aprovar aqui **não** muda nada no Natal: a venda deste Natal continua sem marca nova, como você decidiu (N5), e o teste de anúncio continua com o nome provisório "Postal Vivo" (C4).
+
+**Por que agora:** a ficha antiga do nome do estúdio (F18) está sem resposta e todos os textos têm o nome em branco. Sem nome não há perfil, site definitivo, anúncio-conceito nem anfitrião com assinatura. Precisa sair até o início de janeiro para o trabalho de janeiro começar; antes disso, nada fica parado.
+
+**Contexto que você precisa saber:**
+- **O que NÃO muda com a escolha** (fato, das decisões N2 e C3): a fatura sai sempre da empresa, com o nome e o número fiscal dela; a atividade de produção de vídeo tem de ser acrescentada nas Finanças e o objeto social revisto em janeiro, de qualquer forma; a página de condições mostra sempre os dados da empresa; a empresa é sempre a responsável pelas fotos. Marca e nome da empresa podem ser diferentes: é o caso normal.
+- **O que muda é a reputação.** Com o mesmo nome, uma queixa pública de um consumidor (livro de reclamações, sites de queixas, comentários) ou um vídeo que dê polêmica aparece quando um cliente de software procura a sua empresa. Este risco já estava escrito na decisão N2 (inferência nossa).
+- **Nome de empresa registrado não é marca registrada.** O registro da empresa não impede outra pessoa de ter a mesma palavra como marca para vídeo ou entretenimento. Ninguém procurou ainda nas bases públicas de marcas de Portugal, da União Europeia e do Brasil. A busca é grátis; registrar custa uma taxa por país (valor não conferido).
+- **O domínio já existe**, mas hoje serve a empresa de software. Com o mesmo nome, o estúdio pode ficar num endereço separado dentro dele, para os dois públicos não se misturarem.
+- **A sessão que escreveu esta ficha não recebeu o nome real**, de propósito (regra: nome, NIPC e morada fora do Git). Por isso não avaliou se ele se lê e se escreve bem em Portugal e no Brasil, nem se o perfil nas redes está livre. Isso entra na conferência, depois da sua resposta.
+- Trocar de nome depois de publicar custa: perfil, endereço, condições, material já publicado (ficha F18).
+
+**Opções:**
+- **A) O nome da empresa, com espaço separado: "[MARCA] Estúdio" (ou parecido), num endereço próprio dentro do domínio que já existe, depois de uma busca nas bases de marcas (recomendada).**
+  - Ganho: custo zero e começo imediato; o nome do anúncio, do pagamento e da fatura é o mesmo, o que dá confiança a quem compra de uma marca desconhecida; aproveita a história e o lema de que você já gosta.
+  - Riscos: uma queixa ou polêmica do estúdio colar na empresa de software (chance baixa a média; impacto médio a alto para os clientes de software; mitigação: endereço separado e as regras de fotos já aprovadas). A busca achar uma marca igual na área de vídeo (chance desconhecida; nesse caso passa-se à B). Vender ou fechar o estúdio no futuro mexe no nome da empresa (chance baixa; impacto médio).
+  - Custo: 0 €; registro da marca, se quiser, é outra decisão. Dá para voltar atrás? Com custo, depois de publicar.
+- **B) Marca nova para o estúdio, apresentada como "um estúdio da [empresa]" no rodapé.** Uma sessão prepara 5 nomes conferidos, como previa a ficha F18.
+  - Ganho: as queixas e a fama do estúdio ficam no nome dele; o estúdio pode ser mudado, vendido ou fechado sem tocar na empresa; o nome pode dizer logo o que se vende.
+  - Riscos: começar do zero, sem a história do nome que você trouxe (certo; impacto médio). O cliente vê um nome no anúncio e outro na fatura (chance alta; impacto baixo, resolve-se com uma linha). Legalmente a empresa responde igual: a separação é de imagem, não de responsabilidade.
+  - Custo: domínio novo, cerca de 10 a 15 € por ano (valor não conferido), e alguns dias. Dá para voltar atrás? Com custo.
+- **C) O nome da empresa, sem separação: o estúdio entra no site e nos perfis que a empresa já tem.**
+  - Ganho: o mais rápido de todos.
+  - Riscos: os dois públicos misturados no mesmo site e no mesmo perfil (chance alta; impacto médio para os dois negócios); o risco de reputação da opção A, sem a mitigação.
+  - Custo: 0 €. Dá para voltar atrás? Com custo.
+- **D) Adiar para depois do balanço do Natal (26 a 30/12).**
+  - Ganho: decide-se já sabendo se houve vendas e que tipo de cliente apareceu.
+  - Riscos: janeiro começa sem nome; o anfitrião e o anúncio esperam (chance certa; impacto baixo se a resposta vier até dia 30).
+  - Custo: 0 €. Dá para voltar atrás? Sim.
+
+**Recomendação:** A, com duas condições: a busca nas bases de marcas não achar conflito, e o estúdio ficar num endereço separado do site de software. O nome já é seu, não custa nada e casa com a fatura. Se a ideia de uma queixa de consumidor aparecer junto ao nome da empresa de software o incomoda, a escolha certa é a B.
+**Segunda opinião (Fable, revisão às cegas):** SEGUNDA_OPINIAO_V1
+**Se você não responder:** nada muda. O Natal segue sem marca nova, e os textos continuam com o nome em branco.
+
+**Responda:** A, B, C ou D. Se for A ou C, a busca de marcas é feita a seguir e você recebe o resultado antes de qualquer publicação.
+
+---
+
+### DECISÃO V2 — Quem é o anfitrião do estúdio (o personagem que entrevista, apresenta o storyboard e assina a entrega)
+
+**O que você está aprovando:** o personagem que dá rosto ao estúdio. A ideia que você trouxe é o "Galahad Hawthorne", alfaiate e diretor britânico de Savile Row, de terno impecável, com o slogan "Peça ao Galahad. Ele realiza seu sonho." A ideia do anfitrião e do "alfaiate da imaginação" é boa; a pergunta é qual personagem. Aprovar aqui autoriza só escrever a ficha do personagem e, em janeiro, alguns desenhos de teste que custam centavos; nenhum vídeo.
+
+**Por que agora:** o anfitrião entra no anúncio-conceito, na página e na entrega dos vídeos. Sem ele, o anúncio (ficha V3) não pode ser produzido. Pode esperar até o início de janeiro.
+
+**Contexto que você precisa saber:**
+- **A sua regra permanente do projeto:** "personagens originais, sem copiar marcas".
+- **"Galahad" é o codinome do agente principal dos filmes Kingsman**, cuja organização se esconde atrás de uma alfaiataria em Savile Row, em Londres, e cuja imagem é o cavalheiro britânico de terno sob medida (conhecimento geral dos filmes, não pesquisado hoje). A cena mais famosa do primeiro filme é uma luta dentro de uma igreja, e o anúncio que você trouxe põe o Galahad numa igreja onde começa uma luta.
+- **A marca "KINGSMAN" é registrada** pela produtora dos filmes, incluindo vestuário (fato: registros públicos de marca). Não verificamos se "Galahad" sozinho é marca registrada.
+- **Leitura nossa (não é parecer de advogado):** "Galahad" é um nome da lenda do rei Artur e, sozinho, é livre; "Savile Row" é uma rua; alfaiate de terno é genérico. O problema é a soma, que quem viu os filmes reconhece na hora. Um processo contra um estúdio pequeno é pouco provável; uma queixa que derrube o anúncio ou o perfil é mais provável.
+- **Risco de rosto:** ao pedir a uma IA "alfaiate britânico de terno e óculos", ela tende a devolver alguém parecido com o ator do filme. Aí o problema passa a ser a imagem de uma pessoa real.
+- **Um anfitrião humano realista é difícil de produzir:** manter o mesmo rosto em todos os vídeos foi o ponto fraco de todos os serviços testados (fato: registro da sessão que compara os serviços), e você ainda não aprovou nenhuma fala gerada em português de Portugal.
+- **Um britânico a apresentar em português** pede um sotaque estrangeiro falso ou duas dublagens.
+- Nenhuma imagem dos personagens abaixo foi gerada, e os nomes ainda não foram conferidos nas bases de marcas.
+
+**Opções:**
+- **A) Tomé, o pássaro-alfaiate: um mascote desenhado (recomendada).** Existe um pássaro com este nome, que costura folhas com fios para fazer o ninho. Pequeno, desenhado no mesmo traço preto e branco dos esboços do storyboard, com um toque de cor (a fita métrica amarela ao pescoço) e uma claquete debaixo da asa; a linha do desenho sai do bico dele. Voz de narrador fora de cena, calorosa e rápida, em pt-PT e em pt-BR. Liga o lado "selvagem" do lema ao ofício de alfaiate.
+  - Ganho: não lembra filme nenhum nem pessoa nenhuma; não precisa de rosto igual nem de boca sincronizada; é barato; o traço dele é o traço do produto.
+  - Riscos: parecer infantil ou menos "cinema" do que você imaginou (chance média; impacto médio; mitigação: desenho sóbrio e ver 3 a 5 testes antes de fechar). Você não se reconhecer nele depois de ter gostado do Galahad (chance média).
+  - Custo: centavos em desenhos de teste, em janeiro. Dá para voltar atrás? Sim, antes de publicar.
+- **B) Um alfaiate ou costureira humano e original, de língua portuguesa.** Dois candidatos: **Mestre Anselmo** (cerca de 65 anos, colete e mangas arregaçadas, fita métrica ao pescoço, giz atrás da orelha, alfaiataria antiga de bairro com uma cadeira de realizador; voz de barítono calmo) ou **Aurora Bainha** (cerca de 55 anos, cabelo grisalho preso com um lápis, óculos de meia-lua, bata azul-petróleo, dedal dourado e megafone de realizadora; voz grave e bem-humorada).
+  - Ganho: guarda o cavalheiro (ou a mestra) alfaiate de que você gostou, longe do universo dos filmes; em Portugal, "realizador" é quem dirige o filme, e "ele realiza o seu sonho" ganha duplo sentido.
+  - Riscos: rosto que muda de vídeo para vídeo e fala pouco natural (chance média a alta; impacto alto na imagem de qualidade). Pessoa realista criada por IA em anúncio pede aviso de conteúdo gerado por IA (regra das redes; a lei europeia de IA a confirmar com o advogado).
+  - Custo: mais tentativas pagas em cada vídeo em que ele apareça (alguns dólares por cena, estimativa). Dá para voltar atrás? Com custo, depois de publicar.
+- **C) Sem anfitrião por agora:** o estúdio fala na primeira pessoa ("nós") e a entrega é assinada pelo estúdio.
+  - Ganho: nenhum risco e nenhum trabalho; decide-se com clientes reais.
+  - Riscos: perde-se o que torna a marca fácil de lembrar (chance alta; impacto médio); o anúncio-conceito tem de ser reescrito sem ele.
+  - Custo: 0 €. Dá para voltar atrás? Sim.
+- **D) Manter o "Galahad Hawthorne" como está.**
+  - Ganho: é a ideia que você trouxe, pronta.
+  - Riscos: semelhança reconhecível com Kingsman (chance alta de ser notada; impacto: de anúncio removido a carta de advogados); rosto parecido com o do ator; contraria a sua própria regra, que teria de ser mudada por você.
+  - Custo: 0 € agora; o custo é o risco. Dá para voltar atrás? Com custo, depois de publicar. Só recomendo com parecer de advogado antes.
+
+**Recomendação:** A. É a única que resolve a semelhança, o rosto e a fala de uma vez, e ainda mostra o produto (o esboço). Se você faz questão de um anfitrião humano, a B com o Mestre Anselmo, aceitando o custo de o manter igual. A D não recomendo.
+**Segunda opinião (Fable, revisão às cegas):** SEGUNDA_OPINIAO_V2
+**Se você não responder:** nenhum anfitrião é usado em lugar nenhum; os textos falam como "o estúdio".
+
+**Responda:** A, B (diga "Anselmo" ou "Aurora"), C ou D, ou uma letra com ajuste ("A, mas com outro nome").
+
+---
+
+### DECISÃO V3 — O anúncio-conceito do estúdio (o casamento em que a cliente decide a história)
+
+**O que você está aprovando:** a história do anúncio de apresentação do estúdio, para produzir em janeiro. Aprovar a história **não** autoriza gasto: a produção precisa de um valor seu, e só acontece depois de a marca (V1) e o anfitrião (V2) estarem escolhidos. Não tem relação com o vídeo-modelo de Natal (ficha R1), que segue o caminho dele.
+
+**Por que agora:** não trava nada antes de janeiro. Vem agora porque faz par com as outras duas, e porque a versão que você trouxe tem problemas que convém resolver antes de alguém começar a produzi-la.
+
+**A versão que você trouxe (9 cenas):** casamento na igreja; o Galahad entre os padrinhos; ele olha para a câmera e diz que a cliente decide tudo, até o que vem a seguir; 10 criminosos invadem; os noivos, armados, viram heróis de ação; luta estilizada e cômica; o padre conclui e há o beijo; o Galahad orgulhoso; cartão final com o slogan e a marca.
+
+**Contexto que você precisa saber:**
+- **A virada é boa e deve ficar:** o anfitrião quebra a quarta parede, diz que quem manda é a cliente, e a história muda de gênero. Mostra o produto em vez de o explicar.
+- **Regras de anúncios (páginas oficiais lidas em 18/12; as versões por país não coincidem em tudo):** a Meta (Instagram e Facebook) não aceita conteúdo "chocante, sensacionalista ou excessivamente violento" nem armas apontadas para quem vê; o TikTok não aceita armas perigosas "na vida real", com exceção para cenas de filmes e desenhos. Leitura nossa: a versão original não é claramente proibida, mas fica na zona em que a revisão automática rejeita ou limita, e uma conta de anúncios nova com rejeições pode ser restringida.
+- **Os geradores de vídeo recusam conteúdo assim:** um dos serviços já recusou um simples rosto realista nos nossos testes (fato). Armas, dez agressores e uma igreja juntos pedem recusas e tentativas pagas.
+- **Luta com muitas pessoas é o que a IA faz pior** (inferência nossa a partir dos testes): pessoas em contato e os mesmos rostos de plano para plano. O risco é sair com a "cara e cheiro de video de IA barato" que você reprovou no roteiro anterior.
+- **Luta de terno numa igreja é a cena mais conhecida do filme Kingsman** (ver a ficha V2).
+- **Igreja, padre e homens armados** são uma mistura sensível para o público católico de Portugal e do Brasil (inferência nossa).
+- **"A cliente decide tudo"** promete mais do que os níveis entregam (duração, número de mudanças, só adultos, sem marcas). Em anúncio, convém "a história é sua".
+- **Variante sem armas, "Quem manda é a noiva"** (cerca de 35 a 40 segundos, personagens inventados, só adultos; "o anfitrião" é o que você escolher na V2):
+  1. Cerimônia ao ar livre, numa quinta, ao fim da tarde. Tudo certinho e um pouco aborrecido; um convidado boceja.
+  2. Entre os padrinhos, o anfitrião, com um caderno de esboços fechado.
+  3. Ele vira-se para a câmera: "Neste filme, quem manda é ela. Até no que vem a seguir." Abre o caderno: lá dentro, o esboço em traço desta mesma cena.
+  4. A noiva sorri e vira a página. No esboço seguinte lê-se "ENTRA A FANFARRA". O desenho ganha cor e movimento.
+  5. Dez músicos de fanfarra irrompem pelo corredor, de bombo e trompetes.
+  6. Os noivos viram estrelas de musical: ele rodopia-a, o véu voa, os padrinhos entram na coreografia.
+  7. Plano largo e cômico: a avó dança com o trombonista, o celebrante marca o ritmo com o livro.
+  8. A noiva vira a página de volta. Silêncio; todos no lugar, despenteados. O celebrante: "Pode beijar a noiva." O beijo.
+  9. O anfitrião fecha o caderno, satisfeito. Cartão final com o slogan e a marca.
+- **Por que a variante serve melhor:** os dez "invasores" continuam a ser a surpresa; o esboço que vira filme mostra exatamente o que o cliente recebe; usa dança, que foi o que os serviços fizeram melhor nos testes e de que você gostou.
+- **Custo de produzir a variante** (estimativa nossa, nada medido): 40 a 120 dólares, com as tentativas. A versão com luta custaria mais, por causa das recusas e das cenas refeitas (não estimado).
+
+**Opções:**
+- **A) A variante "Quem manda é a noiva", para produzir em janeiro, depois da marca e do anfitrião, com um valor que você aprovar na altura (recomendada).**
+  - Ganho: mesma virada, sem os quatro riscos; o anúncio demonstra o esboço, que é a novidade do produto.
+  - Riscos: cenas de grupo a dançar ainda dão trabalho à IA, com rostos a mudar (chance média; impacto médio; mitigação: planos curtos e poucas pessoas em primeiro plano). Menos "explosivo" do que a versão de ação e pode chamar menos atenção (chance média; impacto médio). Um anfitrião humano a falar para a câmera depende de fala aprovada (chance média; com o mascote e narrador, este risco some).
+  - Custo: 0 € agora; 40 a 120 dólares na produção, com o seu ok. Dá para voltar atrás? Sim, até produzir.
+- **B) A sua versão, mas com luta de comédia sem armas** (buquês, bolo, cadeiras, os invasores atrapalhados).
+  - Ganho: fica a ação de que você gostou; some o problema das armas.
+  - Riscos: continua a ser a cena que a IA faz pior (chance alta; impacto alto na qualidade); continua a lembrar o filme se houver igreja e terno (chance média a alta); mais tentativas pagas.
+  - Custo: maior do que o da A (não estimado). Dá para voltar atrás? Sim, até produzir.
+- **C) A sua versão como está, com armas.**
+  - Ganho: a ideia original, sem mudanças.
+  - Riscos: anúncio rejeitado ou com entrega limitada (chance média a alta; impacto alto numa conta nova); recusas dos geradores (chance alta); semelhança com o filme (chance alta); cena de igreja com armas mal recebida (chance média).
+  - Custo: o maior dos três, e pode não ser publicável. Dá para voltar atrás? Sim, até produzir; o gasto não volta.
+- **D) Adiar o anúncio-conceito:** primeiro vender com os vídeos-modelo e, quando houver, com vídeos de clientes que autorizaram a divulgação.
+  - Ganho: nenhum gasto; o melhor anúncio de um estúdio sob medida são entregas reais.
+  - Riscos: a marca nova arranca sem uma peça de apresentação (chance certa; impacto médio); provas de clientes demoram, porque a autorização de divulgar é pedida depois e nem todos dão.
+  - Custo: 0 €. Dá para voltar atrás? Sim.
+
+**Recomendação:** A. Guarda o que a sua ideia tem de melhor e tira o que a pode derrubar. A produção fica para janeiro e para um valor seu.
+**Segunda opinião (Fable, revisão às cegas):** SEGUNDA_OPINIAO_V3
+**Se você não responder:** nada é produzido nem gasto; a variante fica escrita à espera.
+
+**Responda:** A, B, C ou D, ou uma letra com ajuste (por exemplo, trocar a fanfarra por outra "invasão").
+
+---
+
 ### Marketing depois da troca de rota: 2 decisões novas (M1 e M2), escritas em 2026-12-18
 
-**Estado: as duas à espera do dono.** Vêm da revisão do marketing para o posicionamento "customização total e simplificada", depois de a produção sair do PC local. A M2 trava a venda com fotos de clientes; a M1 pode esperar pelo primeiro pedido. Os textos de venda já foram reescritos e seguem, por agora, o que estava aprovado (5 vagas, 72 horas) e a regra mais prudente (nenhuma foto de cliente enviada a fornecedor não conferido).
+**Estado (2026-12-18, depois da resposta): M2 respondida pelo dono com um caminho próprio (a resposta está no fim da ficha e na tabela "Decididas"); M1 à espera.** O texto da ficha M2 abaixo é o que foi apresentado; vale a resposta. Vêm da revisão do marketing para o posicionamento "customização total e simplificada", depois de a produção sair do PC local. A M2 trava a venda com fotos de clientes; a M1 pode esperar pelo primeiro pedido. Os textos de venda já foram reescritos e seguem, por agora, o que estava aprovado (5 vagas, 72 horas) e a regra mais prudente (nenhuma foto de cliente enviada a fornecedor não conferido).
 
 ### DECISÃO M2 — Para que serviços de IA podem ir as fotos dos clientes, e com que texto de autorização
 
@@ -58,6 +199,8 @@
 
 **Responda:** A, B, C ou D, ou uma letra com ajuste ("A e B"), ou "explica melhor".
 
+**Resposta (2026-12-18): nenhuma das letras; caminho próprio do dono.** Palavras do usuário, repassadas pelo maestro: "não adianta ficar batendo na questão legal disso, o usuário vai confirmar que temos autorização para passar a imagem que ele mandou pra IA. Use o que temos de melhor". Como se aplica: (1) **o cliente confirma, no pedido, que tem autorização de cada pessoa para as imagens que envia serem passadas a serviços externos de IA**; a confirmação é simples e obrigatória, e sem ela não se gera; (2) **a escolha do serviço é pela qualidade**; (3) os textos dizem claramente que as fotos vão para serviços externos de IA e deixam de prometer o que esses serviços não garantem ("sem uso para treinar modelos", "obrigados por contrato", "apagado nos fornecedores"); (4) mantêm-se só adultos, o nosso apagamento em 30 dias, o aviso de IA e o texto de autorização que cada pessoa envia (decisão N4), agora sem promessas sobre os serviços; (5) escolha técnica do maestro: entre serviços com o mesmo modelo e qualidade, as fotos de clientes vão pela fal.ai e não pela conta comum da Runway, porque a fal já inclui acordo de tratamento de dados. Não se abre ficha nova sobre isto. **Risco que fica, dito às claras:** a confirmação do cliente não substitui a autorização de cada pessoa nem as obrigações da empresa perante a lei de proteção de dados (acordo com quem trata os dados, envio para fora da UE); quem faz o vídeo responde mesmo que o cliente tenha confirmado. Fica para o advogado, em janeiro (perguntas 16 a 21 do kit).
+
 ---
 
 ### DECISÃO M1 — Quantos pedidos aceitar por semana e que prazo prometer, agora que o limite é o seu tempo
@@ -69,6 +212,7 @@
 **Contexto que você precisa saber:**
 - **O seu tempo por pedido nunca foi medido.** Estimativa do plano de operação: 1 h 30 a 2 h num Simples, 2 h a 2 h 30 num Moderado, 2 h 30 a 3 h 30 num Freedom (conversa, conferir autorizações e rostos, ver a prévia, entregar, faturar).
 - **Nenhum vídeo inteiro foi feito ainda pela rota nova** (há clipes soltos que você aprovou). O tempo de montagem e de novas tentativas também não foi medido.
+- **Estimativa mais recente do Simples: 12 a 27 dólares por vídeo** (roteiro novo do vídeo de Natal, `projetos/natal/roteiro-v2.md`, seção 10; ainda não medido). Fica acima da estimativa abaixo; com 27 dólares, a sobra do Simples desce para cerca de 30 € antes do anúncio. Os preços não mudam por agora.
 - **Custo dos serviços (estimativa nossa a partir dos testes de 18/12, não medida num vídeo inteiro):** 0,15 a 0,90 dólares por clipe; 5 a 20 € por vídeo Simples, 8 a 28 € por Moderado, 15 a 40 € por Freedom. Antes, a placa custava só eletricidade. A sobra do Simples (54,81 € depois do IVA e da taxa de pagamento) passa a cerca de 35 a 50 €, ou 25 a 40 € se o anúncio custar os 10 € por pedido previstos. **Não proponho mexer nos preços agora:** a medição do custo de um vídeo inteiro está a ser feita por outra sessão; se mostrar margem ruim ou folga, vem numa ficha própria.
 - **O que as vagas pedem de si:** 5 Simples são 7 h 30 a 10 h suas; 8 são 12 a 16 h; 12 são 18 a 24 h, tudo numa semana em que também há o Natal.
 - **O teste de anúncio aprovado** considera "converteu" 6 pedidos pagos, mais do que as 5 vagas. Com 5 vagas, o 6.º pedido conta como sinal mesmo que fique na lista de janeiro.
@@ -1306,7 +1450,9 @@ As licenças não verificadas (ACE-Step, RIFE) não impedem o uso próprio. Prec
 
 | Data | Assunto | Decisão | Quem decidiu |
 |---|---|---|---|
-| 2026-12-18 | Landing em duas línguas | A página de venda passa a ter `index.html` (pt-PT) e `br.html` (pt-BR) com `config.js`, `pagina.js` e `estilo.css` partilhados, para os números ficarem num só lugar. A página fica como rascunho enquanto os fornecedores de IA não estiverem conferidos e não houver vídeo-modelo completo aprovado. O gerador do kit recusa as promessas antigas de processamento local. | técnica — decidida pelo maestro |
+| 2026-12-18 | Fotos de clientes em serviços externos de IA (ficha M2) | O cliente confirma, no pedido, que tem autorização de cada pessoa para as imagens serem enviadas a serviços externos de IA (confirmação simples e obrigatória). A escolha do serviço é pela qualidade. Os textos dizem claramente que as fotos vão para serviços externos e não prometem o que eles não garantem (em especial "sem uso para treinar modelos"). Mantêm-se só adultos e o nosso apagamento em 30 dias. Palavras do usuário: "não adianta ficar batendo na questão legal disso, o usuário vai confirmar que temos autorização para passar a imagem que ele mandou pra IA. Use o que temos de melhor". | usuário |
+| 2026-12-18 | Que serviço recebe as fotos de clientes | Entre serviços com o mesmo modelo e a mesma qualidade, preferir a fal.ai à conta comum da Runway para fotos de clientes, porque a fal já inclui acordo de tratamento de dados nos termos. | técnica — decidida pelo maestro |
+| 2026-12-18 | Landing em duas línguas | A página de venda passa a ter `index.html` (pt-PT) e `br.html` (pt-BR) com `config.js`, `pagina.js` e `estilo.css` partilhados, para os números ficarem num só lugar. A página fica como rascunho enquanto a lista dos serviços de IA não estiver preenchida e não houver vídeo-modelo completo aprovado. O gerador do kit recusa as promessas antigas de processamento local. | técnica — decidida pelo maestro |
 | 2026-12-18 | Produção de vídeo sai do PC local | Para de gerar vídeo no PC local. A produção passa a usar os melhores serviços de mercado (Runway, Veo, Kling, Seedance, ElevenLabs e outros), combinados pelo nosso sistema. O produto vendido é **customização total e simplificada**. O PC fica só com tarefas leves (montagem, legenda, fila). Consequências: os textos que prometiam "as fotos não saem do PC" precisam mudar (autorização de cada pessoa para envio a fornecedores e acordo de tratamento de dados com cada um); o custo por vídeo passa a ser variável por chamada; a capacidade deixa de depender da placa. Chaves em `.env.local`: a da Runway é a mesma do youtubeGen durante a validação e será trocada antes de vender. Palavras do usuário: "parar qualquer uso da máquina local pra gerar video, é impossível se tornar viável. vamos usar o que temos de melhor no mercado, assim sempre estaremos no auge de produção. O que vendemos é customização total e simplificada, vamos usar diversas ferramentas de IA que juntas entregam o resultado final pelo nosso sistema." | usuário |
 | 2026-12-18 | Qualidade acima do PC local; teste de modelos pagos | O dono reprovou a qualidade da venda 1 (rostos borrados, dança sem vida; "anos luz" da referência em `docs/referencia-realista.md`). Autorizou testar modelos pagos de vídeo (Kling, Veo, Seedance e similares) com **teto de 20 €** neste teste, além da rota local com guia de dança e da GPU alugada. Fotos de pessoas reais de clientes não vão a serviço externo neste teste: usar rostos inventados. Palavras do usuário: "Pode testar, quero o melhor resultado e que ainda faça o produto ser viável, usar meu PC era uma tentativa de maximixar o lucro, mas se não tiver qualidade, não existe venda, muito menos lucro." A regra "sem gasto" do perfil fica suspensa só até esse teto | usuário |
 | 2026-12-18 | C1 — vender ao público, com anúncio | Venda aberta ao público, sempre com supervisão direta do dono; o cliente declara que pediu expressamente o vídeo e assume a responsabilidade; a base "só o nome da família" sai: tudo é personalizado e com qualidade profissional. A N4 continua (autorização de cada pessoa retratada). "C1 - todos os videos terão minha supervisão direta, a pessoa tem que declarar que tem total responsabilidade sobre o vídeo, o sistema é quem criou o vídeo porém após expresso pedido do usuário final que assume responsabilidade por isso. Vamos seguir assim e depois analisamos melhor, uma imagem com o nome da familia não vai vender, tem que ser algo personalizavel, de um jeito que não seja possível o cara ir ao gemini e pedir um igual, tem que mostrar que trabalhamos e tornamos aquele video um video único com qualidade profissional. Isso atrai cliente, qualidade, profissionalizmo, carinho com o que está sendo feito." | usuário |

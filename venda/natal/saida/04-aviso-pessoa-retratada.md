@@ -12,9 +12,9 @@
 >
 > **Para quê:** só para esse vídeo. Não é usado para mais nada, nem para publicidade. Só é mostrado a terceiros se disseres que sim, num pedido à parte.
 >
-> **Para onde vai a tua foto:** para fazer o vídeo, a foto é enviada a fornecedores de serviços de inteligência artificial que trabalham por conta do responsável, alguns fora da União Europeia (incluindo os Estados Unidos), com as garantias que a lei prevê. Esses fornecedores estão obrigados por contrato a usar a foto **só para gerar este vídeo**, a não a usar para treinar os seus modelos e a apagá-la. Lista dos fornecedores e dos países: [LISTA DOS FORNECEDORES DE IA E PAÍSES]. A foto pode ainda ter passado pelas aplicações usadas para a enviar e ficar em cópias no telemóvel de quem a enviou, que não controlamos.
+> **Para onde vai a tua foto:** para fazer o vídeo, a foto **é enviada a serviços externos de inteligência artificial**, alguns fora da União Europeia (por exemplo, nos Estados Unidos e na Ásia). Cada serviço trata a imagem segundo as suas próprias regras, que não controlamos: pode guardá-la durante algum tempo e usá-la para melhorar os seus sistemas. Serviços usados e países: [LISTA DOS FORNECEDORES DE IA E PAÍSES]. A foto pode ainda ter passado pelas aplicações usadas para a enviar e ficar em cópias no telemóvel de quem a enviou, que não controlamos.
 >
-> **Por quanto tempo:** a tua foto, os recortes e os vídeos intermédios são apagados dos nossos sistemas até 30 dias depois da entrega; no mesmo prazo pedimos o apagamento a cada fornecedor (o prazo de guarda de cada um está na lista). Guardamos apenas a prova da tua autorização (o texto, o áudio e a data) pelo tempo necessário para provar que a pediram.
+> **Por quanto tempo:** a tua foto, os recortes e os vídeos intermédios são apagados dos nossos sistemas até 30 dias depois da entrega. O que cada serviço externo guarda segue as regras dele. Guardamos apenas a prova da tua autorização (o texto, o áudio e a data) pelo tempo necessário para provar que a pediram.
 >
 > **O vídeo final fica com quem encomendou**, que o recebe e pode partilhá-lo. Se retirares a autorização depois da entrega, apagamos as nossas cópias, mas **não conseguimos recolher o vídeo que já foi entregue**.
 >

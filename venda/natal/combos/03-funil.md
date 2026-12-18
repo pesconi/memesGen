@@ -8,7 +8,7 @@
 Reel ou anúncio (um vídeo-modelo, ou os bastidores de como se faz)
    → landing page em pt-PT ou pt-BR (escolhe o modelo e o nível; lê o prazo e as condições)
       → mensagem ao estúdio (WhatsApp ou e-mail): declaração do cliente, fotos
-         → autorização de cada pessoa que aparece (escrita + áudio; inclui o envio das fotos a fornecedores de IA)
+         → autorização de cada pessoa que aparece (escrita + áudio; inclui o envio das fotos a serviços externos de IA) e confirmação do cliente de que tem essa autorização
             → prévia com marca de água
                → aprova e paga pelo link (MB WAY, Multibanco ou cartão)
                   → vídeo final e fatura por e-mail, até 72 h depois da aprovação total
@@ -96,7 +96,7 @@ Não há compra direta na página: todos os vídeos têm pessoas reais, e por is
 - **Ficheiros:** `venda/natal/landing/index.html` (pt-PT) e `br.html` (pt-BR), com `estilo.css`, `pagina.js` e `config.js` ao lado. Sem dependências externas, sem cookies, sem pedidos a terceiros.
 - **Estrutura:** promessa → vídeos-modelo → os 3 níveis com preço → "porque não fazer sozinho numa aplicação" → como funciona → prazo (72 h e aviso de Natal) → IA e as vossas fotos → condições (com a declaração do cliente e a autorização de cada pessoa) → perguntas.
 - **A versão pt-BR** fala a brasileiros (em Portugal ou com família em Portugal), com o Papai Noel em primeiro lugar. Os preços são em euros e as condições são as mesmas, pela lei portuguesa. Anunciar a quem mora no Brasil não está decidido (`00-posicionamento.md`, secção 6).
-- **O que o dono preenche**, em `config.js` (um só lugar para as duas línguas): dados da empresa, entidade de resolução de litígios, link do livro de reclamações, WhatsApp (opcional), Instagram, data de fecho dos pedidos (23 ou 24), vagas, preços, a lista dos fornecedores de IA (para a secção de privacidade) e os ficheiros dos vídeos de exemplo. Os preços já são os aprovados (ficha C2b, opção A). Enquanto faltar alguma coisa, a página mostra a faixa amarela "RASCUNHO, NÃO PUBLICAR" e pede aos motores de busca que não a indexem. **A faixa também fica enquanto os fornecedores não estiverem conferidos** (`fornecedores_conferidos: false`, ficha M2) **e enquanto não houver um vídeo-modelo completo aprovado** (`modelo_completo_aprovado: false`; até lá a página esconde a frase "as mesmas pessoas em todas as cenas").
+- **O que o dono preenche**, em `config.js` (um só lugar para as duas línguas): dados da empresa, entidade de resolução de litígios, link do livro de reclamações, WhatsApp (opcional), Instagram, data de fecho dos pedidos (23 ou 24), vagas, preços, a lista dos fornecedores de IA (para a secção de privacidade) e os ficheiros dos vídeos de exemplo. Os preços já são os aprovados (ficha C2b, opção A). Enquanto faltar alguma coisa, a página mostra a faixa amarela "RASCUNHO, NÃO PUBLICAR" e pede aos motores de busca que não a indexem. **A faixa também fica enquanto a lista dos serviços externos de IA não estiver preenchida e enquanto não houver um vídeo-modelo completo aprovado** (`modelo_completo_aprovado: false`; até lá a página esconde a frase "as mesmas pessoas em todas as cenas").
 - **Todos os botões abrem uma conversa** (WhatsApp, se houver número; senão e-mail), já com o nível escolhido no texto. Com as vagas a 0, passam a "Entrar na lista de janeiro".
 - **Dados da empresa não entram no repositório:** o dono preenche uma cópia fora do projeto e publica essa cópia, com os MP4 ao lado.
 - **Onde publicar** (o dono cria a conta): alojamento de ficheiros estáticos que permita uso comercial. `docs/operacao.md` (secção 8) sugere o Cloudflare Pages, com a ressalva de confirmar os termos; o GitHub Pages e o plano grátis da Vercel não permitem uso comercial. Se a empresa já tem site, o mais rápido é uma pasta lá.
@@ -115,7 +115,7 @@ Junto ao pagamento, o cliente confirma: "Peço que o meu vídeo seja entregue j�
 
 ## 4. Teste de anúncio em Portugal (ficha C4, aprovada: "Sim, vamos a isso")
 
-**Só liga depois de os vídeos-modelo estarem aprovados pelo dono** e de a landing page estar publicada sem a faixa de rascunho. A faixa só sai com os fornecedores conferidos: **a ficha M2 trava também o anúncio.**
+**Só liga depois de os vídeos-modelo estarem aprovados pelo dono** e de a landing page estar publicada sem a faixa de rascunho. A faixa só sai com a lista dos serviços de IA preenchida e um vídeo-modelo completo aprovado.
 
 | Item | Valor |
 |---|---|
@@ -165,7 +165,7 @@ Como o pedido só é pago depois da prévia, "pedido pago" pode chegar dias depo
 2. ~~Responder à ficha C2b (os 3 preços).~~ Feito em 2026-12-18: 69 € / 99 € / 149 €.
 3. Confirmar com o contabilista que a empresa pode faturar "produção de vídeo personalizado" e como emitir as faturas.
 4. Abrir a conta Stripe em nome da empresa (20 a 30 minutos; os 5 passos estão na secção 3) e criar os 3 links de pagamento.
-5. Conferir cada fornecedor de IA e responder à ficha M2 (lista em `05-privacidade-fornecedores.md`): sem isso, nenhuma foto de cliente é enviada. Registar a empresa no livro de reclamações eletrónico (se ainda não tiver) e guardar o link.
+5. Preencher a lista dos serviços externos de IA e países (ficha M2 respondida: o cliente confirma a autorização; `05-privacidade-fornecedores.md`). Registar a empresa no livro de reclamações eletrónico (se ainda não tiver) e guardar o link.
 6. Criar o perfil de Instagram e a página de Facebook da empresa; ligar a conta de anúncios, com limite de gasto de 60 €.
 7. Preencher os dados da empresa numa cópia de `config.js`, fora do projeto, e publicar a pasta da landing com essa cópia.
 8. Publicar os Reels e submeter os anúncios.

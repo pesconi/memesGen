@@ -43,7 +43,7 @@ Desde 2026-12-18 a capacidade depende do tempo de supervisão do dono, não de m
 1. Mude `vagas_firmes`, `entrada_fecha`, `regra_de_parada` e `entrega_ate` em `parametros.json` e rode `gerar.ts`. Todos os textos mudam juntos.
 2. Releia à mão: `03` secção 4 (o prazo prometido), `07` ("Preciso para amanhã" e "Quanto tempo demora") e `10` (os passos com hora-limite).
 3. **Não prometa um prazo menor que o do plano** (ficha N3) sem ter medido a produção. Vender mais do que se entrega não tem conserto.
-4. **Desde 2026-12-18 a produção usa fornecedores de serviços de IA** (decisão do dono). Os textos `03` (secção 7), `04`, `05`, `06`, `07` e `10` já dizem que as fotos são enviadas a fornecedores, com autorização de cada pessoa. O gerador recusa as promessas antigas ("não vão a IA de terceiros", "processado no computador"). A lista de fornecedores entra pelo campo `FORNECEDORES` dos dados da empresa. **Nenhuma foto de cliente é enviada antes de o dono conferir os fornecedores** (`combos/05-privacidade-fornecedores.md`, ficha M2).
+4. **Desde 2026-12-18 a produção usa fornecedores de serviços de IA** (decisão do dono). Os textos `03` (secção 7), `04`, `05`, `06`, `07` e `10` já dizem que as fotos são enviadas a fornecedores, com autorização de cada pessoa. O gerador recusa as promessas antigas ("não vão a IA de terceiros", "processado no computador"). A lista de fornecedores entra pelo campo `FORNECEDORES` dos dados da empresa. **O cliente confirma no pedido que tem autorização de cada pessoa para esse envio** (resposta do dono à ficha M2; `combos/05-privacidade-fornecedores.md`). O gerador recusa também promessas sobre o que os serviços fazem com as imagens ("não treinam").
 
 ## Preencher os dados da empresa (fora do repositório)
 

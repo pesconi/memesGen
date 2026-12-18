@@ -19,11 +19,10 @@ const CONFIG = {
   livro: 'https://www.livroreclamacoes.pt/', // trocar pelo link da empresa depois do registo
   ral: '[ENTIDADE DE RESOLUÇÃO DE LITÍGIOS DE CONSUMO]',
   instagram: '',
-  // Fornecedores de IA que recebem as fotos: nome e país de cada um (a lei pede; é o único
-  // sítio da página onde aparecem nomes de fornecedores). Só passar a true depois da
-  // conferência de venda/natal/combos/05-privacidade-fornecedores.md (ficha M2).
-  fornecedores: '[LISTA DOS FORNECEDORES DE IA E PAÍSES]',
-  fornecedores_conferidos: false,
+  // Serviços externos de IA que recebem as fotos: nome e país de cada um (é o único sítio da
+  // página onde aparecem nomes de fornecedores). Resposta do dono à ficha M2: o cliente confirma
+  // que tem autorização para o envio; a escolha do serviço é pela qualidade.
+  fornecedores: '[LISTA DOS SERVIÇOS EXTERNOS DE IA E PAÍSES]',
   // true só depois de o dono aprovar um vídeo-modelo COMPLETO feito na rota nova, com as mesmas
   // pessoas em todas as cenas. Enquanto for false, a página esconde essa promessa e mantém a
   // faixa de rascunho.
