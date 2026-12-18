@@ -5,15 +5,15 @@ import { execFileSync } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
 
 const SR = 48000;
-const TAU = 2 * Math.PI;
+export const TAU = 2 * Math.PI;
 
 /** Acaso com semente: o mesmo vídeo sai sempre com o mesmo som. */
-function acaso(seed: number): () => number {
+export function acaso(seed: number): () => number {
   let s = seed >>> 0;
   return () => { s = (s + 0x6d2b79f5) >>> 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 }
 
-class Faixa {
+export class Faixa {
   l: Float64Array; r: Float64Array;
   constructor(segundos: number) { this.l = new Float64Array(Math.ceil(segundos * SR)); this.r = new Float64Array(this.l.length); }
   somar(t: number, x: Float64Array, ganho = 1, pan = 0): void {
@@ -36,10 +36,10 @@ class Faixa {
   }
 }
 
-const onda = (seg: number, f: (t: number, i: number) => number): Float64Array => Float64Array.from({ length: Math.round(seg * SR) }, (_, i) => f(i / SR, i));
+export const onda = (seg: number, f: (t: number, i: number) => number): Float64Array => Float64Array.from({ length: Math.round(seg * SR) }, (_, i) => f(i / SR, i));
 
 /** Corda dedilhada (Karplus-Strong). `sustento` perto de 1 = violão; menor = pizzicato. */
-function corda(hz: number, seg: number, sustento: number, brilho: number, seed: number): Float64Array {
+export function corda(hz: number, seg: number, sustento: number, brilho: number, seed: number): Float64Array {
   const rnd = acaso(seed), per = SR / hz, n = Math.floor(per), frac = per - n;
   const buf = new Float64Array(n + 2);
   let ant = 0;
@@ -55,7 +55,7 @@ function corda(hz: number, seg: number, sustento: number, brilho: number, seed: 
 }
 
 /** Soma de parciais com decaimento próprio: sino, louça, clique de metal. */
-const parciais = (seg: number, p: [hz: number, ganho: number, queda: number][]): Float64Array =>
+export const parciais = (seg: number, p: [hz: number, ganho: number, queda: number][]): Float64Array =>
   onda(seg, (t) => p.reduce((s, [hz, g, q]) => s + g * Math.sin(TAU * hz * t) * Math.exp(-q * t), 0) * Math.min(1, t * 2000));
 
 const NOTA = (semitonsDoLa4: number): number => 440 * 2 ** (semitonsDoLa4 / 12);
@@ -65,6 +65,20 @@ const G3 = NOTA(-14), B3 = NOTA(-10), D4 = NOTA(-7), G4 = NOTA(-2), B4 = NOTA(2)
 export interface Tempos {
   total: number; clique: number; cadeira: number; mesa: number; pilha: number; seguraNota: number; corte: number;
   fimConfissao: number; sorriso: number; porta: number; abre: number; cartao: number;
+}
+
+/** Cadeira arrastando no piso: prende e solta, com ressonância de madeira. */
+export function arrasto(dur: number, rnd: () => number): Float64Array {
+  const n = Math.round(dur * SR), x = new Float64Array(n);
+  let prox = 0;
+  for (let i = 0; i < n; i++) if (i >= prox) { x[i] = 1; prox = i + SR / ((95 + 55 * Math.sin(Math.PI * i / n)) * (0.85 + 0.3 * rnd())); } else x[i] = (rnd() * 2 - 1) * 0.05;
+  const y = new Float64Array(n);
+  for (const [hz, q, g] of [[310, 0.985, 0.5], [720, 0.985, 0.45], [1480, 0.98, 0.3], [2650, 0.97, 0.16]] as const) {
+    let a = 0, b = 0; const c = 2 * q * Math.cos(TAU * hz / SR);
+    for (let i = 0; i < n; i++) { const v = x[i]! + c * a - q * q * b; b = a; a = v; y[i]! += v * g * (1 - q) * 6; }
+  }
+  for (let i = 0; i < n; i++) y[i]! *= Math.min(1, i / (0.04 * SR)) * Math.min(1, (n - i) / (0.03 * SR));
+  return y;
 }
 
 export function efeitos(t: Tempos, saida: string): void {
@@ -79,19 +93,7 @@ export function efeitos(t: Tempos, saida: string): void {
   // Interruptor: mola e batente
   const clique = onda(0.06, (x) => (rnd() * 2 - 1) * Math.exp(-420 * x) + 0.7 * Math.sin(TAU * 1900 * x) * Math.exp(-150 * x) + 0.6 * Math.sin(TAU * 320 * x) * Math.exp(-90 * x));
   f.somar(t.clique, clique, 0.4, -0.5); f.somar(t.clique - 0.028, clique, 0.12, -0.5);
-  // Cadeira arrastando no piso: prende e solta, com ressonância de madeira
-  {
-    const dur = t.mesa - t.cadeira, n = Math.round(dur * SR), x = new Float64Array(n);
-    let prox = 0;
-    for (let i = 0; i < n; i++) if (i >= prox) { x[i] = 1; prox = i + SR / ((95 + 55 * Math.sin(Math.PI * i / n)) * (0.85 + 0.3 * rnd())); } else x[i] = (rnd() * 2 - 1) * 0.05;
-    const y = new Float64Array(n);
-    for (const [hz, q, g] of [[310, 0.985, 0.5], [720, 0.985, 0.45], [1480, 0.98, 0.3], [2650, 0.97, 0.16]] as const) {
-      let a = 0, b = 0; const c = 2 * q * Math.cos(TAU * hz / SR);
-      for (let i = 0; i < n; i++) { const v = x[i]! + c * a - q * q * b; b = a; a = v; y[i]! += v * g * (1 - q) * 6; }
-    }
-    for (let i = 0; i < n; i++) y[i]! *= Math.min(1, i / (0.04 * SR)) * Math.min(1, (n - i) / (0.03 * SR));
-    f.somar(t.cadeira, y, 0.55, -0.1);
-  }
+  f.somar(t.cadeira, arrasto(t.mesa - t.cadeira, rnd), 0.55, -0.1);
   const prato = parciais(0.5, [[880, 0.5, 26], [2130, 0.45, 20], [3420, 0.3, 24], [5210, 0.16, 30], [140, 0.9, 38]]);
   f.somar(t.mesa + 0.02, prato, 0.28);
   f.somar(t.pilha, parciais(0.4, [[1240, 0.5, 22], [2780, 0.5, 18], [4330, 0.3, 22], [6100, 0.15, 30]]), 0.24, 0.1);

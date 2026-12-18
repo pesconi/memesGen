@@ -99,3 +99,49 @@ O roteiro previa 64 s e 10,05 US$ numa passagem. Se metade dos clipes precisar d
 Se o dinheiro apertar, os planos 2, 12 e 15a também passam a imagem parada com aproximação: menos 1,41 US$ por passagem.
 
 **Pedido Simples: 4 planos de cliente.** 2 (surpresa), 9 (sobrancelha), 14 (sorriso) e 18 (a mesa cheia). São 12 s, 1,88 US$ numa passagem, mais cerca de 0,50 US$ de imagens. O plano 4 sai porque o som da cadeira já dá a ordem; o 12, porque a confissão pode correr direto até o sorriso.
+
+## Quinta rodada (2026-12-18): ensaio da história contínua
+
+O dono rejeitou a montagem da primeira versão: cortes demais, sem continuidade. O `roteiro-v4.md` conta a mesma noite em 4 tomadas longas. O ensaio está em `cenas/prova/para-ver/ensaio-v2-celular.mp4` (41 s). **Nenhum clipe do Kling 4 foi gerado nesta rodada.** Gasto: **1,96 US$** de 2 (total 15,88 de 21): 2 cozinhas e 2 quadros no Nano Banana 2 (0,32), 26 quadros no Seedream 4.5 (1,04) e 12 trechos no Wan 2.2 turbo (0,60).
+
+### O que a fal.ai permite (esquema publicado, lido em 2026-12-18)
+
+| Recurso | `kling/v4/image-to-video` | `kling/v4/reference-to-video` |
+|---|---|---|
+| Duração | 3 a 30 s | 3 a 30 s |
+| Quadro inicial, final e até 8 intermediários | sim | sim |
+| Voz fixa (`voice_ids`) | **não** | **sim, na mesma chamada** |
+| Preço a 720p | 0,157 US$/s | o mesmo, sem vídeo de referência |
+
+- **As quatro tomadas usam o `reference-to-video`**, com voz e quadros juntos. O esquema aceita e não lista conflito, mas **a combinação ainda não foi testada**.
+- Não há campo para dizer em que segundo cada quadro intermediário aparece. O modelo decide; a página não diz como.
+- Plano B, se voz e intermediários não funcionarem juntos: gerar só com início, fim e voz, dividindo a tomada num quadro-chave.
+
+### Quadros-chave
+
+- Treze quadros: 1a a 1d, 2a a 2c, 3a a 3c e 4b a 4d (a tomada 4 abre no 3c). Textos em `scripts/ensaio-prova.ts`.
+- **O que manteve cozinha, luz e posições iguais:** mandar o quadro anterior como referência de enquadramento, com o rosto do cliente borrado. O rosto vem sempre das fotos, nunca de um quadro gerado.
+- A corrigir antes do vídeo final: no 2c, o prato vira uma ave inteira; no 4b e no 4c, o rosto do cliente fica de lado demais; no 4b, o bilhete aparece em branco; no 3b, o filtro de barro some; a travessa da ceia muda no 4d. São cerca de 6 imagens, 0,24 US$.
+
+### O modelo barato não serviu para testar as ligações
+
+O Wan 2.2 turbo aceita rosto e quadro final, e cada vídeo tem 5 s, sem ajuste. Em **10 de 12 trechos ele ignorou o quadro inicial** e já abriu no quadro final. Trocar o tamanho das imagens não mudou nada (2 tentativas); a causa é desconhecida. Só o 1a → 1b e o 2a → 2b fizeram o caminho inteiro, e com defeito: o Papai Noel sai de quadro no primeiro, e um homem diferente aparece no segundo. **Esses pontos viraram fusões na montagem.** O ensaio prova a ordem, o enquadramento, o ritmo, a legenda e o som; **não prova** os movimentos de sentar, entrar na cozinha e recuar a câmera.
+
+### Custo do vídeo final
+
+| Tomada | Segundos | Uma passagem | Risco | Por quê |
+|---|---|---|---|---|
+| 1, o flagrante | 10 | 1,57 | alto | ponta dos pés, cliente entrando no quadro e susto, tudo junto |
+| 2, o prato | 9 | 1,41 | alto | câmera sobe do prato aos dois; sentar e pegar o garfo; o bilhete tem de continuar legível |
+| 3, nunca ninguém | 11 | 1,73 | médio | pouca ação, mas três falas e dois rostos de perto |
+| 4, a família | 10 | 1,57 | muito alto | quatro rostos, duas pessoas andando e sentando |
+| **Total** | **40** | **6,28** | | |
+
+- Uma passagem: **6,28 US$**. Com uma repetição de cada tomada: **12,56 US$**. Mais 0,24 de quadros corrigidos.
+- Restam **5,12 US$** dos 21. **Não cobre uma passagem:** faltam 1,40; com uma repetição de tudo, faltam 7,68.
+- A luz se acende na montagem: a tomada 1 é gerada inteira com a lâmpada acesa e escurecida até o clique. É um risco a menos.
+- Ordem sugerida: gerar a tomada 3 primeiro (1,73). É a mais calma e responde se voz e quadros intermediários funcionam juntos.
+
+### Por cliente
+
+O cliente aparece nas quatro tomadas, então **todas são refeitas em cada pedido**: 6,28 US$ numa passagem, mais cerca de 0,50 de quadros. Com uma repetição de tudo, perto de 13 US$. No roteiro v3 o pedido Simples refazia 4 planos curtos, 1,88 US$. A história contínua custa cerca de 3 vezes mais por pedido em vídeo; os preços de venda foram pensados antes disso.

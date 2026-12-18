@@ -246,12 +246,12 @@ function listarClipes() {
 }
 
 /** Textos do cartão final. O nome da família vem do pedido, fora do Git; "Silva" é só o exemplo. */
-export function cartaoFinal(idioma: 'pt' | 'en' = 'pt', pedido = `${BASE}/pedido.json`): { texto: string; aviso: string } {
+export function cartaoFinal(idioma: 'pt' | 'en' = 'pt', pedido = `${BASE}/pedido.json`): { texto: string; aviso: string; familia: string } {
   const lido = existsSync(pedido) ? (JSON.parse(readFileSync(pedido, 'utf8')) as { familia?: string }) : {};
   const familia = lido.familia?.trim() || 'Silva';
   return idioma === 'pt'
-    ? { texto: `Sempre cabe mais um prato.\nFeliz Natal da família ${familia}`, aviso: 'Feito com IA' }
-    : { texto: `There's always room for one more plate.\nMerry Christmas from the ${familia} family`, aviso: 'Made with AI' };
+    ? { texto: `Sempre cabe mais um prato.\nFeliz Natal da família ${familia}`, aviso: 'Feito com IA', familia }
+    : { texto: `There's always room for one more plate.\nMerry Christmas from the ${familia} family`, aviso: 'Made with AI', familia };
 }
 
 const FONTE = 'C\\:/Windows/Fonts/arialbd.ttf';

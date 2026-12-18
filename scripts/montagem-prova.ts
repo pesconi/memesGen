@@ -38,12 +38,12 @@ interface Corte {
 const CLIQUE = 1.5;
 // A lâmpada do quadro já nasce acesa: antes do clique, escurece só o vidro dela (posição no clipe de 720x1280)
 const VIDRO = 'exp(-pow(pow((X-379)/37,2)+pow((Y-420)/45,2),3))';
-const LAMPADA_APAGADA = `geq=lum='lum(X,Y)*(1-0.5*${VIDRO})':cb='128+(cb(X,Y)-128)*(1-0.8*${VIDRO.replaceAll('X-', '2*X-').replaceAll('Y-', '2*Y-')})':cr='128+(cr(X,Y)-128)*(1-0.8*${VIDRO.replaceAll('X-', '2*X-').replaceAll('Y-', '2*Y-')})':enable='lt(t,${CLIQUE})'`;
+export const lampadaApagada = (clique: number) => `geq=lum='lum(X,Y)*(1-0.5*${VIDRO})':cb='128+(cb(X,Y)-128)*(1-0.8*${VIDRO.replaceAll('X-', '2*X-').replaceAll('Y-', '2*Y-')})':cr='128+(cr(X,Y)-128)*(1-0.8*${VIDRO.replaceAll('X-', '2*X-').replaceAll('Y-', '2*Y-')})':enable='lt(t,${clique})'`;
 
 /** Trechos escolhidos depois de ver os clipes quadro a quadro. */
 export const CORTES: Record<string, Corte> = {
   // No escuro, meia velocidade até o clique; ele se assusta logo depois que a luz acende
-  1: { de: 0, filtro: `setpts='if(lt(T,0.7),PTS*${CLIQUE}/0.7,PTS+${(CLIQUE - 0.7).toFixed(2)}/TB)',${LAMPADA_APAGADA},eq=brightness=-0.09:saturation=0.5:enable='lt(t,${CLIQUE})',colorbalance=rs=-0.14:bs=0.16:rm=-0.12:bm=0.12:enable='lt(t,${CLIQUE})'` },
+  1: { de: 0, filtro: `setpts='if(lt(T,0.7),PTS*${CLIQUE}/0.7,PTS+${(CLIQUE - 0.7).toFixed(2)}/TB)',${lampadaApagada(CLIQUE)},eq=brightness=-0.09:saturation=0.5:enable='lt(t,${CLIQUE})',colorbalance=rs=-0.14:bs=0.16:rm=-0.12:bm=0.12:enable='lt(t,${CLIQUE})'` },
   2: { de: 0.5 },
   3: { de: 0.95, fala: [1.45, 2.4] },
   4: { de: 0.3 },
@@ -78,7 +78,7 @@ export const quadrosDoPlano = (p: { ini: number; fim: number }): number => Math.
 
 const ff = (args: string[]) => execFileSync('ffmpeg', ['-y', '-v', 'error', ...args], { stdio: ['ignore', 'inherit', 'inherit'] });
 const duracao = (arq: string) => Number(execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=duration', '-of', 'csv=p=0', arq], { encoding: 'utf8' }));
-function volume(arq: string, filtro = ''): { lufs: number; picoDb: number } {
+export function volume(arq: string, filtro = ''): { lufs: number; picoDb: number } {
   const r = spawnSync('ffmpeg', ['-nostdin', '-hide_banner', '-i', arq, '-vn', '-af', `${filtro}ebur128=peak=true:framelog=quiet`, '-f', 'null', '-'], { encoding: 'utf8' });
   return lerEbur128(r.stderr);
 }
@@ -112,7 +112,7 @@ function segmento(id: string): string {
   return saida;
 }
 
-const quebrar = (s: string, max = 22): string => {
+export const quebrar = (s: string, max = 22): string => {
   if (s.length <= max) return s;
   const pal = s.split(' ');
   let melhor = 1;

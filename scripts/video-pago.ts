@@ -25,14 +25,17 @@ export interface Producao {
   teto: number;
   /** Limite da etapa em curso; some ou aumenta quando o dono libera a etapa seguinte. */
   tetoEtapa?: number;
-  /** Planos com vídeo liberado pelo dono (nome do arquivo de saída, sem extensão); true = todos. */
-  video: true | string[];
+  /** Planos com vídeo liberado pelo dono (nome do arquivo de saída, sem extensão, em lista ou padrão); true = todos. */
+  video: true | string[] | RegExp;
+  /** Modelos de vídeo liberados na etapa; ausente = todos. */
+  modelosVideo?: string[];
 }
 
 export const PRODUCOES: Record<string, Producao> = {
   qualidade: { livro: 'cenas/qualidade/gastos.jsonl', teto: TETO_USD, video: true },
-  // Vídeo-prova de Natal: 21 US$ no total. Acima de 17, avisar antes. Quadros aprovados pelo dono: todos os planos liberados.
-  prova: { livro: 'cenas/prova/gastos.jsonl', teto: 21, tetoEtapa: 17, video: true },
+  // Vídeo-prova de Natal: 21 US$ no total. Etapa do ensaio (roteiro v4): 2 US$ sobre os 13,92 já gastos, só trechos
+  // baratos (t1a, t1b...). Nenhum clipe do vídeo final é gerado antes de o dono aprovar o ensaio.
+  prova: { livro: 'cenas/prova/gastos.jsonl', teto: 21, tetoEtapa: 15.92, video: /^t\d[a-z]$/, modelosVideo: ['wan22turbo'] },
 };
 
 /** Lança erro se a chamada passar do teto da produção ou do limite da etapa. `reservado` = chamadas em curso. */
@@ -52,7 +55,8 @@ const CHAVE: Record<Servico | 'eleven', string> = { fal: 'FAL_KEY', runway: 'RUN
 
 /** Trava os clipes que o dono ainda não liberou e impede pagar de novo um clipe que já existe. */
 export function exigirVideoLiberado(p: Producao, saida: string): void {
-  if (p.video !== true && !p.video.includes(basename(saida, '.mp4'))) {
+  const nome = basename(saida, '.mp4');
+  if (p.video !== true && !(p.video instanceof RegExp ? p.video.test(nome) : p.video.includes(nome))) {
     throw new Error(`vídeo não liberado para "${basename(saida)}": primeiro o dono aprova`);
   }
   if (existsSync(saida)) throw new Error(`${saida} já existe; repetir um clipe é decisão à parte`);
@@ -64,6 +68,8 @@ interface Modelo {
   endpoint: string;
   /** US$ por segundo de vídeo, com e sem áudio, do preço publicado (2026-12-18). */
   usdPorSeg: { audio: number; mudo: number };
+  /** Preço fixo por vídeo, quando o modelo não cobra por segundo. */
+  usdPorVideo?: number;
   duracoes: number[];
   precisaGuia?: boolean;
   /** Exige voz criada com `criar-voz` (o prompt cita @Voice1). */
@@ -90,6 +96,12 @@ export const MODELOS: Record<string, Modelo> = {
     servico: 'fal', endpoint: 'kling/v4/reference-to-video',
     usdPorSeg: { audio: 0.157, mudo: 0.157 }, duracoes: [3, 4, 5, 6, 7, 8, 9, 10], aceitaFim: true, precisaVoz: true,
     corpo: (p) => ({ start_image_url: p.img, ...(p.fim && { end_image_url: p.fim }), voice_ids: [p.voz], prompt: p.prompt, duration: p.seg, resolution: '720p', aspect_ratio: '9:16' }),
+  },
+  wan22turbo: {
+    // Só ensaio de movimento: 0,05 US$ por vídeo a 480p, mudo e sem duração ajustável (sai com 5 s). A fal.ai desliga em 2027-01-04
+    servico: 'fal', endpoint: 'fal-ai/wan/v2.2-a14b/image-to-video/turbo',
+    usdPorSeg: { audio: 0, mudo: 0 }, usdPorVideo: 0.05, duracoes: [5], aceitaFim: true,
+    corpo: (p) => ({ image_url: p.img, ...(p.fim && { end_image_url: p.fim }), prompt: p.prompt, resolution: '480p', aspect_ratio: '9:16' }),
   },
   veo31fast: {
     servico: 'fal', endpoint: 'fal-ai/veo3.1/fast/image-to-video',
@@ -171,6 +183,7 @@ export const MODELOS: Record<string, Modelo> = {
 export const USD_POR_CARACTERE_VOZ = 0.0003;
 
 export function custoEstimado(m: Modelo, seg: number, audio: boolean): number {
+  if (m.usdPorVideo) return m.usdPorVideo;
   return Math.round(m.usdPorSeg[audio ? 'audio' : 'mudo'] * seg * 1000) / 1000;
 }
 
@@ -270,6 +283,7 @@ async function executar(m: Modelo, p: Pedido, saida: string, aoEnviar: () => voi
 export async function gerar(prod: Producao, nome: string, imagem: string, saida: string, seg: number, prompt: string, audio: boolean, guia?: string, fim?: string, voz?: string) {
   exigirVideoLiberado(prod, saida);
   const m = MODELOS[nome];
+  if (prod.modelosVideo && !prod.modelosVideo.includes(nome)) throw new Error(`${nome} não está liberado nesta etapa`);
   if (!m) throw new Error(`modelo desconhecido: ${nome} (use: ${Object.keys(MODELOS).join(', ')})`);
   if (fim && !m.aceitaFim) throw new Error(`${nome} não aceita quadro final`);
   if (m.precisaVoz && !voz) throw new Error(`${nome} precisa de uma voz criada com criar-voz`);
