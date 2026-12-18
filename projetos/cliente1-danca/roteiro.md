@@ -142,10 +142,11 @@ Descartados: Topaz (0,08 por imagem, sai do ar em 2027-01-16) e Clarity (redesen
 - **Medido no PC, sem abrir as imagens:** reduzidas ao tamanho da foto, as 13 restauradas coincidem com ela (0,993 a 0,997 de 1) no mesmo enquadramento. As 6 reconstruídas mudam o enquadramento e coincidem menos: 0,97 no P5, 0,86 no P4, 0,79 no P1, 0,69 no P2, 0,65 no P3 e 0,51 no P6. Isso mede a imagem, **não a semelhança**.
 - **Escolha do dono:** A, D, G, K, N, Q. São as seis do CodeFormer, a rota que menos muda a foto. Estão em `cenas/cliente1/rosto-mestre/aprovado/` e entram sempre junto do recorte original.
 
-### Próximo passo: os seis já vestidos
+### Os seis já vestidos
 
-`node scripts/vestidos-cliente1.ts gerar` faz uma imagem por pessoa, com roupa, terraço e luz do filme (6 x 0,04 = **0,24 US$**, até 0,75 com repetições), e `folha` monta o retrato ao lado do resultado. **Ainda não gerado.** O terraço vazio (`cenario/terraco.png`) foi feito no PC a partir da foto, então a foto do grupo não sai daqui.
-- **Escolha:** por letra, pelo dono. Quem ficar sem versão boa usa só o recorte original e planos mais abertos.
+Uma imagem por pessoa com roupa, terraço e luz do filme (0,24 US$). **O dono aprovou os seis:** "Todos parecidos" (2026-12-18). Essas imagens **não** viram referência: os quadros partem sempre do retrato aprovado e do recorte original. Falta corrigir no figurino os emblemas de P2, P3, P4 e P5.
+
+O terraço vazio foi feito no PC a partir da foto; a foto do grupo não sai daqui.
 
 ## Revisão
 
@@ -164,19 +165,19 @@ Um revisor leu só estes textos, sem conhecer a conversa, e apontou 12 pontos; o
 
 ## Custo (limite do dono: 13 US$, além dos 0,34)
 
-`node scripts/cliente1.ts`. Seedream 0,04 e Nano Banana 2 0,08 por imagem; Kling 4 a 0,235 US$/s em 1080p e 0,157 em 720p.
+`node scripts/cliente1.ts`. Seedream 0,04 por imagem; Kling 4 a 0,235 US$/s em 1080p e 0,157 em 720p.
 
 | Etapa | Uma passagem |
 |---|---|
 | Teste dos seis vestidos (6 imagens) | 0,24 |
-| Figurino (6) e cenários (3) | 0,48 |
+| Figurino (6) e cenários (3) | 0,36 |
 | Storyboard (13 quadros) | 0,52 |
 | Primeiro clipe, E | 1,17 |
 | Os outros clipes: B, C, D, F, G e as duas metades de H | 6,58 |
-| **Total em 1080p** | **8,99 US$** |
-| Total em 720p | 6,42 US$ |
+| **Total em 1080p** | **8,88 US$** |
+| Total em 720p | 6,30 US$ |
 
-- **Dentro dos 13 US$:** sobra para refazer metade das imagens e **3 clipes**. Repetir metade de tudo daria 13,49 e **não cabe**: depois do terceiro clipe repetido, para-se e pergunta-se.
+- **Dentro dos 13 US$:** sobra para refazer metade das imagens e **3 clipes**. Repetir metade de tudo daria 13,31 e **não cabe**: depois do terceiro clipe repetido, para-se e pergunta-se.
 - **Para economizar 0,71:** gerar os seis de uma vez, ou usar a imagem final parada (1,41 a menos).
 - **Por que 1080p:** o cliente reclamou de rosto borrado, e é o que leva o rosto das duplas acima de 250 px.
 - **Antes do vídeo:** o `scripts/video-pago.ts` tem o Kling 4 com primeiro e último quadro, mas só em 720p. Falta a opção de 1080p, a fazer quando a prova-continua soltar o arquivo.
