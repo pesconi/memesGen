@@ -1,8 +1,8 @@
 // Cliente 1: folha do storyboard e prévia animada com a música, só no PC e sem gasto. Serve para o dono sentir a ordem e o ritmo;
-// o movimento não aparece: cada corte é um quadro parado com aproximação leve e a saída imitada.
+// clipe já gerado (RITMO) entra em movimento; o resto é um quadro parado com aproximação leve e a saída imitada.
 //   node scripts/previa-cliente1.ts [pasta]     (padrão cenas/cliente1; saída em <pasta>/para-ver)
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { lerPlano, segundo, type Corte, type Plano } from './cliente1.ts';
 
 const FPS = 30;
@@ -12,6 +12,18 @@ const ffmpeg = (...a: string[]) => execFileSync('ffmpeg', ['-v', 'error', '-y', 
 
 /** Quadros de cada corte a partir do começo do filme, para o corte cair na batida sem erro acumulado. */
 export const quadrosDoCorte = (p: Plano, c: Pick<Corte, 'de' | 'ate'>) => Math.round(segundo(p, c.ate) * FPS) - Math.round(segundo(p, c.de) * FPS);
+
+/**
+ * Clipes já gerados que entram no lugar da imagem parada: por batida de início, os trechos [quadro inicial, quadro final, quadros de saída] (24 por segundo, a partir de 1).
+ * E: o quique do modelo dura 8,7 quadros e a batida, 11,1; a dança é desacelerada para o pé cair na batida. No salto a cabeça de P3 passa do topo: ali acelera.
+ */
+const FINURA = 5; // quadros interpolados por quadro do clipe
+export const RITMO: Record<string, Record<number, [number, number, number?][]>> = { E: { 33: [[1, 15, 17], [16, 24, 4], [25, 41]], 36: [[41, 57.5]], 50: [[66, 92.5]] } };
+/** Posição no clipe (quadros a partir de 0) de cada quadro de saída do corte. */
+export const passos = (trechos: [number, number, number?][], n: number): number[] => {
+  const livre = n - trechos.reduce((s, t) => s + (t[2] ?? 0), 0);
+  return trechos.flatMap(([a, b, q = livre]) => Array.from({ length: q }, (_, i) => a - 1 + (b - a) * i / q));
+};
 
 if (import.meta.main) {
   const base = process.argv[2] ?? 'cenas/cliente1';
@@ -50,6 +62,16 @@ if (import.meta.main) {
   };
   const partes = p.cortes.map((c, i) => {
     const n = quadrosDoCorte(p, c), [z, x, y] = recorte(c), arq = `c${i}.mp4`, fim = saidaDe(c, n);
+    const clipe = `${base}/clipes/${c.fonte}.mp4`, ritmo = RITMO[c.fonte]?.[c.de ?? 0];
+    if (ritmo && existsSync(clipe)) {
+      const fino = `${tmp}/${c.fonte}`, seq = `${tmp}/seq${i}`;
+      if (!existsSync(fino)) { mkdirSync(fino); ffmpeg('-i', clipe, '-vf', `minterpolate=fps=${24 * FINURA}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1:scd=none`, '-q:v', '2', '-start_number', '0', `${fino}/%05d.jpg`); }
+      const total = readdirSync(fino).length;
+      mkdirSync(seq);
+      passos(ritmo, n).forEach((q, k) => copyFileSync(`${fino}/${String(Math.min(total - 1, Math.round(q * FINURA))).padStart(5, '0')}.jpg`, `${seq}/${String(k).padStart(4, '0')}.jpg`));
+      ffmpeg('-framerate', String(FPS), '-i', `${seq}/%04d.jpg`, '-vf', `crop=iw/${c.foco ? 1.7 : z}:ih/${c.foco ? 1.7 : z}:'clip(iw*${c.foco ? 0.71 : x}-ow/2,0,iw-ow)':'clip(ih*${y}-oh/2,0,ih-oh)',scale=${W}:${H}:flags=lanczos,setsar=1,format=yuv420p`, '-frames:v', String(n), '-c:v', 'libx264', '-crf', '18', `${tmp}/${arq}`);
+      return `file '${arq}'`;
+    }
     const zoom = `${z}+0.06*on/${n}${fim.zoom}`;
     ffmpeg('-i', imagem(c), ...fim.entradas, '-filter_complex', `[0]zoompan=z='${zoom}':x='clip(iw*${x}-iw/zoom/2,0,iw-iw/zoom)':y='clip(ih*${y}-ih/zoom/2,0,ih-ih/zoom)':d=${n}:s=${W}x${H}:fps=${FPS},setsar=1[v];${fim.filtro},format=yuv420p[s]`, '-map', '[s]', '-frames:v', String(n), '-c:v', 'libx264', '-crf', '18', `${tmp}/${arq}`);
     return `file '${arq}'`;

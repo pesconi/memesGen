@@ -239,8 +239,8 @@ if (import.meta.main) {
     const livro = `${BASE}/gastos.jsonl`, gasto = existsSync(livro) ? gastoTotal(livro) : 0;
     for (const r of ['kling4_1080p', 'kling4_720p'] as const) {
       // Quadro pronto já está no gasto: só entra aqui o que falta gerar
-      const falta = p.quadros.filter((x) => !existsSync(`${QUADROS}/${x.id.toLowerCase()}.png`)).length * p.precos.seedream45!, video = custo(p, r).video, c = { quadros: falta, video, total: falta + video };
-      console.log(`${r}: quadros que faltam ${c.quadros.toFixed(2)} + vídeo ${c.video.toFixed(2)} = ${c.total.toFixed(2)} US$; já gasto ${gasto.toFixed(2)}; sobra para refazer ${(LIMITE_DONO - gasto - c.total).toFixed(2)} dos ${LIMITE_DONO}`);
+      const falta = p.quadros.filter((x) => !existsSync(`${QUADROS}/${x.id.toLowerCase()}.png`)).length * p.precos.seedream45!, video = p.clipes.filter((x) => !x.noPC && !existsSync(`${BASE}/clipes/${x.id}.mp4`)).reduce((s, x) => s + custoClipe(p, x, r), 0), c = { quadros: falta, video, total: falta + video };
+      console.log(`${r}: quadros que faltam ${c.quadros.toFixed(2)} + vídeos que faltam ${c.video.toFixed(2)} = ${c.total.toFixed(2)} US$; já gasto ${gasto.toFixed(2)}; sobra para refazer ${(LIMITE_DONO - gasto - c.total).toFixed(2)} dos ${LIMITE_DONO}`);
     }
     console.log(p.clipes.filter((c) => !c.noPC).map((c) => `  ${c.id} ${custoClipe(p, c, 'kling4_1080p').toFixed(2)}`).join(''));
     const tempos = (a: Corte[]) => `${a.length} cortes, média ${(a.reduce((s, c) => s + duracao(p, c), 0) / a.length).toFixed(2)} s`;

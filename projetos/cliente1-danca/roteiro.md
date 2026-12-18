@@ -177,9 +177,15 @@ Na porta 2 o roteiro é lido de novo, junto com as imagens.
 
 ## Storyboard lido pelos revisores
 
-Três rodadas, com rostos cobertos. Os graves (braço que faltava, lua, coluna no ar, cabelos trocados, remendo na foto final, cabeça que sairia da tela no pouso) foram corrigidos. Última leitura: roteiro 0 graves e 7 médios; quadros 0 e 13; passagens 0 e 20. Depois da leitura dos quadros e do roteiro mudaram P4, P5, a foto final e textos de E, H1 e H2; por isso o laudo completo ainda precisa ser fechado antes do primeiro vídeo.
+**O dono aprovou o storyboard** (2026-12-18). Laudo completo fechado nos arquivos finais: 0 graves, 61 médios, 27 leves. Nas rodadas anteriores, os graves (braço que faltava, lua, coluna no ar, cabelos trocados, remendo na foto final, cabeça que sairia da tela no pouso) foram corrigidos.
 
 Passagens mais arriscadas: H2 para a foto final (o céu muda), G para H1 (o emblema e o ombro de P2 mudam; as faíscas cobrem) e F para G (o horizonte vai de laranja a azul e o muro muda). O céu se iguala na montagem.
+
+## Primeiro vídeo: o pouso (E)
+
+Gerado em 2026-12-18 por 0,94 US$. Conferido quadro a quadro com rostos cobertos: roupas, emblemas, luvas, pés e luz iguais nos 97 quadros; a câmera recua como pedido; ninguém a mais. Defeitos: a cabeça de P3 passa do topo por 0,25 s no salto (a montagem acelera esse pedaço) e **a dança saiu como um trote no lugar, quase igual nos dois**, não como passinho. O quique do modelo é mais rápido que a música; `previa-cliente1.ts` desacelera para o pé cair na batida. O dono julga rosto e dança antes dos outros dez.
+
+Gasto 5,42; os outros dez custam 7,52; sobra 0,06. Refazer o pouso custa 0,94 e só cabe trocando H1 e H2 pelas imagens paradas (libera 1,41).
 
 ## Riscos
 
@@ -197,7 +203,7 @@ Passagens mais arriscadas: H2 para a foto final (o céu muda), G para H1 (o embl
 
 | Etapa | US$ |
 |---|---|
-| Já gasto, com o storyboard inteiro | 4,48 |
+| Já gasto no storyboard inteiro (com o pouso, 5,42) | 4,48 |
 | Seis partidas, 3 s cada | 4,23 |
 | Três danças, 4 s cada | 2,82 |
 | Os dois trios, 3 s cada | 1,41 |

@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import { conferirPedido, exigirAuditoria, PORTAS, sha, shaPedido } from '../src/auditor.ts';
 import { conferir, custo, lerPlano as ler, LIMITE_DONO, pedidoAuditor, refsDo, segundo, textoDoQuadro } from '../scripts/cliente1.ts';
 import { envios, ORDEM, producao } from '../scripts/filme-cliente1.ts';
-import { quadrosDoCorte } from '../scripts/previa-cliente1.ts';
+import { passos, quadrosDoCorte, RITMO } from '../scripts/previa-cliente1.ts';
 import { custoEstimado, MODELOS } from '../scripts/video-pago.ts';
 
 const texto = (id: string) => { const p = ler(); return textoDoQuadro(p, p.quadros.find((x) => x.id === id)!); };
@@ -48,6 +48,17 @@ test('cliente 1: segura antes do grave e explode depois; cada clipe de dança re
   assert.ok(Math.abs(segundo(p, p.batidaDoGrave) - 14.77) < 0.01);
   p.cortes = p.cortes.filter((x) => !(x.fonte === 'F' && x.foco));
   assert.match(conferir(p).join('\n'), /F: clipe de dança rende 1 cortes/);
+});
+
+test('cliente 1: o clipe pronto enche o corte inteiro, sem voltar no tempo', () => {
+  const p = ler();
+  for (const [id, cortes] of Object.entries(RITMO)) for (const [de, trechos] of Object.entries(cortes)) {
+    const c = p.cortes.find((x) => x.fonte === id && x.de === Number(de));
+    assert.ok(c, `${id}: nenhum corte na batida ${de}`);
+    const n = quadrosDoCorte(p, c), q = passos(trechos, n);
+    assert.equal(q.length, n);
+    assert.ok(q.every((x, i) => x >= 0 && (!i || x > q[i - 1]!)));
+  }
 });
 
 test('cliente 1: cada um dos seis tem o seu quadro de parede, com luz do emblema e câmera baixa', () => {
