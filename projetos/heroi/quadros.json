@@ -1,0 +1,24 @@
+{
+  "referencias": [
+    "cenas/prova/cliente/sem-corrente/principal.jpg",
+    "cenas/prova/cliente/sem-corrente/tresquartos.jpg",
+    "cenas/prova/cliente/sem-corrente/serio.jpg"
+  ],
+  "tamanho": { "width": 2720, "height": 4080 },
+  "versoes": 4,
+  "comum": "Images 1, 2 and 3 are photos of the same real adult man. Keep exactly his face: head shape, proportions, age, hairline, hair, beard stubble, eyebrows, eyes, nose, skin marks and natural asymmetry. Do not beautify, slim, sharpen his jaw or make him younger. Ignore the clothes, background and light of these photos. Photographed on the set of a big-budget adventure film by a film crew, large-format cinema camera, 75mm lens, camera at waist height looking slightly up, not a selfie. Real skin with visible pores and fine stubble, a little sweat and dust. Both eyes clearly visible with a small bright reflection in each. Mouth closed. Sharpest focus on the eyes, the rest falls off gently. Fine film grain. One single full-bleed vertical photograph. No weapons, no helmet, no mask, no emblem or letter on the chest, no lightning, no text, no logo, no watermark, no other people.",
+  "direcoes": {
+    "brasa": {
+      "nome": "O Guardião da Brasa",
+      "cena": "Waist-up, his head takes about one quarter of the frame height, shoulders turned three-quarters, weight forward, as if he has just landed and is rising. Chin slightly down, eyes lifted to a point just beside the lens, the calm look of someone who already knows how this ends. He wears a heavy charcoal wool-and-leather long coat, hand-stitched, worn, with a tall collar, its seams glowing from inside like burning coals; that ember light is the strongest light in the picture and paints the edge of his jaw and cheek warm orange, while a faint teal moonlight fills the other side. Behind him, huge and half lost in haze, a colossal broken stone ring stands on a black salt plain under a dark teal night sky. Embers float at three depths: large and blurred close to the lens, medium around him, tiny far away. The coat hem is lifted by hot wind. Two dominant colors only: ember orange and deep teal. At least half of the picture is dark."
+    },
+    "mare": {
+      "nome": "O Capitão da Última Maré",
+      "cena": "From mid-thigh up, his head takes about one quarter of the frame height, body turned three-quarters, one boot braced on the wet wooden bow of a boat, shoulders squared against the wind. He turns his face to the lens with a closed-mouth half smile, one eyebrow barely raised. He wears a soaked dark-green waxed sailor coat with brass hooks and a thick cream knitted sweater, water running down the cloth. Hanging from the bow right beside his chest, an old round glass lantern holds a small living golden light, like a captured sunrise; it is the strongest light in the picture and models his face warmly from the side. Behind him rises a gigantic wall of dark emerald sea, taller than a cathedral, curling above, with faint golden light passing through its thin crest. Sea spray at three depths, large blurred drops close to the lens. Two dominant colors only: warm gold and dark emerald. At least half of the picture is dark."
+    },
+    "onca": {
+      "nome": "O Amigo da Onça de Pedra",
+      "cena": "Chest-up, his head takes about one third of the frame height, shoulders turned three-quarters, chin slightly down, looking straight into the lens with quiet absolute confidence, not smiling. He wears a worn earth-brown leather and woven-fiber explorer jacket with fine hand-made geometric stitching, rain on the shoulders, a rolled rope strap across the chest. Right behind him, filling the whole background and softly out of focus, the colossal head of an ancient jaguar carved in dark wet stone, covered with roots and moss, as big as a building, has just opened its eyes: they glow warm amber and rim his hair and shoulders with light. From below, soft green light of hundreds of fireflies lights his face from the side. Rainforest night mist, fireflies at three depths, large and blurred close to the lens. Two dominant colors only: amber and deep forest green. At least half of the picture is dark."
+    }
+  }
+}

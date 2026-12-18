@@ -2,6 +2,23 @@
 
 ## Pendentes
 
+### DECISÃO DIR1 — Primeiro teste do novo estilo e escolha do novo filme de Natal
+
+**Estado: escrita em 2026-12-18, à espera do dono.** São dois pedidos, e o segundo só depende do primeiro para gastar.
+
+**O que você está aprovando agora:** enviar 3 fotos originais do cliente 1 à fal.ai e gastar até **1,00 US$** em quadros de herói parados, em 3 direções visuais. Frase que libera: **"Libero o envio das 3 fotos do cliente 1 para a fal.ai e o gasto de até US$ 1,00 nos quadros de herói."**
+
+**O que você escolhe:** o filme do novo piloto.
+- **A) "Frágil"** (recomendado): o Papai Noel passa a noite entregando um presente impossível, que é o cliente. Comédia, feito para ser mandado a alguém. Piloto: cerca de 22 US$; cada cliente seguinte, cerca de 6,60.
+- **B) "A última luz"**: a cidade apaga, e a única luz que sobrou está com o cliente. Filme de herói, com piada no fim. Piloto: cerca de 18,70 US$; cada cliente seguinte, cerca de 5,10.
+- **C) Adiar** a escolha até ver os quadros de herói. Não custa nada.
+
+**Riscos:** os valores são cálculo, não medição (média); o rosto pode perder semelhança com luz dramática (média; por isso o quadro parado vem antes); no A, quem recebe pode esperar uma visita que não vai haver (baixa; o cartão muda); o B é mais bonito e menos engraçado, e muda menos de cliente para cliente.
+
+**Depois:** de 6 a 7 s de filme pronto com som, até 5,00 US$, com novo ok. **Segunda opinião:** o revisor independente deu 8 ao A e 7 ao B e faria o A primeiro. **Se não responder:** nada é enviado nem gasto.
+
+Detalhes: `projetos/natal/conceitos-piloto.md`, `projetos/heroi/roteiro.md`, `docs/direcao.md`.
+
 ### DECISÃO BR1 — Preços em reais e em dólares, e para que data vender (Brasil primeiro, inglês americano depois)
 
 **Estado: escrita em 2026-12-18, à espera do dono.**
