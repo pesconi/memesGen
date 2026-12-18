@@ -24,6 +24,7 @@ const brancos: Record<string, string> = {
   EMPRESA: '[NOME DA EMPRESA]', NIF: '[NIF DA EMPRESA]', MORADA: '[MORADA DA EMPRESA]', EMAIL: '[E-MAIL DE CONTATO]',
   TELEMOVEL: '[TELEMÓVEL DE CONTATO]', IBAN: '[IBAN DA EMPRESA]', ENTIDADE_RAL: '[ENTIDADE DE RESOLUÇÃO DE LITÍGIOS DE CONSUMO]',
   LINK_LIVRO_RECLAMACOES: '[LINK DO LIVRO DE RECLAMAÇÕES ELETRÓNICO]', SEU_NOME: '[SEU NOME]',
+  FORNECEDORES: '[LISTA DOS FORNECEDORES DE IA E PAÍSES]',
 }
 let dados = { ...brancos }
 if (dadosArq) {
@@ -80,6 +81,11 @@ const proibidas: [RegExp, string][] = [
   [/nunca saem do nosso computador/i, 'promete que as fotos nunca saem do computador'],
   [/garantimos o resultado|resultado garantido|garantido a 100/i, 'promete resultado garantido'],
   [/nunca (é|sai|saem) .*(IA externa|serviço externo)/i, 'promessa absoluta sobre IA externa'],
+  // Desde 2026-12-18 a produção usa fornecedores de IA: estas promessas deixaram de ser verdade.
+  [/n(ã|a)o (é|são) enviad[oa]s? a serviços de (inteligência artificial|IA) de terceiros/i, 'promete que as fotos não vão a IA de terceiros'],
+  [/n(ã|a)o v(ão|ai) para serviços de IA de terceiros/i, 'promete que as fotos não vão a IA de terceiros'],
+  [/processad[oa]s? n(o|um) computador do (prestador|responsável)/i, 'promete processamento local'],
+  [/n(ã|a)o autorizo\*{0,2} o envio da minha foto/i, 'autorização antiga (sem IA externa)'],
 ]
 const eurosOk = new Set([String(P.preco_total_eur), eur(semIva), eur(ivaValor), T.PRECO_ATRASO])
 for (const [nome, s] of Object.entries(saidas)) {

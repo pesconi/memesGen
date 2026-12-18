@@ -34,6 +34,12 @@ Se abriu:
 ## "Podem mostrar o vídeo de exemplo?"
 > Posso mostrar-te um exemplo feito com personagens inventados. Vídeos de clientes só se mostram com autorização escrita, à parte, de cada pessoa que neles aparece.
 
+## "Isso não se faz numa aplicação de IA? Porque é que pago?"
+> Um clipe solto de uns segundos, sim. Um vídeo com as mesmas pessoas reconhecíveis do princípio ao fim, música original e acabamento pede várias ferramentas, cada uma para a sua parte, e muitas tentativas até sair bem. É esse trabalho que eu faço: tu mandas a foto, eu trato de tudo, e só pagas se gostares da prévia.
+
+## "Que IA é que usas?"
+> Várias, cada uma para a sua parte: imagem, movimento, música e acabamento. Vou trocando para usar sempre a melhor de cada momento. As que recebem as fotos estão na lista do aviso de privacidade.
+
 ## "E se eu não gostar?"
 > Vês a prévia primeiro e podes pedir 1 rodada de ajustes. Se mesmo assim não gostares, não pagas nada.
 
@@ -41,4 +47,4 @@ Se abriu:
 > O pagamento é por transferência para a conta da empresa que passa a fatura. Não aceito pagamentos no meu número pessoal.
 
 ## "As minhas fotos ficam guardadas?"
-> Ficam no meu computador durante o trabalho e são apagadas 30 dias depois da entrega. Não vão para serviços de IA de terceiros. Não controlo as cópias que ficam no teu telemóvel e nas cópias de segurança do WhatsApp.
+> São usadas só para fazer o teu vídeo. Para isso envio-as a fornecedores de serviços de IA que trabalham por minha conta, com contrato para não as usarem em mais nada nem para treinar modelos; a lista vai no aviso de privacidade. São apagadas até 30 dias depois da entrega, no meu sistema e nos deles. Não controlo as cópias que ficam no teu telemóvel e nas cópias de segurança do WhatsApp.

@@ -6,13 +6,13 @@
 
 - **Prestador:** {{EMPRESA}}, NIF {{NIF}}, com sede em {{MORADA}}, Portugal.
 - **Contato:** {{EMAIL}} · {{TELEMOVEL}}.
-- O vídeo é produzido por uma pessoa, com a ajuda de inteligência artificial, num computador do prestador.
+- O vídeo é feito à medida, um a um: uma pessoa dirige e confere o trabalho, feito com várias ferramentas profissionais de inteligência artificial.
 
 ## 2. O que recebe
 
 - Um vídeo vertical de {{DURACAO}} com até {{MAX_PESSOAS}} adultos retratados a partir de uma foto, cada um a dançar uns segundos, com roupas de Natal ou fantasias originais e música original.
 - **Não inclui:** fala ou voz; música conhecida; marcas, logótipos ou personagens de terceiros; crianças ou adolescentes.
-- O vídeo é **feito com inteligência artificial** e leva um aviso visível a dizer isso. Não pode removê-lo nem apresentar o vídeo como uma gravação real.
+- O vídeo é **feito com inteligência artificial** e leva um aviso visível a dizer isso; alguns fornecedores acrescentam uma marca invisível que identifica o vídeo como gerado por IA. Não pode removê-lo nem apresentar o vídeo como uma gravação real.
 - Entrega por um link privado e temporário, só para si. O que fizer depois com o vídeo (publicar, reencaminhar) é decisão e responsabilidade sua, incluindo as autorizações necessárias.
 - Uso permitido: pessoal e familiar, incluindo as suas redes sociais pessoais, sem fins comerciais. O prestador só mostra o vídeo a terceiros com autorização escrita, à parte, de cada pessoa que nele aparece.
 
@@ -42,7 +42,7 @@ Até aprovar a prévia pode desistir a qualquer momento, sem custo, porque ainda
 ## 6. As pessoas que aparecem no vídeo
 
 - **Só aparecem adultos.** Fotos com crianças ou adolescentes são recusadas.
-- **Cada pessoa autoriza por si**, do seu telemóvel: um texto fixo, por escrito, e um áudio curto com o nome e a frase "sou maior de idade e autorizo". Quem encomenda não pode autorizar por outra pessoa.
+- **Cada pessoa autoriza por si**, do seu telemóvel: um texto fixo, por escrito, e um áudio curto com o nome e a frase "sou maior de idade e autorizo". A autorização inclui o envio da foto aos fornecedores de IA da secção 7. Quem encomenda não pode autorizar por outra pessoa.
 - Quem encomenda **recebe o ficheiro e pode partilhá-lo**. Se uma pessoa retirar depois a autorização, o prestador apaga as suas cópias, mas **não consegue recolher o vídeo que já foi entregue** a quem encomendou.
 - Por favor, **não envie fotos de pessoas que não sabem que estão a ser fotografadas para este fim.**
 
@@ -50,8 +50,9 @@ Até aprovar a prévia pode desistir a qualquer momento, sem custo, porque ainda
 
 - **Responsável pelo tratamento:** {{EMPRESA}}, NIF {{NIF}}, contato {{EMAIL}}.
 - **Para quê:** só para produzir o seu vídeo e para guardar a prova das autorizações e do pedido. Fundamento: o consentimento de cada pessoa retratada e a execução do contrato.
-- **Onde:** as fotos e os quadros de cada vídeo são processados num computador do prestador. Não são enviados a serviços de inteligência artificial de terceiros. Podem passar pelos serviços que usa para as enviar (por exemplo, a aplicação de mensagens) e ficar em cópias no seu telemóvel e nas cópias de segurança dele, que o prestador não controla.
-- **Quanto tempo:** as fotos, os recortes e os vídeos intermédios são apagados **{{APAGAR_DIAS}} dias depois da entrega**. Guardamos apenas o registo do pedido (identificação, autorizações, aceitação destas condições, dados da fatura) pelo prazo exigido pela lei fiscal e para nos defendermos.
+- **Para onde vão as fotos:** para fazer o vídeo, as fotos e as imagens de trabalho são enviadas a fornecedores de serviços de inteligência artificial que trabalham por conta do prestador. Alguns ficam fora da União Europeia, incluindo nos Estados Unidos; nesses casos a transferência é feita com as garantias que a lei prevê (cláusulas contratuais-tipo). O prestador só usa fornecedores obrigados por contrato a tratar as imagens apenas para gerar o vídeo, a não as usar para treinar os seus modelos e a apagá-las. Lista dos fornecedores e dos países: {{FORNECEDORES}}. Se a lista mudar antes de o seu vídeo ser feito, o prestador avisa.
+- **Outras cópias:** as fotos podem passar pelos serviços que usa para as enviar (por exemplo, a aplicação de mensagens) e ficar em cópias no seu telemóvel e nas cópias de segurança dele, que o prestador não controla.
+- **Quanto tempo:** as fotos, os recortes e os vídeos intermédios são apagados **até {{APAGAR_DIAS}} dias depois da entrega**, nos sistemas do prestador e nos dos fornecedores. Guardamos apenas o registo do pedido (identificação, autorizações, aceitação destas condições, dados da fatura) pelo prazo exigido pela lei fiscal e para nos defendermos.
 - **Direitos:** acesso, retificação, apagamento, oposição, retirar a autorização a qualquer momento (sem justificar e sem prejuízo) e portabilidade, por mensagem para {{EMAIL}}. Pode reclamar junto da CNPD (Comissão Nacional de Proteção de Dados, www.cnpd.pt).
 
 ## 8. Reclamações e litígios

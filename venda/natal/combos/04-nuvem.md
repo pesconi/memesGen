@@ -1,5 +1,8 @@
 # Nuvem no dia em que converter: roteiro de execução
 
+> **Superado em 2026-12-18.** O dono parou a geração de vídeo no PC local e a produção passou para serviços de mercado pagos por chamada (`00-posicionamento.md`, `01-oferta-combos.md`). Alugar uma placa na nuvem deixou de ser um caminho. Este texto fica só como histórico.
+
+
 *Escrito em 2026-12-18. Segue a opção recomendada da ficha C5 (`docs/decisoes.md`). **É um roteiro: nada foi criado, alugado nem gasto.** Preços lidos em 2026-12-18 nas páginas oficiais; reconferir antes de usar.*
 
 ## 1. A regra de quando alugar

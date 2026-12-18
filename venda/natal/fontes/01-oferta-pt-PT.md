@@ -4,15 +4,17 @@
 
 ---
 
-> Olá [NOME]! Neste Natal estou a fazer, pela {{EMPRESA}}, vídeos curtos de dança feitos com inteligência artificial, e queria ver se te interessa.
+> Olá [NOME]! Neste Natal estou a fazer, pela {{EMPRESA}}, vídeos curtos de dança feitos à medida para cada família, e queria ver se te interessa. Tu escolhes e aprovas; eu trato de tudo.
 >
-> **O que é:** um vídeo vertical de {{DURACAO}} em que até {{MAX_PESSOAS}} adultos de uma foto vossa aparecem a dançar, com roupas de Natal ou fantasias originais e uma música original. Cada um aparece uns segundos a dançar.
+> **O que é:** um vídeo vertical de {{DURACAO}} em que até {{MAX_PESSOAS}} adultos de uma foto vossa aparecem a dançar, com roupas de Natal ou fantasias originais e uma música original. Cada um aparece uns segundos a dançar. Não é um vídeo igual para todos: é feito um a um, com várias ferramentas profissionais de inteligência artificial, e eu vejo e confiro cada vídeo antes de sair.
 >
 > **Preço:** {{PRECO}} € com IVA incluído. **Só pagas depois de veres a prévia e aprovares.**
 >
 > **Vagas:** só {{VAGAS_FIRMES_TXT}} para este Natal. O pedido só entra na fila quando eu tiver a foto e a autorização escrita de cada pessoa que aparece (eu envio o texto, é rápido). Pedidos completos até {{ENTRADA_FECHA}}. Entrega até {{ENTREGA_ATE}}.
 >
 > **O que o vídeo não tem:** fala nem voz; música conhecida (a música é original); marcas, logótipos ou personagens conhecidos (as fantasias são desenhos originais); crianças ou adolescentes (só adultos aparecem).
+>
+> **As fotos:** para fazer o vídeo, a foto é enviada a fornecedores de serviços de IA, só para esse fim, e apagada {{APAGAR_DIAS}} dias depois da entrega. Cada pessoa autoriza isso no texto que eu envio.
 >
 > **Importante:** é um vídeo feito com IA e leva um aviso a dizer isso. Resultado exato não posso prometer: vês a prévia, podes pedir {{AJUSTES_TXT}}, e só pagas se gostares.
 >
