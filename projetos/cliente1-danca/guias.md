@@ -1,6 +1,6 @@
 # Vídeos-guia da dança
 
-O computador copia **os passos** de um vídeo real e põe o herói no lugar de quem dança. O dono escolheu **vídeos prontos** (2026-12-18). Rosto, roupa e cenário do dançarino não devem aparecer no filme: vêm da nossa imagem. **Os quatro foram baixados** em 2026-12-18, com o ok do dono, para `cenas/cliente1/guias/originais/` (fora do Git); só o do P3 foi recortado e usado.
+O computador copia **os passos** de um vídeo real e põe o herói no lugar de quem dança. O dono escolheu **vídeos prontos** (2026-12-18). Rosto, roupa e cenário do dançarino não devem aparecer no filme: vêm da nossa imagem. **Os quatro foram baixados** em 2026-12-18, com o ok do dono, para `cenas/cliente1/guias/originais/` (fora do Git); os seis trechos estão cortados em 3,00 s, com o corpo inteiro no quadro; só o do P3 foi enviado e usado.
 
 ## Um trecho por herói
 
