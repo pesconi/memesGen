@@ -363,7 +363,7 @@ Em ordem de execução:
 - o pedido sem resposta por 14 dias encerra.
 
 ### Entrega E5 — Agenda e data prometida
-**Modelo:** Opus. **Depende de:** E4; começa com 15 pontos por semana e ajusta quando a E1 medir; não usa a placa. **Decisão:** F13 (capacidade e prazos). **Exige o usuário:** não.
+**Modelo:** Opus. **Depende de:** E4; começa com 25 pontos por semana e ajusta quando a E1 medir; não usa a placa. **Decisão:** F13 (capacidade e prazos). **Exige o usuário:** não.
 **Objetivo:** vender só o que cabe e prometer uma data que se cumpre.
 **Fazer:** `src/agenda.ts`: pontos por tipo de vídeo e por semana como ajuste; reserva de vaga com vencimento em 72 h; cálculo da data prometida (fórmula da seção 3.2 de `docs/operacao.md`); aviso de data em risco; lista de espera; botão de pausar vendas; arquivo público de vagas por semana, sem dado pessoal.
 **Aceite (testes com relógio simulado):**

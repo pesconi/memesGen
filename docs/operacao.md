@@ -13,7 +13,7 @@ Versão 1, 2026-12-18. Complementa o [plano comercial](comercial.md) (oferta, me
 1. **Um vídeo de 30 s custa cerca de 5 horas de placa de vídeo.** Mais da metade (cerca de 3 h) é a ampliação final para 1080x1920.
 2. **Por isso a prévia sai antes da ampliação.** O cliente aprova o vídeo em resolução baixa, com marca d'água; só o aprovado é ampliado. Refazer 3 tomadas custa cerca de meia hora em vez de quase 2 horas.
 3. **Três aprovações do cliente, da mais barata para a mais cara:** roteiro (texto, zero placa), quadros parados com os rostos (10 minutos de placa), prévia em movimento (cerca de 1h30). Quem aprova cedo quase não pede para refazer tarde.
-4. **Capacidade para começar: 3 vídeos de 30 s por semana**, ou o equivalente em pontos (1 ponto é cerca de 1 hora de placa; seção 2). É conservador de propósito: nenhum vídeo inteiro foi cronometrado, e o limite real é o tempo da pessoa que confere os rostos e fala com o cliente, não só a placa.
+4. **Capacidade para começar: 5 vídeos de 30 s por semana**, ou o equivalente em pontos (1 ponto é cerca de 1 hora de placa; seção 2). A placa, dedicada 24 horas ao projeto, aguentaria cerca de 10. Começa-se com metade de propósito: nenhum vídeo inteiro foi cronometrado, e o limite real é o tempo da pessoa que confere os rostos e fala com o cliente, não só a placa.
 5. **Com os preços atuais, um PC rende pouco:** cerca de 11 € por hora de placa no pacote Surpresa em Portugal e cerca de 6 € no Brasil. O anúncio pago só se paga em Portugal e nos pacotes de maior valor.
 6. **A primeira venda sugere um produto novo, "Dança":** grupo de até 6 pessoas dançando a partir de uma foto, sem fala. É mais rápido de fazer (sem fala, sem autorização de voz) e mais fácil de compartilhar. Só entra em venda depois de o dono aprovar um vídeo de dança pronto.
 7. **Agenda:** o cliente escolhe a semana de entrega; cada semana tem um limite de pontos. A data prometida é calculada pela fila e pelo tipo de vídeo, com folga. O relógio para enquanto se espera o cliente.
@@ -23,7 +23,7 @@ Versão 1, 2026-12-18. Complementa o [plano comercial](comercial.md) (oferta, me
 11. **Surpresa é para quem assiste, nunca para quem aparece.** Ninguém entra num vídeo sem ter autorizado antes.
 12. **Marcas:** fantasias, emblemas, camisas de time e músicas conhecidas são trocados por desenhos e trilhas originais do estúdio, e isso é dito ao cliente antes da compra.
 13. **Quem confere os rostos:** hoje é uma sessão do Claude, que é um serviço externo. Nos pedidos de clientes, o padrão passa a ser o olho do dono, salvo se cada pessoa autorizar IA externa (ficha F19).
-14. **Conta honesta:** com um PC e estes preços, o teto é de 700 a 1 000 € brutos por mês, com 12 a 15 horas semanais do dono. Os custos fixos (advogado, seguro, contabilista) ainda não foram orçados. A recomendação é lançar só em Portugal e medir (seção 2.4).
+14. **Conta honesta:** com um PC e estes preços, 5 vídeos por semana dão 1 300 a 1 800 € brutos por mês, com 15 a 18 horas semanais do dono; o teto da máquina é o dobro. Os custos fixos (advogado, seguro, contabilista) ainda não foram orçados. A recomendação é lançar só em Portugal e medir (seção 2.4).
 
 ---
 
@@ -93,17 +93,17 @@ Tempo de placa na primeira passada, sem revisão do cliente. É **estimativa** a
 
 ### 2.3 Quantas horas o PC tem por semana
 
-Ninguém mediu ainda quantas horas por dia a placa fica livre do uso normal do PC, nem quantas horas o dono tem para conferir. Três cenários, do mais prudente ao melhor:
+O PC está dedicado ao projeto 24 horas por dia (decisão do dono, 2026-12-18). Mesmo assim a placa não rende 24 horas úteis: é uma geração por vez, com limpeza de memória depois de cada cena, reinício do ComfyUI a cada 2 cenas, tentativas que falham, e espera pela conferência de rostos e pelas aprovações do cliente. Supomos 50 % de aproveitamento com a fila rodando sozinha (não medido). Ninguém mediu ainda esse aproveitamento, nem quantas horas o dono tem para conferir. Três cenários, do mais prudente ao melhor:
 
 | Cenário | Horas de placa por dia | Por semana | Vendável (60 %) | Em vídeos de 30 s |
 |---|---|---|---|---|
-| **Prudente (para começar)** | 4 h, 6 dias | 24 h | **15 pontos** | **3 por semana** |
-| Provável, depois de medir | 8 h, 6 dias | 48 h | 29 pontos | 5 a 6 por semana |
-| Com a noite automática (ainda por construir) | 12 h, 7 dias | 84 h | 50 pontos | 10 por semana |
+| **Para começar: só com alguém presente** | 7 h, 6 dias | 42 h | **25 pontos** | **5 por semana** |
+| PC dedicado, fila rodando sozinha dia e noite | 12 h úteis em 24, 7 dias | 84 h | 50 pontos | 10 por semana |
+| Teto teórico, sem nenhuma parada | 24 h, 7 dias | 168 h | não se vende | — |
 
-**Por que só 60 % é vendável.** Os outros 40 % cobrem o que sempre acontece: tomadas refeitas, revisões do cliente, quedas do ComfyUI e dias em que o PC ou o dono não estão disponíveis. A reserva é menor do que o erro possível das estimativas (30 a 50 %): por isso o ponto de partida é o cenário de 4 horas por dia, não o de 8.
+**Por que só 60 % é vendável.** Os outros 40 % cobrem o que sempre acontece: tomadas refeitas, revisões do cliente, quedas do ComfyUI e dias em que o PC ou o dono não estão disponíveis. A reserva é menor do que o erro possível das estimativas (30 a 50 %): por isso o ponto de partida é metade do que a máquina aguentaria.
 
-**Recomendação: começar no cenário prudente (15 pontos por semana) e só subir com medição.** A tarefa E1 mede 14 dias e troca a estimativa pelo número real. A noite automática não conta para vídeos com fala enquanto o olhar de rosto e boca depender de uma sessão aberta: de noite geram-se as tomadas, de manhã confere-se.
+**Recomendação: começar com 25 pontos por semana (5 vídeos) e subir para 50 quando a fila rodar sozinha de noite e o piloto confirmar os tempos.** O que segura o começo não é a placa: é a geração ainda depender de alguém presente e de o dono conferir cada rosto. A tarefa E1 mede 14 dias e troca a estimativa pelo número real. A noite automática não conta para vídeos com fala enquanto o olhar de rosto e boca depender de uma sessão aberta: de noite geram-se as tomadas, de manhã confere-se.
 
 ### 2.4 O que isso rende (e o que muda no preço)
 
@@ -117,18 +117,18 @@ Ninguém mediu ainda quantas horas por dia a placa fica livre do uso normal do P
 | Surpresa, Brasil | R$ 179 (~29 €) | 5 | **6 €** |
 | Postal, Brasil | R$ 59 (~9,50 €) | 2 | 5 € |
 
-Contas simples no cenário prudente, vendendo tudo: 15 pontos por semana a 12 a 17 € são **180 a 255 € por semana**, cerca de **700 a 1 000 € por mês**, antes de taxas, anúncios e impostos. No cenário provável, o dobro.
+Contas simples no cenário prudente, vendendo tudo: 25 pontos por semana a 12 a 17 € são **300 a 425 € por semana**, cerca de **1 300 a 1 800 € por mês**, antes de taxas, anúncios e impostos. Com 50 pontos, o dobro.
 
 **O que essa conta ainda não paga (nada disto foi orçado):** revisão dos termos por advogado em cada país, seguro, contabilista, Segurança Social depois do primeiro ano, comissão de 20 % quando a venda vem de um sócio, e anúncio.
 
-**O gargalo de verdade é a pessoa.** 3 pedidos (até 2 h 30 cada), 3 publicações e o WhatsApp somam 12 a 15 horas por semana do dono. Com um PC e estes preços, o estúdio é renda complementar.
+**O gargalo de verdade é a pessoa.** 5 pedidos (até 2 h 30 cada), 3 publicações e o WhatsApp somam 15 a 18 horas por semana do dono; com 10 pedidos, perto de 30. Com um PC e estes preços, o estúdio é renda complementar.
 
 **Recomendação:** lançar só em Portugal, onde a hora rende o dobro e basta um advogado. O Brasil entra pela ponte com brasileiros em Portugal e espera os números. Isto contraria o "mesmo peso" do plano comercial e muda a recomendação da ficha F9 para a opção B. A entrega E1 traz a tabela de ponto de equilíbrio com os custos fixos orçados.
 
 **O que isso muda no plano comercial:**
 - **O gargalo é a hora de placa, não o cliente.** Vale mais subir o valor por hora do que vender mais unidades baratas.
 - **Anúncio pago no Brasil não fecha a conta** no Surpresa a R$ 179: sobram ~29 € para pagar o anúncio, 5 h de placa e 2 h de pessoa. O Brasil fica com divulgação gratuita (rede dos sócios, ponte com brasileiros em Portugal) e com os pacotes Dança e Grupo, até os preços serem revistos (ficha F4).
-- **Prazo de 3 a 5 dias e urgência em 24 h são otimistas** com 3 vídeos por semana. Passa-se a prometer a data que a agenda calcula, com um mínimo por pacote; o Expresso fica desligado no lançamento (seção 3.4).
+- **Prazo de 3 a 5 dias e urgência em 24 h são otimistas** quando há fila. Passa-se a prometer a data que a agenda calcula, com um mínimo por pacote; o Expresso fica desligado no lançamento (seção 3.4).
 - **Rever os preços depois de 10 pedidos** continua valendo (F4), agora com uma régua: nenhum pacote abaixo de 12 € por hora de placa em Portugal.
 
 ### 2.5 Quando a demanda passar da capacidade
@@ -166,12 +166,12 @@ data prometida = dia em que fotos e autorizações ficaram completas
                arredondada para o fim do dia útil seguinte
 ```
 
-- **Pontos por dia de trabalho:** 15 por semana no cenário prudente, 2,5 por dia (segunda a sábado). O valor é um ajuste, não código: sobe com a medição (E1).
+- **Pontos por dia de trabalho:** 25 por semana para começar, cerca de 4 por dia (segunda a sábado). O valor é um ajuste, não código: sobe com a medição (E1).
 - **Fila à frente:** soma dos pontos dos pedidos já reservados com data anterior. A fila do projeto (`src/fila.ts`, `docs/fila.md`) já guarda pedidos e cenas e garante uma geração por vez; a agenda é uma camada acima dela.
 - **O relógio para** em toda etapa que espera o cliente (seção 5.2) e volta quando ele responde. A página do pedido mostra isso ("à sua espera desde terça").
 - **Reserva vence:** sem fotos e autorizações em 72 h depois do sinal, a vaga volta para a agenda; o pedido continua válido e pega a próxima semana livre.
 
-Exemplo: Surpresa (5 pontos) com 6 pontos na fila. (6 + 5) / 2,5 = 4,4 dias de trabalho; com folga de 50 %, 6,6; promete-se o fim do 7.º dia de trabalho. Com a semana cheia (15 pontos à frente), são 12 dias. **A data que vale é sempre a que a agenda mostra na hora da compra**, não um prazo fixo de tabela.
+Exemplo: Surpresa (5 pontos) com 6 pontos na fila. (6 + 5) / 4 = 2,8 dias de trabalho; com folga de 50 %, 4,1; promete-se o fim do 5.º dia de trabalho. Com a semana cheia (25 pontos à frente), são 11 a 12 dias. **A data que vale é sempre a que a agenda mostra na hora da compra**, não um prazo fixo de tabela.
 
 ### 3.3 O que é automático e o que precisa de pessoa
 
@@ -422,7 +422,7 @@ Todas exigem conta criada pelo dono. Nenhuma sessão cria conta, assina ou paga.
 
 | Risco ou lacuna | Efeito | Como reduzir |
 |---|---|---|
-| Não sabemos quantas horas livres o PC tem | A capacidade pode ser menor que 15 pontos por semana | Medir 14 dias (E1) antes de abrir a agenda ao público |
+| Não sabemos o aproveitamento real da placa nem as horas do dono | A capacidade pode ser menor que 25 pontos por semana | Medir 14 dias (E1) antes de abrir a agenda ao público |
 | Tempos por vídeo são soma de peças, não um vídeo inteiro | Erro de 30 a 50 % para mais é possível | A8 e venda 1 dão o primeiro número real; o piloto (E9) dá mais 3 |
 | Fala acerta 2 em 3, medido numa frase só | Mais tentativas, mais horas | Vender primeiro o que não tem fala (Dança) ou tem pouca |
 | Olhar de rosto e boca depende de sessão aberta | Sem pessoa ou sessão, não sai vídeo com fala | Noite gera, manhã confere; não prometer prazo contando com a noite |

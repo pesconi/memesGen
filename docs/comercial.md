@@ -33,7 +33,7 @@ Versão 3, 2026-12-18. A versão 2 (2026-12-17) juntou Portugal e Brasil. A vers
 10. **Decisões do dono (F1 a F19):** quando cobrar; meios de pagamento; atividade; preços; anúncios; comissões; ENI ou Unipessoal; seguro; advogados; próximos mercados; rota de pagamento no Brasil; e, desde a versão 3, pacote Dança, capacidade e prazos, forma de cobrança, revisões, menores e divulgação, contas e domínio, nome do estúdio, quem confere os rostos. A lista ordenada está em `docs/decisoes.md`.
 
 **O que a versão 3 muda (2026-12-18):**
-- **Capacidade:** um vídeo de 30 s custa ~5 horas de placa de vídeo. Para começar, **3 vídeos por semana**. Os prazos passam a 7 dias (Surpresa e Dança) e a urgência a 48 h, uma por semana ([operacao.md](operacao.md), secções 2 e 3).
+- **Capacidade:** um vídeo de 30 s custa ~5 horas de placa de vídeo. Para começar, **5 vídeos por semana** (o PC, dedicado ao projeto, aguentaria cerca de 10). Os prazos passam a 7 dias (Surpresa e Dança) e a urgência a 48 h, uma por semana ([operacao.md](operacao.md), secções 2 e 3).
 - **Produto novo:** pacote **Dança** (grupo a dançar a partir de uma foto, sem fala), sugerido pela primeira encomenda. É o que mais rende por hora de máquina.
 - **Canal próprio:** Instagram do estúdio, com três linhas de conteúdo, e um funil com duas portas (WhatsApp e landing page com vagas à vista). Secção 2A.
 - **Anúncio pago:** só em Portugal e só para Dança, Grupo e Surpresa, com um teste de 70 €. No Brasil, o Surpresa a R$ 179 não paga o anúncio.
@@ -65,7 +65,7 @@ Três diferenças a repetir sempre:
 | **Grupo** | Até 60 s e até 5 pessoas. Roteiro à medida (despedida, aniversário, amigos) e música | **149 €** | **R$ 399** (~64 €) | 10 a 14 dias |
 | **Empresa** | 30 a 60 s. Natal, fim de ano ou institucional, com a equipa ou uma mascote original. Licença de uso comercial nas redes da empresa. Fatura | **desde 390 €** (até ~900 €) | **desde R$ 1 490** (~240 €) | 14 dias |
 
-Os prazos contam desde que as fotos e as autorizações estão completas, e param enquanto o pedido espera o cliente. Eram mais curtos na versão 2; foram alargados porque o PC entrega cerca de 3 vídeos por semana ([operacao.md](operacao.md), secção 3.4; ficha F13). O Dança só se anuncia depois de o dono aprovar um vídeo de dança pronto, e o preço é provisório até a primeira encomenda ser cronometrada. Não substitui o Grupo: o Grupo tem roteiro, falas e 60 s; o Dança é só movimento, 20 a 30 s.
+Os prazos contam desde que as fotos e as autorizações estão completas, e param enquanto o pedido espera o cliente. Eram mais curtos na versão 2; foram alargados porque a agenda começa com 5 vídeos por semana ([operacao.md](operacao.md), secção 3.4; ficha F13). O Dança só se anuncia depois de o dono aprovar um vídeo de dança pronto, e o preço é provisório até a primeira encomenda ser cronometrada. Não substitui o Grupo: o Grupo tem roteiro, falas e 60 s; o Dança é só movimento, 20 a 30 s.
 
 **Revisões incluídas em todos os pacotes com pessoas:** 2 rondas no roteiro, 1 nos quadros parados e 1 na prévia. Um defeito da IA nunca conta como revisão ([operacao.md](operacao.md), secção 5.3; ficha F15).
 
@@ -162,10 +162,10 @@ As secções 5 e 6 dizem **onde** anunciar em cada país e trazem os textos. Est
 |---|---|---|---|
 | **O resultado** | 40 % | O vídeo pronto, com o gancho nos 2 primeiros segundos | "Mandaram uma foto do churrasco. Devolvemos isto." |
 | **A prova** | 30 % | A foto ao lado do vídeo; a família a ver pela primeira vez; depoimento de 10 s | "A reação da tia Rosa" |
-| **Os bastidores e a confiança** | 30 % | Como se faz, quanto demora, o que acontece às fotos, as vagas da semana, os erros engraçados da IA que não passaram | "Porque é que só fazemos 3 por semana" |
+| **Os bastidores e a confiança** | 30 % | Como se faz, quanto demora, o que acontece às fotos, as vagas da semana, os erros engraçados da IA que não passaram | "Porque é que só fazemos 5 por semana" |
 
 - **Cada vídeo de cliente com autorização de divulgação rende 3 publicações:** o vídeo, o antes e depois, e a reação.
-- **A escassez é verdadeira e vende:** "3 vagas esta semana, 1 livre" é um facto da capacidade, não um truque.
+- **A escassez é verdadeira e vende:** "5 vagas esta semana, 1 livre" é um facto da capacidade, não um truque.
 - **Toda a publicação leva o rótulo de IA** da plataforma e o selo dentro do vídeo. Sem rótulo, o Instagram deixa de recomendar o perfil.
 - **Só trilha original do estúdio.** Música conhecida, nunca.
 - **Só pessoas inventadas ou clientes que autorizaram "publicar"**, um a um. Menores não entram em divulgação.
@@ -196,7 +196,7 @@ landing page: vídeo, pacotes, vagas por semana, como funciona, garantias
 ```
 
 - **As duas portas ficam abertas.** Quem tem dúvidas conversa; quem já decidiu compra sozinho. Nos dois casos a compra fecha na landing page, onde ficam o clique nos termos e a reserva da vaga.
-- **Os anúncios começam com o objetivo "Mensagens" (WhatsApp).** Com 3 vendas por semana não há compras suficientes para o sistema de anúncios aprender a otimizar para vendas. Passa-se a otimizar para a landing page quando houver 30 a 50 inícios de compra por semana, o que este PC talvez nunca atinja.
+- **Os anúncios começam com o objetivo "Mensagens" (WhatsApp).** Com 5 vendas por semana não há compras suficientes para o sistema de anúncios aprender a otimizar para vendas. Passa-se a otimizar para a landing page quando houver 30 a 50 inícios de compra por semana, o que este PC talvez nunca atinja.
 - **A landing page tem uma só tarefa:** levar ao botão "Reservar a minha vaga". Ordem: o vídeo de demonstração; a promessa numa frase; os pacotes com preço; "próxima entrega disponível" e as vagas; como funciona em 4 passos; as garantias; as perguntas frequentes (fotos, IA, menores, marcas); quem somos; termos, privacidade e livro de reclamações.
 - **O anúncio e a página mostram o mesmo vídeo e o mesmo preço.** A página entra na revisão do anúncio.
 - **Sem medição invasiva no início:** contar os cliques por link (um link diferente por anúncio) e as conversas. O pixel da Meta só com aviso de cookies que o segure até ao "aceito".
@@ -218,7 +218,7 @@ landing page: vídeo, pacotes, vagas por semana, como funciona, garantias
 
 **Porque 15 €.** Um Surpresa a 59 € ocupa ~5 horas de máquina e ~2 horas de pessoa. Com 15 € de anúncio e ~1 € de taxas, ficam ~43 € (sem comissão de sócio; com ela, ~31 €). No Brasil, o Surpresa a R$ 179 (~29 €) ficaria com ~13 €: **não se paga anúncio para o Surpresa brasileiro**. São metas de partida; não há referência pública fiável de custo por conversa em Portugal para este produto. As metas têm de bater entre si: 2 € por conversa com 15 % de conversão dá ~13 € por pedido. E 70 € trazem 2 a 5 pedidos: o teste serve para descartar um vídeo ou um público muito fraco, não para provar que o canal funciona.
 
-**O teto é a capacidade, não o orçamento.** Com 3 vídeos por semana, bastam 3 pedidos pagos: 45 a 60 € por semana de anúncio já enchem a agenda. Quando houver 2 semanas cheias à frente, os anúncios desligam-se e a publicação passa a anunciar a lista de espera.
+**O teto é a capacidade, não o orçamento.** Com 5 vídeos por semana, bastam 5 pedidos pagos: cerca de 75 € por semana de anúncio já enchem a agenda. Quando houver 2 semanas cheias à frente, os anúncios desligam-se e a publicação passa a anunciar a lista de espera.
 
 **Decisão ao fim do teste (F5):** cumpriu o custo por pedido → manter 10 € por dia, ligado só quando há vagas. Não cumpriu → voltar ao gratuito, mudar o vídeo e repetir uma vez. Falhou duas vezes → o canal pago fica para o pacote Empresa.
 

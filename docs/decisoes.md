@@ -14,7 +14,7 @@ As fichas F1 a F11 estão escritas em `docs/comercial.md`, seção 11; a linha a
 | 2 | **F18** — Nome do estúdio | Como o estúdio se chama (perfil, domínio, termos, fatura) | Escolher entre 5 candidatos conferidos | Instagram, landing page, termos, contas |
 | 3 | **F9** — Advogados em Portugal e no Brasil | Contratar a revisão dos termos de serviço e do termo de autorização | Começar só por Portugal (um advogado, um mercado) e deixar o Brasil para quando os números justificarem. Na ficha original a recomendação era um em cada país | Publicar a landing page e vender |
 | 4 | **F3** — Abrir atividade nas Finanças | Quando e como (pessoa singular ou empresa) | Pessoa singular em janeiro, com consulta a um contabilista | Emitir fatura; contratar meios de pagamento |
-| 5 | **F13** — Quantos vídeos por semana e que prazo prometer | A capacidade vendida e os prazos de cada pacote | 3 vídeos por semana para começar; prometer a data que a agenda calcula | Agenda (E5), textos da landing page |
+| 5 | **F13** — Quantos vídeos por semana e que prazo prometer | A capacidade vendida e os prazos de cada pacote | 5 vídeos por semana para começar (a placa aguentaria 10); prometer a data que a agenda calcula | Agenda (E5), textos da landing page |
 | 5b | **F19** — Quem confere os rostos nos pedidos de clientes | Se recortes de rosto de clientes podem ir a uma IA externa (a sessão do Claude que confere hoje) | O seu olho como padrão; IA externa só com autorização de cada pessoa | A promessa de privacidade, o termo de autorização e a conta de capacidade |
 | 6 | **F12** — Pacote "Dança" | Se entra na oferta e por quanto | Sim, a 69 € e R$ 199, depois de a dança ser aprovada num teste | Oferta, conteúdo do Instagram |
 | 7 | **F4** — Preços em euros e em reais | A tabela de preços | Manter a tabela, somar o Dança, sem anúncio pago para o pacote Surpresa no Brasil; rever com 10 pedidos | Landing page, anúncios |
@@ -53,7 +53,7 @@ As fichas F1 a F11 estão escritas em `docs/comercial.md`, seção 11; a linha a
   - Custo: nenhum em dinheiro. Dá para voltar atrás? Sim, é só tirar da tabela.
 - **B) Incluir mais barato, a 49 € / R$ 149, para ganhar volume.**
   - Ganho: preço de impulso.
-  - Riscos: cai para cerca de 12 € por hora de placa, igual ao Surpresa, e a capacidade é de 3 vídeos por semana (chance alta de encher a agenda com pouco dinheiro; impacto médio).
+  - Riscos: cai para cerca de 12 € por hora de placa, igual ao Surpresa, e a capacidade inicial é de 5 vídeos por semana (chance alta de encher a agenda com pouco dinheiro; impacto médio).
   - Custo: nenhum. Dá para voltar atrás? Subir preço depois é mais difícil do que baixar.
 - **C) Não incluir agora; decidir depois da entrega B4.**
   - Ganho: nada é prometido antes de provado.
@@ -72,7 +72,7 @@ As fichas F1 a F11 estão escritas em `docs/comercial.md`, seção 11; a linha a
 
 ### DECISÃO F13 — Quantos vídeos vender por semana e que prazo prometer
 
-**O que você está aprovando:** o estúdio vende no máximo 15 "pontos" por semana, o que dá cerca de 3 vídeos de 30 segundos (1 ponto é cerca de 1 hora de placa de vídeo; Postal 2, Dança 4, Surpresa 5, Empresa 8, Grupo 10). Promete-se a cada cliente a data que a agenda calcula na hora da compra, nunca menos do que o mínimo do pacote (Postal 3 dias; Dança e Surpresa 7; Grupo 10 a 14; Empresa 14; em dias de trabalho, de segunda a sábado). O Expresso de 48 horas fica desligado no lançamento. Os prazos contam a partir das fotos e autorizações completas e param enquanto o pedido espera o cliente. O limite sobe só com medição.
+**O que você está aprovando:** o estúdio vende no máximo 25 "pontos" por semana, o que dá cerca de 5 vídeos de 30 segundos (1 ponto é cerca de 1 hora de placa de vídeo; Postal 2, Dança 4, Surpresa 5, Empresa 8, Grupo 10). Promete-se a cada cliente a data que a agenda calcula na hora da compra, nunca menos do que o mínimo do pacote (Postal 3 dias; Dança e Surpresa 7; Grupo 10 a 14; Empresa 14; em dias de trabalho, de segunda a sábado). O Expresso de 48 horas fica desligado no lançamento. Os prazos contam a partir das fotos e autorizações completas e param enquanto o pedido espera o cliente. O limite sobe só com medição.
 
 **Por que agora:** o plano comercial prometia 48 horas, 3 a 5 dias e urgência em 24 horas, sem conta de capacidade. A agenda, a landing page e os termos precisam do número.
 
@@ -82,18 +82,19 @@ As fichas F1 a F11 estão escritas em `docs/comercial.md`, seção 11; a linha a
 - Somando as peças, um vídeo de 30 segundos custa cerca de 5 horas de placa (conta nossa; nenhum vídeo inteiro foi cronometrado ainda).
 - Desde 2026-12-18 este projeto tem prioridade total no PC (decisão sua). O que limita é a RAM, o uso normal do PC e o seu tempo para conferir rostos e falar com clientes. Ninguém mediu quantas horas por dia a placa e você ficam livres (lacuna).
 - Com a semana cheia, a conta da agenda dá cerca de 12 dias de trabalho para um vídeo de 30 segundos; com a fila vazia, 3 a 4 (conta nossa).
-- A conta prudente: 4 horas de placa por dia, 6 dias, dá 24 horas; vende-se cerca de 60 % (15 horas) e o resto fica para tomadas refeitas, revisões, quedas e dias sem disponibilidade (inferência nossa).
-- Com 15 pontos por semana e os preços atuais, o teto é de cerca de 700 a 1 000 € por mês, antes de taxas, anúncios e impostos (conta nossa).
+- O PC está dedicado ao projeto 24 horas, mas a placa não rende 24 horas úteis (uma geração por vez, limpezas, reinícios, falhas, espera por conferência). Com a fila rodando sozinha dia e noite, supomos 12 horas úteis por dia, cerca de 50 pontos por semana (não medido; essa fila ainda não existe para o vídeo inteiro).
+- A conta de partida: hoje a geração precisa de alguém presente; 7 horas úteis de placa por dia, 6 dias, dão 42 horas; vende-se cerca de 60 % (25 horas) e o resto fica para tomadas refeitas, revisões, quedas e dias sem disponibilidade (inferência nossa).
+- Com 25 pontos por semana e os preços atuais, são cerca de 1 300 a 1 800 € por mês, com 15 a 18 horas suas por semana, antes de taxas, anúncios e impostos (conta nossa).
 - A garantia já escrita devolve tudo se a data for perdida. Prazo apertado demais vira reembolso.
 
 **Opções:**
-- **A) 15 pontos por semana, data calculada pela agenda e Expresso desligado (recomendada).**
+- **A) 25 pontos por semana (5 vídeos), data calculada pela agenda e Expresso desligado (recomendada).**
   - Ganho: datas que se cumprem mesmo em semana ruim; escassez verdadeira para divulgar.
   - Riscos: vender menos do que o PC aguentaria (chance média, impacto baixo; sobe com a medição de 14 dias). Mesmo assim atrasar, se o PC ou você ficarem indisponíveis vários dias (chance baixa a média, impacto médio; a agenda avisa com 1 dia).
   - Custo: nenhum. Dá para voltar atrás? Sim, é um número de ajuste.
-- **B) 29 pontos por semana (5 a 6 vídeos), mantendo os prazos acima.**
+- **B) 50 pontos por semana (10 vídeos), o que a placa dedicada aguentaria.**
   - Ganho: o dobro de receita possível.
-  - Riscos: depende de 8 horas livres por dia, que ninguém mediu (chance alta de atraso nas primeiras semanas; impacto alto: reembolsos e má fama no lançamento).
+  - Riscos: depende de a fila rodar sozinha dia e noite, o que ainda não existe, e de cerca de 30 horas suas por semana (chance alta de atraso nas primeiras semanas; impacto alto: reembolsos e má fama no lançamento).
   - Custo: nenhum. Dá para voltar atrás? Sim, mas depois de atrasar pedidos.
 - **C) Manter os prazos antigos (48 horas, 3 a 5 dias, urgência em 24 horas).**
   - Ganho: promessa mais atraente no anúncio.
@@ -105,7 +106,7 @@ As fichas F1 a F11 estão escritas em `docs/comercial.md`, seção 11; a linha a
 
 **Recomendação:** A, com revisão marcada para depois da medição de 14 dias (entrega E1) e do piloto de 3 pedidos (E9).
 
-**Segunda opinião (fable):** concorda com o limite; discordava de prazos fixos e do Expresso no lançamento (incorporado: promete-se a data da agenda e o Expresso fica desligado). Corrigiu um erro da primeira versão: o youtubeGen já não tem prioridade no PC.
+**Segunda opinião (fable):** concorda com o limite; discordava de prazos fixos e do Expresso no lançamento (incorporado: promete-se a data da agenda e o Expresso fica desligado). Corrigiu um erro da primeira versão: o youtubeGen já não tem prioridade no PC. Depois da revisão, o limite subiu de 15 para 25 pontos, porque você dedicou o PC ao projeto; o revisor não reviu esse número.
 
 **Se você não responder:** os documentos usam a opção A como hipótese de trabalho; nada é prometido a cliente.
 
@@ -137,7 +138,7 @@ As fichas F1 a F11 estão escritas em `docs/comercial.md`, seção 11; a linha a
   - Custo: nenhum. Dá para voltar atrás? Sim.
 - **C) Nada adiantado: paga só se gostar da prévia.**
   - Ganho: a promessa mais forte possível.
-  - Riscos: 2 horas de placa e de pessoa gastas com quem não paga, num PC que faz 3 vídeos por semana (chance alta, impacto alto).
+  - Riscos: 2 horas de placa e de pessoa gastas com quem não paga, num estúdio que começa com 5 vídeos por semana (chance alta, impacto alto).
   - Custo: capacidade perdida. Dá para voltar atrás? Sim.
 
 **Recomendação:** A. Com 20 pedidos entregues e depoimentos, oferecer "pague tudo agora e ganhe 5 %" como alternativa.
