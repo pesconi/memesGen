@@ -44,7 +44,10 @@ Tudo estimativa a partir de `docs/operacao.md` 2.1 (cena de 4 a 5 s: 5 a 7 min; 
 - De domingo, 20, a quinta, 24: cerca de 18 horas, **4 vídeos Simples**. Até domingo, 27: **5 a 6 Simples, ou 4 a 5 Moderados, ou 3 a 4 Freedom**.
 - As mesmas horas pagam as vagas do Dança já prometidas e a produção dos vídeos-modelo.
 - A página publica **5 vagas** e passa a "Esgotado para este Natal" quando acabarem (`CONFIG.vagas.total`); depois disso os botões abrem a lista de janeiro.
-- **Com um segundo PC dedicado** (hipótese do dono): as vagas pelo menos dobram e o limite passa a ser o tempo dele (12 vídeos são 18 a 30 horas numa semana). Números exatos quando houver a configuração da máquina.
+- **Expansão, se a procura passar das vagas** (números do maestro, 18/12; detalhe na ficha C2b):
+  - **nuvem à hora:** cerca de 2,69 dólares por hora, 4 a 6 dólares por vídeo Simples. Hoje a decisão do dono é "sem nuvem" e os textos prometem que as fotos não saem do PC: com fotos de clientes, pede decisão dele e autorização nova. Sem isso serve só para os vídeos-modelo com personagens inventadas;
+  - **servidor próprio** (RTX 5090, 128 GB): 13 900 a 16 300 € com IVA mais 85 a 110 € de luz por mês; equivale a cerca de 290 vídeos Simples de sobra. Só depois de vendas provadas e de os preços normalizarem;
+  - nos dois casos o limite passa a ser o tempo do dono (12 vídeos: 18 a 30 horas numa semana).
 
 ## 4. Dinheiro: três cenários (contas simples, não previsão)
 
