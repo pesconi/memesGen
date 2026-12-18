@@ -4,7 +4,7 @@
 
 ### DECISÃO C2b — Preços dos 3 níveis (Simples, Moderado e Avançado "Freedom")
 
-**Estado: pendente, escrita em 2026-12-18.** Até à resposta, a landing page (página de venda) usa os preços da opção A como provisórios e não é publicada.
+**Estado: respondida em 2026-12-18, opção A** (a resposta está no fim da ficha e na tabela "Decididas").
 
 **O que você está aprovando:** o cliente escolhe um vídeo-modelo (Pai Natal, Papai Noel, Dança ou uma "trend", um formato que anda nas redes) e um de três níveis, com estes preços, todos com IVA de 23 % incluído:
 - **Simples, 69 €:** 2 ou 3 rostos da família no vídeo-modelo escolhido. Cada rosto a mais, até 6, custa 15 €.
@@ -78,11 +78,13 @@ O cliente paga depois de aprovar a prévia, como já estava decidido (N3 e N4).
 
 **Responda:** A, B, C, D ou E, ou uma letra com ajuste ("A, mas o Freedom a 179").
 
+**Resposta (2026-12-18): opção A.** Palavra do usuário, transmitida pelo maestro: "Aprovo". Fica: Simples 69 €, Moderado 99 €, Avançado "Freedom" 149 €, com IVA incluído; rosto a mais +15 €, até 6; pagamento depois da prévia aprovada; 5 vagas publicadas até ao Natal. Os preços continuam a só aparecer em público depois de um vídeo-modelo aprovado por ele.
+
 ---
 
 ### Natal em combos: 6 decisões novas (C1 a C6), escritas em 2026-12-18
 
-**Estado (2026-12-18, depois das respostas):** C1, C2, C4, C5 e C6 respondidas (a resposta está no fim de cada ficha e na tabela "Decididas"). C3 respondida depois (opção A, Stripe; o passo a passo está no fim da ficha C3). **Pendente: a ficha C2b (preços dos 3 níveis), logo acima.** O texto das fichas abaixo é o que foi apresentado; onde a resposta mudou o rumo (C1 e C2), vale a resposta.
+**Estado (2026-12-18, depois das respostas):** C1, C2, C4, C5 e C6 respondidas (a resposta está no fim de cada ficha e na tabela "Decididas"). C3 respondida depois (opção A, Stripe; o passo a passo está no fim da ficha C3). A C2b (preços dos 3 níveis, logo acima) foi respondida a seguir: opção A. **Nenhuma ficha C pendente.** O texto das fichas abaixo é o que foi apresentado; onde a resposta mudou o rumo (C1 e C2), vale a resposta.
 
 **De onde vêm:** hoje você corrigiu o rumo: o produto de Natal é o vídeo do Pai Natal, vendido em combos a partir de cerca de 20 €, com 3 modelos de vídeo, Instagram, landing page (página de venda) e anúncio; se converter, sobe-se o sistema para a nuvem no mesmo dia. Isso muda três decisões de ontem (venda só a conhecidos, um produto só a 69 €, sem anúncio nem site). Continuam valendo: faturar pela sua empresa com IVA de 23 % (N2) e as regras das fotos de pessoas (N4).
 
@@ -1142,6 +1144,7 @@ As licenças não verificadas (ACE-Step, RIFE) não impedem o uso próprio. Prec
 |---|---|---|---|
 | 2026-12-18 | C1 — vender ao público, com anúncio | Venda aberta ao público, sempre com supervisão direta do dono; o cliente declara que pediu expressamente o vídeo e assume a responsabilidade; a base "só o nome da família" sai: tudo é personalizado e com qualidade profissional. A N4 continua (autorização de cada pessoa retratada). "C1 - todos os videos terão minha supervisão direta, a pessoa tem que declarar que tem total responsabilidade sobre o vídeo, o sistema é quem criou o vídeo porém após expresso pedido do usuário final que assume responsabilidade por isso. Vamos seguir assim e depois analisamos melhor, uma imagem com o nome da familia não vai vender, tem que ser algo personalizavel, de um jeito que não seja possível o cara ir ao gemini e pedir um igual, tem que mostrar que trabalhamos e tornamos aquele video um video único com qualidade profissional. Isso atrai cliente, qualidade, profissionalizmo, carinho com o que está sendo feito." | usuário |
 | 2026-12-18 | C2 — preços dos combos | **Tabela reprovada.** Nova estrutura: um vídeo-modelo (Pai Natal pt-PT, Papai Noel pt-BR, Dança, trends) em 3 níveis: Simples (2 ou 3 rostos), Moderado (2 cenas alteradas), Avançado "Freedom" (30 s livres, com referências e aprovação de roteiro e cenas). Preços a propor na ficha C2b. "C2 - tabela reprovada, tem que ser diferente algo como Simples - alteração de 2 ou 3 faces no modelo de video selecionado (Video Pai natal, video dança, trends). Moderado - alteração em 2 cenas do video modelo (dança diferente baseaada em video dança, trends com mudanças para deixar mais com sua cara, Video Pai natal com troca de quantidade de atores, tipo de comida na mesa, detalhes da casa. Avançado - Freedom, tens 30 segundos para ser livre, pode enviar modelos de videos, imagens, estilos e pode participar da produção, com aprovação de roteiro, cenas até o resultado final." | usuário |
+| 2026-12-18 | C2b — preços dos 3 níveis | Opção A: Simples 69 €, Moderado 99 €, Avançado "Freedom" 149 €, com IVA; rosto a mais +15 €, até 6; pagamento depois da prévia; 5 vagas publicadas até ao Natal. "Aprovo" (transmitido pelo maestro) | usuário |
 | 2026-12-18 | C3 — como o cliente paga | Opção A: conta Stripe em nome da empresa, com links de pagamento (cartão, MB WAY e Multibanco), ligados só depois de o contabilista confirmar a faturação; até lá, pedido por mensagem e transferência. Passo a passo para o dono no fim da ficha C3. "Nao sei que é stripe nem como funciona, mas se for o mais usado não vejo por que inventarmos outra forma." | usuário |
 | 2026-12-18 | C4 — teste de anúncio | Opção A: 60 € em 3 dias, teto de 60 €; "converteu" = 6 pedidos pagos; nome provisório "Postal Vivo". Só liga depois de os vídeos-modelo estarem bons para vender. "C4 - Sim, vamos a isso." | usuário |
 | 2026-12-18 | C5 — nuvem | Sem nuvem por agora; expansão possível com um segundo PC local. Pedidos fecham em 23 ou 24/12; entrega em até 72 h depois da aprovação total do cliente, com aviso na página. "C5 - vamos pensar isso ao longo do caminho, facilmente posso comprar e montar um servidor local para suprir a necessidade, pc componentes por exemplo é uma loja que parece ter estoque imediato, e assim se necessário expandimos o negócio, parar de aceitar pedido a partir do dia 23 ou 24, pedir 72 horas para entrega após aprovação total do cliente. sendo assim o cara que pedir muito perto do natal já vai saber que o video pode não ficar pronto a tempo." | usuário |

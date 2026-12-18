@@ -1,6 +1,6 @@
 # Natal em combos: oferta e funil
 
-Estado em 2026-12-18: rascunho para o dono; nada publicado, cobrado nem gasto. Segue as decisões C1 a C6 de `docs/decisoes.md`; os preços esperam a ficha C2b.
+Estado em 2026-12-18: rascunho para o dono; nada publicado, cobrado nem gasto. Segue as decisões C1 a C6 de `docs/decisoes.md`; preços aprovados na ficha C2b (69 € / 99 € / 149 €).
 
 | Arquivo | Para quê |
 |---|---|

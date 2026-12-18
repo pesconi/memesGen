@@ -74,7 +74,7 @@ Não há compra direta na página: todos os vídeos têm pessoas reais, e por is
 
 - **Ficheiro:** `venda/natal/landing/index.html`. Um ficheiro só, sem dependências, sem cookies, sem pedidos a terceiros.
 - **Estrutura:** vídeos-modelo → os 3 níveis com preço → como funciona → prazo (72 h e aviso de Natal) → IA → condições (com a declaração do cliente e a autorização de cada pessoa) → perguntas.
-- **O que o dono preenche**, no bloco `CONFIG` no fim do ficheiro: dados da empresa, entidade de resolução de litígios, link do livro de reclamações, WhatsApp (opcional), Instagram, data de fecho dos pedidos (23 ou 24), vagas, preços e os ficheiros dos vídeos de exemplo. Enquanto faltar alguma coisa, ou enquanto os preços forem provisórios (`precos_provisorios: true`), a página mostra a faixa amarela "RASCUNHO, NÃO PUBLICAR" e pede aos motores de busca que não a indexem.
+- **O que o dono preenche**, no bloco `CONFIG` no fim do ficheiro: dados da empresa, entidade de resolução de litígios, link do livro de reclamações, WhatsApp (opcional), Instagram, data de fecho dos pedidos (23 ou 24), vagas, preços e os ficheiros dos vídeos de exemplo. Os preços já são os aprovados (ficha C2b, opção A). Enquanto faltar alguma coisa, a página mostra a faixa amarela "RASCUNHO, NÃO PUBLICAR" e pede aos motores de busca que não a indexem.
 - **Todos os botões abrem uma conversa** (WhatsApp, se houver número; senão e-mail), já com o nível escolhido no texto. Com as vagas a 0, passam a "Entrar na lista de janeiro".
 - **Dados da empresa não entram no repositório:** o dono preenche uma cópia fora do projeto e publica essa cópia, com os MP4 ao lado.
 - **Onde publicar** (o dono cria a conta): alojamento de ficheiros estáticos que permita uso comercial. `docs/operacao.md` (secção 8) sugere o Cloudflare Pages, com a ressalva de confirmar os termos; o GitHub Pages e o plano grátis da Vercel não permitem uso comercial. Se a empresa já tem site, o mais rápido é uma pasta lá.
@@ -138,7 +138,7 @@ Como o pedido só é pago depois da prévia, "pedido pago" pode chegar dias depo
 ## 5. O que só o dono faz, por ordem
 
 1. Ver e aprovar cada vídeo-modelo (é o portão de tudo o resto).
-2. Responder à ficha C2b (os 3 preços).
+2. ~~Responder à ficha C2b (os 3 preços).~~ Feito em 2026-12-18: 69 € / 99 € / 149 €.
 3. Confirmar com o contabilista que a empresa pode faturar "produção de vídeo personalizado" e como emitir as faturas.
 4. Abrir a conta Stripe em nome da empresa (20 a 30 minutos; os 5 passos estão na secção 3) e criar os 3 links de pagamento.
 5. Aceitar os termos dos modelos no Hugging Face; registar a empresa no livro de reclamações eletrónico (se ainda não tiver) e guardar o link.

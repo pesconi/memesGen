@@ -1,6 +1,6 @@
 # Oferta de Natal: vídeo-modelo × nível
 
-*Reescrito em 2026-12-18 depois das respostas do dono às fichas C1 a C6 (`docs/decisoes.md`). Substitui a tabela de combos com base a 19,90 €, que foi reprovada. **Os preços são provisórios até à resposta à ficha C2b.** Nada foi publicado, cobrado nem gasto.*
+*Reescrito em 2026-12-18 depois das respostas do dono às fichas C1 a C6 (`docs/decisoes.md`). Substitui a tabela de combos com base a 19,90 €, que foi reprovada. **Preços aprovados pelo dono em 2026-12-18 (ficha C2b, opção A).** Nada foi publicado, cobrado nem gasto.*
 
 ## 1. A ideia em duas escolhas
 
@@ -17,7 +17,7 @@ O cliente escolhe **um vídeo-modelo** e **um nível** de personalização. Não
 
 "Recado do Pai Natal" (`projetos/natal-recado/`) fica guardado: sem pessoas do cliente, não cabe na regra "tudo personalizado".
 
-### Os níveis (preços provisórios da ficha C2b, com IVA de 23 %)
+### Os níveis (preços aprovados na ficha C2b, com IVA de 23 %)
 
 | Nível | O que muda | Preço | Placa de vídeo | Tempo do dono | Sobra (sem IVA, menos a taxa de pagamento) |
 |---|---|---|---|---|---|

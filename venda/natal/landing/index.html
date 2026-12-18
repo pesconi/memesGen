@@ -113,6 +113,7 @@ footer strong{color:var(--tinta)}
           <li><strong>2 ou 3 pessoas</strong> da vossa família entram no vídeo-modelo que escolherem</li>
           <li>A história, o cenário e a música ficam como no modelo</li>
           <li>O nome da família no cartão final</li>
+          <li>Cada rosto a mais, até 6: +<span data-preco="rosto_extra"></span></li>
           <li>Prévia antes de pagar</li>
         </ul>
         <div class="fim">
@@ -248,7 +249,7 @@ footer strong{color:var(--tinta)}
    O dono preenche numa cópia fora do projeto e publica essa cópia.
    Enquanto houver [campos entre parênteses retos], preços provisórios
    ou nenhum vídeo de exemplo, a página mostra a faixa "RASCUNHO".
-   Os preços só valem depois da resposta à ficha C2b (docs/decisoes.md).
+   Preços aprovados pelo dono em 2026-12-18 (ficha C2b, opção A, docs/decisoes.md).
    Não há botão de compra: todos os botões abrem uma conversa, e o
    pagamento é pedido pelo dono depois da prévia aprovada (ficha C3).
    ============================================================ */
@@ -265,8 +266,8 @@ const CONFIG = {
   instagram: '',
   fecho_pedidos: 'quarta, 23 de dezembro',   // o dono decide entre 23 e 24
   aviso_curto: 'Entrega até 72 horas depois de aprovarem tudo; pedidos perto do Natal podem não chegar a tempo.',
-  precos_provisorios: true,                  // passar a false quando a ficha C2b for respondida
-  precos: { simples: 69, moderado: 99, freedom: 149 },
+  precos_provisorios: false,                 // C2b respondida em 2026-12-18 (opção A)
+  precos: { simples: 69, moderado: 99, freedom: 149, rosto_extra: 15 },
   vagas: { total: 5 },                       // vídeos que ainda cabem; 0 = "esgotado para este Natal"
   videos: { pai_natal: '', papai_noel: '', danca: '' } // ficheiros .mp4 ao lado desta página
 };
