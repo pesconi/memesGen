@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { conferir, custo, LIMITE_DONO, textoDoQuadro, type Plano } from '../scripts/cliente1.ts';
+import { quadrosDoPlano } from '../scripts/previa-cliente1.ts';
 
 const ler = () => JSON.parse(readFileSync('projetos/cliente1-danca/quadros.json', 'utf8')) as Plano;
 
@@ -31,4 +32,13 @@ test('cliente 1: cada quadro diz quantas mãos aparecem, e só a pose final fica
   assert.match(texto('H2e'), /Exactly 3 people and exactly 6 hands visible/);
   assert.match(texto('H1e'), /never standing still/);
   assert.doesNotMatch(texto('H2e'), /never standing still/);
+});
+
+test('cliente 1: na prévia, todo corte cai a menos de um quadro da batida', () => {
+  const p = ler();
+  let soma = 0;
+  for (const c of p.clipes) {
+    soma += quadrosDoPlano(c) / 30;
+    assert.ok(Math.abs(soma - c.ate) < 1 / 30, c.id);
+  }
 });
