@@ -7,7 +7,7 @@ argument-hint: <ideia do meme> [--em-seco]
 
 Ideia do usuário: $ARGUMENTS
 
-Regras permanentes (CLAUDE.md): uma geração por vez; só ComfyUI local (127.0.0.1:8188), sem Comfy Cloud, `COMFY_API_KEY` ou nós de parceiros; nenhum custom node sem perguntar; personagens originais, sem marcas de outros; youtubeGen (`C:\Projects\youtubeGen`) é somente leitura e tem prioridade. Nada de `fotos/`, `musicas/`, `cenas/` ou `prontos/` vai ao Git.
+Regras permanentes (CLAUDE.md): uma geração por vez; só ComfyUI local (127.0.0.1:8188), sem Comfy Cloud, `COMFY_API_KEY` ou nós de parceiros; nenhum custom node sem perguntar; personagens originais, sem marcas de outros; o PC tem prioridade total deste projeto (2026-12-18); youtubeGen (`C:\Projects\youtubeGen`) é somente leitura e não bloqueia mais. Nada de `fotos/`, `musicas/`, `cenas/` ou `prontos/` vai ao Git.
 
 Pastas: `fotos/` (fotos autorizadas), `musicas/`, `cenas/<meme>/` (cenas prontas e estado), `prontos/` (resultado). `<meme>` = nome curto sem acentos, ex. `2026-12-17-gato-ninja`.
 

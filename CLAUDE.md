@@ -17,5 +17,5 @@ Node 24 + TypeScript direto, **sem dependências npm** (`node:sqlite`, `node:tes
 
 - ComfyUI usa a instalação existente do ComfyUI Desktop; não criar outra.
 - Sem `COMFY_API_KEY` e sem Comfy Cloud.
-- O youtubeGen (`C:\Projects\youtubeGen`) tem prioridade total no PC e é somente leitura para este projeto.
+- Prioridade do PC: **total deste projeto** (usuário, 2026-12-18). Nada que exija memória roda sem permissão do memesGen. O youtubeGen (`C:\Projects\youtubeGen`) é somente leitura para este projeto e não bloqueia mais as gerações. Os limites de RAM do porteiro continuam valendo.
 - Git: direto em `main`, só fast-forward.
