@@ -6,6 +6,8 @@ Rumo (D5, 2026-12-17): estúdio local de vídeos curtos com qualidade profission
 
 ## 1. Painel
 
+**Atualização de 2026-12-18 (fábrica, fase 1 pronta).** O filme agora tem duas camadas: o modelo do estúdio, feito uma vez, e o pedido do cliente, que só gera os planos em que ele aparece. O filme de Natal v3b foi montado de novo a partir de dados e saiu idêntico ao entregue; com outro nome no cartão, só o cartão mudou. A trava do auditor está ligada. Nada foi pago. Regras, prova, conta e o que falta: `docs/fabrica.md`, parte 7. **Próxima entrega do site:** fase 2, a Sala do Filme com link privado.
+
 **Atualização de 2026-12-18 (auditor integral pronto).** Três portas antes do vídeo (roteiro, storyboard, leitura da IA), com rostos cobertos: `docs/fabrica.md`, parte 6. Na prova às cegas, pegou 9 de 9 erros conhecidos da dança e 9 de 10 do Natal. **Falta:** ligar a trava em `scripts/video-pago.ts` (lugar exato na 6.2), auditar a versão nova do storyboard da dança antes de mostrá-la, e o dono dizer se o custo do auditor (cerca de 2,60 US$ por filme de 45 s) entra no preço.
 
 **Atualização de 2026-12-18 (vídeo-prova, versão 3: conserto pronto, esperando o dono).** Filme de 40 s com 14 cortes limpos: `cenas/prova/para-ver/video-prova-v3b-celular.mp4` e `video-prova-v3b-1080x1920.mp4` (fora do Git; a 3b é a 3 sem os efeitos que soavam como corneta). Custou 5,30 US$ dos 7,00 liberados. O que foi resolvido e o que ficou, com o segundo exato, está em `projetos/natal/resultado-v3.md`. Próximo passo: o dono ver o filme, com som.
@@ -768,6 +770,8 @@ O plano anterior era uma fábrica de memes. As entregas abaixo foram feitas e co
 
 
 ## 7. Prompt da próxima sessão
+
+**Site, fase 2 (2026-12-18):** "Leia `docs/fabrica.md`, partes 3 (3.1 a 3.5) e 7, e `src/modelo.ts`. Faça a primeira fatia da Sala do Filme, só no PC e sem gasto: servidor local em Node sem dependências, link privado por pedido com código longo, validade e cancelamento, e página de celular em que se vê uma peça, se escolhe por letra e se aprova, usando `Pedidos.prever`, `propor` e `aprovar`. Use a família fictícia. Nada publicado na internet. Rode /security-review antes do commit."
 
 **Atualização de 2026-12-18 (venda no Brasil), substitui o prompt de marketing logo abaixo:** depois da resposta do dono à BR1, a próxima sessão de loja (Sonnet, sem gasto) é: "Leia a resposta à BR1 em `docs/decisoes.md` e `venda/natal/README.md`. Ponha os preços aprovados em `venda/natal/parametros.json` e `venda/natal/landing/config.js`, rode `node venda/natal/gerar.ts` e confira as duas páginas num servidor local. Se o dono cortar os 7 dias nos Estados Unidos, ajuste os textos em inglês. Não publicar nem enviar nada."
 

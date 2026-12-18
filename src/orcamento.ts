@@ -6,7 +6,7 @@ export const ORIGENS = ['medido', 'publicado', 'suposto', 'dono'] as const;
 export interface Parametro { valor: number | null; origem: (typeof ORIGENS)[number]; fonte: string; confirmar?: string }
 
 const NOMES = [
-  'videoUsdPorSegundo', 'segundosPorTomada', 'minutosPorTomada', 'imagemUsd', 'minutosPorImagem', 'quadrosPorSegundo',
+  'videoUsdPorSegundo', 'video1080UsdPorSegundo', 'segundosPorTomada', 'minutosPorTomada', 'imagemUsd', 'imagemClienteUsd', 'minutosPorImagem', 'quadrosPorSegundo',
   'imagensDeRostoPorPessoa', 'folgaImagem', 'folgaVideo', 'parteRefeitaPorIdioma', 'roteiroUsd', 'roteiroUsdPorMinuto',
   'fixoPorPedidoUsd', 'auditorUsdPorQuadro', 'auditorPassadas', 'multiplicador', 'roteiroPrecoUsd', 'cartaoPercentual', 'cartaoFixoEur', 'pixPercentual',
   'conversaoPercentual', 'ivaPortugal', 'impostoBrasil2027', 'iofCliente', 'usdPorEur', 'brlPorEur',
@@ -132,4 +132,32 @@ export function orcar(e: Encomenda, v: Valores = valores()): Orcamento {
     precoSobraIgualCustoUsd: paraCima((2 * total + fixas) / livre),
     sobraSoRoteiroUsd: liquido(v.roteiroPrecoUsd, e.pais, e.pagamento, v).liquido - roteiro,
   };
+}
+
+// ---------- filme em duas camadas (docs/fabrica.md, parte 7) ----------
+
+/** O que se gera numa camada, se tudo sair de primeira. `imagensUsd` já traz as variantes. */
+export interface Carga { quadros: number; videoUsd: number; imagensUsd: number }
+export interface Camada {
+  primeiraUsd: number;
+  /** Com a repetição de clipes prevista em `folgaVideo`. */
+  esperadoUsd: number;
+  /** À parte: não entra em nenhuma soma até o dono decidir. */
+  auditorUsd: number;
+}
+export interface ContaDoFilme { estudio: Camada; cliente: Camada; medioUsd: (vendas: number) => number; medioAuditorUsd: (vendas: number) => number }
+
+/** Custo do modelo (pago uma vez pelo estúdio) separado do custo de cada cliente. Só custo: o preço é de `orcar`. */
+export function contaDoFilme(c: { estudio: Carga; cliente: Carga }, v: Valores = valores()): ContaDoFilme {
+  const camada = (x: Carga): Camada => ({
+    primeiraUsd: x.videoUsd + x.imagensUsd,
+    esperadoUsd: x.videoUsd * (1 + v.folgaVideo) + x.imagensUsd,
+    auditorUsd: x.quadros * v.auditorUsdPorQuadro * v.auditorPassadas,
+  });
+  const medio = (uma: number, cada: number) => (vendas: number): number => {
+    if (!Number.isInteger(vendas) || vendas < 1) throw new Error('pelo menos uma venda');
+    return uma / vendas + cada;
+  };
+  const estudio = camada(c.estudio), cliente = camada(c.cliente);
+  return { estudio, cliente, medioUsd: medio(estudio.esperadoUsd, cliente.esperadoUsd), medioAuditorUsd: medio(estudio.auditorUsd, cliente.auditorUsd) };
 }

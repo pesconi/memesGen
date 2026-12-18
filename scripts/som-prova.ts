@@ -1,42 +1,9 @@
 // Som do vídeo-prova de Natal: efeitos e toques sintetizados do zero (sem amostra nem modelo; obra própria do estúdio)
 // e a edição da trilha original do estúdio (ACE-Step 1.5, licença MIT; docs/audio.md). Tudo no tempo da montagem.
 // Chamado por scripts/montagem-prova.ts.
-import { execFileSync } from 'node:child_process';
-import { writeFileSync } from 'node:fs';
+import { Faixa, SR, TAU, acaso, onda, parciais } from '../src/som.ts';
 
-const SR = 48000;
-export const TAU = 2 * Math.PI;
-
-/** Acaso com semente: o mesmo vídeo sai sempre com o mesmo som. */
-export function acaso(seed: number): () => number {
-  let s = seed >>> 0;
-  return () => { s = (s + 0x6d2b79f5) >>> 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
-}
-
-export class Faixa {
-  l: Float64Array; r: Float64Array;
-  constructor(segundos: number) { this.l = new Float64Array(Math.ceil(segundos * SR)); this.r = new Float64Array(this.l.length); }
-  somar(t: number, x: Float64Array, ganho = 1, pan = 0): void {
-    const i0 = Math.round(t * SR);
-    const gl = ganho * Math.cos((pan + 1) * Math.PI / 4) * Math.SQRT2, gr = ganho * Math.sin((pan + 1) * Math.PI / 4) * Math.SQRT2;
-    for (let i = 0; i < x.length; i++) if (i0 + i >= 0 && i0 + i < this.l.length) { this.l[i0 + i]! += x[i]! * gl; this.r[i0 + i]! += x[i]! * gr; }
-  }
-  /** Eco curto de sala, para os sons não ficarem secos. */
-  sala(mistura: number, seed = 5): void {
-    const rnd = acaso(seed);
-    const ecos = Array.from({ length: 24 }, (_, k) => ({ d: Math.round((0.011 + 0.16 * (k + rnd()) / 24) * SR), g: mistura * Math.exp(-3.2 * k / 24) * (rnd() < 0.5 ? -1 : 1) * 0.4 }));
-    for (const c of [this.l, this.r]) { const s = c.slice(); for (const e of ecos) { const d = e.d + (c === this.r ? 137 : 0); for (let i = d; i < c.length; i++) c[i]! += s[i - d]! * e.g; } }
-  }
-  gravar(arquivo: string): void {
-    const n = this.l.length, b = Buffer.alloc(44 + n * 4);
-    b.write('RIFF', 0); b.writeUInt32LE(36 + n * 4, 4); b.write('WAVEfmt ', 8); b.writeUInt32LE(16, 16); b.writeUInt16LE(1, 20); b.writeUInt16LE(2, 22);
-    b.writeUInt32LE(SR, 24); b.writeUInt32LE(SR * 4, 28); b.writeUInt16LE(4, 32); b.writeUInt16LE(16, 34); b.write('data', 36); b.writeUInt32LE(n * 4, 40);
-    for (let i = 0; i < n; i++) { b.writeInt16LE(Math.round(Math.tanh(this.l[i]!) * 32000), 44 + i * 4); b.writeInt16LE(Math.round(Math.tanh(this.r[i]!) * 32000), 46 + i * 4); }
-    writeFileSync(arquivo, b);
-  }
-}
-
-export const onda = (seg: number, f: (t: number, i: number) => number): Float64Array => Float64Array.from({ length: Math.round(seg * SR) }, (_, i) => f(i / SR, i));
+export { Faixa, TAU, acaso, onda, parciais, trilha } from '../src/som.ts';
 
 /** Corda dedilhada (Karplus-Strong). `sustento` perto de 1 = violão; menor = pizzicato. */
 export function corda(hz: number, seg: number, sustento: number, brilho: number, seed: number): Float64Array {
@@ -53,10 +20,6 @@ export function corda(hz: number, seg: number, sustento: number, brilho: number,
   for (let i = 0; i < fim; i++) x[x.length - 1 - i]! *= i / fim;
   return x;
 }
-
-/** Soma de parciais com decaimento próprio: sino, louça, clique de metal. */
-export const parciais = (seg: number, p: [hz: number, ganho: number, queda: number][]): Float64Array =>
-  onda(seg, (t) => p.reduce((s, [hz, g, q]) => s + g * Math.sin(TAU * hz * t) * Math.exp(-q * t), 0) * Math.min(1, t * 2000));
 
 const NOTA = (semitonsDoLa4: number): number => 440 * 2 ** (semitonsDoLa4 / 12);
 const G3 = NOTA(-14), B3 = NOTA(-10), D4 = NOTA(-7), G4 = NOTA(-2), B4 = NOTA(2), E3 = NOTA(-17), E4 = NOTA(-5), D3 = NOTA(-19), FS4 = NOTA(-3), C4 = NOTA(-9), A3 = NOTA(-12);
@@ -128,13 +91,4 @@ export function toques(t: Tempos, saida: string): void {
   for (let s = t.porta, k = 0; s < t.abre - 0.1; s += 0.3, k++) f.somar(s, corda([D4, D4, A3, D4][k % 4]!, 0.4, 0.97, 0.45, 400 + k), 0.13 + 0.012 * k, k % 2 ? 0.2 : -0.2);
   f.sala(0.35, 9);
   f.gravar(saida);
-}
-
-/** Trecho da trilha que entra em `em`, a partir do segundo `de` do arquivo, com a duração pedida. */
-export interface TrechoMusica { em: number; de: number; dur: number; entra: number; sai: number }
-export function trilha(arquivo: string, trechos: TrechoMusica[], total: number, saida: string): void {
-  const partes = trechos.map((x, i) => `[0:a]atrim=${x.de}:${x.de + x.dur},asetpts=PTS-STARTPTS,afade=t=in:d=${x.entra},afade=t=out:st=${x.dur - x.sai}:d=${x.sai},adelay=${Math.round(x.em * 1000)}:all=1[m${i}]`);
-  // A base de silêncio segura o zero: sem ela o ffmpeg descarta o atraso do primeiro trecho
-  execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', arquivo, '-filter_complex',
-    `anullsrc=r=${SR}:cl=stereo:d=${total}[base];${partes.join(';')};[base]${trechos.map((_, i) => `[m${i}]`).join('')}amix=inputs=${trechos.length + 1}:normalize=0:duration=first[a]`, '-map', '[a]', '-ar', String(SR), '-ac', '2', saida]);
 }

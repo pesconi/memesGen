@@ -1,0 +1,122 @@
+{
+  "id": "natal-prato",
+  "titulo": "Um prato pro Papai Noel",
+  "idiomas": ["pt"],
+  "textos": { "familia": { "rotulo": "Sobrenome da família, no cartão final", "max": 24, "exemplo": "Silva" } },
+  "papeis": { "anfitriao": { "papel": "dono da casa: reage e ri de boca fechada, nunca fala", "visual": "camiseta azul-marinho lisa, sem corrente" } },
+  "clipes": {
+    "entrada": { "origem": "comum", "cena": "No escuro, o Papai Noel entra na ponta dos pés e pousa o presente na bancada.", "segundos": 5, "arquivo": "cenas/prova/v4/entrada.mp4" },
+    "flagrante": { "origem": "comum", "cena": "A luz acende e o Papai Noel é pego em flagrante.", "segundos": 5, "arquivo": "cenas/prova/v4/noel-flagrado.mp4" },
+    "susto": { "origem": "cliente", "cena": "O susto do dono da casa, de perto, vira risadinha.", "segundos": 4, "papeis": ["anfitriao"], "quadros": ["susto, rosto grande", "segura o riso, boca fechada"] },
+    "bilhete": {
+      "origem": "cliente",
+      "cena": "A câmera desce até o prato e o bilhete para o Papai Noel.",
+      "segundos": 11,
+      "papeis": ["anfitriao"],
+      "quadros": ["os dois olham para a mesa", "o prato e o bilhete", "o Papai Noel se inclina sobre o prato"]
+    },
+    "pra-mim": { "origem": "cliente", "cena": "O Papai Noel lê o bilhete, com o dono da casa sentado à frente.", "segundos": 3, "papeis": ["anfitriao"], "quadros": ["os dois à mesa"], "fala": { "pt": "Pra mim?" } },
+    "sentar": { "origem": "cliente", "cena": "O Papai Noel senta e dá a primeira garfada.", "segundos": 4, "papeis": ["anfitriao"], "quadros": ["o Papai Noel vai sentar", "os dois sentados"] },
+    "delicia": { "origem": "cliente", "cena": "O Papai Noel prova a comida.", "segundos": 5, "papeis": ["anfitriao"], "quadros": ["os dois de perto"], "fala": { "pt": "Hmm… que delícia!" } },
+    "confissao": {
+      "origem": "cliente",
+      "cena": "O Papai Noel se emociona, e o dono da casa sorri.",
+      "segundos": 12,
+      "papeis": ["anfitriao"],
+      "quadros": ["os dois de perto, ele quieto", "o dono da casa comovido"],
+      "fala": { "pt": "É sempre leite com biscoito… Ninguém nunca fez um prato pra mim." }
+    },
+    "convite": {
+      "origem": "cliente",
+      "cena": "A família aparece na porta e o Papai Noel chama todos.",
+      "segundos": 11,
+      "papeis": ["anfitriao"],
+      "quadros": ["as duas na porta", "elas sorriem"],
+      "fala": { "pt": "Senta aí, que daqui ninguém sai sem comer!" }
+    },
+    "entram": { "origem": "cliente", "cena": "A família entra na cozinha.", "segundos": 5, "papeis": ["anfitriao"], "quadros": ["elas vêm andando"] },
+    "ceia": { "origem": "cliente", "cena": "Mais tarde, todos à mesa.", "segundos": 5, "papeis": ["anfitriao"], "quadros": ["todos em volta da ceia"] }
+  },
+  "arquivos": {
+    "cenas/prova/v4/entrada.mp4": "0f6757b0314293eb174353fe38f8985d572c58ec25de17a9df345c73f603caf9",
+    "cenas/prova/v4/noel-flagrado.mp4": "93940735c2d0dfd3b2c6b5c01716ae918ba2e9e3a636da6ae12d199836c70c7f",
+    "cenas/a7/audio/trilha_s7102.flac": "e0a0b3576605609aeebf5edbc5409a0daec6896e6deacd2175cf022db8323a34"
+  },
+  "producao": { "imagensEstudio": 11, "variantes": 3, "resolucaoEstudio": "720p", "resolucaoCliente": "720p" },
+  "montagem": {
+    "fps": 24,
+    "filtros": {
+      "escuro": "geq=lum='lum(X,Y)*(1-0.3*exp(-pow(pow((1*X-377)/36,2)+pow((1*Y-424)/43,2),3)))':cb='128+(cb(X,Y)-128)*(1-0.6*exp(-pow(pow((2*X-377)/36,2)+pow((2*Y-424)/43,2),3)))':cr='128+(cr(X,Y)-128)*(1-0.6*exp(-pow(pow((2*X-377)/36,2)+pow((2*Y-424)/43,2),3)))',eq=brightness=-0.13:contrast=0.85:saturation=0.45,colorbalance=rs=-0.14:bs=0.16:rm=-0.14:bm=0.14",
+      "noelQuente": "format=gbrp,split=3[a][b][m];[b]colorchannelmixer=rr=0.90:gg=0.80:bb=0.68[g];[m]geq=r='255*exp(-pow(pow((X/W-0.82)/0.23,2)+pow((Y/H-0.60)/0.30,2),3))':g='255*exp(-pow(pow((X/W-0.82)/0.23,2)+pow((Y/H-0.60)/0.30,2),3))':b='255*exp(-pow(pow((X/W-0.82)/0.23,2)+pow((Y/H-0.60)/0.30,2),3))'[k];[a][g][k]maskedmerge",
+      "garfo": "crop=iw/1.4:ih/1.4:iw-iw/1.4:ih*0.2",
+      "perto": "crop=iw/1.75:ih/1.75:iw-iw/1.75:ih*0.12",
+      "entram": "crop=iw/1.35:ih/1.35:iw*0.08:0"
+    },
+    "planos": [
+      { "id": "e1", "clipe": "entrada", "de": 6, "ate": 100, "filtro": "escuro" },
+      { "id": "n1", "clipe": "flagrante", "de": 8, "ate": 36, "filtro": "noelQuente" },
+      { "id": "s1", "clipe": "susto", "de": 0, "ate": 15 },
+      { "id": "n2", "clipe": "flagrante", "de": 36, "ate": 90, "filtro": "noelQuente" },
+      { "id": "s2", "clipe": "susto", "de": 43, "ate": 70 },
+      { "id": "t2a", "clipe": "bilhete", "de": 66, "ate": 98 },
+      { "id": "pm", "clipe": "pra-mim", "de": 2, "ate": 72 },
+      { "id": "st1", "clipe": "sentar", "de": 0, "ate": 62 },
+      { "id": "st2", "clipe": "sentar", "de": 65, "ate": 94, "filtro": "garfo" },
+      { "id": "d", "clipe": "delicia", "de": 0, "ate": 120 },
+      { "id": "t3p", "clipe": "confissao", "de": 127, "ate": 211, "filtro": "perto" },
+      { "id": "t3b", "clipe": "confissao", "de": 211, "ate": 286 },
+      { "id": "t4a", "clipe": "convite", "de": 1, "ate": 101 },
+      { "id": "p4a", "clipe": "entram", "de": 0, "ate": 56, "v": 1.15, "filtro": "entram" },
+      { "id": "c", "clipe": "ceia", "de": 0, "ate": 121 }
+    ],
+    "legenda": { "y": 1030, "tamanho": 44 },
+    "falas": [
+      { "plano": "n1", "som": [0.5, 1.05], "lufs": -16 },
+      { "plano": "n2", "som": [1.95, 4.4], "lufs": -16, "texto": { "pt": "Ho… ho… ho…?" }, "legenda": [2.05, 4.45] },
+      { "plano": "pm", "som": [0.3, 1.1], "lufs": -16, "texto": { "pt": "Pra mim?" }, "legenda": [0.35, 1.9] },
+      { "plano": "d", "som": [1.1, 4.35], "lufs": -16, "texto": { "pt": "Hmm… que delícia!" }, "legenda": [1.2, 4.5] },
+      { "plano": "t3p", "som": [5.55, 8.6], "lufs": -18, "texto": { "pt": "É sempre leite com biscoito…" }, "legenda": [5.65, 8.7] },
+      { "plano": "t3b", "som": [9.1, 11.85], "lufs": -18, "texto": { "pt": "Ninguém nunca fez um prato pra mim." }, "legenda": [9.2, 11.85] },
+      { "plano": "t4a", "som": [0.4, 3.7], "lufs": -16, "texto": { "pt": "Senta aí, que daqui ninguém sai sem comer!" }, "legenda": [0.5, 4] }
+    ],
+    "semente": 21,
+    "sons": [
+      { "tipo": "clique", "em": { "plano": "n1" }, "ganho": 0.42, "pan": -0.5 },
+      { "tipo": "passo", "em": { "plano": "e1", "s": 1.45 }, "ganho": 0.14, "pan": 0.3 },
+      { "tipo": "passo", "em": { "plano": "e1", "s": 1.8 }, "ganho": 0.14, "pan": 0.3 },
+      { "tipo": "passo", "em": { "plano": "e1", "s": 2.15 }, "ganho": 0.14, "pan": 0.3 },
+      { "tipo": "passo", "em": { "plano": "e1", "s": 2.5 }, "ganho": 0.14, "pan": 0.3 },
+      { "tipo": "pousar", "em": { "plano": "e1", "s": 3.2 }, "ganho": 0.2, "pan": 0.4 },
+      { "tipo": "louca", "em": { "plano": "st2", "s": 2.8 }, "ganho": 0.12, "pan": 0.3 },
+      { "tipo": "louca", "em": { "plano": "d", "s": 1.7 }, "ganho": 0.08, "pan": 0.3 },
+      { "tipo": "passo", "em": { "plano": "p4a", "s": 0.7 }, "ganho": 0.12, "pan": 0.3 },
+      { "tipo": "passo", "em": { "plano": "p4a", "s": 1.3 }, "ganho": 0.12, "pan": 0.3 },
+      { "tipo": "passo", "em": { "plano": "p4a", "s": 1.9 }, "ganho": 0.12, "pan": 0.3 }
+    ],
+    "musica": {
+      "arquivo": "cenas/a7/audio/trilha_s7102.flac",
+      "duracao": 30,
+      "volta": 9.6,
+      "emendas": [14.302, 19.102],
+      "cruzamento": 0.03,
+      "entra": 0.8,
+      "sai": 0.8,
+      "acorde": 28.2,
+      "cai": { "marco": "cartao", "mais": 0.4 },
+      "niveis": [
+        { "em": { "marco": "comeco" }, "db": -24 },
+        { "em": { "plano": "n1" }, "db": -22 },
+        { "em": { "plano": "t2a" }, "db": -16 },
+        { "em": { "plano": "st1" }, "db": -16 },
+        { "em": { "plano": "d", "s": 1.2 }, "db": -18 },
+        { "em": { "plano": "t3b", "s": 6 }, "db": -20 },
+        { "em": { "plano": "t4a", "mais": -0.5 }, "db": -19 },
+        { "em": { "plano": "t4a", "s": 3.8 }, "db": -16 },
+        { "em": { "marco": "cartao", "mais": -0.4 }, "db": -9 },
+        { "em": { "marco": "fim" }, "db": -9 }
+      ]
+    },
+    "cartao": { "em": { "plano": "c", "mais": 1.6 }, "texto": { "pt": "Feliz Natal e\nmuitas felicidades!\nFamília {familia}" }, "y": 70, "tamanho": 46 },
+    "aviso": { "texto": { "pt": "Feito com IA" }, "y": 1220, "tamanho": 24 }
+  }
+}

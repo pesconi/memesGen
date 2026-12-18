@@ -5,13 +5,15 @@
 //   aprovação de uma versão não mudam mais depois de gravados: o próprio banco recusa.
 // - Uma mudança nasce como candidata. A versão aprovada continua valendo até a pessoa aprovar a nova;
 //   só então vencem as peças que dependem do que mudou.
+// - Num pedido nascido de um modelo do estúdio (src/modelo.ts), as peças comuns já entram prontas, sem custo, e
+//   não mudam: quem as troca é o estúdio, numa versão nova do modelo, que só vale para pedidos novos.
 // - Uma dependência pode ser de uma parte do conteúdo ("cenas.c2.fala"): mudar outra parte não a atinge.
 import { DatabaseSync } from 'node:sqlite';
 import { createHash } from 'node:crypto';
 import { atomico, emMicro, emUsd, Livro } from './gastos.ts';
 import type { Registro, Uso } from './consentimento.ts';
 
-export const TIPOS = ['historia', 'pessoa', 'cenario', 'quadro', 'tomada', 'montagem'] as const;
+export const TIPOS = ['historia', 'pessoa', 'cenario', 'heroi', 'quadro', 'tomada', 'montagem'] as const;
 export type TipoPeca = (typeof TIPOS)[number];
 export const ESTADOS = ['na_fila', 'gerando', 'conferencia', 'esperando_cliente', 'aprovada', 'vencida'] as const;
 export type Estado = (typeof ESTADOS)[number];
@@ -19,17 +21,35 @@ export type Conteudo = Record<string, unknown>;
 
 const lista = (xs: readonly string[]): string => xs.map((x) => `'${x}'`).join(',');
 const ESQUEMA = `
+CREATE TABLE IF NOT EXISTS modelo_versoes (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  modelo TEXT NOT NULL,
+  numero INTEGER NOT NULL,
+  dados TEXT NOT NULL,
+  publicada_por TEXT NOT NULL,
+  publicada_em TEXT NOT NULL,
+  UNIQUE (modelo, numero)
+);
+CREATE TRIGGER IF NOT EXISTS modelo_imutavel BEFORE UPDATE ON modelo_versoes
+BEGIN SELECT RAISE(ABORT, 'versão de modelo publicada não pode ser alterada'); END;
+CREATE TRIGGER IF NOT EXISTS modelo_permanente BEFORE DELETE ON modelo_versoes
+BEGIN SELECT RAISE(ABORT, 'versão de modelo publicada não pode ser apagada'); END;
 CREATE TABLE IF NOT EXISTS pedidos (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   titulo TEXT NOT NULL CHECK (length(trim(titulo)) > 0),
   uso TEXT NOT NULL CHECK (uso IN ('privado','publicar','comercial')),
+  modelo_versao_id INTEGER REFERENCES modelo_versoes(id),
   criado_em TEXT NOT NULL
 );
+CREATE TRIGGER IF NOT EXISTS pedido_fica_no_modelo BEFORE UPDATE ON pedidos
+WHEN NEW.modelo_versao_id IS NOT OLD.modelo_versao_id
+BEGIN SELECT RAISE(ABORT, 'o pedido fica na versão do modelo com que nasceu'); END;
 CREATE TABLE IF NOT EXISTS pecas (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   pedido_id INTEGER NOT NULL REFERENCES pedidos(id),
   chave TEXT NOT NULL,
   tipo TEXT NOT NULL CHECK (tipo IN (${lista(TIPOS)})),
+  comum INTEGER NOT NULL DEFAULT 0 CHECK (comum IN (0, 1)),
   vigente_id INTEGER REFERENCES versoes(id),
   UNIQUE (pedido_id, chave)
 );
@@ -37,6 +57,7 @@ CREATE TABLE IF NOT EXISTS dependencias (
   peca_id INTEGER NOT NULL REFERENCES pecas(id),
   de_id INTEGER NOT NULL REFERENCES pecas(id),
   parte TEXT NOT NULL DEFAULT '',
+  espera INTEGER NOT NULL DEFAULT 0 CHECK (espera IN (0, 1)),
   PRIMARY KEY (peca_id, de_id, parte)
 );
 CREATE TABLE IF NOT EXISTS versoes (
@@ -80,8 +101,13 @@ export function abrirPedidos(caminho: string): DatabaseSync {
 
 // ---------- formato do arquivo de pedido ----------
 
-export interface Dependencia { de: string; parte?: string }
-export interface DadosPeca { chave: string; tipo: TipoPeca; conteudo: Conteudo; custoUsd: number; depende?: Dependencia[] }
+/** `espera`: só começa depois de a outra estar aprovada, mas mudar a outra não a refaz nem leva as fotos dela. */
+export interface Dependencia { de: string; parte?: string; espera?: boolean }
+/**
+ * `pronta`: entra já aprovada, sem produção (o que o cliente preencheu, ou plano do estúdio).
+ * `comum`: pertence ao modelo do estúdio e não muda dentro do pedido.
+ */
+export interface DadosPeca { chave: string; tipo: TipoPeca; conteudo: Conteudo; custoUsd: number; depende?: Dependencia[]; pronta?: { por: string; resultado?: string }; comum?: boolean }
 export interface DadosPedido { titulo: string; uso: Uso; pecas: DadosPeca[] }
 
 /** Conteúdo de uma peça do tipo "pessoa". `arquivos` são ids do registro de consentimento, nunca caminhos. */
@@ -100,6 +126,8 @@ function parteDe(c: Conteudo, parte: string): unknown {
   }
   return v;
 }
+/** Saem sempre para um fornecedor, com as fotos das pessoas de que dependem. */
+const externa = (t: TipoPeca): boolean => t === 'heroi' || t === 'quadro' || t === 'tomada';
 const quadrosDe = (c: Conteudo): string[] => (Array.isArray(c.quadros) ? c.quadros.map(String) : []);
 
 function conferirPessoa(chave: string, c: Conteudo): void {
@@ -121,8 +149,13 @@ export function conferirDados(d: DadosPedido): void {
     if (!p.conteudo || typeof p.conteudo !== 'object' || Array.isArray(p.conteudo)) throw new Error(`${p.chave}: conteúdo inválido`);
     if (p.tipo === 'pessoa') conferirPessoa(p.chave, p.conteudo);
     emMicro(p.custoUsd);
+    if (p.comum && (!p.pronta?.resultado || p.tipo === 'pessoa' || p.depende?.length)) throw new Error(`${p.chave}: peça comum entra pronta, com resultado, sem pessoa e sem depender do pedido`);
+    if (p.pronta && !p.pronta.por.trim()) throw new Error(`${p.chave}: diga quem aprovou`);
+    if (p.pronta && p.custoUsd !== 0) throw new Error(`${p.chave}: peça pronta não tem custo no pedido`);
+    if (p.pronta && !p.comum && externa(p.tipo)) throw new Error(`${p.chave}: só o estúdio traz imagem ou vídeo pronto`);
     por.set(p.chave, p);
   }
+  for (const p of d.pecas) for (const x of p.pronta ? p.depende ?? [] : []) if (!por.get(x.de)?.pronta) throw new Error(`${p.chave}: pronta, mas depende de ${x.de}, que não está`);
   // Dependências existem, apontam para uma parte que existe e não formam círculo.
   const visto = new Map<string, 'aberta' | 'ok'>();
   const visitar = (chave: string): void => {
@@ -138,12 +171,16 @@ export function conferirDados(d: DadosPedido): void {
     visto.set(chave, 'ok');
   };
   for (const chave of por.keys()) visitar(chave);
-  // Cadeia: cada tomada depende dos quadros que usa e começa no quadro em que a anterior terminou.
+  // Cadeia: cada tomada depende dos quadros que usa e começa no quadro em que a anterior terminou. Com `corte: true`
+  // (corte seco) ela começa onde quiser e basta o quadro inicial. A comum já está filmada e não traz quadros.
   const tomadas = d.pecas.filter((p) => p.tipo === 'tomada').sort((a, b) => Number(a.conteudo.ordem) - Number(b.conteudo.ordem));
   tomadas.forEach((t, i) => {
     const qs = quadrosDe(t.conteudo);
-    if (qs.length < 2) throw new Error(`${t.chave}: precisa do quadro inicial e do final`);
-    for (const q of qs) if (!t.depende?.some((x) => x.de === q && !x.parte)) throw new Error(`${t.chave}: usa ${q} e não depende dele`);
+    const corte = t.conteudo.corte === true;
+    if (t.comum) { if (!corte) throw new Error(`${t.chave}: plano comum entra por corte`); return; }
+    if (qs.length < (corte ? 1 : 2)) throw new Error(`${t.chave}: precisa do quadro inicial${corte ? '' : ' e do final'}`);
+    for (const q of qs) if (!t.depende?.some((x) => x.de === q && !x.parte && !x.espera)) throw new Error(`${t.chave}: usa ${q} e não depende dele`);
+    if (corte) return;
     const fim = i > 0 ? quadrosDe(tomadas[i - 1].conteudo).at(-1) : qs[0];
     if (qs[0] !== fim) throw new Error(`cadeia quebrada: ${t.chave} começa em ${qs[0]} e a anterior termina em ${fim}`);
   });
@@ -151,11 +188,11 @@ export function conferirDados(d: DadosPedido): void {
 
 // ---------- operações ----------
 
-interface LinhaPeca { id: number; chave: string; tipo: TipoPeca; vigente_id: number | null }
+interface LinhaPeca { id: number; chave: string; tipo: TipoPeca; comum: number; vigente_id: number | null }
 interface LinhaVersao { id: number; peca_id: number; numero: number; conteudo: string; custo: number; estado: Estado; resultado: string | null; motivo: string | null; aprovada_por: string | null; aprovada_em: string | null }
 
 export interface Versao { id: number; numero: number; conteudo: Conteudo; custoUsd: number; estado: Estado; resultado: string | null; motivo: string | null; aprovadaPor: string | null; aprovadaEm: string | null }
-export interface Peca { chave: string; tipo: TipoPeca; estado: Estado; vigente: Versao | null; versoes: Versao[] }
+export interface Peca { chave: string; tipo: TipoPeca; comum: boolean; estado: Estado; vigente: Versao | null; versoes: Versao[] }
 
 /** `opcoes` = quantas variantes gerar para a pessoa escolher por letra. Sem `conteudo`: refazer igual. */
 export interface Mudanca { chave: string; conteudo?: Conteudo; custoUsd?: number; opcoes?: number }
@@ -179,6 +216,7 @@ export interface Impacto {
 const ABERTAS: readonly Estado[] = ['na_fila', 'gerando', 'conferencia', 'esperando_cliente'];
 const NOMES: Record<TipoPeca, [string, string]> = {
   historia: ['a história', 'histórias'], pessoa: ['1 pessoa', 'pessoas'], cenario: ['o cenário', 'cenários'],
+  heroi: ['o quadro de herói', 'quadros de herói'],
   quadro: ['1 quadro', 'quadros'], tomada: ['1 tomada', 'tomadas'], montagem: ['a montagem', 'montagens'],
 };
 
@@ -201,18 +239,22 @@ export class Pedidos {
   }
 
   /** Grava um pedido inteiro a partir do arquivo de dados. O teto começa em zero: nada se gasta sem `livro.definirTeto`. */
-  criar(d: DadosPedido): number {
+  criar(d: DadosPedido, modeloVersaoId?: number): number {
     conferirDados(d);
     return atomico(this.db, () => {
-      const pedidoId = Number(this.db.prepare('INSERT INTO pedidos (titulo, uso, criado_em) VALUES (?,?,?)').run(d.titulo, d.uso, this.agora()).lastInsertRowid);
+      const pedidoId = Number(this.db.prepare('INSERT INTO pedidos (titulo, uso, modelo_versao_id, criado_em) VALUES (?,?,?,?)').run(d.titulo, d.uso, modeloVersaoId ?? null, this.agora()).lastInsertRowid);
       const ids = new Map<string, number>();
       for (const p of d.pecas) {
-        const id = Number(this.db.prepare('INSERT INTO pecas (pedido_id, chave, tipo) VALUES (?,?,?)').run(pedidoId, p.chave, p.tipo).lastInsertRowid);
+        const id = Number(this.db.prepare('INSERT INTO pecas (pedido_id, chave, tipo, comum) VALUES (?,?,?,?)').run(pedidoId, p.chave, p.tipo, p.comum ? 1 : 0).lastInsertRowid);
         ids.set(p.chave, id);
-        this.novaVersao(id, p.conteudo, emMicro(p.custoUsd));
+        const versaoId = this.novaVersao(id, p.conteudo, emMicro(p.custoUsd));
+        if (!p.pronta) continue;
+        this.db.prepare("UPDATE versoes SET estado = 'aprovada', resultado = ?, aprovada_por = ?, aprovada_em = ? WHERE id = ?").run(p.pronta.resultado ?? null, p.pronta.por, this.agora(), versaoId);
+        this.db.prepare('UPDATE pecas SET vigente_id = ? WHERE id = ?').run(versaoId, id);
+        this.anotar(pedidoId, 'entrou_pronta', { peca: id, versao: versaoId, quem: p.pronta.por });
       }
-      const ligar = this.db.prepare('INSERT INTO dependencias (peca_id, de_id, parte) VALUES (?,?,?)');
-      for (const p of d.pecas) for (const x of p.depende ?? []) ligar.run(ids.get(p.chave)!, ids.get(x.de)!, x.parte ?? '');
+      const ligar = this.db.prepare('INSERT INTO dependencias (peca_id, de_id, parte, espera) VALUES (?,?,?,?)');
+      for (const p of d.pecas) for (const x of p.depende ?? []) ligar.run(ids.get(p.chave)!, ids.get(x.de)!, x.parte ?? '', x.espera ? 1 : 0);
       this.anotar(pedidoId, 'pedido_criado');
       return pedidoId;
     });
@@ -227,7 +269,7 @@ export class Pedidos {
   // ---------- leitura ----------
 
   private pecasDe(pedidoId: number): LinhaPeca[] {
-    const r = this.db.prepare('SELECT id, chave, tipo, vigente_id FROM pecas WHERE pedido_id = ? ORDER BY id').all(pedidoId) as unknown as LinhaPeca[];
+    const r = this.db.prepare('SELECT id, chave, tipo, comum, vigente_id FROM pecas WHERE pedido_id = ? ORDER BY id').all(pedidoId) as unknown as LinhaPeca[];
     if (r.length === 0) throw new Error(`pedido ${pedidoId} não existe`);
     return r;
   }
@@ -251,7 +293,7 @@ export class Pedidos {
       const vigente = versoes.find((v) => v.id === p.vigente_id) ?? null;
       // Com uma candidata aberta, o estado da peça é o dela; senão, o da versão que vale.
       const aberta = versoes.findLast((v) => ABERTAS.includes(v.estado));
-      return { chave: p.chave, tipo: p.tipo, estado: (aberta ?? vigente ?? versoes.at(-1)!).estado, vigente, versoes };
+      return { chave: p.chave, tipo: p.tipo, comum: p.comum === 1, estado: (aberta ?? vigente ?? versoes.at(-1)!).estado, vigente, versoes };
     });
   }
 
@@ -270,7 +312,7 @@ export class Pedidos {
 
   /** Peças atingidas. Na primeira ligação vale a parte; daí em diante a peça será refeita e atinge todas as suas. */
   private atingidas(pedidoId: number, mudadas: Map<number, { antes: Conteudo; depois: Conteudo }>): Set<number> {
-    const ligacoes = this.db.prepare('SELECT d.* FROM dependencias d JOIN pecas p ON p.id = d.peca_id WHERE p.pedido_id = ?').all(pedidoId) as Array<{ peca_id: number; de_id: number; parte: string }>;
+    const ligacoes = this.db.prepare('SELECT d.* FROM dependencias d JOIN pecas p ON p.id = d.peca_id WHERE p.pedido_id = ? AND d.espera = 0').all(pedidoId) as Array<{ peca_id: number; de_id: number; parte: string }>;
     const fora = new Set<number>();
     const pendentes: number[] = [];
     const marcar = (id: number): void => { if (!fora.has(id)) { fora.add(id); pendentes.push(id); } };
@@ -302,6 +344,7 @@ export class Pedidos {
     for (const m of mudancas) {
       const p = pecas.find((x) => x.chave === m.chave);
       if (!p) throw new Error(`peça ${m.chave} não existe no pedido ${pedidoId}`);
+      if (p.comum) throw new Error(`${m.chave} é do estúdio, igual em todos os pedidos: não muda dentro de um pedido`);
       if (mudadas.has(p.id)) throw new Error(`${m.chave} aparece duas vezes na mudança`);
       const vs = versoes.get(p.id)!;
       const antes = this.base(p, vs);
@@ -395,7 +438,7 @@ export class Pedidos {
     const { v, peca, pedidoId } = this.versao(versaoId);
     const { uso } = this.db.prepare('SELECT uso FROM pedidos WHERE id = ?').get(pedidoId) as { uso: Uso };
     const pessoas = this.db.prepare(`WITH RECURSIVE acima(id) AS (
-        SELECT ? UNION SELECT d.de_id FROM dependencias d JOIN acima a ON d.peca_id = a.id)
+        SELECT ? UNION SELECT d.de_id FROM dependencias d JOIN acima a ON d.peca_id = a.id WHERE d.espera = 0)
       SELECT p.* FROM pecas p JOIN acima a ON a.id = p.id WHERE p.tipo = 'pessoa' ORDER BY p.id`).all(peca.id) as unknown as LinhaPeca[];
     const fotos: number[] = [];
     for (const p of pessoas) {
@@ -429,8 +472,7 @@ export class Pedidos {
           if (this.atingidas(pedidoId, m).has(peca.id)) throw new Error(`${peca.chave}: espere a decisão sobre a mudança em ${outra.chave}`);
         }
       }
-      // Quadro e tomada saem sempre para um fornecedor; as outras, quando a versão tem custo.
-      const externo = v.custo > 0 || peca.tipo === 'quadro' || peca.tipo === 'tomada';
+      const externo = v.custo > 0 || externa(peca.tipo);
       const fotos = externo ? this.fotosAutorizadas(versaoId) : [];
       this.passar(v, 'na_fila', 'gerando');
       if (v.custo > 0) this.livro.reservar(pedidoId, emUsd(v.custo), `${peca.chave} v${v.numero}`, { versaoId, ...opcoes });

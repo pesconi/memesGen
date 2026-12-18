@@ -2,13 +2,17 @@
 // legendas e cartão. Só CPU. Tudo que é mídia fica em cenas/prova/ (fora do Git).
 //
 //   node scripts/montagem-prova.ts [saida.mp4]
-import { execFileSync, spawnSync } from 'node:child_process';
+import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { ALTURA, LARGURA, LUFS_ALVO, lerEbur128 } from '../src/acabamento.ts';
+import { ALTURA, LARGURA, LUFS_ALVO } from '../src/acabamento.ts';
+import { quebrar } from '../src/montagem.ts';
+import { volume } from '../src/som.ts';
 import { PLANOS, cartaoFinal, corDe } from './quadros-prova.ts';
 import { efeitos, toques, trilha, type Tempos } from './som-prova.ts';
+
+export { quebrar, volume };
 
 const BASE = 'cenas/prova';
 const TMP = `${BASE}/tmp/montagem`;
@@ -78,11 +82,6 @@ export const quadrosDoPlano = (p: { ini: number; fim: number }): number => Math.
 
 const ff = (args: string[]) => execFileSync('ffmpeg', ['-y', '-v', 'error', ...args], { stdio: ['ignore', 'inherit', 'inherit'] });
 const duracao = (arq: string) => Number(execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=duration', '-of', 'csv=p=0', arq], { encoding: 'utf8' }));
-export function volume(arq: string, filtro = ''): { lufs: number; picoDb: number } {
-  const r = spawnSync('ffmpeg', ['-nostdin', '-hide_banner', '-i', arq, '-vn', '-af', `${filtro}ebur128=peak=true:framelog=quiet`, '-f', 'null', '-'], { encoding: 'utf8' });
-  return lerEbur128(r.stderr);
-}
-
 function segmento(id: string): string {
   const p = plano(id), c = CORTES[id]!, n = quadrosDoPlano(p), saida = `${TMP}/v-${id}.mp4`;
   const clipe = `${BASE}/clipes/${c.clipe ?? id}.mp4`;
@@ -111,14 +110,6 @@ function segmento(id: string): string {
   ff([...(parado ? ['-loop', '1', '-framerate', String(FPS), '-i', `${BASE}/quadros/${id}.png`] : ['-i', clipe]), '-an', '-vf', f.join(','), '-frames:v', String(n), '-r', String(FPS), '-c:v', 'libx264', '-crf', '12', '-preset', 'fast', saida]);
   return saida;
 }
-
-export const quebrar = (s: string, max = 22): string => {
-  if (s.length <= max) return s;
-  const pal = s.split(' ');
-  let melhor = 1;
-  for (let k = 1; k < pal.length; k++) if (Math.abs(pal.slice(0, k).join(' ').length - s.length / 2) < Math.abs(pal.slice(0, melhor).join(' ').length - s.length / 2)) melhor = k;
-  return `${pal.slice(0, melhor).join(' ')}\n${pal.slice(melhor).join(' ')}`;
-};
 
 function textos(): string {
   const f: string[] = [];

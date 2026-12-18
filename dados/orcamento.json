@@ -2,9 +2,11 @@
   "lidoEm": "2026-12-18",
   "parametros": {
     "videoUsdPorSegundo": { "valor": 0.157, "origem": "medido", "fonte": "Kling 4 com voz: 1,73 US$ por 11 s no vídeo-prova" },
+    "video1080UsdPorSegundo": { "valor": 0.235, "origem": "publicado", "fonte": "Kling 4 em 1080p na fal.ai, som incluído (scripts/video-pago.ts)" },
     "segundosPorTomada": { "valor": 11, "origem": "medido", "fonte": "tomada 1 do vídeo-prova; a 2 a 4 ainda por gerar" },
     "minutosPorTomada": { "valor": 4, "origem": "medido", "fonte": "uma tomada de até 11 s, uma por vez; medida em uma só tomada" },
     "imagemUsd": { "valor": 0.08, "origem": "medido", "fonte": "faixa de 0,04 a 0,08 no vídeo-prova; usado o maior" },
+    "imagemClienteUsd": { "valor": 0.04, "origem": "publicado", "fonte": "Seedream 4.5, o modelo dos quadros com o rosto do cliente (projetos/natal/conceitos-piloto.md, seção 3)" },
     "minutosPorImagem": { "valor": 0.5, "origem": "suposto", "fonte": "falta medir" },
     "quadrosPorSegundo": { "valor": 0.3111, "origem": "medido", "fonte": "14 quadros para 45 s no vídeo-prova" },
     "imagensDeRostoPorPessoa": { "valor": 6, "origem": "suposto", "fonte": "3 expressões em 2 versões, docs/fabrica.md parte 2, etapa 3" },

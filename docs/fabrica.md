@@ -140,7 +140,7 @@ pedido
 
 | Fase | O que fica pronto | O que prova |
 |---|---|---|
-| **1. Pedido em arquivo** | o filme de Natal roda a partir de um arquivo de pedido, sem nome nem cena fixos no código | que outra família pode ter o mesmo filme trocando só os dados |
+| **1. Pedido em arquivo** (feita em 2026-12-18, parte 7) | o filme de Natal roda a partir de um arquivo de pedido, sem nome nem cena fixos no código | que outra família pode ter o mesmo filme trocando só os dados |
 | **2. Sala do Filme, com link privado** | etapas 3 a 7 no celular: escolher por letra, apontar quadro, aprovar; o estúdio opera por trás | que um conhecido chega ao filme sem conversar com o dono |
 | **3. História e fotos pela página** | entrevista, fotos e autorizações sem ajuda | que o pedido nasce completo |
 | **4. Pagamento e abertura ao público** | cobrança, limites por nível, avisos e apagamento automáticos | que o dono só confere |
@@ -244,7 +244,7 @@ Nada abaixo foi tocado, porque o vídeo-prova ainda usa estes arquivos:
 - `scripts/video-pago.ts`: `exigirVerba` e o livro em `.jsonl` passam a chamar `Livro.reservar` antes do envio e `cobrar` ou `cancelar` depois. `gerar` e o lote de imagens recebem só as fotos devolvidas por `Pedidos.iniciar`.
 - `scripts/ensaio-prova.ts`: `QUADROS`, `CADEIA` e `TOMADAS` viram peças num arquivo de pedido, no formato do exemplo.
 - `scripts/tomadas-prova.ts`: `tomada(n)` e as pontes viram conteúdo das peças "tomada".
-- `scripts/montagem-sequencia.ts` e `som-prova.ts`: leem a peça "montagem".
+- ~~A montagem lê os dados do pedido~~: feito em 2026-12-18, na parte 7 (`src/montagem.ts`, `src/montador.ts`).
 - Falta no modelo: acrescentar, tirar ou reordenar cenas depois de o pedido existir (hoje é recusado com aviso); apagar o pedido em 30 dias; limite de mudanças por nível.
 - O teto acompanha os dois pagamentos: pequeno até o segundo, depois o custo previsto do filme.
 
@@ -359,3 +359,68 @@ Nesta entrega, zero em serviços externos. No produto, com a API paga, para um f
 - **Tempo:** de 1,5 a 3 minutos por parte, medido; com as três ao mesmo tempo, cerca de 3 minutos, mais a conferência da folha de rostos.
 - **Compensa:** uma tomada de 11 s refeita custa 1,73 US$, e a auditoria inteira, 1,30.
 - **Calculadora:** `node scripts/orcamento.ts` mostra o auditor numa linha à parte (2,52 US$ em 45 s). **Ele ainda não entra no custo nem no preço.** Se o preço ficar como está, a sobra de 3,96 US$ do filme de 45 s cai para 1,44; se entrar na regra do dobro, o preço sobe 5,04 US$. É decisão do dono.
+
+## Parte 7. O filme em duas camadas e a montagem por dados (2026-12-18)
+
+Fecha a fase 1 da tabela 3.6. Nada foi gerado nem pago nesta entrega.
+
+### 7.1 As duas camadas
+
+| Camada | O que traz | Quem muda | Onde está |
+|---|---|---|---|
+| **Modelo do estúdio** | história, planos, som, música, legendas, cartão e os clipes comuns já prontos | só o estúdio, publicando uma versão nova | `dados/modelos/<id>.json`, sem nome de ninguém |
+| **Pedido do cliente** | pessoas, fotos, idioma, textos e os clipes em que ele aparece | o cliente, com o efeito mostrado antes | banco de pedidos, fora do Git |
+
+Código: `src/modelo.ts` (modelo, versões e nascimento do pedido), `src/pedido.ts` (peças), `src/montagem.ts` (contas do tempo, sem ffmpeg), `src/montador.ts` (ffmpeg), `src/som.ts` (sons do estúdio, antes espalhados nos roteiros de prova).
+
+### 7.2 Regras
+
+1. **O pedido nasce com os planos comuns prontos,** aprovados pelo estúdio e sem custo. Só os clipes do cliente ficam por fazer, e só eles contam no teto.
+2. **Trocar uma foto refaz só o que leva aquela pessoa:** os quadros dela, os clipes desses quadros e a montagem. Trocar o nome refaz só a montagem.
+3. **Trocar um plano comum cria uma versão nova do modelo.** Pedidos novos a usam. Os que já existem, entregues ou não, ficam na versão em que nasceram; o banco recusa mudar isso.
+4. **Cada arquivo do estúdio tem impressão digital no modelo.** Se alguém gravar outro vídeo por cima, a montagem para com aviso, em vez de mudar um filme antigo sem ninguém ver. O vídeo novo entra com outro nome de arquivo.
+5. **Quadro de herói, opcional.** Vem desligado: basta o modelo não trazer `heroi`. Ligado, é a primeira aprovação, e nenhum quadro do cliente começa antes dela. Refazer só o herói não refaz os quadros. Trocar a foto refaz o herói e os quadros daquela pessoa.
+6. **Corte seco é aceito.** Um clipe com `corte` começa onde quiser. A conferência antiga, de um clipe começar no quadro em que o outro acabou, continua para os filmes em plano-sequência.
+7. **Do cliente para o ffmpeg só vão textos conferidos** (tamanho, uma linha, só letras, números e pontuação de nome), sempre por arquivo. Filtros e caminhos do estúdio existem só no modelo. O aviso "Feito com IA" é obrigatório em todo modelo.
+8. **Os tempos são presos ao plano, não ao relógio.** Se um clipe ficar mais curto, legenda, sons, música e cartão andam junto.
+
+### 7.3 A prova: o filme de Natal v3b montado a partir dos dados
+
+`node scripts/montar.ts dados/modelos/natal-prato.json <pedido.json> <saida>`
+
+| | Entregue (v3b) | Montado pelos dados | Com outro nome |
+|---|---|---|---|
+| Duração | 40,00 s | 40,00 s | 40,00 s |
+| Quadros | 960 | 960 | 960 |
+| Cortes | 14 | 14, nos mesmos quadros | 14 |
+| Volume (celular) | -14,3 LUFS | -14,3 LUFS | -14,3 LUFS |
+| Arquivo | | **idêntico, byte a byte, nas duas versões** (celular e 1080p) | imagem igual até 35 s; som idêntico do começo ao fim |
+
+Com outro nome, o texto muda a partir dos 36,56 s, quando entra o cartão. De 35 s até aí a diferença é só de compressão, invisível. Nome comprido diminui de letra para caber na linha; foi conferido na imagem com um nome fictício de 19 letras.
+
+**O que a prova não cobre:** nenhum clipe foi gerado para outro cliente, e este modelo só existe em português.
+
+### 7.4 A conta, por camada
+
+Custo esperado em US$, com metade dos clipes repetida. `node scripts/orcamento.ts` mostra a tabela. **Nem o preço nem a regra do preço mudaram.**
+
+| Filme | Modelo, uma vez | Por cliente | Médio em 10 vendas | Auditor: modelo, à parte | Auditor: por cliente, à parte |
+|---|---|---|---|---|---|
+| Piloto A | 15,37 | 6,59 | 8,13 | 2,88 | 0,72 |
+| Piloto B | 13,64 | 5,06 | 6,43 | 2,52 | 0,72 |
+| Natal v3b, se fosse refeito | 3,23 | 15,93 | 16,25 | 0,36 | 2,70 |
+
+- A e B batem com `projetos/natal/conceitos-piloto.md`, com 1 centavo de arredondamento.
+- **O filme de Natal atual não aproveita as duas camadas:** só 2 dos 11 clipes (7,3 dos 40 s) não levam o cliente. Serve de prova do sistema, não de modelo barato. Os conceitos A e B foram desenhados ao contrário.
+- O 15,93 é conta, não medição: refaz 60 s de vídeo e metade outra vez. As 11 imagens do estúdio nesse filme são estimativa.
+
+### 7.5 O que falta para a fase 2, a Sala do Filme com link privado
+
+1. Servidor web com página para celular: ver, escolher por letra, apontar quadro e aprovar. Hoje só há regras, sem tela.
+2. Link privado por pedido: código longo, com validade e cancelável, e limite de tentativas.
+3. Guarda de vídeos e imagens fora do PC, com acesso só pelo link e apagamento em 30 dias.
+4. Ligar a geração ao pedido: `scripts/video-pago.ts` ainda usa o livro próprio, e não `Pedidos.iniciar` nem `Livro`.
+5. Ligar o laudo do auditor e a conferência do rosto às peças do pedido.
+6. Painel do estúdio: fila do que conferir, refazer e montar, com a montagem chamada pelo pedido.
+7. Marca de prévia nos vídeos antes do pagamento, e aviso ao cliente quando algo o espera.
+8. Um modelo feito para as duas camadas (A ou B), que depende do ok do dono e de verba.

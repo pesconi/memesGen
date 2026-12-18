@@ -1,0 +1,5 @@
+{
+  "nota": "Cargas dos dois conceitos do piloto (projetos/natal/conceitos-piloto.md, seção 3). Estúdio: 50 s e 44 s de vídeo a 0,157 US$/s. Cliente: 14 s e 13 s a 0,235 US$/s, mais 5 s de voz a 0,157 no A.",
+  "A": { "estudio": { "quadros": 16, "videoUsd": 7.85, "imagensUsd": 3.6 }, "cliente": { "quadros": 4, "videoUsd": 4.075, "imagensUsd": 0.48 } },
+  "B": { "estudio": { "quadros": 14, "videoUsd": 6.908, "imagensUsd": 3.28 }, "cliente": { "quadros": 4, "videoUsd": 3.055, "imagensUsd": 0.48 } }
+}

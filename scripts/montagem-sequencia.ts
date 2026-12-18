@@ -8,9 +8,12 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { LUFS_ALVO } from '../src/acabamento.ts';
 import { CADEIA, FIM, TOMADAS, V4 } from './ensaio-prova.ts';
+import { curva, passo } from '../src/som.ts';
 import { quebrar, volume } from './montagem-prova.ts';
 import { cartaoFinal } from './quadros-prova.ts';
 import { Faixa, TAU, acaso, arrasto, onda, parciais, trilha } from './som-prova.ts';
+
+export { curva, passo };
 
 const BASE = 'cenas/prova', TMP = `${BASE}/tmp/sequencia`;
 export const FONTE = 'C\\:/Windows/Fonts/segoeuib.ttf';
@@ -98,8 +101,6 @@ export function ambiente(f: Faixa, rnd: () => number, total: number, clique: num
   for (let s = 0.4, k = 0; s < total - 1; s += 0.75, k++) f.somar(s, onda(0.05, (x) => (Math.sin(TAU * (k % 2 ? 1750 : 2150) * x) * 0.6 + (rnd() * 2 - 1) * 0.5) * Math.exp(-170 * x)), 0.018, 0.35);
   f.somar(clique, onda(0.06, (x) => (rnd() * 2 - 1) * Math.exp(-420 * x) + 0.7 * Math.sin(TAU * 1900 * x) * Math.exp(-150 * x) + 0.6 * Math.sin(TAU * 320 * x) * Math.exp(-90 * x)), 0.42, -0.5);
 }
-export const passo = (f: Faixa, rnd: () => number, s: number, ganho = 0.14) => f.somar(s, onda(0.14, (x) => (Math.sin(TAU * 95 * x) + (rnd() * 2 - 1) * 0.25) * Math.exp(-38 * x)), ganho, 0.3);
-
 function efeitos(saida: string) {
   const f = new Faixa(TOTAL), rnd = acaso(21);
   ambiente(f, rnd, TOTAL, CLIQUE);
@@ -117,20 +118,6 @@ function efeitos(saida: string) {
   for (let k = 0; k < 4; k++) f.somar(CARTAO + 0.4 + k * 0.08, parciais(1.8, [[[1175, 1568, 1976, 3136][k]! / 2, 0.6, 3], [[1175, 1568, 1976, 3136][k]! * 1.38, 0.3, 5]]), 0.05, k * 0.2 - 0.3);
   f.sala(0.4);
   f.gravar(saida);
-}
-
-/** Curva suave (Catmull-Rom) que passa pelas chaves, como expressão do ffmpeg em `T`, o tempo do filme. */
-export function curva(chaves: [number, number][]): string {
-  const n = chaves.length, inclina = chaves.map(([t, v], i) => {
-    const a = chaves[Math.max(0, i - 1)]!, b = chaves[Math.min(n - 1, i + 1)]!;
-    const [antes, depois] = [(v - a[1]) / (t - a[0] || 1), (b[1] - v) / (b[0] - t || 1)];
-    return i === 0 ? depois : i === n - 1 ? antes : antes * depois <= 0 ? 0 : (b[1] - a[1]) / (b[0] - a[0]);
-  });
-  return chaves.slice(1).reduceRight((resto, [t1, v1], i) => {
-    const [t0, v0] = chaves[i]!, h = t1 - t0, d = v1 - v0, m0 = inclina[i]! * h, m1 = inclina[i + 1]! * h;
-    const u = `clip((T-${t0})/${h.toFixed(4)},0,1)`, c = (x: number) => x.toFixed(5);
-    return `if(lt(T,${t1}),${c(v0)}+${u}*(${c(m0)}+${u}*(${c(3 * d - 2 * m0 - m1)}+${u}*(${c(m0 + m1 - 2 * d)}))),${resto})`;
-  }, chaves.at(-1)![1].toFixed(5));
 }
 
 /** Antes do clique: a lâmpada do quadro nasce acesa, então o vidro dela é apagado e a cozinha vira noite. */
