@@ -211,7 +211,7 @@ interface Clipe {
 
 // Receita aprovada no plano 14: Seedream das fotos originais, mesma imagem no início e no fim, um movimento pequeno.
 const MUDO = (pron: 'He' | 'She', pos: 'His' | 'Her') => `${pron} does not speak. ${pos} lips do not move the whole time. No dialogue, no voice. ${pos} identity, age and facial features stay the same; only the described small movement happens, then ${pron.toLowerCase()} rests in the same position. The background does not change.`;
-const VOZ = 'Natural lip sync. He speaks with the voice of @Voice1: a deep, warm, slightly gravelly baritone of a man in his late sixties, soft-spoken and gentle. Voice only: no music, no background sound.';
+export const VOZ = 'Natural lip sync. He speaks with the voice of @Voice1: a deep, warm, slightly gravelly baritone of a man in his late sixties, soft-spoken and gentle. Voice only: no music, no background sound.';
 
 /** Clipes do Kling 4 (pt-BR). Planos sem clipe (6, 7b, 10) são imagem com movimento na montagem; o 17 sai do fim do 15b. */
 export const CLIPES: Record<string, Clipe> = {

@@ -159,3 +159,14 @@ O dono confirmou a história e deu o método: cada cena tem primeiro e último q
 - **Modelo do novo ensaio:** `minimax/h3-max-turbo/image-to-video`, com primeiro e último quadro, de 0,92 a 15 s, 0,025 US$/s a 480P (página lida em 2026-12-18; **ainda não testado**). Os 13 trechos custam cerca de 1,36 US$. O primeiro teste é um trecho que começa com o cliente em quadro: foi nesse caso que o Wan falhou 10 vezes em 10.
 - **Quadros a fazer:** 0a (o Papai Noel entrando) e 1b (o cliente 1 assustado, no lugar do sorriso); a corrigir: 2c, 3b, 4b e 4c.
 - **Emendas:** `scripts/emendas.ts` mede salto de imagem, luz, cor e velocidade. Nos trechos do ensaio v2 ele aponta salto nas 6 junções medidas, como se vê no vídeo.
+
+## Sétima rodada (2026-12-18): cadeia completa, animatic e tomada 1 pronta
+
+O segundo ensaio no modelo barato não foi liberado: o teste será a tomada 1 no próprio Kling 4. Liberado só para imagens: até 16,38 no livro. Gasto: **0,48 US$** (total **16,36 de 21**): 1 quadro no Nano Banana 2 (0,08) e 10 no Seedream 4.5 (0,40). Um desses 10 foi contado como cobrado porque o programa foi interrompido depois do envio; a imagem foi refeita.
+
+- **Cadeia:** 14 quadros, do 0a ao 4d. Folha na ordem: `node scripts/montagem-sequencia.ts folha`.
+- **Corrigido sem custo, por composição de versões com a mesma câmera:** 3b (o filtro de barro veio do 3c), 4b (o prato veio de outra versão) e 4c (o cartão em branco foi coberto com a toalha). No 1b voltou uma versão anterior: a nova parecia selfie e olhava quase para a câmera.
+- **Defeitos que ficam:** no 4b e no 4c o cliente 1 está quase de costas (o rosto volta no 4d); no 2c o garfo já está perto da boca, e o roteiro pedia o meio do caminho; a travessa do 4d mostra a ave inteira, e antes eram fatias; no 4c Dona Lurdes ainda não sorri e as duas seguem na porta.
+- **Animatic:** quadros parados com uma câmera virtual contínua. Nas conexões, prato ou rosto têm a mesma posição e o mesmo tamanho nos dois quadros. Na confissão, a câmera chega ao rosto do Papai Noel e o clipe 13 entra com imagem e voz. Ele prova ordem, ritmo, legenda e som; **não prova** movimento de pessoas.
+- **Tomada 1 (0a → 1a → 1b → 1c → 1d, 11 s, 1,73 US$):** prompt em `scripts/tomadas-prova.ts`, com voz fixa, gerada com a luz acesa. O programa só mostra o pedido; nenhum clipe está liberado. Voz e quadros intermediários juntos nunca foram testados.
+- **Se a tomada 1 sair boa,** o livro vai a 18,09 e restam 2,91; as outras três custam 5,34 numa passagem. **Faltam 2,43 US$** para terminar sem nenhuma repetição.

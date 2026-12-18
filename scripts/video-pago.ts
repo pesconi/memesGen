@@ -33,9 +33,9 @@ export interface Producao {
 
 export const PRODUCOES: Record<string, Producao> = {
   qualidade: { livro: 'cenas/qualidade/gastos.jsonl', teto: TETO_USD, video: true },
-  // Vídeo-prova de Natal: 21 US$ no total. Etapa do ensaio (roteiro v4): 2 US$ sobre os 13,92 já gastos, só trechos
-  // baratos do plano-sequência (s01, s02...). Nenhum clipe do vídeo final é gerado antes de o dono aprovar o ensaio.
-  prova: { livro: 'cenas/prova/gastos.jsonl', teto: 21, tetoEtapa: 15.92, video: /^s\d\d$/, modelosVideo: ['h3turbo'] },
+  // Vídeo-prova de Natal: 21 US$ no total. Etapa dos quadros do plano-sequência: até 16,38. Nenhum clipe está liberado:
+  // o dono ainda vai decidir a tomada 1 no Kling 4 (scripts/tomadas-prova.ts).
+  prova: { livro: 'cenas/prova/gastos.jsonl', teto: 21, tetoEtapa: 16.38, video: [] },
 };
 
 /** Lança erro se a chamada passar do teto da produção ou do limite da etapa. `reservado` = chamadas em curso. */
@@ -62,7 +62,7 @@ export function exigirVideoLiberado(p: Producao, saida: string): void {
   if (existsSync(saida)) throw new Error(`${saida} já existe; repetir um clipe é decisão à parte`);
 }
 
-interface Pedido { img: string; prompt: string; seg: number; audio: boolean; guia?: string; fim?: string; voz?: string }
+interface Pedido { img: string; prompt: string; seg: number; audio: boolean; guia?: string; fim?: string; voz?: string; meio?: string[] }
 interface Modelo {
   servico: Servico;
   endpoint: string;
@@ -79,6 +79,8 @@ interface Modelo {
   precisaVoz?: boolean;
   /** Aceita quadro final fixo. */
   aceitaFim?: boolean;
+  /** Quantos quadros intermediários aceita, em ordem; o modelo decide em que segundo passa por cada um. */
+  maxMeio?: number;
   corpo: (p: Pedido) => Record<string, unknown>;
 }
 
@@ -95,10 +97,11 @@ export const MODELOS: Record<string, Modelo> = {
     corpo: (p) => ({ start_image_url: p.img, ...(p.fim && { end_image_url: p.fim }), prompt: p.prompt, duration: p.seg, resolution: '720p' }),
   },
   kling4voz: {
-    // Mesmo preço do kling4 quando não há vídeo de referência; mantém a voz do personagem de um clipe para o outro
+    // Mesmo preço do kling4 quando não há vídeo de referência; mantém a voz do personagem de um clipe para o outro.
+    // Voz junto com quadros intermediários: o esquema publicado aceita, ainda não foi testado
     servico: 'fal', endpoint: 'kling/v4/reference-to-video',
-    usdPorSeg: { audio: 0.157, mudo: 0.157 }, duracoes: [3, 4, 5, 6, 7, 8, 9, 10], aceitaFim: true, precisaVoz: true,
-    corpo: (p) => ({ start_image_url: p.img, ...(p.fim && { end_image_url: p.fim }), voice_ids: [p.voz], prompt: p.prompt, duration: p.seg, resolution: '720p', aspect_ratio: '9:16' }),
+    usdPorSeg: { audio: 0.157, mudo: 0.157 }, duracoes: Array.from({ length: 28 }, (_, i) => i + 3), aceitaFim: true, maxMeio: 8, precisaVoz: true,
+    corpo: (p) => ({ start_image_url: p.img, ...(p.meio?.length && { middle_image_urls: p.meio }), ...(p.fim && { end_image_url: p.fim }), voice_ids: [p.voz], prompt: p.prompt, duration: p.seg, resolution: '720p', aspect_ratio: '9:16' }),
   },
   wan22turbo: {
     // Só ensaio de movimento: 0,05 US$ por vídeo a 480p, mudo e sem duração ajustável (sai com 5 s). A fal.ai desliga em 2027-01-04
@@ -293,12 +296,13 @@ async function executar(m: Modelo, p: Pedido, saida: string, aoEnviar: () => voi
   return res.id ?? '';
 }
 
-export async function gerar(prod: Producao, nome: string, imagem: string, saida: string, seg: number, prompt: string, audio: boolean, guia?: string, fim?: string, voz?: string) {
+export async function gerar(prod: Producao, nome: string, imagem: string, saida: string, seg: number, prompt: string, audio: boolean, guia?: string, fim?: string, voz?: string, meio: string[] = []) {
   exigirVideoLiberado(prod, saida);
   const m = MODELOS[nome];
   if (prod.modelosVideo && !prod.modelosVideo.includes(nome)) throw new Error(`${nome} não está liberado nesta etapa`);
   if (!m) throw new Error(`modelo desconhecido: ${nome} (use: ${Object.keys(MODELOS).join(', ')})`);
   if (fim && !m.aceitaFim) throw new Error(`${nome} não aceita quadro final`);
+  if (meio.length > (m.maxMeio ?? 0)) throw new Error(`${nome} aceita até ${m.maxMeio ?? 0} quadros intermediários`);
   if (m.precisaVoz && !voz) throw new Error(`${nome} precisa de uma voz criada com criar-voz`);
   if (m.precisaGuia) {
     if (!guia) throw new Error(`${nome} precisa de --guia <video.mp4>`);
@@ -309,10 +313,10 @@ export async function gerar(prod: Producao, nome: string, imagem: string, saida:
   const antes = exigirVerba(prod, usd);
   chave(CHAVE[m.servico]); // falha cedo, sem registrar gasto
   const inicio = Date.now();
-  const registro = { quando: new Date().toISOString(), modelo: nome, endpoint: m.endpoint, imagem, guia, fim, voz, saida, seg, audio, usd, prompt };
+  const registro = { quando: new Date().toISOString(), modelo: nome, endpoint: m.endpoint, imagem, guia, meio: meio.length ? meio : undefined, fim, voz, saida, seg, audio, usd, prompt };
   let enviado = false;
   try {
-    const id = await executar(m, { img: dataUri(imagem), prompt, seg, audio, guia: guia && dataUri(guia), fim: fim && dataUri(fim), voz }, saida, () => {
+    const id = await executar(m, { img: dataUri(imagem), prompt, seg, audio, guia: guia && dataUri(guia), fim: fim && dataUri(fim), voz, meio: meio.map(dataUri) }, saida, () => {
       enviado = true;
       console.log(`enviado ${nome} (${usd} US$ estimado)`);
     });

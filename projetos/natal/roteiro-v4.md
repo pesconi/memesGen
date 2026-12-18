@@ -51,7 +51,7 @@ O filme parece **uma filmagem só**, com a câmera andando pela cozinha sem para
 | 10 | 29 a 34 | 3b → **3c** | **"Ninguém nunca fez um prato pra mim."** Levanta os olhos; o cliente 1 sorri, comovido. A porta range | idem |
 | 11 | 34 a 37 | 3c → **4b** | **Conexão.** Os dois olham para a porta. A câmera recua e acha Dona Lurdes e Márcia, assustadas com a cena | recua, mesmo ritmo |
 | 12 | 37 a 40,5 | 4b → **4c** | Ele abre os braços: **"Senta aí, que daqui ninguém sai sem comer!"** Elas sorriem e vêm andando | continua recuando, devagar |
-| 13 | 40,5 a 45 | 4c → **4d** | Todos sentados em volta da ceia; o cliente 1 sorri para a câmera. Cartão: **"Feliz Natal e muitas felicidades! / Família [família]"** e, pequeno, "Feito com IA" | recua até quase parar no fim |
+| 13 | 40,5 a 45 | 4c → **4d** | Todos sentados em volta da ceia; o cliente 1 sorri para a mesa, em três quartos, sem olhar para a câmera. Cartão: **"Feliz Natal e muitas felicidades! / Família [família]"** e, pequeno, "Feito com IA" | recua até quase parar no fim |
 
 Em negrito, os quadros do cliente 1, sempre feitos das fotos originais: o rosto se renova em cada um. Das quatro conexões, três chegam num quadro desses. A do prato chega num quadro sem ele, e o trecho seguinte o renova 4 s depois, no 2b.
 

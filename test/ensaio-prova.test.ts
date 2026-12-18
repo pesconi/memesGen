@@ -1,16 +1,23 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { CADEIA, FIM, QUADROS, TOMADAS, TRECHOS, pedido } from '../scripts/ensaio-prova.ts';
-import { PECAS } from '../scripts/montagem-ensaio.ts';
-import { MODELOS, PRODUCOES, custoEstimado, exigirVideoLiberado, gerar } from '../scripts/video-pago.ts';
+import { CAMERAS, PECAS, TOTAL, casar } from '../scripts/montagem-sequencia.ts';
+import { tomada } from '../scripts/tomadas-prova.ts';
+import { MODELOS, PRODUCOES, custoEstimado, exigirVideoLiberado } from '../scripts/video-pago.ts';
 
-test('na etapa do ensaio, só os trechos baratos são liberados', async () => {
-  const prova = PRODUCOES.prova!;
-  exigirVideoLiberado(prova, 'x/s01.mp4');
-  assert.throws(() => exigirVideoLiberado(prova, 'x/14.mp4'), /não liberado/);
-  await assert.rejects(gerar(prova, 'kling4', 'i.png', 'x/s01.mp4', 3, 'p', true), /não está liberado/);
-  assert.equal(custoEstimado(MODELOS.wan22turbo!, 5, false), 0.05);
-  assert.equal(custoEstimado(MODELOS.h3turbo!, 3.3, false), 0.1); // conta a sobra de 0,7 s
+test('nenhum clipe do vídeo-prova está liberado até o dono decidir', () => {
+  for (const nome of ['s01', '14', 'tomada1']) assert.throws(() => exigirVideoLiberado(PRODUCOES.prova!, `x/${nome}.mp4`), /não liberado/);
+});
+
+test('tomada 1: do 0a ao 1d, com os três quadros do meio na ordem, voz fixa e 11 s', () => {
+  const t = tomada(1);
+  assert.deepEqual([t.de, ...t.meio, t.ate], ['0a', '1a', '1b', '1c', '1d']);
+  assert.equal(t.seg, 11);
+  assert.equal(custoEstimado(MODELOS.kling4voz!, t.seg, true), 1.727);
+  assert.match(t.prompt, /@Voice1/);
+  const corpo = MODELOS.kling4voz!.corpo({ img: 'a', meio: ['b', 'c'], fim: 'd', voz: 'v', prompt: t.prompt, seg: t.seg, audio: true });
+  assert.deepEqual(corpo.middle_image_urls, ['b', 'c']);
+  assert.throws(() => tomada(2), /sem prompt/);
 });
 
 test('plano-sequência: cada trecho termina no arquivo em que o seguinte começa, e o filme tem 45 s', () => {
@@ -41,6 +48,19 @@ test('quadro com o cliente sai das fotos originais, no Seedream, com as fotos em
   }
 });
 
-test('a linha do tempo do ensaio não tem buraco', () => {
+test('animatic: a linha do tempo não tem buraco e a câmera cobre cada pedaço inteiro', () => {
   for (let i = 1; i < PECAS.length; i++) assert.equal(PECAS[i]!.ini, PECAS[i - 1]!.fim);
+  assert.equal(PECAS.at(-1)!.fim, TOTAL);
+  for (const p of PECAS) {
+    if (!p.camera) continue;
+    const c = CAMERAS[p.camera]!;
+    assert.ok(c[0]![0] <= p.ini - (p.funde ?? 0) + 1e-9 && c.at(-1)![0] >= p.fim - 0.15, `${p.quadro}`);
+  }
+});
+
+test('na conexão, o ponto de interesse fica no mesmo lugar da tela nos dois quadros', () => {
+  const b = { x: 0.5, y: 0.5, z: 1.1 }, a = casar(b, 2, [0.55, 0.52], [0.45, 0.6]);
+  const tela = (j: typeof b, p: number, e: 'x' | 'y') => (p - j[e]) * j.z;
+  assert.ok(Math.abs(tela(a, 0.55, 'x') - tela(b, 0.45, 'x')) < 1e-9);
+  assert.ok(Math.abs(tela(a, 0.52, 'y') - tela(b, 0.6, 'y')) < 1e-9);
 });
