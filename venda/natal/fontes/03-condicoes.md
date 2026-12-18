@@ -1,0 +1,66 @@
+# Vídeo de dança de Natal — como funciona e condições
+
+*Versão de Natal, rascunho para primeiros clientes, sem revisão de advogado. Em português de Portugal.*
+
+## 1. Quem vende
+
+- **Prestador:** {{EMPRESA}}, NIF {{NIF}}, com sede em {{MORADA}}, Portugal.
+- **Contato:** {{EMAIL}} · {{TELEMOVEL}}.
+- O vídeo é produzido por uma pessoa, com a ajuda de inteligência artificial, num computador do prestador.
+
+## 2. O que recebe
+
+- Um vídeo vertical de {{DURACAO}} com até {{MAX_PESSOAS}} adultos retratados a partir de uma foto, cada um a dançar uns segundos, com roupas de Natal ou fantasias originais e música original.
+- **Não inclui:** fala ou voz; música conhecida; marcas, logótipos ou personagens de terceiros; crianças ou adolescentes.
+- O vídeo é **feito com inteligência artificial** e leva um aviso visível a dizer isso. Não pode removê-lo nem apresentar o vídeo como uma gravação real.
+- Entrega por um link privado e temporário, só para si. O que fizer depois com o vídeo (publicar, reencaminhar) é decisão e responsabilidade sua, incluindo as autorizações necessárias.
+- Uso permitido: pessoal e familiar, incluindo as suas redes sociais pessoais, sem fins comerciais. O prestador só mostra o vídeo a terceiros com autorização escrita, à parte, de cada pessoa que nele aparece.
+
+## 3. Preço
+
+- **{{PRECO}} € com IVA incluído** ({{PRECO_SEM_IVA}} € + {{IVA_VALOR}} € de IVA a {{IVA_PCT}} %). Não há outros custos.
+- Pagamento por transferência bancária para a conta do prestador (IBAN {{IBAN}}), **só depois de aprovar a prévia**. Será emitida fatura em seu nome ou do seu NIF, se o indicar.
+
+## 4. Como decorre o pedido e os prazos
+
+1. **Pedido completo:** a foto e a autorização escrita de **cada** pessoa que aparece. Sem as autorizações todas, o pedido não entra na fila e o prazo não começa a contar.
+2. **Prévia:** em baixa resolução e com marca de água. Tem **{{HORAS_PREVIA}} horas** para responder: aprovar ou pedir {{AJUSTES_TXT}}.
+3. **Pagamento** depois de aprovar. Em seguida, o vídeo final, sem marca de água.
+4. **Prazo:** para pedidos completos até {{ENTRADA_FECHA}}, o prestador compromete-se a entregar o vídeo final até {{ENTREGA_ATE}}, desde que responda à prévia dentro das {{HORAS_PREVIA}} horas. Se demorar mais, o vídeo entra no fim da fila e a data passa a ser combinada com o prestador.
+5. **Se o prestador falhar o prazo:** não paga nada pelo que não recebeu. Pode desistir sem custo, ou receber o vídeo depois com **{{DESCONTO_ATRASO}} % de desconto** ({{PRECO_ATRASO}} € com IVA).
+6. **Pode recusar ou interromper:** o prestador pode recusar um pedido, sem pagamento, se faltar uma autorização, se a foto tiver menores ou se o uso proposto for ilegal ou ofensivo.
+7. **Resultado:** o vídeo é gerado por IA e o resultado exato não pode ser garantido. Se não houver prévia aceitável depois do ajuste incluído, o pedido termina sem custo para si.
+
+## 5. Direito de livre resolução (desistência de 14 dias)
+
+Em vendas à distância, o consumidor tem normalmente {{DIAS_DESISTENCIA}} dias para desistir. Como este vídeo é feito de propósito para si, e a produção começa de imediato, pedimos que confirme a frase abaixo por mensagem, antes de o pedido entrar na fila:
+
+> *"Peço que a produção do meu vídeo comece já e reconheço que, quando o vídeo me for entregue, perco o direito de desistir do contrato no prazo de {{DIAS_DESISTENCIA}} dias."*
+
+Até aprovar a prévia pode desistir a qualquer momento, sem custo, porque ainda não pagou nada.
+
+## 6. As pessoas que aparecem no vídeo
+
+- **Só aparecem adultos.** Fotos com crianças ou adolescentes são recusadas.
+- **Cada pessoa autoriza por si**, do seu telemóvel: um texto fixo, por escrito, e um áudio curto com o nome e a frase "sou maior de idade e autorizo". Quem encomenda não pode autorizar por outra pessoa.
+- Quem encomenda **recebe o ficheiro e pode partilhá-lo**. Se uma pessoa retirar depois a autorização, o prestador apaga as suas cópias, mas **não consegue recolher o vídeo que já foi entregue** a quem encomendou.
+- Por favor, **não envie fotos de pessoas que não sabem que estão a ser fotografadas para este fim.**
+
+## 7. Privacidade (resumo)
+
+- **Responsável pelo tratamento:** {{EMPRESA}}, NIF {{NIF}}, contato {{EMAIL}}.
+- **Para quê:** só para produzir o seu vídeo e para guardar a prova das autorizações e do pedido. Fundamento: o consentimento de cada pessoa retratada e a execução do contrato.
+- **Onde:** as fotos e os quadros de cada vídeo são processados num computador do prestador. Não são enviados a serviços de inteligência artificial de terceiros. Podem passar pelos serviços que usa para as enviar (por exemplo, a aplicação de mensagens) e ficar em cópias no seu telemóvel e nas cópias de segurança dele, que o prestador não controla.
+- **Quanto tempo:** as fotos, os recortes e os vídeos intermédios são apagados **{{APAGAR_DIAS}} dias depois da entrega**. Guardamos apenas o registo do pedido (identificação, autorizações, aceitação destas condições, dados da fatura) pelo prazo exigido pela lei fiscal e para nos defendermos.
+- **Direitos:** acesso, retificação, apagamento, oposição, retirar a autorização a qualquer momento (sem justificar e sem prejuízo) e portabilidade, por mensagem para {{EMAIL}}. Pode reclamar junto da CNPD (Comissão Nacional de Proteção de Dados, www.cnpd.pt).
+
+## 8. Reclamações e litígios
+
+- Reclame primeiro por mensagem para {{EMAIL}}: respondemos em 5 dias úteis.
+- **Livro de Reclamações eletrónico:** {{LINK_LIVRO_RECLAMACOES}}.
+- **Resolução de litígios de consumo:** {{ENTIDADE_RAL}}.
+- Aplica-se a lei portuguesa. Não perde os direitos de consumidor que a lei não permite afastar.
+
+## 9. Aceitação
+
+Para o pedido entrar na fila, responda por mensagem: **"Li as condições e aceito"**, mais a frase da secção 5. O prestador guarda a versão, a data e a hora.

@@ -1,0 +1,21 @@
+# Aviso que cada pessoa retratada recebe (junto com o texto de autorização)
+
+**Como usar:** quem encomenda reencaminha este aviso e o texto `05` a cada pessoa que aparece na foto. Ou você envia diretamente a cada uma, se tiver o contato (preferível). Não se começa a gerar antes de a autorização de cada pessoa chegar.
+
+---
+
+> **Aviso de privacidade — vídeo de dança de Natal**
+>
+> **Quem é o responsável:** [NOME DA EMPRESA], NIF [NIF DA EMPRESA], contato [E-MAIL DE CONTATO].
+>
+> **O que se vai fazer:** uma pessoa que está na mesma foto que tu encomendou um vídeo curto de dança feito com inteligência artificial em que apareces com a tua aparência, com roupa de Natal ou fantasia original. O vídeo é identificado como feito com IA.
+>
+> **Para quê:** só para esse vídeo. Não é usado para mais nada, nem para publicidade. Só é mostrado a terceiros se disseres que sim, num pedido à parte.
+>
+> **Onde:** a tua foto é processada num computador do responsável e **não é enviada a serviços de inteligência artificial de terceiros**. A foto pode ter passado pelas aplicações usadas para a enviar e ficar em cópias no telemóvel de quem a enviou, que não controlamos.
+>
+> **Por quanto tempo:** a tua foto, os recortes e os vídeos intermédios são apagados 30 dias depois da entrega. Guardamos apenas o registo da tua autorização (nome e data) pelo tempo necessário para provar que a pediram.
+>
+> **O vídeo final fica com quem encomendou**, que o recebe e pode partilhá-lo. Se retirares a autorização depois da entrega, apagamos as nossas cópias, mas **não conseguimos recolher o vídeo que já foi entregue**.
+>
+> **Os teus direitos:** podes retirar a autorização quando quiseres, sem dar razões, e pedir acesso, correção ou apagamento, escrevendo para [E-MAIL DE CONTATO]. Podes reclamar à CNPD (www.cnpd.pt).

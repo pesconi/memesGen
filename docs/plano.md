@@ -12,7 +12,7 @@ Rumo (D5, 2026-12-17): estúdio local de vídeos curtos com qualidade profission
 - A primeira encomenda (6 pessoas dançando, de um amigo do dono) está sendo terminada noutra sessão. É a única prova de qualidade do Dança e a primeira medida de tempo de um vídeo inteiro.
 - **As 5 decisões do dono foram respondidas em 2026-12-18, todas na opção recomendada** (fichas N1 a N5, em `docs/decisoes.md`): cobrar já, com os dois portões; faturar pela empresa que ele já tem (sócio único, IVA de 23 %); só o Dança a 69 €, com 2 vagas firmes e 2 condicionais até 23/12; regras para fotos de pessoas reais; sem marca nova, por mensagem direta. **Três perguntas continuam abertas:** se a primeira encomenda é cobrada; se ele pede às 6 pessoas dela a autorização para mostrar o vídeo em privado; se a empresa tem livro de reclamações eletrônico.
 - **Portão de sábado, 19, às 20h:** a oferta só sai com a primeira encomenda pronta, cronometrada e aprovada como prova de qualidade, as licenças lidas (S1) e a pasta de clientes protegida (S3). Se falhar, o Natal vira vídeos grátis para conhecidos.
-- **Próximas entregas:** S1 (licenças) e S2 (kit de venda em texto) podem ser abertas já; a S3 (produção repetível do Dança) abre quando a primeira encomenda liberar a placa.
+- **Próximas entregas:** S1 (licenças) pode ser aberta já (a S2, kit de venda em `venda/natal/`, está pronta para o dono ler); a S3 (produção repetível do Dança) abre quando a primeira encomenda liberar a placa.
 
 **O que só o dono faz hoje:** assistir à primeira encomenda; responder às três perguntas abertas; mandar a mensagem ao contabilista da empresa (ele espera resposta no mesmo dia, mas é perto do Natal: se demorar, a cobrança espera); entrar no Hugging Face para a S1 ler as licenças.
 
@@ -34,7 +34,7 @@ Rumo (D5, 2026-12-17): estúdio local de vídeos curtos com qualidade profission
 | Entrega | O que o usuário ganha | Depende de | Decisão | Modelo da sessão | Estado |
 |---|---|---|---|---|---|
 | **S1** | Saber se o que entra no vídeo pode ser vendido (licenças) | — | dono: login no Hugging Face | Sonnet | **feita, sex 18**: veredito "pode com condições" em [operacao.md 7.4](operacao.md); falta o dono aceitar os termos do LTX-2.5 e do FLUX no Hugging Face e decidir o uso do Claude |
-| **S2** | Textos prontos: oferta, condições, autorização, mensagem ao contabilista | — | N1 a N5 (escreve com as recomendações) | Sonnet | **a fazer, sex 18**; não usa a placa |
+| **S2** | Textos prontos: oferta, condições, autorização, mensagem ao contabilista | — | N1 a N5 (escreve com as recomendações) | Sonnet | **feita (2026-12-18), à espera do ok do dono**; kit em `venda/natal/`; não usa a placa |
 | **S3** | O Dança sai por um comando, com prévia, pasta de clientes protegida e um exemplo para mostrar | primeira encomenda terminada | N4; dono aprova a regra de permissões | Opus | **a fazer, sex 18 e sáb 19 até 20h** |
 | **S4** | Pedidos pagos produzidos e entregues até 23/12 | portão de sábado; N1 a N4 | dono em cada pedido | Opus | a fazer, dom 20 a qua 23 |
 | **S5** | Balanço: tempos reais, o que quebrou, fichas de janeiro, lista de exclusão das fotos | S4 | — | Sonnet | a fazer, 26 a 30 |
