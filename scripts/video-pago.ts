@@ -34,8 +34,8 @@ export interface Producao {
 export const PRODUCOES: Record<string, Producao> = {
   qualidade: { livro: 'cenas/qualidade/gastos.jsonl', teto: TETO_USD, video: true },
   // Vídeo-prova de Natal: 21 US$ no total. Etapa do ensaio (roteiro v4): 2 US$ sobre os 13,92 já gastos, só trechos
-  // baratos (t1a, t1b...). Nenhum clipe do vídeo final é gerado antes de o dono aprovar o ensaio.
-  prova: { livro: 'cenas/prova/gastos.jsonl', teto: 21, tetoEtapa: 15.92, video: /^t\d[a-z]$/, modelosVideo: ['wan22turbo'] },
+  // baratos do plano-sequência (s01, s02...). Nenhum clipe do vídeo final é gerado antes de o dono aprovar o ensaio.
+  prova: { livro: 'cenas/prova/gastos.jsonl', teto: 21, tetoEtapa: 15.92, video: /^s\d\d$/, modelosVideo: ['h3turbo'] },
 };
 
 /** Lança erro se a chamada passar do teto da produção ou do limite da etapa. `reservado` = chamadas em curso. */
@@ -70,7 +70,10 @@ interface Modelo {
   usdPorSeg: { audio: number; mudo: number };
   /** Preço fixo por vídeo, quando o modelo não cobra por segundo. */
   usdPorVideo?: number;
-  duracoes: number[];
+  /** Segundos que o modelo pode entregar e cobrar além do pedido. */
+  sobraSeg?: number;
+  /** Durações aceitas: lista fechada ou faixa contínua. */
+  duracoes: number[] | { min: number; max: number };
   precisaGuia?: boolean;
   /** Exige voz criada com `criar-voz` (o prompt cita @Voice1). */
   precisaVoz?: boolean;
@@ -102,6 +105,13 @@ export const MODELOS: Record<string, Modelo> = {
     servico: 'fal', endpoint: 'fal-ai/wan/v2.2-a14b/image-to-video/turbo',
     usdPorSeg: { audio: 0, mudo: 0 }, usdPorVideo: 0.05, duracoes: [5], aceitaFim: true,
     corpo: (p) => ({ image_url: p.img, ...(p.fim && { end_image_url: p.fim }), prompt: p.prompt, resolution: '480p', aspect_ratio: '9:16' }),
+  },
+  h3turbo: {
+    // Ensaio do plano-sequência: 0,025 US$/s a 480P, de 0,92 a 15 s, com primeiro e último quadro. O clipe pode sair até
+    // 0,7 s mais longo, e a página cobra o vídeo entregue: a estimativa já conta essa sobra
+    servico: 'fal', endpoint: 'minimax/h3-max-turbo/image-to-video',
+    usdPorSeg: { audio: 0.025, mudo: 0.025 }, sobraSeg: 0.7, duracoes: { min: 1, max: 15 }, aceitaFim: true,
+    corpo: (p) => ({ image_url: p.img, ...(p.fim && { end_image_url: p.fim }), prompt: p.prompt, duration: p.seg, resolution: '480P' }),
   },
   veo31fast: {
     servico: 'fal', endpoint: 'fal-ai/veo3.1/fast/image-to-video',
@@ -182,9 +192,12 @@ export const MODELOS: Record<string, Modelo> = {
 /** ElevenLabs: estimativa conservadora (preço avulso varia por plano). */
 export const USD_POR_CARACTERE_VOZ = 0.0003;
 
+const aceitaDuracao = (m: Modelo, seg: number) => (Array.isArray(m.duracoes) ? m.duracoes.includes(seg) : seg >= m.duracoes.min && seg <= m.duracoes.max);
+const textoDuracoes = (m: Modelo) => (Array.isArray(m.duracoes) ? m.duracoes.join('/') : `${m.duracoes.min} a ${m.duracoes.max}`);
+
 export function custoEstimado(m: Modelo, seg: number, audio: boolean): number {
   if (m.usdPorVideo) return m.usdPorVideo;
-  return Math.round(m.usdPorSeg[audio ? 'audio' : 'mudo'] * seg * 1000) / 1000;
+  return Math.round(m.usdPorSeg[audio ? 'audio' : 'mudo'] * (seg + (m.sobraSeg ?? 0)) * 1000) / 1000;
 }
 
 export function gastoTotal(livro = PRODUCOES.qualidade.livro): number {
@@ -291,7 +304,7 @@ export async function gerar(prod: Producao, nome: string, imagem: string, saida:
     if (!guia) throw new Error(`${nome} precisa de --guia <video.mp4>`);
     seg = Math.ceil(duracaoVideo(guia));
   }
-  if (!m.duracoes.includes(seg)) throw new Error(`${nome} aceita ${m.duracoes.join('/')} s`);
+  if (!aceitaDuracao(m, seg)) throw new Error(`${nome} aceita ${textoDuracoes(m)} s`);
   const usd = custoEstimado(m, seg, audio);
   const antes = exigirVerba(prod, usd);
   chave(CHAVE[m.servico]); // falha cedo, sem registrar gasto
@@ -494,7 +507,7 @@ if (import.meta.main) {
   } else if (cmd === 'gasto') {
     console.log(`gasto (${nomeProd}): ${gastoTotal(prod.livro).toFixed(2)} US$ de ${prod.teto}${prod.tetoEtapa ? `; etapa para em ${prod.tetoEtapa}` : ''}`);
   } else if (cmd === 'precos') {
-    for (const [n, m] of Object.entries(MODELOS)) console.log(n, m.servico, m.endpoint, m.usdPorSeg, 'durações', m.duracoes.join('/'));
+    for (const [n, m] of Object.entries(MODELOS)) console.log(n, m.servico, m.endpoint, m.usdPorSeg, 'durações', textoDuracoes(m));
   } else if (cmd === 'chaves') {
     for (const [s, n] of Object.entries(CHAVE)) console.log(s, n, lerChave(n) ? 'presente' : 'ausente');
   } else {

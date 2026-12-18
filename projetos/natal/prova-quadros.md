@@ -145,3 +145,17 @@ O Wan 2.2 turbo aceita rosto e quadro final, e cada vídeo tem 5 s, sem ajuste. 
 ### Por cliente
 
 O cliente aparece nas quatro tomadas, então **todas são refeitas em cada pedido**: 6,28 US$ numa passagem, mais cerca de 0,50 de quadros. Com uma repetição de tudo, perto de 13 US$. No roteiro v3 o pedido Simples refazia 4 planos curtos, 1,88 US$. A história contínua custa cerca de 3 vezes mais por pedido em vídeo; os preços de venda foram pensados antes disso.
+
+## Sexta rodada (2026-12-18): plano-sequência, preparo sem custo
+
+O dono confirmou a história e deu o método: cada cena tem primeiro e último quadro, e uma mini cena de conexão liga uma à outra, "como se realmente estivesse sendo filmado". O filme passa a ser um plano-sequência de 45 s, em 13 trechos, 4 deles conexões (tabela e comparação das duas formas de gerar a conexão no `roteiro-v4.md`). **Os custos da tabela da quinta rodada ficam substituídos por estes:**
+
+| | US$ |
+|---|---|
+| Vídeo final, uma passagem (4 tomadas, 45 s) | 7,07 |
+| Com uma repetição de cada tomada | 14,13 |
+| Por cliente, uma passagem (todas as tomadas, mais cerca de 0,50 de quadros) | 7,57 |
+
+- **Modelo do novo ensaio:** `minimax/h3-max-turbo/image-to-video`, com primeiro e último quadro, de 0,92 a 15 s, 0,025 US$/s a 480P (página lida em 2026-12-18; **ainda não testado**). Os 13 trechos custam cerca de 1,36 US$. O primeiro teste é um trecho que começa com o cliente em quadro: foi nesse caso que o Wan falhou 10 vezes em 10.
+- **Quadros a fazer:** 0a (o Papai Noel entrando) e 1b (o cliente 1 assustado, no lugar do sorriso); a corrigir: 2c, 3b, 4b e 4c.
+- **Emendas:** `scripts/emendas.ts` mede salto de imagem, luz, cor e velocidade. Nos trechos do ensaio v2 ele aponta salto nas 6 junções medidas, como se vê no vídeo.

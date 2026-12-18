@@ -6,7 +6,7 @@ Rumo (D5, 2026-12-17): estúdio local de vídeos curtos com qualidade profission
 
 ## 1. Painel
 
-**Atualização de 2026-12-18 (vídeo-prova: ensaio da história contínua; espera o dono).** O dono rejeitou a montagem da primeira versão por falta de continuidade. O vídeo passou a ter 4 tomadas longas, em 40 s (`projetos/natal/roteiro-v4.md`), e há um ensaio para ele ver: `cenas/prova/para-ver/ensaio-v2-celular.mp4` (fora do Git). Nenhum clipe final foi gerado. Gasto: 15,88 de 21 US$. **Falta dele:** aprovar a história e dar novo valor, porque uma passagem do vídeo final custa 6,28 US$ e restam 5,12. **Depois do ok:** corrigir cerca de 6 quadros e gerar a tomada 3 primeiro. Riscos e custos em `projetos/natal/prova-quadros.md`, quinta rodada.
+**Atualização de 2026-12-18 (vídeo-prova: história aprovada; novo ensaio em plano-sequência por fazer).** O dono aprovou a história e pediu que pareça uma filmagem só, com mini cenas de conexão. O roteiro de 45 s está em `projetos/natal/roteiro-v4.md` e o código do ensaio em `scripts/ensaio-prova.ts`. Gasto: 15,88 de 21 US$. **Falta:** verba de até 2 US$ para o novo ensaio; depois, o dono aprova o ensaio e dá o valor do vídeo final (7,07 US$ numa passagem, 14,13 com uma repetição). Detalhes em `projetos/natal/prova-quadros.md`, sexta rodada.
 
 **Substituída (2026-12-18, primeira versão do vídeo-prova).** Os 20 planos estão prontos, com voz, música original, efeitos, legendas e cartão. Falta dele: ver `cenas/prova/para-ver/video-prova-v1-celular.mp4` (fora do Git) e dizer o que mudar. Gasto da produção: 13,92 de 21 US$. **Depois do ok:** versão em inglês (refazer os planos 5, 8, 11, 13 e 16) e o que ele pedir. Método, custos e origem do som em `projetos/natal/prova-quadros.md`; montagem em `scripts/montagem-prova.ts`.
 

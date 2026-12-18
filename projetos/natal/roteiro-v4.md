@@ -1,6 +1,6 @@
 # Vídeo-prova de Natal, versão 4: "Um prato pro Papai Noel"
 
-Escrito em 2026-12-18. Substitui o `roteiro-v3.md`. O dono rejeitou a primeira montagem porque os cortes eram muitos e sem continuidade. Esta versão conta a história do pedido em **4 tomadas longas, 40 s** (o ensaio segura o cartão por mais 1 s), com as pessoas juntas no quadro.
+Escrito em 2026-12-18. Substitui o `roteiro-v3.md`. O dono rejeitou a primeira montagem porque os cortes eram muitos e sem continuidade. Esta versão conta a história do pedido num **plano-sequência de 45 s**, com as pessoas juntas no quadro. A história foi aprovada pelo dono em 2026-12-18, com o método: cada cena tem primeiro e último quadro, e uma mini cena de conexão liga uma à outra.
 
 ## A história (texto do pedido; manda sobre todo o resto)
 
@@ -8,7 +8,7 @@ Escrito em 2026-12-18. Substitui o `roteiro-v3.md`. O dono rejeitou a primeira m
 
 Quem narra no pedido é o papel do **cliente 1**: pessoa real, adulta e autorizada, que reage e ri **de boca fechada e nunca fala**. O resto da família são Dona Lurdes e Márcia, inventadas, também mudas. Só o Papai Noel fala.
 
-## Planta baixa (vale para as 4 tomadas)
+## Planta baixa (vale para o filme inteiro)
 
 ```
                      PAREDE DO FUNDO
@@ -30,76 +30,73 @@ Quem narra no pedido é o papel do **cliente 1**: pessoa real, adulta e autoriza
 
 - **A câmera nunca passa para o outro lado da mesa**, que é pequena (cerca de 1 m). O cliente 1 está sempre à esquerda e olha para a direita; o Papai Noel está sempre à direita e olha para a esquerda; a porta da família fica sempre ao fundo, à esquerda.
 - **A luz** é a lâmpada em cima da mesa. Acesa, é ela que revela o prato. Não muda mais até o fim.
-- **Sempre em cena, desde o primeiro segundo:** na mesa, o prato cheio com garfo e guardanapo, o bilhete ao lado, as travessas da ceia e três pratos vazios empilhados; cadeiras vazias para a família (a da frente some dos quadros fechados; na tomada 4 as duas sentam atrás da mesa). Foi o cliente 1 que deixou o prato e o bilhete.
-- **Mudam de lugar à vista:** o presente (da mão do Papai Noel para a bancada, tomada 1) e o saco (das costas para o chão, tomada 2).
+- **Sempre em cena, desde o primeiro segundo:** na mesa, o prato cheio com garfo e guardanapo, o bilhete ao lado, as travessas da ceia e três pratos vazios empilhados; cadeiras vazias para a família (a da frente some dos quadros fechados; no trecho 13 as duas sentam atrás da mesa). Foi o cliente 1 que deixou o prato e o bilhete.
+- **Mudam de lugar à vista:** o presente (da mão do Papai Noel para a bancada, trecho 1) e o saco (das costas para o chão, trecho 6).
 
-## As 4 tomadas
+## O plano-sequência (45 s)
 
-### Tomada 1: o flagrante (0 a 10 s)
+O filme parece **uma filmagem só**, com a câmera andando pela cozinha sem parar e sempre no mesmo ritmo. Por dentro é uma cadeia de quadros: cada trecho tem primeiro e último quadro, e **o último de um é o mesmo arquivo do primeiro do seguinte**. Onde a câmera muda de assunto há uma **conexão**: um trecho curto só de movimento, que liga uma cena à outra.
 
-| Tempo | O que acontece |
-|---|---|
-| 0 a 4 | Cozinha escura, só a luz da janela. O Papai Noel pousa um presente embrulhado na bancada e segue na ponta dos pés para a esquerda, olhando os próprios pés, com o saco nas costas. A câmera recua devagar junto com ele |
-| 4 a 5 | O recuo mostra, grande, à esquerda, o cliente 1 parado na passagem da sala, com a mão no interruptor. O Papai Noel está na ponta direita da mesa e não percebeu. **Clique: a luz acende** |
-| 5 a 7,5 | O Papai Noel dá um pulo ali mesmo, vira para ele de olhos arregalados e solta um sorriso sem graça: **"Ho… ho… ho…?"** |
-| 7,5 a 10 | O cliente 1 ri de boca fechada, os ombros balançam. Ainda rindo, ele olha para a mesa e dá um passo na direção dela. O Papai Noel segue o olhar dele |
+| # | Tempo | Do quadro ao quadro | O que acontece | A câmera |
+|---|---|---|---|---|
+| 1 | 0 a 4 | 0a → 1a | No escuro, o Papai Noel entra pela direita na ponta dos pés, com um presente na mão, e o pousa na bancada | desliza devagar para a esquerda, com ele |
+| 2 | 4 a 6,5 | 1a → **1b** | **Conexão.** Ele segue na ponta dos pés. A câmera continua deslizando e chega ao interruptor e ao cliente 1, assustado. **Clique: a luz acende** | mesmo deslize, sem parar |
+| 3 | 6,5 a 9 | 1b → 1c | O Papai Noel dá um pulo, vira para ele: **"Ho… ho… ho…?"** | quase parada, só deriva |
+| 4 | 9 a 11 | 1c → **1d** | O susto do cliente 1 vira risadinha de boca fechada. Ele olha para a mesa; o Papai Noel segue o olhar | a mesma deriva |
+| 5 | 11 a 13,5 | 1d → 2a | **Conexão.** A câmera segue o olhar, desce e avança até o prato e o bilhete: **"Para o Papai Noel"** | avança, mesmo ritmo |
+| 6 | 13,5 a 17,5 | 2a → **2b** | Ele se inclina, lê, põe a mão no peito: **"Pra mim?"** O cliente 1, sentando, faz que sim | sobe do prato aos dois |
+| 7 | 17,5 a 22 | 2b → **2c** | Ele senta, pega o garfo e levanta a primeira garfada | gira pouco, à altura dos olhos |
+| 8 | 22 a 24 | 2c → **3a** | **Conexão.** A câmera se aproxima enquanto o garfo vai do prato à boca | aproxima, mesmo ritmo |
+| 9 | 24 a 29 | 3a → **3b** | Mastiga de olhos fechados: **"Hmm… que delícia!"** Vai ficando quieto: **"É sempre leite com biscoito…"** | aproximação muito lenta |
+| 10 | 29 a 34 | 3b → **3c** | **"Ninguém nunca fez um prato pra mim."** Levanta os olhos; o cliente 1 sorri, comovido. A porta range | idem |
+| 11 | 34 a 37 | 3c → **4b** | **Conexão.** Os dois olham para a porta. A câmera recua e acha Dona Lurdes e Márcia, assustadas com a cena | recua, mesmo ritmo |
+| 12 | 37 a 40,5 | 4b → **4c** | Ele abre os braços: **"Senta aí, que daqui ninguém sai sem comer!"** Elas sorriem e vêm andando | continua recuando, devagar |
+| 13 | 40,5 a 45 | 4c → **4d** | Todos sentados em volta da ceia; o cliente 1 sorri para a câmera. Cartão: **"Feliz Natal e muitas felicidades! / Família [família]"** e, pequeno, "Feito com IA" | recua até quase parar no fim |
 
-**Troca 1 → 2: a câmera segue o olhar.** Os dois acabam de olhar para o prato; a tomada 2 abre no prato, e o Papai Noel só precisa se inclinar, porque já estava ao lado dele.
+Em negrito, os quadros do cliente 1, sempre feitos das fotos originais: o rosto se renova em cada um. Das quatro conexões, três chegam num quadro desses. A do prato chega num quadro sem ele, e o trecho seguinte o renova 4 s depois, no 2b.
 
-### Tomada 2: o prato (10 a 19 s)
+### Como gerar: conexão dentro da tomada ou em clipe próprio
 
-| Tempo | O que acontece |
-|---|---|
-| 0 a 3 | O prato cheio e o bilhete dobrado ao lado, legível: **"Para o Papai Noel"**. Atrás, o Papai Noel larga o saco no chão e se inclina para ler |
-| 3 a 6 | A câmera sobe até os dois: o Papai Noel à direita, inclinado, põe a mão no peito e olha para o cliente 1: **"Pra mim?"** O cliente 1, já se sentando na ponta esquerda, faz que sim com a cabeça. É o convite |
-| 6 a 9 | O Papai Noel senta na ponta direita, pega o garfo e levanta a primeira garfada do prato |
+Kling 4, 720p, 0,157 US$/s, duração em segundos inteiros, mínimo de 3 s.
 
-**Troca 2 → 3: o gesto continua.** A garfada sobe do prato na tomada 2; a 3 abre com o garfo já na boca, do mesmo lado da câmera, um pouco mais perto.
+| | A conexão é um **quadro intermediário** numa tomada longa | A conexão é um **clipe próprio** |
+|---|---|---|
+| Clipes | 4: 0a→1d (11 s), 1d→2c (11 s), 2c→3c (12 s), 3c→4d (11 s) | 9: cinco cenas e quatro conexões de 3 s |
+| Segundos pagos | 45 | 48 |
+| Uma passagem | **7,07 US$** | 7,54 US$ |
+| Emendas a esconder | **3** | 8 |
+| Onde cai a emenda | no quadro do cliente 1, com a câmera quase parada | no começo e no fim de cada conexão, com a câmera andando |
+| Se um trecho sair ruim | repete a tomada: 1,73 a 1,88 US$ | repete só o trecho: 0,47 a 1,57 US$ |
+| Risco principal | o modelo decide quando passa por cada quadro intermediário | a câmera freia e acelera em cada emenda, e o corte aparece |
 
-### Tomada 3: nunca ninguém (19 a 30 s)
+**Escolha: conexão dentro da tomada.** São menos emendas, em pontos calmos, e custa menos numa passagem. Se uma conexão falhar, só ela vira clipe próprio.
 
-| Tempo | O que acontece |
-|---|---|
-| 0 a 3 | Os dois à mesa. O Papai Noel tira o garfo da boca, mastiga e fecha os olhos de prazer: **"Hmm… que delícia!"** O cliente 1 observa, contente |
-| 3 a 6 | O Papai Noel olha para o prato e vai ficando quieto: **"É sempre leite com biscoito…"** |
-| 6 a 9 | Os olhos enchem de lágrima: **"Ninguém nunca fez um prato pra mim."** |
-| 9 a 11 | Ele levanta os olhos para o cliente 1, que sorri de boca fechada, comovido. Uma porta range |
-
-**Troca 3 → 4: não há corte visível.** O último quadro da tomada 3 e o primeiro da 4 são a mesma imagem, feita das fotos do cliente 1. O range da porta começa numa e o olhar para ela acontece na outra.
-
-### Tomada 4: a família (30 a 40 s)
-
-| Tempo | O que acontece |
-|---|---|
-| 0 a 3 | Os dois olham para a porta; o cliente 1 vira só até o perfil. A câmera recua e mostra, na porta do fundo, Dona Lurdes e Márcia, de pijama, de olhos arregalados, assustadas com a cena |
-| 3 a 6 | O Papai Noel abre os braços para elas: **"Senta aí, que daqui ninguém sai sem comer!"** O susto vira sorriso e elas já vêm andando durante a fala |
-| 6 a 7,5 | As duas sentam nas cadeiras de trás, entre ele e o cliente 1 |
-| 7,5 a 10 | Os quatro juntos em volta da ceia, quase parados; o cliente 1, em primeiro plano, sorri para a câmera. Por cima, o cartão: **"Feliz Natal e muitas felicidades! / Família [família]"** e, pequeno, "Feito com IA" |
+**Conferência das emendas:** `node scripts/emendas.ts` mede, em cada junção, salto de imagem, de luz, de cor e de velocidade da câmera.
 
 ## Revisão da história
 
-Um revisor que leu só este roteiro apontou 12 pontos. Corrigidos: a comida da ceia surgia do nada na tomada 4; os dois mudavam de lugar no corte 1 → 2; havia ação demais no fim das tomadas 2 e 4; a garfada era cortada ao meio; ninguém via o presente ser deixado. **Fica em aberto:** sem som, o motivo do choro ("leite com biscoito") só se entende pela legenda, por isso ela é obrigatória. Um copo de leite com biscoitos na mesa mostraria isso em imagem, mas não está na história do pedido.
+Um revisor que leu só a versão anterior deste roteiro, em 4 tomadas, apontou 12 pontos. Corrigidos: a comida da ceia surgia do nada na tomada 4; os dois mudavam de lugar no corte 1 → 2; havia ação demais no fim das tomadas 2 e 4; a garfada era cortada ao meio; ninguém via o presente ser deixado. **Fica em aberto:** sem som, o motivo do choro ("leite com biscoito") só se entende pela legenda, por isso ela é obrigatória. Um copo de leite com biscoitos na mesa mostraria isso em imagem, mas não está na história do pedido.
 
 ## Falas (só o Papai Noel)
 
-| Tomada | pt-BR | en-US |
+| Trecho | pt-BR | en-US |
 |---|---|---|
-| 1 | Ho… ho… ho…? | Ho… ho… ho…? |
-| 2 | Pra mim? | For me? |
-| 3 | Hmm… que delícia! | Mmm… that's delicious! |
-| 3 | É sempre leite com biscoito… | It's always milk and cookies… |
-| 3 | Ninguém nunca fez um prato pra mim. | Nobody's ever fixed me a plate. |
-| 4 | Senta aí, que daqui ninguém sai sem comer! | Sit down, nobody leaves this house hungry! |
+| 3 | Ho… ho… ho…? | Ho… ho… ho…? |
+| 6 | Pra mim? | For me? |
+| 9 | Hmm… que delícia! | Mmm… that's delicious! |
+| 9 | É sempre leite com biscoito… | It's always milk and cookies… |
+| 10 | Ninguém nunca fez um prato pra mim. | Nobody's ever fixed me a plate. |
+| 12 | Senta aí, que daqui ninguém sai sem comer! | Sit down, nobody leaves this house hungry! |
 
 Nenhuma palavra em pt-BR começa com H, fora o "Ho… ho…" e o "Hmm", que não são lidos como palavra.
 
 ## Som
 
-Uma camada só, do primeiro ao último segundo, sem recomeçar nas trocas:
+Uma camada só, do primeiro ao último segundo, sem recomeçar nas emendas:
 
-- **Ambiente da cozinha:** ar da sala, grilos na janela e relógio de parede, contínuos nos 40 s.
+- **Ambiente da cozinha:** ar da sala, grilos na janela e relógio de parede, contínuos nos 45 s.
 - **Uma música só:** começa baixinha com o Papai Noel na ponta dos pés, abre um pouco quando a luz revela o prato, recolhe na confissão (sem parar) e cresce quando ele chama a família.
-- **Sons de ação:** passos, clique, cadeira, garfo no prato, porta rangendo. A porta range no fim da tomada 3, antes de a família aparecer.
+- **Sons de ação:** passos, clique, cadeira, garfo no prato, porta rangendo. A porta range no fim do trecho 10, antes de a família aparecer.
 
 ## Regras que continuam
 

@@ -1,0 +1,46 @@
+// Confere as emendas de um plano-sequência: compara o fim de cada clipe com o começo do seguinte. Só CPU, sem custo.
+// Aponta o que denuncia o corte: salto de imagem, de luz, de cor e de velocidade do movimento.
+//
+//   node scripts/emendas.ts clipe1.mp4 clipe2.mp4 [clipe3.mp4 ...]
+import { execFileSync } from 'node:child_process';
+
+const L = 90, A = 160, N = L * A, VIZINHOS = 6;
+type Quadro = { y: Float64Array; u: number; v: number };
+
+/** Primeiros ou últimos quadros do clipe, reduzidos, a 24 por segundo. */
+function ler(arq: string): Quadro[] {
+  const b = execFileSync('ffmpeg', ['-v', 'error', '-i', arq, '-vf', `fps=24,scale=${L}:${A}:flags=area,format=yuv444p`, '-f', 'rawvideo', '-'], { maxBuffer: 1 << 30 });
+  const media = (c: Buffer) => c.reduce((s, x) => s + x, 0) / c.length;
+  return Array.from({ length: Math.floor(b.length / (3 * N)) }, (_, i) => {
+    const q = b.subarray(i * 3 * N, (i + 1) * 3 * N);
+    return { y: Float64Array.from(q.subarray(0, N)), u: media(q.subarray(N, 2 * N)), v: media(q.subarray(2 * N)) };
+  });
+}
+const media = (x: ArrayLike<number>) => Array.from(x).reduce((s, v) => s + v, 0) / x.length;
+const distancia = (a: Quadro, b: Quadro) => media(a.y.map((v, i) => Math.abs(v - b.y[i]!)));
+/** Mudança média entre quadros vizinhos: medida simples da velocidade da câmera e das pessoas. */
+const velocidade = (q: Quadro[]) => media(q.slice(1).map((x, i) => distancia(q[i]!, x)));
+
+export interface Emenda { salto: number; luz: number; cor: number; velAntes: number; velDepois: number; problemas: string[] }
+/** Escala de 0 a 255. Limites escolhidos à mão; servem para apontar onde olhar, não para aprovar sozinhos. */
+export function medir(fim: Quadro[], comeco: Quadro[]): Emenda {
+  const a = fim.at(-1)!, b = comeco[0]!;
+  const velAntes = velocidade(fim), velDepois = velocidade(comeco);
+  const salto = distancia(a, b), luz = Math.abs(media(a.y) - media(b.y)), cor = Math.hypot(a.u - b.u, a.v - b.v);
+  const problemas: string[] = [];
+  if (salto > Math.max(4, 2.5 * Math.max(velAntes, velDepois))) problemas.push('salto de imagem');
+  if (luz > 3) problemas.push('luz');
+  if (cor > 2.5) problemas.push('cor');
+  if (Math.max(velAntes, velDepois) > 0.6 && Math.max(velAntes, velDepois) > 2 * Math.min(velAntes, velDepois)) problemas.push('velocidade');
+  return { salto, luz, cor, velAntes, velDepois, problemas };
+}
+
+if (import.meta.main) {
+  const clipes = process.argv.slice(2);
+  if (clipes.length < 2) throw new Error('uso: node scripts/emendas.ts clipe1.mp4 clipe2.mp4 [...]');
+  const q = clipes.map(ler);
+  for (let i = 1; i < q.length; i++) {
+    const m = medir(q[i - 1]!.slice(-VIZINHOS), q[i]!.slice(0, VIZINHOS));
+    console.log(`${clipes[i - 1]} -> ${clipes[i]}: salto ${m.salto.toFixed(1)}, luz ${m.luz.toFixed(1)}, cor ${m.cor.toFixed(1)}, velocidade ${m.velAntes.toFixed(1)} -> ${m.velDepois.toFixed(1)}: ${m.problemas.length ? `VER (${m.problemas.join(', ')})` : 'lisa'}`);
+  }
+}
