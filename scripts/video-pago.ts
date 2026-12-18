@@ -306,7 +306,7 @@ interface ModeloImagem {
   /** US$ por imagem 9:16, conforme o número de referências (página do modelo na fal.ai, 2026-12-18). */
   usd: (refs: number) => number;
   maxRefs: number;
-  corpo: (prompt: string, refs: string[]) => Record<string, unknown>;
+  corpo: (prompt: string, refs: string[], seed?: number) => Record<string, unknown>;
 }
 
 /** Imagens na fal.ai: texto para imagem (esboço) e edição com referências, que mantém rosto, roupa e cenário. */
@@ -334,15 +334,15 @@ export const IMAGENS: Record<string, ModeloImagem> = {
   },
   seedream45: {
     endpoint: 'fal-ai/bytedance/seedream/v4.5/edit', usd: () => 0.04, maxRefs: 10,
-    corpo: (prompt, refs) => ({ prompt, image_urls: refs, image_size: { width: 1440, height: 2560 }, num_images: 1, max_images: 1 }),
+    corpo: (prompt, refs, seed) => ({ prompt, image_urls: refs, image_size: { width: 1440, height: 2560 }, num_images: 1, max_images: 1, ...(seed !== undefined && { seed }) }),
   },
 };
 
-export interface PedidoImagem { modelo: string; saida: string; prompt: string; refs?: string[] }
+export interface PedidoImagem { modelo: string; saida: string; prompt: string; refs?: string[]; seed?: number }
 
 let reservado = 0; // soma das imagens em curso neste processo, para o teto valer também no lote
 
-async function imagem(prod: Producao, { modelo, saida, prompt, refs = [] }: PedidoImagem) {
+async function imagem(prod: Producao, { modelo, saida, prompt, refs = [], seed }: PedidoImagem) {
   const m = IMAGENS[modelo];
   if (!m) throw new Error(`imagem: use ${Object.keys(IMAGENS).join(', ')}`);
   if (refs.length > m.maxRefs) throw new Error(`${modelo} aceita até ${m.maxRefs} referências`);
@@ -352,11 +352,11 @@ async function imagem(prod: Producao, { modelo, saida, prompt, refs = [] }: Pedi
   const uris = refs.map(dataUri);
   const endpoint = (!refs.length && m.endpointTexto) || m.endpoint;
   reservado += usd;
-  const reg = { quando: new Date().toISOString(), modelo, endpoint, refs, saida, usd, prompt };
+  const reg = { quando: new Date().toISOString(), modelo, endpoint, refs, seed, saida, usd, prompt };
   let enviado = false;
   const inicio = Date.now();
   try {
-    const sub = await pedir(`https://queue.fal.run/${endpoint}`, h, { method: 'POST', body: JSON.stringify(m.corpo(prompt, uris)) });
+    const sub = await pedir(`https://queue.fal.run/${endpoint}`, h, { method: 'POST', body: JSON.stringify(m.corpo(prompt, uris, seed)) });
     enviado = true;
     for (;;) { await dormir(3000); if ((await pedir(sub.status_url, h)).status === 'COMPLETED') break; if (Date.now() - inicio > 5 * 60_000) throw new Error('imagem passou de 5 min'); }
     const res = await pedir(sub.response_url, h);

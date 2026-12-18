@@ -15,8 +15,20 @@ Enquanto os quadros não forem aprovados, `scripts/video-pago.ts --producao prov
 
 - **O Kling 4 aceita quadro final** (`end_image_url`) e até 8 quadros intermediários (`middle_image_urls`), sem preço separado na página: 0,157 US$/s a 720p, de 3 a 30 s. Não é preciso trocar de modelo.
 - **Testar só o movimento:** Wan 2.2 turbo, 0,05 US$ por vídeo a 480p, também com quadro final. O Kling 4 não tem versão mais barata que a de 720p. Outra opção: Kling 3 Standard mudo, 0,084 US$/s.
-- **Rosto a partir de várias fotos:** nenhuma comparação independente encontrada. Candidatos: Nano Banana 2 (0,08 US$ por imagem), Seedream 4.5 (0,04) e Nano Banana Pro (0,15). Os dois primeiros foram testados com as mesmas fotos; quem escolhe é o cliente.
+- **Rosto a partir de várias fotos:** nenhuma comparação independente encontrada. Candidatos: Nano Banana 2 (0,08 US$ por imagem), Seedream 4.5 (0,04) e Nano Banana Pro (0,15). Os dois primeiros foram testados com as mesmas fotos, e o próprio cliente 1 escolheu o Seedream 4.5 ("parece realmente eu").
 - A fal.ai só cobra o que entrega; pedido recusado na validação não é cobrado.
+
+## Custo real das imagens
+
+**3,92 US$**, dentro do limite de 4: 20 esboços e 10 refeitos (0,24), 4 folhas e 2 ajustes (0,48), quadros e refeitos no Nano Banana 2 (2,24), cliente 1 no Seedream 4.5 (0,96, contando o teste de rosto). Resultado: 23 quadros, dos quais 3 são quadros finais. Um vídeo igual, com o método já pronto, deve custar bem menos, porque boa parte foi aprendizado.
+
+## Rosto do cliente: regras que funcionaram
+
+- Sempre a partir das fotos originais, nunca de um quadro já gerado. Para início e fim do mesmo plano, a mesma semente e o texto inteiro, não edição.
+- Só correção de cor e corte na montagem; nenhum outro modelo passa pelo rosto depois.
+- Dizer no prompt "três metros de distância, lente 85 mm, não é selfie". Sem isso o quadro sai com cara de selfie.
+- Foto de expressão dele (sobrancelha, olhar) como referência extra, recortada acima do pescoço. Colar ou corrente que esteja nas fotos volta em todos os quadros, mesmo pedindo para tirar: só sumiu quando saiu da foto de referência.
+- O visual dos dois modelos combina com uma correção de cor leve; não foi preciso refazer o Papai Noel nem a cozinha.
 
 ## O que fez os quadros combinarem
 
@@ -39,12 +51,12 @@ Preço: Kling 4 a 720p, 0,157 US$/s, mínimo de 3 s. Uma tentativa por clipe. "L
 | 7a | início fixo | 3 | 0,47 | médio: mastigar de barba |
 | 7b | **sem vídeo** | 0 | 0 | nenhum |
 | 8 | início fixo, com fala | 4 | 0,63 | médio: mão no saco, voz |
-| 9 | início e fim | 3 | 0,47 | baixo |
+| 9 | laço, sobrancelha já levantada | 3 | 0,47 | baixo |
 | 10 | **sem vídeo**: ele congela de olhos arregalados, a música corta | 0 | 0 | nenhum |
 | 11 | início fixo, com fala | 4 | 0,63 | médio: voz |
 | 12 | laço | 3 | 0,47 | baixo |
 | 13 | início e fim, com fala | 5 | 0,79 | alto: é a cena da emoção, com voz |
-| 14 | início e fim | 3 | 0,47 | alto: o sorriso muda o rosto |
+| 14 | laço, sorriso já pronto | 3 | 0,47 | alto: o sorriso muda o rosto |
 | 15a | laço | 3 | 0,47 | baixo |
 | 15b e 17 | **um clipe só**: início no susto, fim no sorriso; a montagem corta em dois | 3 | 0,47 | médio |
 | 16 | início fixo, com fala | 4 | 0,63 | médio: voz |

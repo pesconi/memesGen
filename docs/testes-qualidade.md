@@ -392,6 +392,8 @@ A sobra não desconta o tempo do dono, os anúncios, os impostos sobre o lucro n
 
 **Consentimento, dado novo (lido em 2026-12-18):** os termos da API da fal.ai (https://fal.ai/legal/api-services, "Use of Client Content") dizem que ela não usa o conteúdo do cliente para criar ou treinar produtos. Ficam de fora os modelos marcados "Pending Enterprise Ready", aos quais o acordo de dados também não se aplica, e nos modelos de terceiros o conteúdo é transferido a esse terceiro. Não verificámos se o Kling tem essa marca; por isso os textos de venda continuam sem prometer "sem treino".
 
-**Falta provar:** um rosto real autorizado e um plano de grupo. A próxima prova é o vídeo completo de ponta a ponta, com valor novo que o dono ainda vai definir; o teto deste teste está encerrado.
+**Rosto real em imagem (2026-12-18):** com as mesmas fotos de um adulto que autorizou o uso, o **Seedream 4.5** (0,04 US$ por imagem) foi reconhecido pela própria pessoa, e o **Nano Banana 2** (0,08 US$) não. É uma pessoa só: um indício, não uma regra. Nos próximos clientes, mostrar os dois e deixar a pessoa escolher. Para personagem inventado e cenário, o Nano Banana 2 manteve rosto, roupa e cozinha iguais em todos os quadros. Regras do rosto em `projetos/natal/prova-quadros.md`.
+
+**Falta provar:** um rosto real autorizado em vídeo e um plano de grupo. A próxima prova é o vídeo completo de ponta a ponta, com valor novo que o dono ainda vai definir; o teto deste teste está encerrado.
 
 Ferramenta: `scripts/video-pago.ts` (Runway, fal.ai, Gemini e ElevenLabs; teto de gasto; chaves só em `.env.local`).
