@@ -4,7 +4,7 @@
 //   node scripts/cliente1.ts auditoria  grava cenas/cliente1/auditoria/pedido.json, o pedido do auditor
 // Livro e teto próprios, fora do Git: cenas/cliente1/gastos.jsonl e cenas/cliente1/teto.json.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import type { PedidoAuditoria } from '../src/auditor.ts';
+import { sha, type PedidoAuditoria } from '../src/auditor.ts';
 import { gastoTotal } from './video-pago.ts';
 
 export const BASE = 'cenas/cliente1';
@@ -191,6 +191,22 @@ export function pedidoAuditor(p: Plano): PedidoAuditoria {
   };
 }
 
+/** Reforço do rosto de quem dança: o retrato que o dono aprovou e o recorte da foto original, ampliado 4 vezes (o serviço exige 300 px de lado). */
+export const rostoDe = (n: string) => [`${BASE}/rosto-mestre/aprovado/${n.toLowerCase()}.png`, `${BASE}/recortes/${n.toLowerCase()}-rosto-4x.png`];
+
+/** Pedido só de uma dança, para testá-la antes de fazer as imagens das outras: o plano, o anterior e tudo o que vai ao modelo. */
+export function pedidoDaDanca(p: Plano, id: string, fimDoAnterior: string): PedidoAuditoria {
+  const todo = pedidoAuditor(p), i = todo.planos.findIndex((x) => x.id === id), c = p.clipes.find((x) => x.id === id)!;
+  if (i < 1 || !c.guia) throw new Error(`${id} não é dança com vídeo-guia`);
+  const antes = { ...todo.planos[i - 1]!, ultimo: 'fim-anterior' }, planos = [antes, todo.planos[i]!];
+  const usados = planos.flatMap((x) => x.quadros), pessoas = todo.quadros.find((q) => q.id === antes.quadros[0])!.pessoas;
+  return {
+    ...todo, pedido: `cliente1-danca-${id}`, planos,
+    quadros: [...todo.quadros.filter((q) => usados.includes(q.id)), { id: 'fim-anterior', arquivo: fimDoAnterior, pessoas, pedido: `quadro real em que termina o pedaço usado do plano ${antes.id}, já gerado` }],
+    anexos: [[`${BASE}/${c.guia}`, 'passos vistos quadro a quadro na sessão'], ...rostoDe(id.replace('D', 'P')).map((x) => [x, 'rosto aprovado pelo dono'])].map(([arquivo, conferido]) => ({ arquivo: arquivo!, sha: sha(readFileSync(arquivo!)), conferido: conferido! })),
+  };
+}
+
 /**
  * Todo quadro é uma edição do mesmo fundo, para o céu e os prédios não mudarem entre o começo e o fim do plano.
  * Mas corpo certo vale mais que fundo igual: só com "mantenha o lugar", o modelo pôs as pessoas atrás da mureta.
@@ -243,9 +259,12 @@ if (import.meta.main) {
     for (const x of p.quadros) console.log(`\n## ${x.id}\nrefs: ${refsDo(x).join(', ')}\n${textoDoQuadro(p, x)}`);
     for (const c of p.clipes) if (!c.noPC) console.log(`\n## clipe ${c.id}: ${c.primeiro} → ${c.ultimo}, ${c.segundosPagos} s\n${c.movimento}`);
   } else if (process.argv[2] === 'auditoria') {
-    mkdirSync(`${BASE}/auditoria`, { recursive: true });
-    writeFileSync(PEDIDO_AUDITOR, JSON.stringify(pedidoAuditor(p), null, 1));
-    console.log(PEDIDO_AUDITOR);
+    const id = process.argv[3], fim = process.argv[4]; // com id e o quadro real do fim do plano anterior: só aquela dança
+    if (id && !fim) throw new Error('uso: auditoria [D3 fim-do-plano-anterior.png]');
+    const pasta = id ? `${BASE}/auditoria-${id}` : `${BASE}/auditoria`;
+    mkdirSync(pasta, { recursive: true });
+    writeFileSync(`${pasta}/pedido.json`, JSON.stringify(id ? pedidoDaDanca(p, id, fim!) : pedidoAuditor(p), null, 1));
+    console.log(`${pasta}/pedido.json`);
   } else {
     const livro = `${BASE}/gastos.jsonl`, gasto = existsSync(livro) ? gastoTotal(livro) : 0;
     for (const r of ['kling4_1080p', 'kling4_720p'] as const) {

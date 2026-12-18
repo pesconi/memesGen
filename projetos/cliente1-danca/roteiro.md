@@ -202,7 +202,7 @@ Do clipe entra só o pouso e o erguer-se, 1,4 s. A dança foi descartada (ver "D
 
 | Plano | Risco | O que fazer |
 |---|---|---|
-| D1 a D6 | **alto:** o rosto muda quando o corpo copia o guia; nunca testado com rosto real | testar só P3; reforço de rosto com o retrato aprovado; o dono julga |
+| D1 a D6 | **alto:** o rosto muda quando o corpo copia o guia | P3 testado com reforço de rosto; falta o dono julgar |
 | D1 a D6 | médio: passo rápido devolve vídeo mais curto | passos de uma batida, marcados |
 | F, G, H1, H2, P2, P6 | médio: imagem parada entre vídeos parece foto | no máximo 0,9 s (P2 e P6, 1,4 s), com poeira, faíscas e luz na batida |
 | P1 e P5 | médio: rosto deforma ao passar rente à câmera | cortar antes; a montagem completa o escuro |
@@ -214,15 +214,14 @@ Do clipe entra só o pouso e o erguer-se, 1,4 s. A dança foi descartada (ver "D
 
 | Etapa | US$ |
 |---|---|
-| Já gasto, com o storyboard e o pouso | 5,42 |
-| **Teste: imagem e dança do P3** | **0,54** |
+| Já gasto: storyboard, pouso e o teste do P3 (0,54) | 5,97 |
 | Outros cinco: imagem e dança | 2,72 |
 | Partidas de P1, P3, P4 e P5 | 2,82 |
 | Sumiços de P2 e P6, chegadas, punho, foto final | 0, no PC |
-| **Total, uma passagem** | **11,50** |
-| Sobra para refazer | **1,50** |
+| **Total, uma passagem** | **11,51** |
+| Sobra para refazer | **1,49** |
 
-- **A sobra paga** duas danças refeitas, com imagem nova (1,09). Se a fal.ai cobrar 4 s por cada dança de 3, o total sobe 1,01 e sobra 0,49: o teste mostra qual é o caso.
+- **A sobra paga** duas danças refeitas, com imagem nova (1,09). A fal.ai cobrou 3 s pela dança de 3 s.
 - **Se sobrar no fim:** P2 e P6 voltam a ser vídeo (1,41). São elas que mais perdem com a imagem parada.
 - **Se faltar:** P3 e P4 também decolam no PC, a partir da imagem (libera 1,41).
 - Passou disso, para-se e pergunta-se. O programa recusa envio acima de 13.

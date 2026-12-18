@@ -44,6 +44,8 @@ export interface PedidoAuditoria {
   /** Altura do vídeo gerado, em pixels. */
   alturaVideo: number;
   quadros: Quadro[]; planos: Plano[];
+  /** Arquivos que vão ao modelo e o revisor não vê (vídeo-guia, retrato já aprovado pelo dono): entram na trava, byte a byte. */
+  anexos?: { arquivo: string; sha: string; conferido: string }[];
   /** Porta 1 também descreve cada corte, um a um: fim de um plano contra o começo do seguinte. */
   cortes?: boolean;
 }
@@ -213,7 +215,7 @@ export function exigirAuditoria(arqPedido: string, arqLaudo: string, envio: Envi
     const graves = gravesAbertos(laudo.achados, porta), e = laudo.portas[porta];
     if (graves || !e?.aberta) throw new AuditoriaPendente(`porta ${porta} fechada: ${e?.motivo ?? `${graves} defeito(s) grave(s) em aberto`}`);
   }
-  const vistos = new Set(Object.values(laudo.imagens));
+  const vistos = new Set([...Object.values(laudo.imagens), ...(pedido.anexos ?? []).map((a) => a.sha)]);
   for (const i of envio.imagens) if (!vistos.has(sha(readFileSync(i)))) throw new AuditoriaPendente(`${i} não passou pelo auditor`);
   const { prompt } = envio;
   if (prompt !== undefined && !pedido.planos.some((x) => x.movimento && prompt.includes(x.movimento))) throw new AuditoriaPendente('o texto do clipe não é o auditado');

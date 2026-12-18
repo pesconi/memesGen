@@ -119,7 +119,7 @@ test('cliente 1: o que vai ao vídeo é exatamente o que o auditor recebe', () =
   for (const e of envios(p)) {
     const plano = pedido.planos.find((x) => x.id === e.id)!;
     assert.deepEqual([e.imagem, e.fim].filter(Boolean), plano.quadros.map((q) => arquivos.get(q)), e.id);
-    assert.equal(e.prompt, plano.movimento);
+    assert.ok(e.guia ? e.prompt.includes('@Element1') && e.prompt.endsWith(plano.movimento) : e.prompt === plano.movimento);
     assert.equal(e.seg, plano.segundos);
   }
 });
@@ -141,4 +141,25 @@ test('cliente 1: sem a frase do dono nenhum vídeo é liberado, e o teto nunca p
   assert.equal(producao({ teto: 99, videos: ['E'], frase: 'pode' }).teto, LIMITE_DONO);
   assert.equal(producao(null).teto, 0);
   assert.ok(producao(null).auditoria?.laudo);
+});
+
+test('cliente 1: a dança leva guia, rosto em dobro e som desligado, e a trava confere cada um', () => {
+  const m = MODELOS.kling3guia!, d3 = envios(ler()).find((e) => e.id === 'D3')!;
+  assert.equal(custoEstimado(m, 1, false), ler().precos.kling3_guia_pro);
+  assert.deepEqual(d3.rosto!.length, 2);
+  assert.ok(d3.rosto!.every((x) => x.includes('/p3')));
+  assert.deepEqual(m.corpo({ img: 'a', guia: 'g', rosto: ['r', 's'], prompt: 'x', seg: 3, audio: false }), {
+    image_url: 'a', video_url: 'g', character_orientation: 'video', keep_original_sound: false, prompt: 'x', elements: [{ frontal_image_url: 'r', reference_image_urls: ['s'] }],
+  });
+  const dir = mkdtempSync(join(tmpdir(), 'c1-')), arq = (n: string) => join(dir, n);
+  for (const n of ['q', 'guia', 'rosto']) writeFileSync(arq(n), n);
+  const p = { ...pedidoAuditor(ler()), quadros: [{ id: 'q', arquivo: arq('q'), pessoas: [], pedido: '' }], anexos: [{ arquivo: arq('guia'), sha: sha('guia'), conferido: 'visto' }] };
+  const aberta = { aberta: true, motivo: 'ok' };
+  writeFileSync(arq('p.json'), JSON.stringify(p));
+  writeFileSync(arq('l.json'), JSON.stringify({ pedidoSha: shaPedido(p), imagens: { q: sha('q') }, achados: [], portas: Object.fromEntries(PORTAS.map((x) => [x, aberta])) }));
+  const exigir = (...n: string[]) => exigirAuditoria(arq('p.json'), arq('l.json'), { imagens: n.map(arq) });
+  assert.doesNotThrow(() => exigir('q', 'guia'));
+  assert.throws(() => exigir('q', 'guia', 'rosto'), /não passou pelo auditor/);
+  writeFileSync(arq('guia'), 'outro');
+  assert.throws(() => exigir('q', 'guia'), /não passou pelo auditor/);
 });

@@ -1,6 +1,6 @@
 # Vídeos-guia da dança
 
-O computador copia **os passos** de um vídeo real e põe o herói no lugar de quem dança. O dono escolheu **vídeos prontos** (2026-12-18). Rosto, roupa e cenário do dançarino não devem aparecer no filme: vêm da nossa imagem. **Nada foi baixado.**
+O computador copia **os passos** de um vídeo real e põe o herói no lugar de quem dança. O dono escolheu **vídeos prontos** (2026-12-18). Rosto, roupa e cenário do dançarino não devem aparecer no filme: vêm da nossa imagem. **Os quatro foram baixados** em 2026-12-18, com o ok do dono, para `cenas/cliente1/guias/originais/` (fora do Git); só o do P3 foi recortado e usado.
 
 ## Um trecho por herói
 
@@ -15,7 +15,7 @@ Vistos quadro a quadro no reprodutor da página, em 2026-12-18. Corpo inteiro, u
 | P2 | cruza um pé na frente do outro, abrindo os braços, quadril junto | [mulher dançando na quadra](https://mixkit.co/free-stock-video/talented-urban-woman-dancing-at-night-on-a-basketball-court-51314/) | 3,2 a 6,2 s | 22 s, 7,94 MB |
 | P6 | quadril de um lado para o outro com as mãos na cintura, e abre os braços | [mulher dançando na quadra, calça rosa](https://mixkit.co/free-stock-video/dynamic-choreography-by-a-girl-on-the-street-at-night-51304/) | 4,8 a 7,8 s | 22 s, 7,64 MB |
 
-Quatro arquivos, cerca de 29 MB. O tamanho é o que a página mostra; a versão de 1080p pode ser maior.
+Baixei em 1080p: **306 MB** os quatro. Os tamanhos da tabela são os da página, de uma versão menor.
 
 **É dança de rua, não funk.** Não achei passinho nem funk com licença clara. O de P3 é o mais parecido. A Mixkit não informa o nome do autor do vídeo nem a idade de quem dança: os quatro parecem adultos, o homem da quadra e o da garagem têm barba.
 
@@ -26,6 +26,21 @@ Quatro arquivos, cerca de 29 MB. O tamanho é o que a página mostra; a versão 
 No trecho de P3, o pé chega ao alto em 5,0, 5,6 e 6,2 s: um passo a cada 0,6 s, **cerca de 100 por minuto. É preciso acelerar 1,3 vez.** P4 (0,58 s) e os dois da mesma série, P2 e P6, dão perto do mesmo. P1 e P5 têm o corpo quase parado e não deu para contar; meço com o arquivo na mão.
 
 A aceleração é feita no PC **depois** de gerar, porque o programa erra com movimento rápido. Três segundos de clipe viram 2,3 s de filme; o maior uso, o de P6, gasta 2,95 s.
+
+## O teste do P3 (2026-12-18)
+
+Custou **0,54 US$**: imagem 0,04 e dança 0,50. A fal.ai cobrou 3 unidades por um guia de 3,00 s exatos; a saída veio com 2,93 s, 30 quadros por segundo, 1072 x 1920.
+
+- **Funcionou:** os passos são os do guia; traje, emblema, luvas, botas, mureta e luz ficam firmes; nada do chapéu, da camisa ou da quadra apareceu. O detector achou um rosto em todos os 88 quadros. Se é o rosto certo, quem diz é o dono.
+- **Defeitos:** o programa inventou uma torre atrás da cabeça, apagada no PC com o fundo limpo; dois ou três quadros isolados saem borrados no movimento rápido; no chute para trás a bota encosta na borda esquerda.
+- **Ritmo medido:** chutes nos quadros 20, 39 e 57, um a cada 0,62 s. Na montagem cada um cai numa batida (1,3 a 1,35 vez).
+
+Para os outros cinco:
+- guia com **3,00 s exatos** (72 quadros a 24), senão a conta passa a 4 s;
+- o guia vai por endereço, e não embutido no pedido; o recorte do rosto precisa de 300 px de lado (as duas recusas não foram cobradas);
+- rosto da imagem com mais de 170 px em 2560 de altura: aproximar a câmera 1,2 vez;
+- pôr a pessoa mais para o lado oposto ao do chute;
+- usar o fundo baixo de mureta (`compor-d3.py`): o gerador de imagem faz a mureta alta demais e troca o facho por um poste. Guardar o fundo limpo, para apagar o que o programa inventar atrás da cabeça.
 
 ## Licença
 
@@ -45,8 +60,8 @@ Kling 3.0 Motion Control, versão pro, na fal.ai ([preço e campos](https://fal.
 
 - **0,168 US$ por segundo** (a standard, 0,126). A Kling cobra pela duração que sai; a fal.ai não diz como arredonda.
 - Guia de 3 a 30 s, um só plano, câmera parada, .mp4 ou .mov, até 100 MB, lados de 340 a 3850 pixels. Com duas pessoas, copia só a maior. Passo difícil ou rápido pode devolver um vídeo mais curto.
-- Pessoa, roupa e fundo vêm da nossa imagem. Aceita um reforço de rosto: o retrato aprovado e o recorte original. Nenhuma página garante que nada do rosto do guia passe; é o que o teste mostra.
-- A fal.ai não diz se a versão pro sai em 1080p nem por quanto tempo guarda o que se envia.
+- Pessoa, roupa e fundo vêm da nossa imagem. Aceita um reforço de rosto: o retrato aprovado e o recorte original. Nenhuma página garante que nada do rosto do guia passe.
+- A versão pro saiu em 1072 x 1920. A fal.ai não diz por quanto tempo guarda o que se envia.
 
 ## Reserva: gravar no celular
 

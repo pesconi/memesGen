@@ -73,7 +73,7 @@ export function exigirClipeAuditado(p: Producao, imagens: (string | undefined)[]
   exigirAuditoria(p.auditoria.pedido, p.auditoria.laudo, { imagens: imagens.filter((x) => x !== undefined), prompt });
 }
 
-interface Pedido { img: string; prompt: string; seg: number; audio: boolean; guia?: string; fim?: string; voz?: string; meio?: string[] }
+interface Pedido { img: string; prompt: string; seg: number; audio: boolean; guia?: string; fim?: string; voz?: string; meio?: string[]; rosto?: string[] }
 interface Modelo {
   servico: Servico;
   endpoint: string;
@@ -92,6 +92,10 @@ interface Modelo {
   aceitaFim?: boolean;
   /** Quantos quadros intermediários aceita, em ordem; o modelo decide em que segundo passa por cada um. */
   maxMeio?: number;
+  /** O modelo recusa vídeo embutido no pedido. */
+  guiaPorEndereco?: boolean;
+  /** Quantas imagens de reforço do rosto aceita: a primeira de frente e ao menos mais uma. */
+  maxRosto?: number;
   corpo: (p: Pedido) => Record<string, unknown>;
 }
 
@@ -112,6 +116,16 @@ export const MODELOS: Record<string, Modelo> = {
     servico: 'fal', endpoint: 'kling/v4/image-to-video',
     usdPorSeg: { audio: 0.235, mudo: 0.235 }, duracoes: [3, 4, 5, 6, 7, 8, 9, 10], aceitaFim: true,
     corpo: (p) => ({ start_image_url: p.img, ...(p.fim && { end_image_url: p.fim }), prompt: p.prompt, duration: p.seg, resolution: '1080p' }),
+  },
+  kling3guia: {
+    // Copia o movimento de um vídeo-guia de uma pessoa (3 a 30 s); pessoa, roupa e fundo vêm da imagem. O reforço de rosto
+    // só vale com a orientação do guia. A página não diz como arredonda: a conta usa o segundo inteiro de cima
+    servico: 'fal', endpoint: 'fal-ai/kling-video/v3/pro/motion-control',
+    usdPorSeg: { audio: 0.168, mudo: 0.168 }, duracoes: { min: 3, max: 30 }, precisaGuia: true, guiaPorEndereco: true, maxRosto: 4,
+    corpo: (p) => ({
+      image_url: p.img, video_url: p.guia, character_orientation: 'video', keep_original_sound: false, prompt: p.prompt,
+      ...(p.rosto?.length && { elements: [{ frontal_image_url: p.rosto[0], reference_image_urls: p.rosto.slice(1) }] }),
+    }),
   },
   kling4voz: {
     // Mesmo preço do kling4 quando não há vídeo de referência; mantém a voz do personagem de um clipe para o outro.
@@ -248,7 +262,8 @@ function cabecalhos(s: Servico, key: string): Record<string, string> {
 async function pedir(url: string, h: Record<string, string>, init: RequestInit = {}): Promise<any> {
   const r = await fetch(url, { ...init, headers: { 'Content-Type': 'application/json', ...h } });
   const txt = await r.text();
-  if (!r.ok) throw new Error(`HTTP ${r.status} em ${url.replace(/\?.*/, '')}: ${txt.slice(0, 400)}`);
+  // A fal diz na resposta quantas unidades cobrou; numa recusa de entrada vem 0
+  if (!r.ok) throw Object.assign(new Error(`HTTP ${r.status} em ${url.replace(/\?.*/, '')}: ${txt.slice(0, 400)}`), { unidades: r.headers.get('x-fal-billable-units') });
   return txt ? JSON.parse(txt) : {};
 }
 
@@ -263,6 +278,16 @@ export function tipoMidia(b: Buffer): string {
 function dataUri(caminho: string): string {
   const b = readFileSync(caminho);
   return `data:${tipoMidia(b)};base64,${b.toString('base64')}`;
+}
+
+/** Sobe um vídeo-guia ao armazenamento da fal e devolve o endereço. Só guia: rosto de cliente vai embutido no pedido, sem endereço. */
+async function subirGuiaFal(caminho: string): Promise<string> {
+  const corpo = readFileSync(caminho), tipo = tipoMidia(corpo);
+  if (tipo !== 'video/mp4') throw new Error(`${caminho}: só vídeo-guia sobe ao armazenamento`);
+  const r = await pedir('https://rest.fal.ai/storage/upload/initiate?storage_type=fal-cdn-v3', cabecalhos('fal', chave(CHAVE.fal)), { method: 'POST', body: JSON.stringify({ content_type: tipo, file_name: 'guia.mp4' }) });
+  const up = await fetch(r.upload_url, { method: 'PUT', headers: { 'Content-Type': tipo }, body: corpo });
+  if (!up.ok) throw new Error(`envio do guia falhou: HTTP ${up.status}`);
+  return r.file_url;
 }
 
 function duracaoVideo(caminho: string): number {
@@ -313,14 +338,23 @@ async function executar(m: Modelo, p: Pedido, saida: string, aoEnviar: () => voi
   return res.id ?? '';
 }
 
-export async function gerar(prod: Producao, nome: string, imagem: string, saida: string, seg: number, prompt: string, audio: boolean, guia?: string, fim?: string, voz?: string, meio: string[] = []) {
+/** Menor lado de um PNG, lido do cabeçalho. */
+export function ladoMenorPng(arq: string): number {
+  const b = readFileSync(arq);
+  if (b.toString('latin1', 1, 4) !== 'PNG') throw new Error(`${arq}: não é PNG`);
+  return Math.min(b.readUInt32BE(16), b.readUInt32BE(20));
+}
+
+export async function gerar(prod: Producao, nome: string, imagem: string, saida: string, seg: number, prompt: string, audio: boolean, guia?: string, fim?: string, voz?: string, meio: string[] = [], rosto: string[] = []) {
   exigirVideoLiberado(prod, saida);
-  exigirClipeAuditado(prod, [imagem, ...meio, fim, guia], prompt); // um vídeo-guia também teria de constar do laudo
+  exigirClipeAuditado(prod, [imagem, ...meio, fim, guia, ...rosto], prompt); // guia e rosto constam do pedido como anexos
   const m = MODELOS[nome];
   if (prod.modelosVideo && !prod.modelosVideo.includes(nome)) throw new Error(`${nome} não está liberado nesta etapa`);
   if (!m) throw new Error(`modelo desconhecido: ${nome} (use: ${Object.keys(MODELOS).join(', ')})`);
   if (fim && !m.aceitaFim) throw new Error(`${nome} não aceita quadro final`);
   if (meio.length > (m.maxMeio ?? 0)) throw new Error(`${nome} aceita até ${m.maxMeio ?? 0} quadros intermediários`);
+  if (rosto.length && (rosto.length < 2 || rosto.length > (m.maxRosto ?? 0))) throw new Error(`${nome}: reforço de rosto leva de 2 a ${m.maxRosto ?? 0} imagens, se o modelo aceitar`);
+  for (const r of rosto) if (ladoMenorPng(r) < 300) throw new Error(`${r}: o reforço de rosto precisa de 300 px de lado; o serviço recusa depois do envio`);
   if (m.precisaVoz && !voz) throw new Error(`${nome} precisa de uma voz criada com criar-voz`);
   if (m.precisaGuia) {
     if (!guia) throw new Error(`${nome} precisa de --guia <video.mp4>`);
@@ -331,10 +365,10 @@ export async function gerar(prod: Producao, nome: string, imagem: string, saida:
   const antes = exigirVerba(prod, usd);
   chave(CHAVE[m.servico]); // falha cedo, sem registrar gasto
   const inicio = Date.now();
-  const registro = { quando: new Date().toISOString(), modelo: nome, endpoint: m.endpoint, imagem, guia, meio: meio.length ? meio : undefined, fim, voz, saida, seg, audio, usd, prompt };
+  const registro = { quando: new Date().toISOString(), modelo: nome, endpoint: m.endpoint, imagem, guia, meio: meio.length ? meio : undefined, rosto: rosto.length ? rosto : undefined, fim, voz, saida, seg, audio, usd, prompt };
   let enviado = false;
   try {
-    const id = await executar(m, { img: dataUri(imagem), prompt, seg, audio, guia: guia && dataUri(guia), fim: fim && dataUri(fim), voz, meio: meio.map(dataUri) }, saida, () => {
+    const id = await executar(m, { img: dataUri(imagem), prompt, seg, audio, guia: guia && (m.guiaPorEndereco ? await subirGuiaFal(guia) : dataUri(guia)), fim: fim && dataUri(fim), voz, meio: meio.map(dataUri), rosto: rosto.map(dataUri) }, saida, () => {
       enviado = true;
       console.log(`enviado ${nome} (${usd} US$ estimado)`);
     });
@@ -342,8 +376,8 @@ export async function gerar(prod: Producao, nome: string, imagem: string, saida:
     appendFileSync(prod.livro, JSON.stringify({ ...registro, request: id, segundos, cobrado: true }) + '\n');
     console.log(JSON.stringify({ saida, usd, segundos, total: Math.round((antes + usd) * 100) / 100 }));
   } catch (e) {
-    // Erro antes do envio não é cobrado; depois do envio conta como cobrado (lado seguro do teto).
-    appendFileSync(prod.livro, JSON.stringify({ ...registro, erro: (e as Error).message.slice(0, 300), cobrado: enviado }) + '\n');
+    // Erro antes do envio não é cobrado; depois do envio conta como cobrado (lado seguro do teto), salvo se a fal informar 0 unidades.
+    appendFileSync(prod.livro, JSON.stringify({ ...registro, erro: (e as Error).message.slice(0, 300), cobrado: enviado && (e as { unidades?: string }).unidades !== '0' }) + '\n');
     throw e;
   }
 }
