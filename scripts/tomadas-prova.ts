@@ -94,6 +94,10 @@ export const PLANOS_V3: Record<string, PlanoV3> = {
   // Começa na cozinha vazia: quem entra em cena começa fora do quadro (docs/fabrica.md 5.1)
   entrada: { de: 'cozinha-entrada', ate: '1a', seg: 5, prompt: `${PARADA}
 The kitchen is empty and still. Then Santa Claus walks in from the right edge of the frame, sneaking on exaggerated tiptoe with slow careful steps, a sack over his shoulder, holding a small green gift box with a red ribbon in one hand. He stops at the counter and quietly puts the gift box down on the granite counter next to the glass casserole. He never looks at the camera and never speaks, lips closed. He has exactly two arms and two hands. Nothing on the table or on the counter moves or changes. Only one person in the kitchen. Quiet room, soft footsteps only, no music, no voice.` },
+  // O 3a e o 3b têm a mesma câmera e o rosto das fotos: o clipe termina onde a tomada 3 já está estável
+  delicia: { de: '3a', ate: '3b', seg: 5, fala: true, prompt: `${PARADA}
+Two men sit at the table with a plate of food between them. The shot opens already in motion: Santa, at the right, is pulling the fork out of his mouth, chewing with pleasure, eyes closed in bliss. He swallows, opens his eyes and says in Brazilian Portuguese, delighted: "Hmm... que delícia!" Then he closes his mouth, lowers the fork and lays it down on the table beyond the right edge of the frame, rests his hands on the table and slowly becomes quiet, looking down at his plate. The man at the left breathes, blinks and watches him with closed lips; his small smile slowly fades into attention. The plate, its food and the white card never move or change. Only these two people. ${FIXO}
+${VOZ}` },
 };
 
 /** Quadro de um clipe, no tamanho de envio. */
