@@ -13,9 +13,12 @@ import { cartaoFinal } from './quadros-prova.ts';
 import { Faixa, TAU, acaso, arrasto, onda, parciais, trilha } from './som-prova.ts';
 
 const BASE = 'cenas/prova', TMP = `${BASE}/tmp/sequencia`;
-const FONTE = 'C\\:/Windows/Fonts/segoeuib.ttf';
-const TRILHA = 'cenas/a7/audio/trilha_s7102.flac'; // original do estúdio, 100 bpm
-const L = 720, A = 1280, FPS = 24, CLIQUE = 5.9, CARTAO = 41.9;
+export const FONTE = 'C\\:/Windows/Fonts/segoeuib.ttf';
+export const TRILHA = 'cenas/a7/audio/trilha_s7102.flac'; // original do estúdio, 100 bpm
+const L = 720, A = 1280, FPS = 24;
+/** Cor da cozinha antes de a luz acender. */
+export const NOITE = ['eq=brightness=-0.13:contrast=0.85:saturation=0.45', 'colorbalance=rs=-0.14:bs=0.16:rm=-0.14:bm=0.14'];
+const CLIQUE = 5.9, CARTAO = 41.9;
 export const TOTAL = 45;
 
 /** Janela da câmera sobre um quadro: centro em fração do quadro e aproximação (1 = quadro inteiro). */
@@ -87,17 +90,21 @@ const FALAS: { ini: number; fim: number; texto: string; clipe?: string; trecho?:
 
 const ff = (a: string[]) => execFileSync('ffmpeg', ['-y', '-v', 'error', ...a], { stdio: ['ignore', 'inherit', 'inherit'] });
 
+/** Som da cozinha sem interrupção (ar da sala, grilos e relógio) e o clique da luz. */
+export function ambiente(f: Faixa, rnd: () => number, total: number, clique: number) {
+  { let a = 0, b = 0; const r = acaso(3); f.somar(0, onda(total, (x) => { a += 0.02 * ((r() * 2 - 1) - a); b += 0.2 * ((r() * 2 - 1) - b); return (a * 4 + b * 0.25) * Math.min(1, (total - x) / 0.6); }), 0.009); }
+  for (let s = 0.1; s < total - 0.5; s += 0.62 + rnd() * 0.12) for (let k = 0; k < 3; k++) f.somar(s + k * 0.045, onda(0.032, (x) => Math.sin(TAU * 4350 * x) * Math.sin(Math.PI * x / 0.032) ** 2), s < clique ? 0.02 : 0.008, 0.5);
+  for (let s = 0.4, k = 0; s < total - 1; s += 0.75, k++) f.somar(s, onda(0.05, (x) => (Math.sin(TAU * (k % 2 ? 1750 : 2150) * x) * 0.6 + (rnd() * 2 - 1) * 0.5) * Math.exp(-170 * x)), 0.018, 0.35);
+  f.somar(clique, onda(0.06, (x) => (rnd() * 2 - 1) * Math.exp(-420 * x) + 0.7 * Math.sin(TAU * 1900 * x) * Math.exp(-150 * x) + 0.6 * Math.sin(TAU * 320 * x) * Math.exp(-90 * x)), 0.42, -0.5);
+}
+export const passo = (f: Faixa, rnd: () => number, s: number, ganho = 0.14) => f.somar(s, onda(0.14, (x) => (Math.sin(TAU * 95 * x) + (rnd() * 2 - 1) * 0.25) * Math.exp(-38 * x)), ganho, 0.3);
+
 function efeitos(saida: string) {
   const f = new Faixa(TOTAL), rnd = acaso(21);
-  // Ambiente sem interrupção: ar da sala, grilos e relógio
-  { let a = 0, b = 0; const r = acaso(3); f.somar(0, onda(TOTAL, (x) => { a += 0.02 * ((r() * 2 - 1) - a); b += 0.2 * ((r() * 2 - 1) - b); return (a * 4 + b * 0.25) * Math.min(1, (TOTAL - x) / 0.6); }), 0.009); }
-  for (let s = 0.1; s < TOTAL - 0.5; s += 0.62 + rnd() * 0.12) for (let k = 0; k < 3; k++) f.somar(s + k * 0.045, onda(0.032, (x) => Math.sin(TAU * 4350 * x) * Math.sin(Math.PI * x / 0.032) ** 2), s < CLIQUE ? 0.02 : 0.008, 0.5);
-  for (let s = 0.4, k = 0; s < TOTAL - 1; s += 0.75, k++) f.somar(s, onda(0.05, (x) => (Math.sin(TAU * (k % 2 ? 1750 : 2150) * x) * 0.6 + (rnd() * 2 - 1) * 0.5) * Math.exp(-170 * x)), 0.018, 0.35);
+  ambiente(f, rnd, TOTAL, CLIQUE);
   // Passos leves e o presente na bancada
-  for (const s of [0.5, 1.3, 3.1, 3.9, 4.7]) f.somar(s, onda(0.14, (x) => (Math.sin(TAU * 95 * x) + (rnd() * 2 - 1) * 0.25) * Math.exp(-38 * x)), 0.14, 0.3);
+  for (const s of [0.5, 1.3, 3.1, 3.9, 4.7]) passo(f, rnd, s);
   f.somar(2.3, onda(0.12, (x) => ((rnd() * 2 - 1) * 0.4 + Math.sin(TAU * 150 * x)) * Math.exp(-45 * x)), 0.2, 0.4);
-  const clique = onda(0.06, (x) => (rnd() * 2 - 1) * Math.exp(-420 * x) + 0.7 * Math.sin(TAU * 1900 * x) * Math.exp(-150 * x) + 0.6 * Math.sin(TAU * 320 * x) * Math.exp(-90 * x));
-  f.somar(CLIQUE, clique, 0.42, -0.5);
   // Saco no chão, cadeira, garfo no prato
   f.somar(15.3, onda(0.3, (x) => (Math.sin(TAU * 70 * x) + (rnd() * 2 - 1) * 0.5) * Math.exp(-16 * x)), 0.3, 0.4);
   f.somar(19.1, arrasto(0.5, rnd), 0.4, 0.3);
@@ -132,7 +139,7 @@ function escurecer(id: string): string {
   ff(['-i', `${V4}/${id}.png`, '-vf', [
     `scale=${L * 2}:${A * 2}:force_original_aspect_ratio=increase,crop=${L * 2}:${A * 2},format=yuv444p`,
     `geq=lum='lum(X,Y)*(1-0.55*${vidro(1)})':cb='128+(cb(X,Y)-128)*(1-0.7*${vidro(1)})':cr='128+(cr(X,Y)-128)*(1-0.7*${vidro(1)})'`,
-    'eq=brightness=-0.13:contrast=0.85:saturation=0.45', 'colorbalance=rs=-0.14:bs=0.16:rm=-0.14:bm=0.14',
+    ...NOITE,
   ].join(','), '-frames:v', '1', saida]);
   return saida;
 }

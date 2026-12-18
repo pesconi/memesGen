@@ -6,7 +6,7 @@ Rumo (D5, 2026-12-17): estúdio local de vídeos curtos com qualidade profission
 
 ## 1. Painel
 
-**Atualização de 2026-12-18 (vídeo-prova: animatic do plano-sequência pronto; tomada 1 espera o dono).** Os 14 quadros da cadeia estão prontos e montados num animatic de 45 s (`cenas/prova/para-ver/animatic-sequencia-celular.mp4`, fora do Git). Não haverá segundo ensaio no modelo barato: o teste de movimento será a própria tomada 1 no Kling 4 (11 s, 1,73 US$). Gasto: 16,36 de 21 US$. **Falta:** o dono ver o animatic e liberar a tomada 1; depois, dar o valor do vídeo final (7,07 US$ numa passagem; restam 4,64). Detalhes em `projetos/natal/prova-quadros.md`, sétima rodada.
+**Atualização de 2026-12-18 (vídeo-prova: tomada 1 gerada no Kling 4, esperando o dono).** A primeira tomada do plano-sequência (11 s) saiu numa geração só e parece uma filmagem contínua: `cenas/prova/para-ver/tomada1-celular.mp4` (fora do Git). O animatic de 45 s mostra o resto da história. Gasto: 18,09 de 21 US$. **Falta:** o dono ver a tomada 1 e dar o valor das outras três: 5,34 US$ numa passagem, 2,43 acima do que resta. Detalhes em `projetos/natal/prova-quadros.md`, oitava rodada.
 
 **Substituída (2026-12-18, primeira versão do vídeo-prova).** Os 20 planos estão prontos, com voz, música original, efeitos, legendas e cartão. Falta dele: ver `cenas/prova/para-ver/video-prova-v1-celular.mp4` (fora do Git) e dizer o que mudar. Gasto da produção: 13,92 de 21 US$. **Depois do ok:** versão em inglês (refazer os planos 5, 8, 11, 13 e 16) e o que ele pedir. Método, custos e origem do som em `projetos/natal/prova-quadros.md`; montagem em `scripts/montagem-prova.ts`.
 

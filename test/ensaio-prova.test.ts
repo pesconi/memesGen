@@ -6,7 +6,7 @@ import { tomada } from '../scripts/tomadas-prova.ts';
 import { MODELOS, PRODUCOES, custoEstimado, exigirVideoLiberado } from '../scripts/video-pago.ts';
 
 test('nenhum clipe do vídeo-prova está liberado até o dono decidir', () => {
-  for (const nome of ['s01', '14', 'tomada1']) assert.throws(() => exigirVideoLiberado(PRODUCOES.prova!, `x/${nome}.mp4`), /não liberado/);
+  for (const nome of ['s01', '14', 'tomada1', 'tomada2']) assert.throws(() => exigirVideoLiberado(PRODUCOES.prova!, `x/${nome}.mp4`), /não liberado/);
 });
 
 test('tomada 1: do 0a ao 1d, com os três quadros do meio na ordem, voz fixa e 11 s', () => {

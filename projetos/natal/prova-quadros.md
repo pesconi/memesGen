@@ -170,3 +170,17 @@ O segundo ensaio no modelo barato não foi liberado: o teste será a tomada 1 no
 - **Animatic:** quadros parados com uma câmera virtual contínua. Nas conexões, prato ou rosto têm a mesma posição e o mesmo tamanho nos dois quadros. Na confissão, a câmera chega ao rosto do Papai Noel e o clipe 13 entra com imagem e voz. Ele prova ordem, ritmo, legenda e som; **não prova** movimento de pessoas.
 - **Tomada 1 (0a → 1a → 1b → 1c → 1d, 11 s, 1,73 US$):** prompt em `scripts/tomadas-prova.ts`, com voz fixa, gerada com a luz acesa. O programa só mostra o pedido; nenhum clipe está liberado. Voz e quadros intermediários juntos nunca foram testados.
 - **Se a tomada 1 sair boa,** o livro vai a 18,09 e restam 2,91; as outras três custam 5,34 numa passagem. **Faltam 2,43 US$** para terminar sem nenhuma repetição.
+
+## Oitava rodada (2026-12-18): tomada 1 no Kling 4
+
+Uma geração, `kling/v4/reference-to-video`, 11 s, 720p, 1,73 US$, 234 s de espera; mais 0,01 da transcrição. Total **18,09 de 21**. O custo é o estimado pelo preço publicado; a fatura da fal.ai não foi consultada.
+
+- **Voz fixa e quadros intermediários funcionam juntos** na mesma chamada.
+- **Câmera:** os quadros tinham a câmera parada. Cada um foi recortado por uma janela que abre de 1,75 até 1 (`JANELAS` em `scripts/tomadas-prova.ts`), e o modelo seguiu o deslize.
+- **Passagem pelos quadros:** abriu no 1a (0 s), 1b em 4,1 s, 1c em 5,7 s, 1d em 11 s, todos quase exatos. **O 0a foi ignorado:** o Papai Noel já aparece com o presente na bancada. Causa desconhecida; pode ser a diferença pequena entre 0a e 1a.
+- **Continuidade:** nenhum corte nem salto de luz nas medidas e nos quadros olhados. A velocidade não é constante: a câmera anda nos primeiros 4 s e quase para depois.
+- **Fala:** "Ho, ho, ho?" na transcrição, com a boca do Papai Noel acompanhando.
+- **Defeito:** o cliente 1 ri com os dentes à mostra de 8 a 9,5 s; o pedido era boca fechada. Não fala.
+- **Montagem** (`scripts/montagem-tomada1.ts`, sem custo): noite até 3,9 s, com o vidro da lâmpada seguido quadro a quadro; clique quando a mão chega ao interruptor. Do som do modelo fica só a fala.
+- **Para as próximas:** o primeiro quadro tem de ser bem diferente do segundo, ou sair da lista; escrever "sorriso sem mostrar os dentes".
+- **Falta:** tomadas 2 a 4, 5,34 US$ numa passagem; restam 2,91. **Faltam 2,43 US$**, sem repetição.
