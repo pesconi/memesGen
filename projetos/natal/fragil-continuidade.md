@@ -90,8 +90,8 @@ Gerado por `node scripts/fragil.ts continuidade` a partir de `fragil.json`; não
 
 | | |
 |---|---|
-| Começa | A tampa um palmo acima da borda, erguida pelo cliente; na fresta, os olhos abertos dele e os dedos sob a beira da tampa. |
-| Papai Noel | tapado pela tampa no começo; quando ela sobe, aparece atrás, desfocado, à esquerda; apanha a tampa já solta com a mão direita dele |
+| Começa | A tampa um palmo acima da borda, erguida pelo cliente; na fresta, os olhos abertos dele e os dedos sob a beira da tampa. Atrás do laço, à esquerda, o Papai Noel desfocado e sério, no guidão. |
+| Papai Noel | atrás, à esquerda, desfocado e sério, do começo ao fim; mãos no guidão; apanha a tampa já solta com a mão direita dele e a segura erguida |
 | Cliente | agachado, depois de pé; é ele quem empurra a tampa, com as duas mãos; depois, mãos na borda; a mesma roupa; cabelo curto; olhos abertos |
 | Caixa | mesma caixa; a tampa sobe com laço e etiqueta e fica na mão do Papai Noel, no canto esquerdo do alto; frente vermelha com a fita no meio |
 | Triciclo | não se vê; tudo treme junto |
@@ -119,14 +119,14 @@ Gerado por `node scripts/fragil.ts continuidade` a partir de `fragil.json`; não
 | | |
 |---|---|
 | Começa | Exatamente o último quadro do 9: de pé, mãos na borda, olhos abertos; o Papai Noel atrás, com a tampa. |
-| Papai Noel | atrás do cliente, desfocado, com a tampa erguida, até a parede da caixa o tapar |
+| Papai Noel | atrás do cliente, desfocado, no guidão, com a tampa erguida à esquerda; fica à vista quando o cliente se abaixa |
 | Cliente | olha para trás, por cima do ombro esquerdo da tela; fecha a boca, agacha; as mãos saem da borda por último; mesma roupa |
-| Caixa | aberta; a tampa na mão do Papai Noel; a frente vermelha cobre a tela |
+| Caixa | aberta; a tampa na mão do Papai Noel; a frente vermelha sobe até cobrir a tela (montagem) |
 | Triciclo | não se vê |
 | Luz | a mesma do 9; a sombra da tampa, feita na montagem, é uma só, do fim do 9 ao fim do 9b |
 | Movimento | ele e a câmera descem |
-| Termina | A parede vermelha da caixa, com a fita, cobrindo a tela; o cliente agachado lá dentro. |
-| **Corte** | Cobertura e olhar: o vermelho enche a tela; do outro lado da parede, vemos o que ele olhava. Método: quadro limpo, mudam lugar ou tamanho, escondido pela parede da caixa. |
+| Termina | A caixa sem ninguém de pé, o Papai Noel atrás com a tampa erguida; na montagem, a parede vermelha com a fita cobre a tela. O cliente está agachado lá dentro. |
+| **Corte** | Cobertura e olhar: o vermelho enche a tela; do outro lado da parede, vemos o Papai Noel com a tampa. Método: quadro limpo, mudam lugar ou tamanho, escondido pela parede da caixa. |
 
 ## 10 ★ (14,5 a 16,0 s)
 

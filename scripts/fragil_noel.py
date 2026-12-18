@@ -128,6 +128,13 @@ def ganhos(v):
 def plano9():
     v = quadros('clipes/p9-l.mp4')[:N]
     c, g = contornos(v), ganhos(v)
+    # no fim, um poste do fundo passa rente à luva e parece uma lanterna na mão dele: apaga-se só o brilho
+    m = Image.new('L', (W, H)); ImageDraw.Draw(m).ellipse((30, 215, 330, 470), fill=255)
+    m = np.asarray(m.filter(ImageFilter.GaussianBlur(35)))[..., None] / 255
+    v = v.copy()
+    for i in range(54, N):
+        x = v[i].astype(float); f = m * min(1, (i - 53) / 8)
+        v[i] = x * (1 - f) + np.minimum(x, np.array([34, 36, 44]) + .06 * x) * f
     return [compoe(v[i], atras(i / FPS, giro9(i / FPS), g[i]), mascara_cliente(c[i])) for i in range(N)]
 
 

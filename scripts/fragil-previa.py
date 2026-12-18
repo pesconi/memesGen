@@ -9,7 +9,9 @@ import fragil_noel
 
 B, W, H, FPS = 'cenas/fragil/', 1080, 1920, 24
 TMP = B + 'para-ver/tmp-previa/'
-CLIPES = {'1': ('p1', .35), '2': ('p2-l', .2), '4': ('p4', .9), '9': ('p9-n', .04), '10': ('p10', 1.5)}  # arquivo, início
+CLIPES = {'1': ('p1', .35), '2': ('p2-l', .2), '4': ('p4', .9), '9': ('p9-n', .04), '10': ('p10', 1.5), '7': ('p7', 0), '9b': ('p9b', 0)}  # arquivo, início
+# clipes mais longos que o plano: (quadro no filme, quadro no clipe); entre os pontos, em linha reta
+RITMO = {'7': ((0, 5), (25, 32), (43, 51), (52, 66), (59, 96)), '9b': ((0, 2), (17, 29), (21, 41), (22, 47), (28, 57), (35, 66))}
 LEGENDA = {'6': 'Frágil. Ronca.', '7': 'Chega atrasado.', '12': 'Dona Lúcia?', '13': 'Entrega.', '17': 'Assina aqui. Sem devolução.'}
 PLANOS = json.load(open('projetos/natal/fragil.json', encoding='utf8'))['planos']
 
@@ -107,9 +109,7 @@ CAIXA = [(.178,.545),(.36,.532),(.36,.50),(.67,.50),(.70,.532),(.84,.54),(.85,.6
 LUVA = [(.02,.64),(.05,.60),(.18,.585),(.27,.61),(.28,.635),(.33,.67),(.40,.705),(.37,.72),(.33,.715),(.30,.745),(.11,.74),(.10,.675),(.03,.665)]
 LUVA14 = [(0,.24),(.05,.15),(.30,.12),(.45,.18),(.47,.24),(.55,.30),(.66,.38),(.62,.42),(.55,.41),(.50,.48),(.17,.47),(.15,.33),(0,.31)]
 _v = fragil_noel.quadros('clipes/p9-l.mp4')
-i9, f9, LUZ = Image.fromarray(_v[0]), Image.fromarray(_v[72]), fragil_noel.ganhos(_v[:73])[[0, 72]]  # sem o Papai Noel, para recortar o cliente
-del _v
-I9, F9 = abre('ref/q9i.jpg'), abre('ref/q9b.jpg')  # com ele atrás: os quadros de verdade do filme
+i9, f9 = Image.fromarray(_v[0]), Image.fromarray(_v[72])  # sem o Papai Noel: deles saem cidade e caixa dos esboços
 q2, q4, q4n, n2, q16, perfil = (abre(x) for x in ('ref/q2.jpg', 'ref/q4.jpg', 'q4n-1.png', 'noel-2.png', 'ref/q16.jpg', 'perfil-1.png'))
 noel, caixa, luva, tri = peca(n2, NOEL, 2), peca(q4, CAIXA, 2), peca(q2, LUVA, 3), peca(q4n, TRICICLO, 2)
 
@@ -135,10 +135,8 @@ def faz_chita():
 caixa2, chita = fita_verde(caixa), faz_chita()
 laco = recorta(q2, .22, .70, .90, .84)
 laco = com_alfa(laco, amarelo(laco))
-h0, h72 = com_alfa(i9, mascara(i9, P9, 2)), com_alfa(f9, mascara(f9, P9, 2))
 vazio0 = tapa(i9, mascara(i9, P9, 1).filter(ImageFilter.MaxFilter(15)), 560)
 vazio72 = tapa(f9, mascara(f9, P9, 1).filter(ImageFilter.MaxFilter(31)), 560)
-FRENTE = mascara(i9, [(0, .6375), (1, .621), (1, 1), (0, 1)], 1)  # parede vermelha, na frente do cliente
 CASA = (255, 232, 180)
 
 
@@ -172,9 +170,6 @@ def faz_tampa(larg=1180):
     return r
 
 
-antebraco = peca(i9, escala([(0,340),(60,335),(110,352),(92,395),(66,432),(42,452),(3,457)]), 3).transpose(Image.ROTATE_180)  # a mão do cliente, virada para cima
-def com_noel(fundo, t, luz, giro, com_tampa=True):
-    a = fragil_noel.atras(t, giro, luz, com_tampa=com_tampa); return Image.fromarray(fragil_noel.compoe(np.asarray(fundo), a, Image.new('L', (W, H))))
 RUA, TAG, TAMPA = faz_rua(), etiqueta(), faz_tampa()
 
 
@@ -222,48 +217,38 @@ def p6(t):
     return im
 
 
-def p7(t):
-    rec = fase(t, 1.0, 2.2)
-    if t >= 1.95: return camera(I9, 1 + .75 * (1 - rec), .5, .5 + .085 * (1 - rec))  # chega ao primeiro quadro real do 9
-    sobe, x = fase(t, 1.05, 1.85), fase(t, 1.0, 1.55)
-    pega = fase(t, 1.5, 1.8)  # a tampa sai das mãos do cliente para a do Papai Noel, atrás dele
-    im = com_noel(vazio0, t, LUZ[0], 20 + 42 * pega, t > 1.5)
-    if sobe < .6:
-        d = Image.new('L', (W, H))
-        ImageDraw.Draw(d).rectangle((0, 1060 - 500 * x, W, 1240), fill=round(215 * (1 - sobe / .6)))
-        im.paste((6, 5, 8), (0, 0), borra(d, 18))
-    ty, baixa = 925 + 5 * math.sin(t * 30) - 1000 * x, 900 * fase(t, 1.5, 1.7)
-    if t < 1.7:  # é ele quem empurra: as duas mãos por baixo da tampa
-        poe(im, antebraco.transpose(Image.FLIP_LEFT_RIGHT), 285, ty + 250 + baixa, 250, -6)
-        poe(im, antebraco, 800, ty + 235 + baixa, 250, 6)
-    im.paste(h0, (0, round(690 * (1 - sobe))), h0)
-    im.paste(i9, (0, 0), FRENTE)
-    if t <= 1.5: poe(im, TAMPA, 540, ty - 120, None, 2.5 + 3 * x)
-    a, b = treme(t, 1 - rec)
-    return camera(im, 1 + .75 * (1 - rec), .5, .5 + .085 * (1 - rec), dx=a, dy=b)
-
-
 def sombra(im, k):
     if k <= 0: return im
     g = np.clip(1.6 * min(k, 1) - np.linspace(0, 1, H), 0, 1)[:, None, None]
     return Image.fromarray((np.asarray(im) * (1 - .4 * min(k, 1) * g)).astype('uint8'))
 
 
-def p9b(t):
-    x = fase(t, .45, 1.4)
-    im = F9.copy() if t <= .4 else com_noel(vazio72, 3.04 + t, LUZ[1], 28 - 28 * fase(t, .3, .9))  # começa no último quadro real do 9
-    if t > .4:
-        im.paste(h72, (0, round(760 * fase(t, .4, 1.15))), h72)
-        im.paste(f9, (0, 0), FRENTE)
-    alto, par = Image.new('RGB', (W, H + 1200)), f9.crop((0, 1230, W, 1900))
-    alto.paste(im, (0, 0))
-    alto.paste(par.transpose(Image.FLIP_TOP_BOTTOM), (0, 1900))
-    alto.paste(par, (0, 2560))
-    alto.paste(sombra(alto.crop((0, 0, W, H)), 1), (0, 0))
-    alto.paste(claro(alto.crop((0, H, W, H + 1200)), 1 - .4 * .6), (0, H))
-    (a, b), z = treme(t, min(1, t * 4)), 1 + .2 * x
-    x0, y0 = W / 2 - W / z / 2 + a * x, 1250 * x + b * x
-    return alto.transform((W, H), Image.EXTENT, (x0, y0, x0 + W / z, y0 + H / z), Image.BICUBIC)
+def no_ritmo(pid, n):
+    """Clipe acelerado onde nada se perde."""
+    fora, dentro = zip(*RITMO[pid])
+    v = do_clipe(CLIPES[pid][0], 0, dentro[-1] + 1)
+    if pid == '7': etiqueta_parada(v)
+    out = [v[round(float(np.interp(i, fora, dentro)))] for i in range(n)]
+    if pid == '9b': out = [chega_na_parede(im, i / FPS) for i, im in enumerate(out)]
+    return out
+
+
+def etiqueta_parada(v):
+    """Ao balançar, a IA rabisca a etiqueta. A tampa está parada até o quadro 31: vale a etiqueta dos primeiros, ainda legível."""
+    m = Image.new('L', (W, H))
+    ImageDraw.Draw(m).polygon([(795, 545), (1100, 545), (1100, 850), (985, 880), (975, 935), (795, 935)], fill=255)
+    m, boas = borra(m, 7), [x.copy() for x in v[:7]]
+    for i in range(6, 32): v[i].paste(boas[abs((i % 12) - 6)], (0, 0), m)
+
+
+def chega_na_parede(im, t):
+    """Fim do 9b: a sombra da tampa sai com ele, e a câmera segue até a parede vermelha cobrir a tela."""
+    im = sombra(im, 1 - fase(t, .7, 1.0))
+    x = fase(t, 1.0, 1.42)
+    z = 1 + 1.9 * x * x
+    cx, cy = W / 2, H / 2 + (1540 - H / 2) * x
+    cy = min(cy, H - H / z / 2)
+    return im.transform((W, H), Image.EXTENT, (cx - W / z / 2, cy - H / z / 2, cx + W / z / 2, cy + H / z / 2), Image.BICUBIC)
 
 
 def p11(t):
@@ -450,7 +435,7 @@ def p20(t):
     return f
 
 
-ESBOCO = {'3': p3, '5': p5, '6': p6, '7': p7, '9b': p9b, '11': p11, '12': p12, '13': p13, '14': p14, '15': p15, '16': p16, '17': p17, '18': p18, '19': p19, '20': p20}
+ESBOCO = {'3': p3, '5': p5, '6': p6, '11': p11, '12': p12, '13': p13, '14': p14, '15': p15, '16': p16, '17': p17, '18': p18, '19': p19, '20': p20}
 
 
 # ---------- gravação ----------
@@ -477,7 +462,7 @@ def rotulo(im, pid, filmado, fala=None):
 def grava(p):
     pid, n = p['id'], round(p['noFilme'] * FPS)
     s = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-crf', '14', '-pix_fmt', 'yuv420p', f'{TMP}{pid}.mp4'], stdin=subprocess.PIPE)
-    reais = do_clipe(CLIPES[pid][0], round(CLIPES[pid][1] * FPS), n) if pid in CLIPES else None
+    reais = no_ritmo(pid, n) if pid in RITMO else do_clipe(CLIPES[pid][0], round(CLIPES[pid][1] * FPS), n) if pid in CLIPES else None
     for i in range(n):
         t = i / FPS
         im = reais[i] if reais else ESBOCO[pid](t).convert('RGB')

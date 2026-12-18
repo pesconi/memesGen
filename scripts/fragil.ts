@@ -39,7 +39,7 @@ type Parte = keyof typeof MAXIMO;
 export const PROVA = ['1', '2', '4', '9', '10'];
 /** Prova de continuidade: 7 > 9 > 9b > 10 seguidos; só o 7 e o 9b são novos. */
 export const CONTINUIDADE = ['7', '9b'];
-const ETAPAS_CONTINUIDADE = ['q7a'];
+const ETAPAS_CONTINUIDADE = ['q7a', 'q7b', 'q9v'];
 /** Feitas no computador, sem etapa que as gere: quadros reais do clipe 9 e o esboço do 7 (scripts/fragil-previa.py). */
 export const DO_PC = ['q9i', 'q9b', 'guia7'];
 
@@ -145,7 +145,10 @@ function quadros() {
 
 function auditar(etapa?: string) {
   mkdirSync(AUDITORIA, { recursive: true });
-  writeFileSync(`${AUDITORIA}/pedido.json`, JSON.stringify(pedidoAuditoria(filme(), etapa === 'continuidade' ? ['7', '9', '9b', '10'] : [...PROVA, '16']), null, 1));
+  const f = filme();
+  // O 9 já está pronto: compara-se o primeiro quadro real dele, não a foto que lhe deu origem
+  if (etapa === 'continuidade') f.planos = f.planos.map((p) => (p.id === '9' ? { ...p, quadros: ['q9i'] } : p));
+  writeFileSync(`${AUDITORIA}/pedido.json`, JSON.stringify(pedidoAuditoria(f, etapa === 'continuidade' ? ['7', '9', '9b', '10'] : [...PROVA, '16']), null, 1));
   console.log(`${AUDITORIA}/pedido.json`);
 }
 

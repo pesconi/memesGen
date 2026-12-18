@@ -41,7 +41,7 @@ test('Frágil: sem o ok do dono nada é enviado; vídeo exige também as imagens
 
 test('Frágil: a prova de continuidade nasce dos quadros reais do clipe 9 e cabe no limite com uma repetição', () => {
   const l = clipes(filme(), CONTINUIDADE);
-  assert.deepEqual(l.map((c) => [c.id, c.imagem, c.fim]), [['7', 'cenas/fragil/ref/q7.jpg', 'cenas/fragil/ref/q9i.jpg'], ['9b', 'cenas/fragil/ref/q9b.jpg', undefined]]);
+  assert.deepEqual(l.map((c) => [c.id, c.imagem, c.fim]), [['7', 'cenas/fragil/ref/q7.jpg', 'cenas/fragil/ref/q9i.jpg'], ['9b', 'cenas/fragil/ref/q9b.jpg', 'cenas/fragil/ref/q9p.jpg']]);
   assert.ok(custoClipes(l) + Math.max(...l.map((c) => custoClipes([c]))) <= MAXIMO['continuidade-video']);
   const ok = { usd: 2.6, frase: 'libero', aprovou: 'sim' };
   assert.throws(() => producao({ video: { ...ok, usd: 5 } }, 'continuidade-video'), /não liberado/, 'o ok antigo não vale para a prova nova');
