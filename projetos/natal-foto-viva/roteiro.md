@@ -1,5 +1,7 @@
 # Modelo 2 de Natal: "Foto de família ganha vida" (roteiro de produção)
 
+> **Estado (2026-12-18): entra na oferta como "trend" (família do modelo Dança), nos níveis da ficha C2b.** Por produzir; vem depois dos vídeos-modelo do Pai Natal e do Papai Noel. Os preços e as vagas deste roteiro, se os houver, foram substituídos por `venda/natal/combos/01-oferta-combos.md`.
+
 Escrito em 2026-12-18 a partir da ideia do dono: "a pessoa manda [a foto de uma] confraternização em família e fazemos a foto ganhar vida, pra cada pessoa na foto fazemos uma entrada, uma dança e depois todos se posicionam para a foto, que é o último take do vídeo. [...] usar também para envio de felicitações de Natal."
 
 **História em uma linha:** a foto da família aparece parada; uma a uma, as pessoas "saem" dela e dançam uns segundos, cada uma com o seu nome; no fim todos voltam ao lugar, o flash dispara e o vídeo termina na própria foto, transformada em cartão de Boas Festas com o nome da família.

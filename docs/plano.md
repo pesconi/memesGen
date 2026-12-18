@@ -6,6 +6,8 @@ Rumo (D5, 2026-12-17): estúdio local de vídeos curtos com qualidade profission
 
 ## 1. Painel
 
+**Atualização de 2026-12-18 (tarde): Sprint de Natal, versão 2, "vídeo-modelo × nível".** O dono corrigiu o rumo e respondeu às fichas C1 a C6 (`docs/decisoes.md`): o produto de Natal é o vídeo do Pai Natal (Portugal, pt-PT) e do Papai Noel (Brasil, pt-BR), vendido ao público em 3 níveis (Simples, Moderado, Avançado "Freedom"), sempre com a supervisão dele, pagamento pela Stripe depois da prévia, pedidos até 23 ou 24 e entrega em até 72 horas depois da aprovação total. **A ordem é: primeiro provar que os vídeos-modelo ficam bons para vender; só depois landing page, Instagram e anúncio.** O plano está na seção 5, "Sprint de Natal, versão 2"; onde ele e o texto abaixo divergirem, vale a versão 2. **Pendente do dono:** a ficha C2b (os 3 preços), ver e aprovar cada vídeo-modelo, e a lista "o que só o dono faz" da versão 2.
+
 **Foco desde 2026-12-18: Sprint de Natal.** O dono decidiu que os vídeos personalizados vendidos são o produto principal e que a meta é faturar ainda neste Natal. O PC e o trabalho dele ficam nesse foco; a A8 (vídeo de Natal de demonstração) e o resto das fases A a E ficam em pausa, salvo o que o Sprint puxa. O plano dia a dia está na seção 5, "Sprint de Natal".
 
 **Onde estamos:**
@@ -144,7 +146,54 @@ Cada registro guarda: apelido da pessoa, adulto ou menor, responsável (se menor
 
 Regras de todas as entregas: uma geração por vez; `scripts/porteiro.ps1` antes de cada geração até a I1 existir; `free_memory` entre gerações; só personagens inventados na fase A; nada pago; custom node ou download só com ficha aprovada. Pasta de trabalho: `projetos/<nome>/`, ignorada pelo Git, exceto o roteiro e as notas em texto.
 
+### Sprint de Natal, versão 2: vídeo-modelo × nível (18 a 27 de dezembro de 2026)
+
+**Substitui o calendário e a oferta do Sprint abaixo** (que vendia só o Dança, a conhecidos, com portão no sábado, 19). O texto antigo fica como histórico; as entregas S1, S2 e S3 já feitas continuam a valer. Decisões do dono de 2026-12-18 (C1 a C6 e "Duas versões", na tabela "Decididas").
+
+**Objetivo:** provar que um vídeo de Natal personalizado fica bom o bastante para ser vendido e, se ficar, vender as poucas vagas que um PC aguenta, dentro da lei.
+
+**A conta que manda:** um vídeo Simples custa 4 a 5 horas de placa; com um PC só cabem cerca de 4 vídeos até dia 24 e 6 até dia 27 (ficha C2b). O anúncio aprovado (60 €) só liga com vídeo-modelo aprovado e página publicada. Um segundo PC é hipótese do dono, sem números ainda.
+
+**Etapa 1, viabilidade e vídeos-modelo (usa a placa, uma sessão por vez; é o portão de tudo):**
+
+| Entrega | O que o dono ganha | Depende de | Modelo | Estado |
+|---|---|---|---|---|
+| **A8** | O vídeo "O Papai Noel da família" (pt-BR) completo, para ver e dizer se pagaria | — | Opus | em curso noutra sessão |
+| **V1** | Saber se o gerador fala com sotaque de Portugal (teste de uma fala, 3 tentativas) | placa livre | Opus | em curso com a A8 (`projetos/natal/roteiro-pt.md`, seção 2) |
+| **V2** | Saber se um rosto real fica parecido no vídeo, inclusive a falar (é o que o nível Simples vende; antecipa a B2) | placa livre; uma pessoa adulta que autorize o teste | Opus | em curso com a A8 |
+| **P1** | O vídeo "O Pai Natal da família" (pt-PT) completo | V1; placa livre | Opus | a fazer; prompt em `projetos/natal/roteiro-pt-venda.md`, seção 5 |
+| **P2** | Um exemplo de "trend": "Foto de família ganha vida", com família inventada | P1 ou placa livre | Opus | a fazer se sobrar placa; roteiro em `projetos/natal-foto-viva/roteiro.md` |
+
+**Portão:** o dono vê cada vídeo-modelo e responde "pagaria por isto?". Sem um sim, nada é publicado nem anunciado. Se a V2 falhar, vende-se só o Dança (sem fala) e o Freedom sem falas de pessoas reais. Se a V1 falhar, o dono decide entre voz separada (pede custom node) e versão sem falas.
+
+**Etapa 2, loja (não usa a placa; os textos já existem como rascunho):**
+
+| Entrega | O que o dono ganha | Depende de | Estado |
+|---|---|---|---|
+| **L1** | Oferta, funil, landing page e passo a passo da Stripe | — | **rascunho feito em 2026-12-18**: `venda/natal/combos/` e `venda/natal/landing/index.html`; preços provisórios até a C2b |
+| **L2** | Landing page publicada, sem a faixa de rascunho | C2b; um vídeo-modelo aprovado; dados da empresa; o dono publica | a fazer |
+| **L3** | Perfil de Instagram com os primeiros Reels | um vídeo-modelo aprovado; o dono cria e publica | a fazer |
+| **L4** | Teste de anúncio: 60 € em 3 dias; "converteu" = 6 pedidos pagos | L2 e L3; o dono paga | a fazer |
+
+**Etapa 3, pedidos:** cada pedido segue a S4 (conversa, declaração do cliente, autorização de cada pessoa, prévia, pagamento, entrega em até 72 horas depois da aprovação total). O balanço continua a ser a S5, de 26 a 30.
+
+**Calendário (alvo, não promessa; cada dia de atraso nos modelos tira cerca de 1 vaga antes do Natal):**
+
+| Dia | Placa | Loja | Dono |
+|---|---|---|---|
+| Sex 18 | A8, V1, V2 | L1 (feito) | responde C2b; fala com o contabilista; abre a conta Stripe |
+| Sáb 19 | fim da A8; P1 se a V1 passar | ajustes da landing com os preços | vê e aprova o Papai Noel; cria Instagram; preenche e publica a landing |
+| Dom 20 | P1; primeiros pedidos | L3, L4 ligado se houver modelo aprovado | publica Reels; submete o anúncio |
+| Seg 21 e ter 22 | pedidos | medir o anúncio | conversa, autorizações, prévias |
+| **Qua 23 (ou qui 24)** | pedidos | **fecho de pedidos**; página passa a "lista de janeiro" | decide o dia do fecho |
+| Qui 24 a dom 27 | entrega do que foi aprovado (até 72 h; dia 25 sem entregas) | anúncio desligado | entregas e faturas |
+| 26 a 30 | — | S5, balanço | rever o plano do Claude (C6) |
+
+**O que só o dono faz:** ver e aprovar cada vídeo-modelo; responder à C2b; confirmar a faturação com o contabilista; abrir a conta Stripe em nome da empresa e criar os 3 links de pagamento (passo a passo no fim da ficha C3 e em `venda/natal/combos/03-funil.md`, seção 3); aceitar os termos dos modelos no Hugging Face; livro de reclamações eletrónico; criar o Instagram e a conta de anúncios (limite de 60 €); publicar a landing; em cada pedido, a conversa, a conferência dos rostos e a fatura. Nenhuma sessão cria conta, publica ou gasta.
+
 ### Sprint de Natal (18 a 24 de dezembro de 2026)
+
+> **Substituído em 2026-12-18 pela versão 2, acima** (oferta, calendário e portão). Fica como histórico; as entregas S1 a S5 abaixo continuam a ser as referências de como produzir e fechar.
 
 **Objetivo:** receber as primeiras encomendas pagas e entregá-las até quarta, 23 de dezembro, sem quebrar a lei e sem prometer o que um PC não entrega. Decisão do dono de 2026-12-18 (em `docs/decisoes.md`, "Decididas"). O Sprint passa à frente de tudo: a A8 e o resto das fases A a E ficam em pausa, salvo o que o Sprint puxa.
 
@@ -625,6 +674,7 @@ Em ordem de execução:
 O plano anterior era uma fábrica de memes. As entregas abaixo foram feitas e continuam valendo. Os testes de qualidade TQ1 a TQ4B estão em [testes-qualidade.md](testes-qualidade.md): Pipo, texto composto, seed 3003 e a deriva do laço da caixa.
 
 - **2026-12-18, venda 1 (Dança, 6 pessoas adultas com consentimento):** foto de grupo, vídeo 9:16 de 27 s (Klein isola cada pessoa e troca emblemas parecidos com marcas, LTX 4 s por pessoa com 3 passos alternados, SeedVR2+RIFE, `scripts/montagem-venda1.ts`) e funk instrumental original do ACE-Step (MIT). `scripts/venda1.ts` separa a codificação do texto (SaveConditioning/ConditioningLoader + /free) porque o carregamento dinâmico de VRAM do ComfyUI 0.49 levava a RAM livre a 1,5 GB; piso só do vídeo 2,0 GB/10 s e 1,0 GB na hora (maestro); mínimo real 2,8 a 3,9 GB. Conferência de rostos pelo dono (sem subagente); aceite pendente: autorização de divulgação.
+- **2026-12-18, Sprint de Natal versão 2 (vídeo-modelo × nível):** respostas do dono às fichas C1 a C6, ficha C2b (preços dos 3 níveis), C3 com passo a passo da Stripe, oferta, funil e landing reescritos (`venda/natal/combos/`, `venda/natal/landing/`), complemento de venda do roteiro pt-PT (`projetos/natal/roteiro-pt-venda.md`). Só documentação e página estática; nada publicado nem cobrado.
 - **2026-12-18, estratégia comercial e operacional:** `docs/operacao.md` novo (capacidade de um PC, agenda, pagamento por etapas, página do pedido, fotos e marcas), `docs/comercial.md` na versão 3 (canal próprio, funil, pacote Dança), fase E no plano (E1 a E13) e fichas F12 a F19 em `docs/decisoes.md`. Só documentação; nenhuma venda autorizada.
 - **2026-12-17, A6:** conferência com Qwen3-VL 4B (`scripts/conferir.ts`) para texto na imagem, mãos e objeto; rosto e boca precisam de outro revisor.
 - **2026-12-17, A4 fechada com regra nova (D9):** fala em até 3 seeds por cena; o 3 de 3 com fala não foi atingido.
@@ -701,6 +751,8 @@ O plano anterior era uma fábrica de memes. As entregas abaixo foram feitas e co
 
 
 ## 7. Prompt da próxima sessão
+
+**Atualização de 2026-12-18 (Sprint de Natal, versão 2):** a placa está com a A8 e os testes V1 (sotaque) e V2 (troca de rosto). A próxima sessão com placa é a **P1, "O Pai Natal da família" em pt-PT** (Opus): o prompt completo está em `projetos/natal/roteiro-pt-venda.md`, seção 5. Sem placa, a próxima é a **L2**: pôr na landing page os preços que o dono aprovar na ficha C2b e os vídeos-modelo aprovados. O texto abaixo é do Sprint antigo.
 
 Sprint de Natal em curso (seção 5). Três entregas podem ser abertas já, cada uma numa sessão; os prompts completos estão em cada entrega:
 

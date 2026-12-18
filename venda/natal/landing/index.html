@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Postal Vivo · Vídeos de Natal feitos para a vossa família</title>
+<meta name="description" content="Vídeos curtos de Natal com a vossa família lá dentro, feitos um a um com inteligência artificial e acompanhados por uma pessoa do início ao fim.">
+<meta name="robots" content="noindex">
+<style>
+:root{--fundo:#fbf6ec;--papel:#fffdf8;--tinta:#22302a;--suave:#5d6b63;--verde:#1f4d3a;--verde2:#2d6a4f;--vermelho:#a4261d;--ouro:#b8893b;--linha:#e6dcc8;--raio:14px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--fundo);color:var(--tinta);font:17px/1.55 Georgia,"Times New Roman",serif}
+h1,h2,h3,.btn,.etq,nav,.preco,small,.nota,label,summary,footer,.aviso{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1{font-size:clamp(2rem,7vw,3.2rem);line-height:1.08;margin:.2em 0 .35em;letter-spacing:-.02em}
+h2{font-size:clamp(1.45rem,4.5vw,2rem);margin:0 0 .5em;letter-spacing:-.01em}
+h3{font-size:1.12rem;margin:.2em 0 .3em}
+p{margin:.5em 0}
+a{color:var(--verde2)}
+.caixa{max-width:1040px;margin:0 auto;padding:0 20px}
+section{padding:52px 0;border-top:1px solid var(--linha)}
+.aviso{background:#fff3cd;color:#5c4400;padding:10px 20px;font-size:.9rem;text-align:center;border-bottom:1px solid #e9d28a}
+header.topo{background:var(--verde);color:#f6efe0;padding:48px 0 56px}
+header.topo p.sub{font-size:1.15rem;max-width:34em;color:#dfe8df}
+.etq{display:inline-block;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ouro);font-weight:700}
+header.topo .etq{color:#e8c988}
+.btn{display:inline-block;background:var(--vermelho);color:#fff;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:999px;border:0;font-size:1rem;cursor:pointer;text-align:center}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--ouro);outline-offset:3px}
+.btn.claro{background:transparent;color:var(--verde);border:2px solid var(--verde)}
+.btn.cheio{display:block;width:100%}
+.grade{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.cartao{background:var(--papel);border:1px solid var(--linha);border-radius:var(--raio);padding:20px;display:flex;flex-direction:column}
+.cartao.destaque{border:2px solid var(--verde)}
+.video{aspect-ratio:9/16;max-height:420px;width:100%;background:#16261f;border-radius:10px;margin-bottom:14px;object-fit:cover;display:block}
+.semvideo{aspect-ratio:9/16;max-height:420px;border-radius:10px;margin-bottom:14px;background:repeating-linear-gradient(135deg,#1f4d3a,#1f4d3a 14px,#235742 14px,#235742 28px);color:#e8c988;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;font-family:system-ui,sans-serif;font-size:.9rem}
+.preco{font-size:2rem;font-weight:800;color:var(--verde);margin:.2em 0 0}
+.preco small{font-size:.8rem;font-weight:500;color:var(--suave)}
+ul.lista{padding-left:1.1em;margin:.6em 0 1em}
+ul.lista li{margin:.28em 0}
+.cartao .fim{margin-top:auto}
+.nota{font-size:.86rem;color:var(--suave)}
+.vagas{display:inline-block;font-family:system-ui,sans-serif;font-size:.8rem;font-weight:700;background:#f3e6cc;color:#6b4a12;border-radius:999px;padding:3px 10px;margin:.3em 0}
+.vagas.zero{background:#eee;color:#666}
+table{border-collapse:collapse;width:100%;font-family:system-ui,sans-serif;font-size:.94rem}
+td,th{padding:10px 8px;border-bottom:1px solid var(--linha);text-align:left;vertical-align:top}
+td:last-child,th:last-child{text-align:right;white-space:nowrap;font-weight:700}
+ol.passos{counter-reset:p;list-style:none;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+ol.passos li{counter-increment:p;background:var(--papel);border:1px solid var(--linha);border-radius:var(--raio);padding:16px 16px 16px 58px;position:relative}
+ol.passos li::before{content:counter(p);position:absolute;left:16px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--verde);color:#fff;font:700 1rem/30px system-ui,sans-serif;text-align:center}
+details{background:var(--papel);border:1px solid var(--linha);border-radius:10px;padding:12px 16px;margin:10px 0}
+summary{font-weight:700;cursor:pointer}
+blockquote{margin:.8em 0;padding:.6em 1em;border-left:4px solid var(--ouro);background:#fdf7e8;font-style:italic}
+footer{padding:36px 0 60px;font-size:.88rem;color:var(--suave);border-top:1px solid var(--linha)}
+footer strong{color:var(--tinta)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="aviso" id="rascunho" hidden>RASCUNHO, NÃO PUBLICAR: faltam dados em CONFIG (<span id="faltas"></span>).</div>
+
+<header class="topo">
+  <div class="caixa">
+    <span class="etq">Natal 2026 · feito com inteligência artificial, acompanhado por pessoas</span>
+    <h1>O vídeo de Natal em que a família é a vossa.</h1>
+    <p class="sub">Escolhem um dos nossos vídeos e nós pomos lá dentro a vossa família: os rostos, a mesa, a casa. Cada vídeo é feito um a um e visto por nós antes de sair. Veem a prévia e só pagam se gostarem.</p>
+    <p><a class="btn" href="#niveis">Ver os níveis e os preços</a></p>
+    <p class="nota" style="color:#cfdccf">Desde <span data-preco="simples"></span> com IVA. <span data-txt="aviso_curto"></span></p>
+  </div>
+</header>
+
+<main>
+<section id="modelos">
+  <div class="caixa">
+    <span class="etq">1 · Escolham o vídeo</span>
+    <h2>Os nossos vídeos-modelo</h2>
+    <div class="grade">
+      <article class="cartao">
+        <div data-video="pai_natal" data-titulo="O Pai Natal da família"></div>
+        <h3>O Pai Natal da família <span class="nota">· Portugal</span></h3>
+        <p>Noite de consoada: bacalhau, bolo-rei, o presépio no aparador. Batem à porta. É o Pai Natal! A família fica de boca aberta… até ele tirar a máscara e ser o tio. Falado em português de Portugal.</p>
+      </article>
+      <article class="cartao">
+        <div data-video="papai_noel" data-titulo="O Papai Noel da família"></div>
+        <h3>O Papai Noel da família <span class="nota">· Brasil</span></h3>
+        <p>A mesma história na ceia brasileira: peru, farofa e rabanada, a porta aberta para a varanda. Falado em português do Brasil. Para quem tem a família do outro lado do oceano.</p>
+      </article>
+      <article class="cartao">
+        <div data-video="danca" data-titulo="A dança da família"></div>
+        <h3>A dança da família</h3>
+        <p>Mandam uma foto do grupo e a família inteira dança a mesma coreografia, sem falas, com música original. Bom para grupos grandes e para a foto de Natal de todos os anos.</p>
+      </article>
+      <article class="cartao">
+        <div class="semvideo">A vossa ideia</div>
+        <h3>Uma "trend" à vossa escolha</h3>
+        <p>Viram um formato que anda nas redes e querem a vossa versão? Mandem o exemplo. Dizemos se conseguimos fazer, e em que nível cabe. <span class="nota">Não copiamos marcas, personagens nem músicas de terceiros.</span></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="niveis">
+  <div class="caixa">
+    <span class="etq">2 · Escolham o nível · preços com IVA incluído</span>
+    <h2>Quanto do vídeo passa a ser vosso</h2>
+    <div class="grade">
+      <article class="cartao">
+        <span class="etq">Simples</span>
+        <h3>Os vossos rostos no vídeo</h3>
+        <p class="preco"><span data-preco="simples"></span> <small>IVA incluído</small></p>
+        <ul class="lista">
+          <li><strong>2 ou 3 pessoas</strong> da vossa família entram no vídeo-modelo que escolherem</li>
+          <li>A história, o cenário e a música ficam como no modelo</li>
+          <li>O nome da família no cartão final</li>
+          <li>Prévia antes de pagar</li>
+        </ul>
+        <div class="fim">
+          <p><a class="btn cheio" data-conversa="nível Simples" href="#">Pedir por mensagem</a></p>
+        </div>
+      </article>
+
+      <article class="cartao destaque">
+        <span class="etq">Moderado</span>
+        <h3>Os vossos rostos e a vossa casa</h3>
+        <p class="preco"><span data-preco="moderado"></span> <small>IVA incluído</small></p>
+        <ul class="lista">
+          <li>Tudo o que tem o Simples</li>
+          <li><strong>2 cenas mudadas</strong> para ficarem com a vossa cara: quantas pessoas estão à mesa, o que se come, pormenores da casa, outra dança</li>
+          <li>Dizem-nos o que querem mudar; nós mostramos como fica antes de filmar</li>
+          <li>Prévia antes de pagar</li>
+        </ul>
+        <div class="fim">
+          <p><a class="btn cheio" data-conversa="nível Moderado" href="#">Pedir por mensagem</a></p>
+        </div>
+      </article>
+
+      <article class="cartao">
+        <span class="etq">Avançado · "Freedom"</span>
+        <h3>30 segundos para serem livres</h3>
+        <p class="preco"><span data-preco="freedom"></span> <small>IVA incluído</small></p>
+        <ul class="lista">
+          <li>Um vídeo novo, de <strong>até 30 segundos</strong>, escrito para vocês</li>
+          <li>Mandam vídeos, imagens e estilos de que gostam</li>
+          <li><strong>Participam na produção:</strong> aprovam o roteiro, os quadros de cada cena e as cenas, até ao resultado final</li>
+          <li>Inclui 2 rondas de mudanças no roteiro, 1 nos quadros e 1 nas cenas</li>
+        </ul>
+        <div class="fim">
+          <p><a class="btn cheio" data-conversa="nível Avançado Freedom" href="#">Pedir por mensagem</a></p>
+        </div>
+      </article>
+    </div>
+    <p><span class="vagas" data-vagas="total"></span></p>
+    <p class="nota">Encomendar por mensagem não obriga a pagar: o pagamento só é pedido depois de verem e aprovarem a prévia. Em todos os níveis só aparecem adultos, e cada pessoa que aparece dá a sua autorização.</p>
+  </div>
+</section>
+
+<section id="como">
+  <div class="caixa">
+    <span class="etq">Como funciona</span>
+    <h2>Do pedido ao WhatsApp da avó</h2>
+    <ol class="passos">
+      <li><strong>Escrevem-nos</strong> com o vídeo e o nível que querem. Respondemos com o que precisamos: fotos nítidas de cada pessoa e, conforme o nível, as mudanças ou as vossas referências.</li>
+      <li><strong>Cada pessoa autoriza.</strong> Quem aparece no vídeo envia, do seu telemóvel, uma autorização escrita e um áudio curto.</li>
+      <li><strong>Produzimos e mostramos.</strong> Recebem uma prévia com marca de água. No Freedom, aprovam antes o roteiro e os quadros.</li>
+      <li><strong>Aprovam e pagam</strong> por MB WAY, Multibanco ou cartão. Se não gostarem da prévia, não pagam nada.</li>
+      <li><strong>Recebem o vídeo final</strong> e a fatura por e-mail, pronto para o telemóvel.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="prazo">
+  <div class="caixa">
+    <span class="etq">Prazo</span>
+    <h2>Até 72 horas depois de aprovarem tudo</h2>
+    <p>Entregamos o vídeo final em <strong>até 72 horas depois da vossa aprovação total</strong>: quando tivermos as fotos, as autorizações de todas as pessoas e, conforme o nível, as cenas, o roteiro e os quadros aprovados por vós. O tempo que demorarem a responder não conta para as 72 horas.</p>
+    <blockquote><strong>Pedidos perto do Natal podem não chegar a tempo.</strong> Aceitamos pedidos até <span data-txt="fecho_pedidos"></span>. Quem pede nos últimos dias pode receber o vídeo depois do dia 25: dizemos a data prevista antes de começarmos, e podem desistir sem custo.</blockquote>
+    <p class="nota">Trabalhamos com um estúdio pequeno e fazemos um vídeo de cada vez. Quando as vagas acabam, a página avisa.</p>
+  </div>
+</section>
+
+<section id="ia">
+  <div class="caixa">
+    <span class="etq">Sem truques</span>
+    <h2>É feito com inteligência artificial, e dizemo-lo</h2>
+    <p>As imagens, as vozes e a música são criadas com inteligência artificial, no nosso estúdio, e cada vídeo é acompanhado e conferido por uma pessoa antes de sair. Cada vídeo leva o aviso "Feito com IA". Pedimos que não o retirem nem apresentem o vídeo como uma filmagem real.</p>
+    <p>A parecença de um rosto e o pormenor de uma cena não podem ser garantidos ao milímetro. Por isso há sempre uma prévia, e só pagam se a aprovarem.</p>
+  </div>
+</section>
+
+<section id="condicoes">
+  <div class="caixa">
+    <span class="etq">Antes de encomendar</span>
+    <h2>Condições, em português claro</h2>
+    <details open><summary>Quem vende</summary>
+      <p><span data-txt="empresa"></span>, NIF <span data-txt="nif"></span>, <span data-txt="morada"></span>, Portugal. <span data-txt="registo"></span>. Contacto: <a data-email href="#"></a>.</p>
+    </details>
+    <details open><summary>A vossa declaração ao encomendar</summary>
+      <p>Um vídeo com pessoas reais só é feito a pedido expresso de quem encomenda. Antes de começarmos, pedimos que nos enviem esta declaração, por escrito:</p>
+      <blockquote>"Sou maior de idade. Peço expressamente a criação deste vídeo com as fotos, os nomes e as indicações que envio. Tenho o direito de usar esse material, e todas as pessoas que aparecem são adultas, sabem do vídeo e autorizaram-no. Assumo a responsabilidade pelo pedido, pelo que enviei e pelo uso que der ao vídeo."</blockquote>
+      <p>Esta declaração <strong>não substitui</strong> a autorização de cada pessoa que aparece: essa é pedida a cada uma, diretamente (ver abaixo). Recusamos pedidos que exponham, ridicularizem ou enganem alguém, com figuras públicas, marcas ou personagens de terceiros, ou com conteúdo sexual, violento ou político.</p>
+    </details>
+    <details><summary>Fotos e autorização de cada pessoa</summary>
+      <p>Só aparecem adultos. Cada pessoa que aparece envia, do seu telemóvel, uma autorização escrita e um áudio curto; quem encomenda não pode autorizar por outra pessoa, e qualquer uma pode retirar a autorização antes da entrega. As fotos são tratadas no nosso computador, não são enviadas a serviços de inteligência artificial de terceiros, e são apagadas 30 dias depois da entrega. Não publicamos o vosso vídeo nem o usamos como exemplo sem uma autorização à parte de cada pessoa.</p>
+    </details>
+    <details><summary>O que recebem, preço e pagamento</summary>
+      <p>Um ficheiro de vídeo vertical (MP4, 1080×1920, até 30 segundos), enviado por e-mail, para uso pessoal e familiar. Os preços desta página incluem IVA à taxa de 23 % e não há outros custos. O pagamento só é pedido depois de aprovarem a prévia; o vídeo final, sem marca de água, segue depois do pagamento, com a fatura. Mudanças além das incluídas no nível são orçamentadas antes de serem feitas.</p>
+    </details>
+    <details><summary>Prazo</summary>
+      <p>Até 72 horas depois da vossa aprovação total (fotos, autorizações e, conforme o nível, cenas, roteiro e quadros). Pedidos aceites até <span data-txt="fecho_pedidos"></span>; quem pede perto do Natal pode não receber o vídeo a tempo do dia 25. Se falharmos o prazo que vos dissemos, podem desistir sem pagar ou, se já pagaram, receber o valor por inteiro.</p>
+    </details>
+    <details><summary>Direito de desistir (livre resolução)</summary>
+      <p>Até aprovarem a prévia e pagarem, podem desistir a qualquer momento, sem custo. O vídeo é feito de propósito para vós e entregue como conteúdo digital; por isso, no pagamento pedimos que confirmem: <em>"Peço que o meu vídeo seja entregue já, e reconheço que, com a entrega, perco o direito de livre resolução de 14 dias."</em> Enviamos a confirmação por e-mail. Depois da entrega, se o vídeo tiver um defeito (ficheiro que não abre, diferente da prévia aprovada), corrigimos ou devolvemos o valor: os direitos que a lei dá por falta de conformidade mantêm-se.</p>
+    </details>
+    <details><summary>Privacidade</summary>
+      <p>Responsável pelo tratamento: <span data-txt="empresa"></span>. Guardamos as fotos e as autorizações só para fazer o vídeo (as fotos são apagadas em 30 dias; as autorizações ficam como prova), e o nome, o e-mail e os dados da fatura pelo prazo que a lei fiscal exige. O pagamento é feito na página do prestador de pagamentos; não vemos nem guardamos os dados do cartão. Esta página não usa cookies nem ferramentas de seguimento. Podem pedir acesso, correção ou apagamento por e-mail e reclamar à CNPD (cnpd.pt).</p>
+    </details>
+    <details><summary>Reclamações</summary>
+      <p>Escrevam-nos primeiro: respondemos em 5 dias úteis. <a data-href="livro" href="#">Livro de Reclamações eletrónico</a>. Resolução alternativa de litígios de consumo: <span data-txt="ral"></span>. Aplica-se a lei portuguesa, sem prejuízo dos direitos que a lei do consumidor não deixa afastar.</p>
+    </details>
+  </div>
+</section>
+
+<section id="perguntas">
+  <div class="caixa">
+    <span class="etq">Perguntas</span>
+    <h2>O que nos costumam perguntar</h2>
+    <details><summary>Não consigo fazer isto sozinho numa aplicação de IA?</summary><p>Uma imagem ou um clipe solto, sim. Um vídeo com história, as mesmas pessoas reconhecíveis do princípio ao fim, falas, música, legendas e acabamento pede dezenas de tentativas e horas de trabalho. É isso que fazemos por vós, um vídeo de cada vez.</p></details>
+    <details><summary>Os meus filhos podem aparecer?</summary><p>Neste Natal, não: só adultos. Um vídeo de IA com a cara de uma criança pede cuidados que ainda não temos prontos. O primeiro nome pode ser dito ou escrito.</p></details>
+    <details><summary>E se eu não gostar da prévia?</summary><p>Não pagam. No nível Freedom têm ainda as rondas de mudanças incluídas.</p></details>
+    <details><summary>Posso mandar o vídeo a quem quiser?</summary><p>Sim, para uso pessoal e familiar, incluindo as vossas redes sociais. Não para publicidade nem para revenda.</p></details>
+    <details><summary>E se eu quiser uma música conhecida?</summary><p>Não a pomos nós: a música é sempre original. Ao publicar nas redes podem escolher o áudio que quiserem, por vossa conta.</p></details>
+    <details><summary>Ainda vou a tempo do Natal?</summary><p>Depende do dia e da rapidez das autorizações. Dizemos a data prevista antes de começarmos; aceitamos pedidos até <span data-txt="fecho_pedidos"></span>, mas os últimos podem chegar depois do dia 25.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="caixa">
+    <p><strong><span data-txt="marca"></span></strong> é um serviço de <span data-txt="empresa"></span> · NIF <span data-txt="nif"></span> · <span data-txt="morada"></span> · <a data-email href="#"></a></p>
+    <p>Vídeos feitos com inteligência artificial. Personagens originais; qualquer semelhança com pessoas reais é coincidência. <a data-href="livro" href="#">Livro de Reclamações</a> · <a data-href="instagram" href="#">Instagram</a></p>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   UM SÓ LUGAR para preços, vagas, datas e dados da empresa.
+   O dono preenche numa cópia fora do projeto e publica essa cópia.
+   Enquanto houver [campos entre parênteses retos], preços provisórios
+   ou nenhum vídeo de exemplo, a página mostra a faixa "RASCUNHO".
+   Os preços só valem depois da resposta à ficha C2b (docs/decisoes.md).
+   Não há botão de compra: todos os botões abrem uma conversa, e o
+   pagamento é pedido pelo dono depois da prévia aprovada (ficha C3).
+   ============================================================ */
+const CONFIG = {
+  marca: 'Postal Vivo',                      // nome provisório (ficha C4)
+  empresa: '[NOME DA EMPRESA, LDA.]',
+  nif: '[NIF]',
+  morada: '[MORADA DA SEDE]',
+  registo: '[Conservatória e número de matrícula]',
+  email: '[E-MAIL DE CONTACTO]',
+  whatsapp: '',                              // só números, com 351; vazio = usa o e-mail
+  livro: 'https://www.livroreclamacoes.pt/', // trocar pelo link da empresa depois do registo
+  ral: '[ENTIDADE DE RESOLUÇÃO DE LITÍGIOS DE CONSUMO]',
+  instagram: '',
+  fecho_pedidos: 'quarta, 23 de dezembro',   // o dono decide entre 23 e 24
+  aviso_curto: 'Entrega até 72 horas depois de aprovarem tudo; pedidos perto do Natal podem não chegar a tempo.',
+  precos_provisorios: true,                  // passar a false quando a ficha C2b for respondida
+  precos: { simples: 69, moderado: 99, freedom: 149 },
+  vagas: { total: 5 },                       // vídeos que ainda cabem; 0 = "esgotado para este Natal"
+  videos: { pai_natal: '', papai_noel: '', danca: '' } // ficheiros .mp4 ao lado desta página
+};
+
+(function () {
+  const eur = n => n.toFixed(2).replace('.', ',').replace(',00', '') + ' €';
+  document.querySelectorAll('[data-preco]').forEach(e => { e.textContent = eur(CONFIG.precos[e.dataset.preco]); });
+  document.querySelectorAll('[data-txt]').forEach(e => { e.textContent = CONFIG[e.dataset.txt] || ''; });
+  document.querySelectorAll('[data-email]').forEach(e => { e.textContent = CONFIG.email; e.href = 'mailto:' + CONFIG.email; });
+  document.querySelectorAll('[data-href]').forEach(e => { const u = CONFIG[e.dataset.href]; if (u && /^https:\/\//.test(u)) e.href = u; else e.remove(); });
+
+  // Vídeos de exemplo: ficheiro local ou um cartaz enquanto não existe.
+  document.querySelectorAll('[data-video]').forEach(e => {
+    const src = CONFIG.videos[e.dataset.video];
+    if (src) {
+      const v = document.createElement('video');
+      v.className = 'video'; v.src = src; v.controls = true; v.playsInline = true; v.preload = 'metadata';
+      v.setAttribute('aria-label', 'Exemplo: ' + e.dataset.titulo);
+      e.replaceWith(v);
+    } else { e.className = 'semvideo'; e.textContent = 'Exemplo de "' + e.dataset.titulo + '" em preparação'; }
+  });
+
+  // De onde veio a visita (só as marcas utm_ do próprio endereço; nada de dados pessoais).
+  const utm = [];
+  for (const [k, v] of new URLSearchParams(location.search)) if (/^utm_(source|content)$/.test(k)) utm.push(v.replace(/[^\w-]/g, '').slice(0, 30));
+  const origem = utm.length ? ' (vim de: ' + utm.join(' ') + ')' : '';
+
+  // Todos os botões abrem uma conversa: WhatsApp se houver número, senão e-mail.
+  const conversa = assunto => {
+    const texto = 'Olá! Quero um vídeo de Natal: ' + assunto + '.' + origem;
+    return /^\d{9,15}$/.test(CONFIG.whatsapp)
+      ? 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(texto)
+      : 'mailto:' + CONFIG.email + '?subject=' + encodeURIComponent(CONFIG.marca + ': ' + assunto) + '&body=' + encodeURIComponent(texto);
+  };
+  document.querySelectorAll('[data-conversa]').forEach(e => { e.href = conversa(e.dataset.conversa); });
+
+  // Vagas.
+  const esgotado = !(CONFIG.vagas.total > 0);
+  document.querySelectorAll('[data-vagas]').forEach(e => {
+    const n = CONFIG.vagas[e.dataset.vagas];
+    if (n > 0) e.textContent = n === 1 ? 'Resta 1 vaga para este Natal' : 'Restam ' + n + ' vagas para este Natal';
+    else { e.textContent = 'Esgotado para este Natal'; e.classList.add('zero'); }
+  });
+  if (esgotado) document.querySelectorAll('#niveis [data-conversa]').forEach(e => { e.textContent = 'Entrar na lista de janeiro'; e.classList.add('claro'); e.href = conversa('lista de janeiro'); });
+
+  // Faixa de rascunho.
+  const faltas = [];
+  for (const k of ['empresa', 'nif', 'morada', 'registo', 'email', 'ral']) if (/^\[/.test(CONFIG[k])) faltas.push(k);
+  if (CONFIG.precos_provisorios) faltas.push('preços por aprovar (ficha C2b)');
+  if (!Object.values(CONFIG.videos).some(Boolean)) faltas.push('vídeos de exemplo');
+  if (faltas.length) { document.getElementById('faltas').textContent = faltas.join(', '); document.getElementById('rascunho').hidden = false; }
+  else document.querySelector('meta[name=robots]').remove();
+})();
+</script>
+</body>
+</html>

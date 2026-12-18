@@ -1,5 +1,7 @@
 # Modelo 3 de Natal: "Recado do Pai Natal" (roteiro de produção)
 
+> **Estado (2026-12-18): guardado, fora da venda deste Natal.** O dono decidiu que tudo o que se vende é personalizado com a família do cliente; um vídeo sem pessoas do cliente deixou de ser produto. Pode voltar como base de um pedido Freedom.
+
 Escrito em 2026-12-18 para o Sprint de Natal em combos. É o modelo "pronto a enviar" pensado para Portugal: o Pai Natal olha para a câmara e deixa um recado à família. Vende sem foto de ninguém, por isso não passa pelas regras de fotos de pessoas (decisão N4). Personagem original, inventado e adulto; nenhuma marca, logo ou texto na imagem.
 
 **História em uma linha:** na oficina, o Pai Natal levanta os olhos da lista, reconhece quem está a ver, diz que tem um recado especial para aquela família, elogia o ano e despede-se até à noite de Natal.
