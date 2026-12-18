@@ -30,12 +30,22 @@ export interface Plano {
   noFilme?: number;
   /** Pessoas quase imóveis: rosto pequeno pesa menos. */
   parado?: boolean;
+  /** Como o plano começa, para a comparação com o fim do anterior. */
+  comeca?: string;
+  /** Estado de cada pessoa e objeto (pose, mãos, roupa, luz, direção). */
+  continuidade?: Record<string, string>;
+  /** O que liga o plano ao seguinte e se o seguinte nasce do último quadro real dele. */
+  corte?: string;
+  /** Quadro real em que o trecho usado termina, quando o clipe já existe; é ele que se compara com o plano seguinte. */
+  ultimo?: string;
 }
 export interface PedidoAuditoria {
   pedido: string; historia: string; comum: string; pessoas: Record<string, string>;
   /** Altura do vídeo gerado, em pixels. */
   alturaVideo: number;
   quadros: Quadro[]; planos: Plano[];
+  /** Porta 1 também descreve cada corte, um a um: fim de um plano contra o começo do seguinte. */
+  cortes?: boolean;
 }
 
 export interface Descricao { alvo: string; texto: string }
@@ -48,12 +58,14 @@ export interface Resposta { parte: Parte; descricoes: Descricao[]; achados: Acha
 export const sha = (b: string | Buffer) => createHash('sha256').update(b).digest('hex');
 export const shaPedido = (p: PedidoAuditoria) => sha(JSON.stringify(p));
 
+const quadrosDe = (x: Plano) => (x.ultimo ? [...x.quadros, x.ultimo] : x.quadros);
+
 /** Acha erros de digitação no pedido antes de gastar revisão. */
 export function conferirPedido(p: PedidoAuditoria): void {
-  const ids = new Set(p.quadros.map((q) => q.id)), usados = new Set(p.planos.flatMap((x) => x.quadros));
+  const ids = new Set(p.quadros.map((q) => q.id)), usados = new Set(p.planos.flatMap(quadrosDe));
   if (ids.size !== p.quadros.length || new Set(p.planos.map((x) => x.id)).size !== p.planos.length) throw new Error('pedido: id repetido');
   if (!p.planos.length) throw new Error('pedido: sem planos');
-  for (const x of p.planos) for (const q of x.quadros) if (!ids.has(q)) throw new Error(`plano ${x.id}: quadro ${q} não existe`);
+  for (const x of p.planos) for (const q of quadrosDe(x)) if (!ids.has(q)) throw new Error(`plano ${x.id}: quadro ${q} não existe`);
   for (const q of p.quadros) for (const n of q.pessoas) if (!p.pessoas[n]) throw new Error(`quadro ${q.id}: pessoa ${n} não existe`);
   for (const id of ids) if (!usados.has(id)) throw new Error(`quadro ${id}: nenhum plano usa`);
 }
@@ -63,12 +75,14 @@ export interface Par { alvo: string; de: string; ate: string }
 export const pares = (p: PedidoAuditoria): Par[] => p.planos.flatMap((x) => x.quadros.slice(1).map((ate, i) => ({ alvo: `${x.id}: ${x.quadros[i]}>${ate}`, de: x.quadros[i]!, ate })));
 /** Fim de um plano e começo do seguinte. Plano sem quadros é feito no PC; o mesmo quadro dos dois lados não tem emenda a olhar. */
 export const emendas = (p: PedidoAuditoria): Par[] => p.planos.slice(1).flatMap((b, i) => {
-  const a = p.planos[i]!, de = a.quadros.at(-1), ate = b.quadros[0];
+  const a = p.planos[i]!, de = a.ultimo ?? a.quadros.at(-1), ate = b.quadros[0];
   return de && ate && de !== ate ? [{ alvo: `${a.id}|${b.id}`, de, ate }] : [];
 });
+/** Cada corte do filme, com ou sem imagem: a porta 1 os lê um a um quando o pedido manda. */
+export const cortes = (p: PedidoAuditoria): string[] => p.planos.slice(1).map((b, i) => `${p.planos[i]!.id}|${b.id}`);
 /** Tudo o que cada parte tem de descrever. Faltou um, a porta não abre. */
 export const alvos = (p: PedidoAuditoria): Record<Parte, string[]> => ({
-  roteiro: p.planos.map((x) => x.id),
+  roteiro: [...p.planos.map((x) => x.id), ...(p.cortes ? cortes(p) : [])],
   quadros: p.quadros.map((q) => q.id),
   movimento: [...pares(p), ...emendas(p)].map((x) => x.alvo),
 });

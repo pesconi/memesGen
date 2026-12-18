@@ -98,3 +98,85 @@ Planos 1, 2, 4, 9 e 10: 6,9 s no filme, 16 s gerados.
 - O plano 2 tem fala e usa o modelo com voz fixa, hoje cadastrado só em 720p. Se ele não aceitar 1080p, fica em 720p, e a conta cai 0,23.
 - **Voz:** a mesma já aprovada pelo dono. O tom mais seco se pede no texto. Só muda se, no teste, ela não servir ao "Sossega."
 - O programa só libera esses cinco planos, com a frase do dono, as palavras dele ao aprovar as imagens e o laudo do auditor.
+
+## 5. O filme inteiro, antes de gastar (2026-12-18)
+
+O dono, ao aprovar a prova: "Mudou de nível, agora o que vai dizer se é viável ou não é a continuidade entre as cenas". Esse é o critério daqui em diante. **Nada foi gasto nesta etapa.** Corte a corte: `fragil-continuidade.md`. Prévia: `python scripts/fragil-previa.py` (28 s, só recortes feitos no PC e os trechos já pagos).
+
+### O que os trechos aprovados mostram e o texto antigo não dizia
+
+| Trecho | O que se vê | O que mudou nos outros planos |
+|---|---|---|
+| 1 | o adesivo FRÁGIL está na face da frente | no triciclo e na porta, essa face fica virada para longe |
+| 4 | etiqueta parda à direita; pano do reboque é cinza | etiqueta sempre à direita; pano cinza no 19 |
+| 1 a 10 | luz âmbar mais forte à esquerda | regra para todos |
+| 9 | gola deitada; cabelo curto; ninguém atrás do cliente | o 16 precisa de gola deitada e cabelo mais curto: conserto antes do vídeo dele |
+| 10 | a tampa na mão direita dele, à esquerda da tela | é desse lado que o braço a agarra (7) e que o cliente olha (9b) |
+
+### As passagens difíceis
+
+| Passagem | Solução |
+|---|---|
+| A tampa levanta e ele se ergue | 7 e 8 viraram **uma tomada só, sem corte**: começa nos olhos pela fresta e chega ao primeiro quadro real da descida. O braço do Papai Noel agarra a tampa na montagem |
+| Olhos abertos na descida | o clipe pago tinha mais: volta a olhar para nós no fim. O trecho aprovado entra inteiro, com mais 0,8 s depois. Com o plano novo, passa de 1 s seguido de olhos abertos |
+| Ele se abaixa antes de a tampa fechar | plano novo, 9b: nasce do último quadro real da descida; a sombra cai, ele olha para trás e se abaixa; a parede vermelha cobre a tela e o corte some nela |
+| Mesma caixa e roupa na entrega | 16 e 18 são a mesma tomada de 4 s; caixa, fita, etiqueta e lados fixados na tabela |
+| A outra caixa | fita verde-escura, para não se confundir com a do cliente; coberta pelo pano cinza desde o 4 |
+
+**Sinal só nosso, proposto:** o forro do casaco é de **chita florida**. Com o casaco fechado não aparece, então nada do que foi aprovado muda. Vê-se quando a barra varre a tela (3), numa fresta na porta (13) e na borda da prancheta (17).
+
+### O que o auditor passou a fazer
+
+Pedido com `cortes: true`: a porta 1 descreve também cada corte, fim de um plano contra o começo do seguinte, item por item, e não abre se faltar um. Com clipe já pago, `ultimo` aponta o quadro real em que o trecho termina, e é ele que se compara.
+
+**Porta 1, no filme inteiro.** Primeira leitura: 2 graves (o giro do 3 não cabia em meio segundo; no 7, a IA teria de inventar a luva que pega a tampa) e 24 médios. Corrigidos os graves e os médios que eram de texto. Segunda leitura, por outro agente, com o texto novo e os 19 cortes da prévia lado a lado (rosto do cliente coberto): **nenhum grave**, 22 médios. Destes, os que eram da prévia ou do texto foram ajustados depois, sem terceira leitura; os de imagem viraram exigência do pedido de cada quadro. Os planos 3, 5, 6 e 11 a 20 ainda passam pelas portas 2 e 3 quando tiverem imagem.
+
+Prévia conferida nos 672 quadros: todo salto de imagem cai num corte ou num gesto previsto (a varrida, a tampa, a porta, o clarão); em 2 para 3, 7 para 9 e 9 para 9b as duas pontas são quase a mesma imagem. Cinco falas ainda não têm voz gravada e aparecem como legenda.
+
+## 6. A conta, com o preço medido aqui
+
+Medido nesta produção: 2,84 US$ em 59 imagens e 4,97 em vídeo (7 clipes para 5 planos, mais 0,03 para conferir a fala). Daí saem três números: **0,235 US$ por segundo** em 1080p e 0,157 em 720p; **repetição multiplica o vídeo por 1,5** (4,94 pagos contra 3,29 se tudo saísse de primeira); **cada imagem final custou 0,32** (1,92 US$, sem os desenhos de personagem, para 6 imagens).
+
+### Etapa 1: a prova de continuidade
+
+Quatro cenas seguidas, 8,5 s: a tampa levanta e ele se ergue (7) > ri (9, pago) > se abaixa (9b) > a tampa fecha (10, pago).
+
+| | US$ |
+|---|---|
+| Imagem do 7: 4 versões, 0,16; com consertos | até 0,50 |
+| Vídeo: 7 (4 s) 0,94 + 9b (3 s) 0,71 | 1,65 |
+| Uma repetição, a mais cara | 0,94 |
+| **Teto** | **0,50 em imagens e 2,60 em vídeo: 3,10** |
+
+**Passa se**, vendo as quatro cenas em sequência, não houver nenhuma troca visível de roupa, cabelo, objeto, luz ou lugar, com no máximo uma repetição. Se não passar, o filme para aqui.
+
+Ordem: 9b primeiro (não precisa de imagem nova: nasce do clipe pago), depois a imagem do 7, auditor, e o 7.
+
+**Frase para o dono colar:** "Libero o envio das minhas fotos e dos trechos já feitos do Frágil para a fal.ai, para a prova de continuidade: até US$ 0,50 em imagens e até US$ 2,60 em vídeo. Se o auditor não achar nada grave na imagem nova, pode seguir direto para o vídeo."
+
+### Etapa 2: o resto do filme, só se a prova passar
+
+| | US$ |
+|---|---|
+| 5 planos de ação em 1080p (3, 5, 6, 19, 20) | 3,53 |
+| 4 detalhes em 720p (11, 12, 14, 15) | 1,88 |
+| 2 planos com fala em 720p (13, 17) e as falas por cima, 5 s | 1,73 |
+| Cliente: 16 e 18, 4 s em 1080p | 0,94 |
+| Vídeo de primeira | 8,08 |
+| **Vídeo com a repetição medida (1,5)** | **12,10** |
+| 11 imagens a 0,32 (10 novas e o conserto da 16) | 3,50 |
+| **Esperado** | **cerca de 15,60** |
+
+**Filme pronto: cerca de 26 US$** (7,81 já gastos, até 3,10 na prova, 15,60 no resto), contra os 22 calculados no começo.
+
+### Cada cliente seguinte
+
+| | De primeira | Com a repetição medida |
+|---|---|---|
+| Vídeo: 7, 9, 9b e 16/18, 14 s em 1080p | 3,29 | 4,94 |
+| 3 imagens (7, 9 e 16) | 0,48 | 1,14 |
+| Voz com o nome e as manias, 5 s | 0,79 | 1,18 |
+| Conferir a fala | 0,03 | 0,03 |
+| **Total** | **4,59** | **7,29** |
+
+**Os 6,60 não valem mais: use 7,30.** Só chegam perto porque 7 e 8 viraram uma tomada e 16 e 18, outra; com um clipe por plano seriam cerca de 8,70. As imagens do cliente saíram mais caras que a média (0,38 cada), e é esse número que está na tabela. Com os clipes do cliente em 720p a conta cai para cerca de 5,65, mas a qualidade teria de ser comparada. Ninguém mediu ainda um segundo cliente: 7,30 é projeção com preços reais, não resultado.

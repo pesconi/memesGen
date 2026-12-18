@@ -95,12 +95,20 @@ ${GRAVIDADE}
 
 ${FORMATO}`;
 
+/** Acréscimo da porta 1 quando o pedido manda ler os cortes um a um. */
+export const AUDITAR_CORTES = `Neste pedido, os alvos também incluem cada corte, no formato "A|B" (fim do plano A contra o começo do plano B). Um plano sozinho pode estar certo e o corte, errado: é o corte que se julga aqui.
+
+Para cada "A|B", em "descricoes", ponha lado a lado o fim de A ("Como termina" e o estado) e o começo de B ("Como começa" e o estado), item por item: lugar; pose de cada um; cada mão; caixa (tamanho, tampa, laço, etiqueta, adesivo); triciclo; roupa e cabelo; cor e lado da luz; direção do movimento; o que liga os dois.
+- Diferença sem causa vista na tela ou ouvida, e sem algo que cubra a passagem, é achado, com alvo "A|B".
+- Corte que diz nascer do último quadro real: as duas pontas têm de ser a mesma imagem. Corte limpo: mudam o lugar ou o tamanho, e há um motivo.
+- Uma pessoa ou um objeto que estava à vista e some, ou aparece, precisa de explicação.`;
+
 /** O pedido em texto, para o revisor. Sem histórico, nota de conferência nem nome de arquivo. */
 export function textoPedido(p: PedidoAuditoria): string {
   const plano = (q: string) => p.planos.filter((x) => x.quadros.includes(q)).map((x) => x.id).join(' e ');
   return [
     '# O pedido', '', '## História', '', p.historia, '', '## Vale para tudo', '', p.comum, '', '## Pessoas', '', ...Object.entries(p.pessoas).map(([n, d]) => `- ${n}: ${d}`),
-    '', '## Planos, na ordem', '', ...p.planos.flatMap((x) => [`### Plano ${x.id} (${x.segundos} s${x.noFilme ? `, aparados para ${x.noFilme} s na montagem` : ''})`, '', `- Ação: ${x.acao}`, `- Quadros dados à IA, em ordem: ${x.quadros.join(' > ') || 'nenhum, feito no computador'}`, ...(x.movimento ? [`- Texto dado à IA: ${x.movimento}`] : []), `- Como termina: ${x.saida || 'não diz'}`, '']),
+    '', '## Planos, na ordem', '', ...p.planos.flatMap((x) => [`### Plano ${x.id} (${x.segundos} s${x.noFilme ? `, aparados para ${x.noFilme} s na montagem` : ''})`, '', ...(x.comeca ? [`- Como começa: ${x.comeca}`] : []), `- Ação: ${x.acao}`, `- Quadros dados à IA, em ordem: ${x.quadros.join(' > ') || 'nenhum, feito no computador'}`, ...(x.movimento ? [`- Texto dado à IA: ${x.movimento}`] : []), `- Como termina: ${x.saida || 'não diz'}`, ...(x.continuidade ? [`- Estado: ${Object.entries(x.continuidade).map(([k, v]) => `${k}: ${v}`).join(' | ')}`] : []), ...(x.corte ? [`- Corte para o seguinte: ${x.corte}`] : []), '']),
     '## Quadros', '', ...p.quadros.map((q) => `- ${q.id} (plano ${plano(q.id)}; ${q.pessoas.join(', ') || 'só cenário, ninguém'}): ${q.pedido}`), '',
   ].join('\n');
 }

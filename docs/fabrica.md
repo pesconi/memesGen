@@ -312,6 +312,7 @@ Pedido do dono: erro visível não pode chegar à produção do vídeo, porque r
 1. `scripts/cobrir-rostos.ps1` cobre os rostos no PC e mantém cabelo, corpo e cenário. Achou menos rostos do que o pedido tem: o quadro não segue. Depois de cobrir, procura de novo. **Uma pessoa ainda olha a folha de cópias antes do envio:** de perfil, a primeira versão deixou ponta de nariz e boca à mostra, e o programa não percebeu.
 2. O revisor recebe só a pasta `revisor/`. Primeiro descreve cada imagem sem saber o que foi pedido; depois lê o pedido e compara.
 3. Cada achado traz quadro, o que se vê, por que estraga o vídeo, gravidade e o conserto mais barato (computador, roteiro ou imagem nova).
+   Com `cortes: true` no pedido, a porta 1 também descreve cada corte (fim de um plano contra o começo do seguinte), e `ultimo` aponta o quadro real em que um clipe já pago termina.
 4. O programa recusa resposta que pulou um quadro, soma as rodadas e grava `laudo.json` (para a trava) e `laudo.md` (para uma pessoa).
 
 | Comando | O que faz |
