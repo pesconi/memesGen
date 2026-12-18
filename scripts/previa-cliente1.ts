@@ -28,7 +28,7 @@ if (import.meta.main) {
       const [e, d] = c.metades.map((m) => caminho(m[qual]!));
       ffmpeg('-i', terraco, '-i', e!, '-i', d!, '-filter_complex',
         `[0]${encher},gblur=20[f];[1]scale=${W / 2}:-2[e];[2]scale=${W / 2}:-2[d];[e][d]hstack[g];[f][g]overlay=0:(H-h)/2`, '-frames:v', '1', saida);
-    } else ffmpeg('-i', c[qual] ? caminho(c[qual]) : terraco, '-vf', encher, '-frames:v', '1', saida);
+    } else ffmpeg('-i', c[qual] ?? c.primeiro ? caminho((c[qual] ?? c.primeiro)!) : terraco, '-vf', encher, '-frames:v', '1', saida);
     return saida;
   };
   const faltam = clipes.flatMap((c) => (c.metades ?? [c]).flatMap((m) => [m.primeiro, m.ultimo])).filter((x) => x && !existsSync(caminho(x)));

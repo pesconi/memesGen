@@ -263,6 +263,9 @@ Nasceu da auditoria do vídeo-prova de Natal (`projetos/natal/auditoria-v2.md`).
 ### 5.2 Em cada quadro-chave, antes de pagar vídeo
 
 - **Contar mãos e braços:** duas e dois por pessoa, cada mão ligada a um braço que se vê ou que cabe atrás do corpo. Olhar as quatro bordas do quadro.
+- **Onde os pés tocam:** os dois pés no chão do lugar, na frente de muretas, móveis e grades, com sombra de contato; ou o corpo cortado só pela borda do quadro. Nunca cortado por um objeto do fundo, nem em cima ou atrás dele. Conferir **olhando** recortes do pescoço para baixo, sem rosto: a contagem automática de pessoas e mãos não vê isso. Corpo certo vale mais que fundo igual.
+- **O fundo tem chão?** Antes de gerar, ver se a imagem de fundo tem piso livre onde a pessoa vai pisar. Sem piso, o modelo põe a pessoa atrás do que houver.
+- **Cabelo igual ao do retrato:** em todo quadro, comparar cabelo, óculos e barba com o retrato aprovado. `scripts/cabelo-cliente1.py` mede o cabelo no topo da cabeça sem mostrar a imagem: queda de mais de 0,25 no valor "escuro" em relação aos outros quadros da pessoa reprova (só para cabelo mais escuro que a pele).
 - **Pôr os quadros vizinhos lado a lado** e conferir: mesma roupa e mesmo gorro em cada personagem; mesmos objetos na mesa, na mesma contagem; mesma luz; a pessoa no mesmo lugar ou num lugar que o plano explica.
 - **Câmera:** dois quadros do mesmo clipe têm a mesma câmera ou quase. Movimento de câmera não se imita recortando um quadro parado.
 - **Rosto de cliente:** feito das fotos originais, com 250 px ou mais de altura em 720p. Abaixo disso o modelo de vídeo redesenha o rosto.

@@ -16,6 +16,8 @@ export interface Clipe extends Pontas {
   /** Por que o corte de saída não aparece: clarão, faísca ou gesto que continua. */
   saida: string;
   movimento?: string;
+  /** Por que este plano dispensa o último quadro; sem isso, os dois são obrigatórios. */
+  fimLivre?: string;
   /** Feito na montagem, sem geração. */
   noPC?: boolean;
   /** Duas gerações lado a lado, juntadas na montagem. */
@@ -56,6 +58,7 @@ export function conferir(p: Plano): string[] {
     for (const x of pontas(c)) {
       if (x.segundosPagos < c.ate - c.de) erros.push(`${c.id}: paga ${x.segundosPagos} s para usar ${(c.ate - c.de).toFixed(2)}`);
       for (const id of [x.primeiro, x.ultimo]) {
+        if (id === null && x === c && c.fimLivre && c.primeiro) continue;
         if (id && q.has(id)) usados.add(id);
         else if (!id?.startsWith('cenario/')) erros.push(`${c.id}: quadro ${id} não existe`);
       }
@@ -75,11 +78,22 @@ export function custo(p: Plano, r: Resolucao) {
   return { preparo, quadros, video, total: preparo + quadros + video };
 }
 
-/** Todo quadro é uma edição do mesmo fundo: sem isso, o céu e os prédios mudavam entre o começo e o fim do plano (v1). */
-const FUNDO = 'Edit picture 1: keep that place exactly as it is, same camera, same framing, same sky and clouds, same buildings, same floor, same light, and only add the people in front of it.';
+/**
+ * Todo quadro é uma edição do mesmo fundo, para o céu e os prédios não mudarem entre o começo e o fim do plano.
+ * Mas corpo certo vale mais que fundo igual: só com "mantenha o lugar", o modelo pôs as pessoas atrás da mureta.
+ */
+const FUNDO = {
+  perto: 'Picture 1 is the view far behind the people: same camera, same sky, same buildings, same light. The people are in the foreground, in front of everything in it; their bodies go on down and are cut only by the bottom edge of the picture. No wall, floor or building covers any part of a body.',
+  inteiro: 'Picture 1 is the place: same camera, same sky, same buildings, same low stone wall, same paved floor, same light. The people are on the paved rooftop floor, well in FRONT of the low stone wall, between the wall and the camera: the wall is seen behind their legs, never over them, and nobody is on the wall or beyond it. Boots are fully visible on the paving, in the lower fifth of the picture, with soft contact shadows.',
+};
+const CABECA = 'Every head is complete and bare inside the picture, with all of its hair, same hairline, length, texture and color as in that person\'s portrait.';
+
 const PERTO = 'The bottom edge of the picture cuts the bodies just below the chest; waist, legs and boots are out of the picture. Each head, hair included, is about one fifth of the picture height.';
 function enquadramento(x: Quadro): string {
-  if (x.enquadramento === 'inteiro') return 'One single continuous photograph, not a collage, no panels, no dividing lines. The three stand side by side on the same floor with small gaps between them, the one in the middle at the center of the picture; a strip of empty background stays visible at the left edge and at the right edge, nobody touches the edges. Tops of the heads at one third of the picture height, boots near the bottom edge, all visible.';
+  if (x.enquadramento === 'inteiro') {
+    const onde = x.pessoas.length === 3 ? 'The three stand side by side on the same floor with small gaps between them, the one in the middle at the center of the picture' : 'The two are side by side, one at one third and the other at two thirds of the picture width';
+    return `One single continuous photograph, not a collage, no panels, no dividing lines. Full bodies, from the hair to the boots. ${onde}; nobody touches the left or right edge. Tops of the heads at about one quarter of the picture height.`;
+  }
   if (x.pessoas.length === 1) return `Medium close-up of one single person standing one meter from the camera. This person appears only once; everything else in the picture is the empty place. ${PERTO}`;
   return `Medium close-up of two people standing one meter from the camera, close together, one head at one third and the other at two thirds of the picture width, faces and raised arms complete inside the picture. ${PERTO}`;
 }
@@ -89,7 +103,7 @@ export function textoDoQuadro(p: Plano, x: Quadro): string {
   const quem = x.pessoas.map((i) => `${i} is ${p.pessoas[i]}.`).join(' ');
   const conta = n ? `Exactly ${n} ${n > 1 ? 'people' : 'person'} and exactly ${x.maos} ${x.maos > 1 ? 'hands' : 'hand'} visible in the whole picture.` : '';
   const vivo = n && !x.parado ? 'Caught in the middle of a movement, never standing still like a statue.' : '';
-  return [n ? FUNDO : '', n ? enquadramento(x) : '', x.prompt, vivo, quem, conta, n ? p.identidade : '', n ? p.comum : 'Photorealistic, vertical 9:16, no text, no logos.'].filter(Boolean).join(' ');
+  return [n ? FUNDO[x.enquadramento] : '', n ? enquadramento(x) : '', x.prompt, vivo, quem, conta, n ? `${p.identidade} ${CABECA}` : '', n ? p.comum : 'Photorealistic, vertical 9:16, no text, no logos.'].filter(Boolean).join(' ');
 }
 
 if (import.meta.main) {

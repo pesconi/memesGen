@@ -23,8 +23,8 @@ Música a 130 batidas por minuto: uma batida tem 0,46 s e um compasso, 1,85 s. T
 | Plano | Tempo | Uma ação | Começa em → termina em | Por que o corte de saída funciona |
 |---|---|---|---|---|
 | **A** | 0 a 2,8 | O terraço vazio; a coluna acende aos 0,9 s e cresce. **Feito no PC, sem custo** | terraço → clarão | o **clarão** cobre a tela, na batida |
-| **B** | 2,8 a 6,5 | 1º chamado: **P1 e P5**, de emblema aceso, correm para a câmera e saem pela direita | B1 → rua vazia | **clarão** do 2º chamado, vindo da direita, por onde eles saíram |
-| **C** | 6,5 a 10,2 | 2º chamado: **P3 e P4** decolam e saem por cima | C1 → laje vazia | **clarão** do 3º chamado, vindo do alto, por onde eles saíram |
+| **B** | 2,8 a 6,5 | 1º chamado: **P1 e P5**, de emblema aceso, correm para a câmera e saem pela direita | B1 → fim livre | **clarão** do 2º chamado, vindo da direita, por onde eles saíram |
+| **C** | 6,5 a 10,2 | 2º chamado: **P3 e P4** decolam e saem por cima | C1 → fim livre | **clarão** do 3º chamado, vindo do alto, por onde eles saíram |
 | **D** | 10,2 a 13,8 | 3º chamado: as **faíscas** envolvem **P2 e P6** até encher a tela | D1 → só faíscas | **faíscas** postas no PC cobrem o corte dos dois lados |
 | **E** | 13,8 a 18,5 | As faíscas se abrem e **P6** já dança sozinha. **Entra o grave** (14,8). **P5** entra correndo, no passo, e dançam juntos | E1 → E2 | os dois erguem a mão e **olham para cima** |
 | **F** | 18,5 a 23,1 | **P3 e P4** descem do alto, pousam na batida e já saem dançando | F1 → F2 | P3 **aponta para a esquerda**, para onde o fundo anda |
@@ -93,11 +93,11 @@ Só existe uma foto, de 1271x715, com um ângulo e uma expressão por pessoa. Al
 
 | Plano | Primeiro | Último | Mãos que têm de aparecer |
 |---|---|---|---|
-| B | B1: P1 e P5 arrancando, punhos no peito | rua vazia | 4 |
-| C | C1: P3 e P4 armando o salto, punhos no peito | laje vazia | 4 |
+| B | B1: P1 e P5 arrancando, punhos no peito | livre | 4 |
+| C | C1: P3 e P4 saltando, punhos no peito | livre | 4 |
 | D | D1: P2 e P6, faíscas nas mãos | só faíscas | 4 |
 | E | E1: P6 sozinha, à direita | E2: P5 e P6, mão direita no alto | 1; 2 |
-| F | F1: P3 e P4 descendo, no alto do quadro | F2: P3 aponta, P4 pula | 4; 3 |
+| F | F1: P3 e P4 logo acima do chão, corpo inteiro | F2: P3 no passinho, aponta; P4 pula | 4; 4 |
 | G | G1: P2 na onda, à direita | G2: P1 e P2, punho direito no alto | 2; 2 |
 | H, esquerda | H1e: P1, P2, P3, punho direito no alto | H2e: a pose da foto | 6; 6 |
 | H, direita | H1d: P4, P5, P6, punho direito no alto | H2d: a pose da foto | 6; 6 |
@@ -108,21 +108,27 @@ Só existe uma foto, de 1271x715, com um ângulo e uma expressão por pessoa. Al
 - **Mais atenção:** braço cruzado do P4 (H2d), mãos do P1 na cintura (H2e).
 - Antes de mostrar ao dono: lista 5.2 de `docs/fabrica.md` em **todos** os quadros. Como fotos de clientes não vão ao Claude, mãos e bordas são contadas no PC e pelo dono.
 
-### Storyboard feito (2026-12-18, 2,50 US$)
+### Storyboard: primeira entrega reprovada pelo dono (2026-12-18, 2,50 US$)
 
-| Quadro | Versão | Quadro | Versão |
-|---|---|---|---|
-| B1 | 2 | G1 | 5 |
-| C1 | 3 | G2 | 3 |
-| D1 | 2 | H1e | 5 |
-| E1 | 3 | H2e | 4 |
-| E2 | 6 (**refazer:** as duas pessoas ficaram baixas) | H1d | 5 |
-| F1 | 4 | H2d | 2 |
-| F2 | 3 | | |
+> "Nessa imagem o P4 aparece sem cabelo."
 
-- **O que funcionou:** pedir cada quadro como **edição do mesmo fundo** vertical e nítido. Na primeira rodada o céu e os prédios mudavam entre o começo e o fim do plano; agora o céu coincide de 0,98 a 1,00.
-- **O que falhou no caminho:** intrusos nas bordas, pessoa repetida, lados trocados e imagem dividida em painéis. Nenhum desses ficou na versão escolhida.
-- **A vigiar no vídeo:** em F, as pessoas crescem bastante do primeiro para o último quadro; em H1e, P2 ergue os dois punhos.
+> "em todas as imagens eles aparecem com as pernas atrás do fundo, isso vai ser um problema para o vídeo?"
+
+Sim, seria: o vídeo parte desses quadros. **Causa:** não houve colagem; as imagens já saíram assim do Seedream. O fundo do terraço tinha a mureta quase no pé do quadro e nenhum chão nas pontas, e o texto mandava mantê-lo exatamente como estava. Sem onde pisar, as pessoas foram parar atrás ou em cima da mureta. Na primeira rodada, sem essa ordem, os pés estavam certos.
+
+**O que mudou:**
+- **Fundos novos, feitos no PC** (`scripts/fundos-cliente1.py`): com chão em metade do quadro para corpo inteiro; sem mureta nem chão para os planos próximos.
+- **Regra em todo texto:** pés no chão, na frente da mureta, com sombra; ou corpo cortado só pela borda de baixo.
+- **Plano F de corpo inteiro:** o pouso e o passinho aparecem.
+- **Cabelo medido** em todo quadro (`scripts/cabelo-cliente1.py`). P4 dá de 0,92 a 1,00 nas outras versões e 0,47 no quadro reprovado.
+
+| Quadro | Situação |
+|---|---|
+| B1 | fica a versão 2: corpo cortado pela borda |
+| C1, D1 | trocados sem custo pela versão 1: em C1, corpo inteiro acima do chão, na frente da mureta; em D1, cortado pela borda |
+| E1, E2, F1, F2, G1, G2, H1e, H2e, H1d, H2d | **refazer** com os fundos novos: 10 x 0,04 = 0,40 US$, mais 0,02 para ampliar o terraço |
+
+E1 e F2 tinham corpo certo, mas precisam do mesmo fundo do seu par. B e C ficam só com o primeiro quadro: o fundo deles não é idêntico ao do cenário vazio, e o corte cai no clarão.
 
 ## Música
 

@@ -29,7 +29,7 @@ test('cliente 1: recusa plano picado, corte sem motivo, fora da batida e rosto s
 test('cliente 1: cada quadro diz quantas mãos aparecem, e só a pose final fica parada', () => {
   const p = ler();
   const texto = (id: string) => textoDoQuadro(p, p.quadros.find((x) => x.id === id)!);
-  assert.match(texto('F2'), /Exactly 2 people and exactly 3 hands visible/);
+  assert.match(texto('F2'), /Exactly 2 people and exactly 4 hands visible/);
   assert.match(texto('H2e'), /Exactly 3 people and exactly 6 hands visible/);
   assert.match(texto('H1e'), /never standing still/);
   assert.doesNotMatch(texto('H2e'), /never standing still/);
@@ -49,4 +49,11 @@ test('cliente 1: o envio em 1080p cobra o mesmo preço do plano', () => {
   const m = MODELOS.kling4hd!;
   assert.equal(custoEstimado(m, 1, false), p.precos.kling4_1080p);
   assert.deepEqual(m.corpo({ img: 'a', fim: 'b', prompt: 'x', seg: 5, audio: false }), { start_image_url: 'a', end_image_url: 'b', prompt: 'x', duration: 5, resolution: '1080p' });
+});
+
+test('cliente 1: de corpo inteiro, todos pisam na frente da mureta; último quadro só falta com motivo', () => {
+  const p = ler();
+  for (const x of p.quadros) assert.match(textoDoQuadro(p, x), x.enquadramento === 'inteiro' ? /in FRONT of the low stone wall/ : /cut only by the bottom edge/, x.id);
+  delete p.clipes[1]!.fimLivre;
+  assert.match(conferir(p).join('\n'), /B: quadro null não existe/);
 });

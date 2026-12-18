@@ -18,7 +18,7 @@
   "P1": "the bearded man with short dark hair and black-framed glasses, dark armored suit with copper-orange accents, plain hollow bronze hexagon on the chest, brown utility belt with pouches",
   "P2": "the woman with the teal-blue bob haircut with bangs and red lipstick, teal and black armored suit, long teal cape, plain teal drop-shaped emblem on the chest",
   "P3": "the man with short styled dark hair and short beard, blue and gold armored suit, plain solid gold diamond on the chest, gold belt",
-  "P4": "the young man with curly black hair, clean-shaven, deep purple and black armored suit with gold trim, plain gold disc on the chest; no red, no silver",
+  "P4": "the young man with a full head of thick curly black hair, clean-shaven, deep purple and black armored suit with gold trim, plain gold disc on the chest; no red, no silver",
   "P5": "the man with short neat black hair, clean-shaven, dark blue and silver armored suit, one small plain silver plate high on the center of the chest",
   "P6": "the woman with long wavy brown hair and black rectangular glasses, green and bronze armored suit, plain bronze leaf on the chest"
  },
@@ -62,8 +62,9 @@
    "saida": "clarão do 2º chamado, na batida, nascendo do lado da saída (direita)",
    "segundosPagos": 4,
    "primeiro": "B1",
-   "ultimo": "cenario/rua.png",
-   "movimento": "Locked camera. P1 and P5, already running, come toward the camera and leave the frame at the right edge before second 3, first P5, then P1, faces toward the camera as long as possible. They do not fade or dissolve. The street stays empty."
+   "ultimo": null,
+   "movimento": "Locked camera. P1 and P5, already running, come toward the camera and leave the frame at the right edge before second 3, first P5, then P1, faces toward the camera as long as possible. They do not fade or dissolve. The street stays empty.",
+   "fimLivre": "o fundo do primeiro quadro não é idêntico ao da rua vazia; o corte vem no clarão"
   },
   {
    "id": "C",
@@ -73,8 +74,9 @@
    "saida": "clarão do 3º chamado, na batida, nascendo do lado da saída (alto)",
    "segundosPagos": 4,
    "primeiro": "C1",
-   "ultimo": "cenario/laje.png",
-   "movimento": "Locked camera. P3 and P4 push off at once and fly straight up, leaving the frame at the top edge together before second 3. They do not fade or dissolve. The rooftop stays empty."
+   "ultimo": null,
+   "movimento": "Locked camera. P3 and P4 push off at once and fly straight up, leaving the frame at the top edge together before second 3. They do not fade or dissolve. The rooftop stays empty.",
+   "fimLivre": "o fundo do primeiro quadro não é idêntico ao da laje vazia; o corte vem no clarão"
   },
   {
    "id": "D",
@@ -107,7 +109,7 @@
    "segundosPagos": 5,
    "primeiro": "F1",
    "ultimo": "F2",
-   "movimento": "Locked camera. P3 and P4 drop about a third of the picture height, land together with a soft dip and go straight into the dance on a steady 130 bpm beat: P4 bounces opening and crossing his forearms, P3 does a loose passinho groove led by alternating shoulders and arms. It ends with P3 pointing to the upper left."
+   "movimento": "Locked camera. P3 and P4 land together on the rooftop floor with a soft dip of the knees and go straight into the dance on a steady 130 bpm beat: P4 bounces opening and crossing his forearms, P3 does quick light passinho footwork with loose arms. Their feet stay on the floor in front of the low wall. It ends with P3 pointing to the upper left."
   },
   {
    "id": "G",
@@ -208,7 +210,7 @@
     "P6"
    ],
    "refs": [
-    "cenario/terraco-dir.png",
+    "cenario/perto-dir.png",
     "rosto-mestre/aprovado/p6.png",
     "recortes/p6-rosto.png",
     "figurino/p6.png"
@@ -224,7 +226,7 @@
     "P6"
    ],
    "refs": [
-    "cenario/terraco-dir.png",
+    "cenario/perto-dir.png",
     "rosto-mestre/aprovado/p5.png",
     "recortes/p5-rosto.png",
     "figurino/p5.png",
@@ -243,7 +245,7 @@
     "P4"
    ],
    "refs": [
-    "cenario/terraco-centro.png",
+    "cenario/centro.png",
     "rosto-mestre/aprovado/p3.png",
     "recortes/p3-rosto.png",
     "figurino/p3.png",
@@ -251,9 +253,9 @@
     "recortes/p4-rosto.png",
     "figurino/p4.png"
    ],
-   "prompt": "P3 on the left and P4 on the right are coming down from the air, faces toward the camera and complete, tops of the heads a little below the top edge of the picture, hair and belts lifted by the fall, both forearms of each one raised in front of the body, big smiles. Chest emblems still glowing softly gold.",
+   "prompt": "P3 at the left and P4 at the right are landing from a flight: in the air just above the rooftop floor, boots a hand above the paving, knees slightly bent, both forearms of each one raised in front of the body, hair lifted by the fall, big smiles. Their soft shadows lie on the floor right below their boots. Chest emblems still glowing softly gold.",
    "maos": 4,
-   "enquadramento": "perto"
+   "enquadramento": "inteiro"
   },
   {
    "id": "F2",
@@ -262,7 +264,7 @@
     "P4"
    ],
    "refs": [
-    "cenario/terraco-centro.png",
+    "cenario/centro.png",
     "rosto-mestre/aprovado/p3.png",
     "recortes/p3-rosto.png",
     "figurino/p3.png",
@@ -270,9 +272,9 @@
     "recortes/p4-rosto.png",
     "figurino/p4.png"
    ],
-   "prompt": "P3 on the left points up to the upper left corner with his right hand at head height, elbow bent, left arm down; P4 on the right bounces with both fists at chest height, curls in motion, both smiling. Chest emblems still glowing softly gold.",
-   "maos": 3,
-   "enquadramento": "perto"
+   "prompt": "P3 at the left is in the middle of a light footwork dance step, one foot crossing in front of the other, right hand pointing up to the upper left at head height with the elbow bent, left arm low; P4 at the right bounces on bent knees with both fists at chest height, curls in motion, both smiling. Chest emblems still glowing softly gold.",
+   "maos": 4,
+   "enquadramento": "inteiro"
   },
   {
    "id": "G1",
@@ -280,7 +282,7 @@
     "P2"
    ],
    "refs": [
-    "cenario/terraco-esq.png",
+    "cenario/perto-esq.png",
     "rosto-mestre/aprovado/p2.png",
     "recortes/p2-rosto.png",
     "figurino/p2.png"
@@ -296,7 +298,7 @@
     "P2"
    ],
    "refs": [
-    "cenario/terraco-esq.png",
+    "cenario/perto-esq.png",
     "rosto-mestre/aprovado/p1.png",
     "recortes/p1-rosto.png",
     "figurino/p1.png",
