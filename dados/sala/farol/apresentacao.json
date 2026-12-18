@@ -1,0 +1,117 @@
+{
+  "modelo": "farol",
+  "capa": "capa.jpg",
+  "cenas": {
+    "mar": "mar.jpg",
+    "subida": "subida.jpg",
+    "vila": "vila.jpg"
+  },
+  "idiomas": {
+    "pt": {
+      "titulo": "O farol apagado",
+      "sinopse": "Numa noite de mar bravo, o farol da vila se apaga. Duas pessoas pegam uma lanterna e vão acendê-lo.",
+      "heroi": "Vocês dois diante do farol",
+      "textos": {
+        "familia": {
+          "pergunta": "Que nome vai no cartão final?",
+          "ajuda": "Aparece assim: “Boa noite, família …”.",
+          "exemplo": "Andrade"
+        },
+        "mania": {
+          "pergunta": "Qual é a mania de quem leva a lanterna?",
+          "ajuda": "O faroleiro brinca: “Só podia ser você, que …!”",
+          "exemplo": "chega sempre atrasado"
+        }
+      },
+      "papeis": {
+        "guia": {
+          "nome": "Quem leva a lanterna",
+          "dica": "Vai à frente e ouve a brincadeira do faroleiro."
+        },
+        "companhia": {
+          "nome": "Quem vem junto",
+          "dica": "Ajuda a acender o farol no final."
+        }
+      },
+      "momentos": {
+        "mar": {
+          "titulo": "O farol se apaga",
+          "texto": "Noite de mar bravo. A luz do farol pisca e some."
+        },
+        "chegada": {
+          "titulo": "A lanterna",
+          "texto": "Vocês atravessam a praia com uma lanterna na mão."
+        },
+        "subida": {
+          "titulo": "A escada",
+          "texto": "Degrau por degrau, até lá em cima."
+        },
+        "faroleiro": {
+          "titulo": "O faroleiro",
+          "texto": "“Só podia ser você, que {mania}!”"
+        },
+        "luz": {
+          "titulo": "A luz volta",
+          "texto": "Vocês giram a alavanca juntos."
+        },
+        "vila": {
+          "titulo": "A vila acende",
+          "texto": "Boa noite, família {familia}."
+        }
+      }
+    },
+    "en": {
+      "titulo": "The dark lighthouse",
+      "sinopse": "On a stormy night, the village lighthouse goes out. Two people grab a lantern and go light it again.",
+      "heroi": "The two of you at the lighthouse",
+      "textos": {
+        "familia": {
+          "pergunta": "What name goes on the final card?",
+          "ajuda": "It reads: “Good night, … family”.",
+          "exemplo": "Andrade"
+        },
+        "mania": {
+          "pergunta": "What is the lantern bearer known for?",
+          "ajuda": "The keeper jokes: “Of course it's you, who …!”",
+          "exemplo": "is always late"
+        }
+      },
+      "papeis": {
+        "guia": {
+          "nome": "The one with the lantern",
+          "dica": "Leads the way and gets the keeper's joke."
+        },
+        "companhia": {
+          "nome": "The one who tags along",
+          "dica": "Helps light the lamp at the end."
+        }
+      },
+      "momentos": {
+        "mar": {
+          "titulo": "The light goes out",
+          "texto": "A stormy night. The lighthouse flickers and dies."
+        },
+        "chegada": {
+          "titulo": "The lantern",
+          "texto": "You cross the beach, lantern in hand."
+        },
+        "subida": {
+          "titulo": "The stairs",
+          "texto": "Step by step, all the way up."
+        },
+        "faroleiro": {
+          "titulo": "The keeper",
+          "texto": "“Of course it's you, who {mania}!”"
+        },
+        "luz": {
+          "titulo": "The light returns",
+          "texto": "You turn the crank together."
+        },
+        "vila": {
+          "titulo": "The village lights up",
+          "texto": "Good night, {familia} family."
+        }
+      }
+    }
+  }
+}

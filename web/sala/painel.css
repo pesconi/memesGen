@@ -1,0 +1,59 @@
+/* Painel do estúdio: ferramenta de trabalho. Lista à esquerda, um pedido à direita. */
+:root { --fundo: #0e1218; --painel: #171d27; --linha: #2c3544; --claro: #eceff3; --apagado: #a3adbc; --marca: #ff6a4a; --ok: #8fd6b4; color-scheme: dark; }
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+body { background: var(--fundo); color: var(--claro); font: 15px/1.45 "Segoe UI", system-ui, sans-serif; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 20px; border-bottom: 1px solid var(--linha); }
+h1 { font-size: 18px; }
+h2 { font-size: 22px; }
+h3 { font-size: 16px; margin: 28px 0 8px; }
+main { display: grid; grid-template-columns: 330px 1fr; min-height: calc(100vh - 60px); }
+nav { border-right: 1px solid var(--linha); }
+#pedido { padding: 20px 24px 60px; min-width: 0; }
+button, input, select { font: inherit; color: inherit; }
+button { padding: 7px 12px; border: 1px solid var(--linha); border-radius: 7px; background: #232c3a; cursor: pointer; }
+button:hover { background: #2d384a; }
+button.forte { background: var(--claro); color: #10141b; border-color: var(--claro); }
+button.perigo { color: #ffb3a2; }
+button:disabled { opacity: .5; }
+:focus-visible { outline: 2px solid var(--marca); outline-offset: 2px; }
+input, select { padding: 7px 9px; border: 1px solid #4a566a; border-radius: 7px; background: #10151d; max-width: 100%; }
+small, .apagado { color: var(--apagado); }
+.grupo { padding: 16px 20px 6px; font-size: 13px; font-weight: 600; color: var(--apagado); }
+.item { display: block; width: 100%; padding: 12px 20px; border: 0; border-bottom: 1px solid var(--linha); border-radius: 0; background: none; text-align: left; }
+.item[aria-current] { background: var(--painel); box-shadow: inset 3px 0 var(--marca); }
+.item strong, .item small { display: block; }
+.vez { font-weight: 600; }
+.vez.estudio { color: var(--marca); }
+.vez.cliente { color: var(--ok); }
+details { border-bottom: 1px solid var(--linha); }
+summary { padding: 12px 20px; cursor: pointer; font-weight: 600; }
+form { display: grid; gap: 10px; padding: 4px 20px 16px; }
+form label { display: grid; gap: 4px; }
+.linha { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+.encenar { margin-top: 16px; }
+.gasto { display: flex; height: 8px; max-width: 420px; margin: 8px 0 6px; border-radius: 4px; background: #2c3544; overflow: hidden; }
+.gasto .cobrado { background: var(--claro); }
+.gasto .reservado { background: #8693a8; }
+.etapas { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; padding: 0; list-style: none; }
+.etapas .atual { color: var(--marca); font-weight: 600; }
+.etapas .depois, .etapas .desligada { color: var(--apagado); }
+.tarefa { padding: 12px 0; border-top: 1px solid var(--linha); }
+.versoes { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; }
+.versao { width: 190px; }
+.versao img, .versao video { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; background: #000; border-radius: 8px; }
+.versao button { margin-top: 6px; }
+.tocada { position: relative; width: 190px; margin-top: 8px; }
+.tocada img { display: block; width: 100%; border-radius: 8px; }
+.tocada i { position: absolute; width: 26px; height: 26px; margin: -13px 0 0 -13px; border: 3px solid var(--marca); border-radius: 50%; box-shadow: 0 0 0 2px #0008; }
+.laudo-ok { color: var(--ok); }
+.laudo-falta { color: var(--marca); }
+table { border-collapse: collapse; width: 100%; }
+td, th { padding: 6px 10px 6px 0; text-align: left; border-bottom: 1px solid var(--linha); vertical-align: top; font-weight: 400; }
+th { color: var(--apagado); }
+.rolagem { overflow-x: auto; }
+fieldset { border: 1px solid var(--linha); border-radius: 8px; padding: 8px 12px 12px; margin-top: 10px; }
+fieldset label { display: block; padding: 3px 0; }
+#aviso { position: fixed; right: 20px; bottom: 20px; max-width: 420px; padding: 12px 16px; border-radius: 8px; background: var(--claro); color: #10141b; font-weight: 600; z-index: 5; }
+.link { word-break: break-all; padding: 10px 12px; border-radius: 8px; background: #10151d; border: 1px solid var(--ok); margin-top: 12px; }
+@media (max-width: 800px) { main { grid-template-columns: 1fr; } nav { border-right: 0; } header { flex-wrap: wrap; } #pedido { padding: 16px; } }

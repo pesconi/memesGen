@@ -133,7 +133,7 @@ export interface Laudo {
 const PARTES_DA_PORTA: Record<Porta, Parte[]> = { roteiro: ['roteiro'], storyboard: ['quadros', 'movimento'], leitura: ['movimento'] };
 export const SO_PESSOA = ['semelhança de cada rosto', 'expressão, olhos, boca e dentes (os rostos foram cobertos para o auditor)', 'se a história agrada'];
 const peso = (g: Gravidade) => GRAVIDADES.indexOf(g);
-const gravesAbertos = (achados: AchadoNumerado[], porta: Porta) => achados.filter((a) => a.porta === porta && a.gravidade === 'grave' && !a.baixa).length;
+export const gravesAbertos = (achados: AchadoNumerado[], porta: Porta) => achados.filter((a) => a.porta === porta && a.gravidade === 'grave' && !a.baixa).length;
 
 /** Achados iguais de rodadas diferentes (mesma porta, alvo e categoria) viram um, com a gravidade maior. */
 export function juntar(achados: Achado[]): AchadoNumerado[] {

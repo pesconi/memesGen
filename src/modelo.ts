@@ -225,6 +225,10 @@ export class Modelos {
   atual(id: string): Publicado {
     return this.ler(this.db.prepare('SELECT * FROM modelo_versoes WHERE modelo = ? ORDER BY numero DESC LIMIT 1').get(id), `modelo ${id} não foi publicado`);
   }
+  listar(): { id: string; titulo: string; idiomas: Idioma[] }[] {
+    const ids = this.db.prepare('SELECT DISTINCT modelo FROM modelo_versoes ORDER BY modelo').all() as { modelo: string }[];
+    return ids.map(({ modelo }) => { const { id, titulo, idiomas } = this.atual(modelo).modelo; return { id, titulo, idiomas }; });
+  }
   /** A versão com que o pedido nasceu, e não a mais nova. */
   doPedido(pedidoId: number): Publicado {
     return this.ler(this.db.prepare('SELECT m.* FROM modelo_versoes m JOIN pedidos p ON p.modelo_versao_id = m.id WHERE p.id = ?').get(pedidoId), `pedido ${pedidoId} não nasceu de um modelo`);

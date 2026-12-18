@@ -1,0 +1,223 @@
+{
+  "id": "farol",
+  "titulo": "O farol apagado (fictício, só para testar a Sala do Filme)",
+  "idiomas": [
+    "pt",
+    "en"
+  ],
+  "textos": {
+    "familia": {
+      "rotulo": "Nome no cartão final",
+      "max": 24,
+      "exemplo": "Andrade"
+    },
+    "mania": {
+      "rotulo": "Mania de quem vai à frente, na fala do faroleiro",
+      "max": 40,
+      "exemplo": "chega sempre atrasado"
+    }
+  },
+  "papeis": {
+    "guia": {
+      "papel": "quem leva a lanterna",
+      "visual": "casaco escuro"
+    },
+    "companhia": {
+      "papel": "quem vem junto",
+      "visual": "casaco claro e cachecol"
+    }
+  },
+  "heroi": {
+    "papeis": [
+      "guia",
+      "companhia"
+    ],
+    "mostra": "os dois de costas, com a lanterna, diante do farol apagado"
+  },
+  "clipes": {
+    "mar": {
+      "origem": "comum",
+      "cena": "Noite de mar bravo. O farol pisca e se apaga.",
+      "segundos": 4,
+      "arquivo": "cenas/fabrica/farol/mar.mp4"
+    },
+    "chegada": {
+      "origem": "cliente",
+      "cena": "Os dois chegam à praia com uma lanterna.",
+      "segundos": 4,
+      "papeis": [
+        "guia",
+        "companhia"
+      ],
+      "quadros": [
+        "os dois na praia, farol apagado ao fundo"
+      ]
+    },
+    "subida": {
+      "origem": "comum",
+      "cena": "A escada em espiral, vista de cima.",
+      "segundos": 3,
+      "arquivo": "cenas/fabrica/farol/subida.mp4"
+    },
+    "faroleiro": {
+      "origem": "cliente",
+      "cena": "O faroleiro abre a porta e brinca com quem leva a lanterna.",
+      "segundos": 6,
+      "papeis": [
+        "guia"
+      ],
+      "quadros": [
+        "o faroleiro na porta iluminada"
+      ],
+      "fala": {
+        "pt": "Só podia ser você, que {mania}!",
+        "en": "Of course it's you, who {mania}!"
+      }
+    },
+    "luz": {
+      "origem": "cliente",
+      "cena": "Os dois giram a alavanca e o farol acende.",
+      "segundos": 5,
+      "papeis": [
+        "guia",
+        "companhia"
+      ],
+      "quadros": [
+        "os dois no alto, a luz acende"
+      ]
+    },
+    "vila": {
+      "origem": "comum",
+      "cena": "A vila inteira acende as janelas.",
+      "segundos": 4,
+      "arquivo": "cenas/fabrica/farol/vila.mp4"
+    }
+  },
+  "arquivos": {
+    "cenas/fabrica/farol/mar.mp4": "0000000000000000000000000000000000000000000000000000000000000000",
+    "cenas/fabrica/farol/subida.mp4": "0000000000000000000000000000000000000000000000000000000000000000",
+    "cenas/fabrica/farol/vila.mp4": "0000000000000000000000000000000000000000000000000000000000000000",
+    "cenas/fabrica/farol/musica.flac": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "producao": {
+    "imagensEstudio": 6,
+    "variantes": 3,
+    "resolucaoEstudio": "720p",
+    "resolucaoCliente": "720p"
+  },
+  "montagem": {
+    "fps": 24,
+    "filtros": {},
+    "planos": [
+      {
+        "id": "mar",
+        "clipe": "mar",
+        "de": 0,
+        "ate": 96
+      },
+      {
+        "id": "chegada",
+        "clipe": "chegada",
+        "de": 0,
+        "ate": 96
+      },
+      {
+        "id": "subida",
+        "clipe": "subida",
+        "de": 0,
+        "ate": 72
+      },
+      {
+        "id": "faroleiro",
+        "clipe": "faroleiro",
+        "de": 0,
+        "ate": 144
+      },
+      {
+        "id": "luz",
+        "clipe": "luz",
+        "de": 0,
+        "ate": 120
+      },
+      {
+        "id": "vila",
+        "clipe": "vila",
+        "de": 0,
+        "ate": 96
+      }
+    ],
+    "legenda": {
+      "y": 1030,
+      "tamanho": 44
+    },
+    "falas": [
+      {
+        "plano": "faroleiro",
+        "som": [
+          0.5,
+          4
+        ],
+        "lufs": -16,
+        "texto": {
+          "pt": "Só podia ser você, que {mania}!",
+          "en": "Of course it's you, who {mania}!"
+        },
+        "legenda": [
+          0.5,
+          4.5
+        ]
+      }
+    ],
+    "semente": 1,
+    "sons": [],
+    "musica": {
+      "arquivo": "cenas/fabrica/farol/musica.flac",
+      "duracao": 60,
+      "volta": 10,
+      "emendas": [
+        30
+      ],
+      "cruzamento": 0.03,
+      "entra": 0.8,
+      "sai": 0.8,
+      "acorde": 40,
+      "cai": {
+        "marco": "cartao"
+      },
+      "niveis": [
+        {
+          "em": {
+            "marco": "comeco"
+          },
+          "db": -22
+        },
+        {
+          "em": {
+            "marco": "cartao"
+          },
+          "db": -18
+        }
+      ]
+    },
+    "cartao": {
+      "texto": {
+        "pt": "Boa noite,\nfamília {familia}",
+        "en": "Good night,\n{familia} family"
+      },
+      "y": 420,
+      "tamanho": 56,
+      "em": {
+        "plano": "vila",
+        "s": 1
+      }
+    },
+    "aviso": {
+      "texto": {
+        "pt": "Feito com IA",
+        "en": "Made with AI"
+      },
+      "y": 1180,
+      "tamanho": 24
+    }
+  }
+}

@@ -6,6 +6,8 @@ Rumo (D5, 2026-12-17): estúdio local de vídeos curtos com qualidade profission
 
 ## 1. Painel
 
+**Atualização de 2026-12-18 (Sala do Filme, primeira versão).** O cliente abre um link privado no celular e vai da história à entrega: conta, autoriza, manda fotos, escolhe por letra, toca no que incomoda, vê a prévia e o filme. O estúdio libera tudo por um painel, e nada passa sem laudo. Roda só neste PC, com um pedido fictício; nada foi gerado, pago nem publicado. Como abrir, regras e o que falta: `docs/fabrica.md`, parte 8. **Próxima entrega do site:** ligar a geração paga e a montagem ao pedido. **Esperam o dono:** quando o cliente paga (3.7) e onde hospedar.
+
 **Atualização de 2026-12-18 (fábrica, fase 1 pronta).** O filme agora tem duas camadas: o modelo do estúdio, feito uma vez, e o pedido do cliente, que só gera os planos em que ele aparece. O filme de Natal v3b foi montado de novo a partir de dados e saiu idêntico ao entregue; com outro nome no cartão, só o cartão mudou. A trava do auditor está ligada. Nada foi pago. Regras, prova, conta e o que falta: `docs/fabrica.md`, parte 7. **Próxima entrega do site:** fase 2, a Sala do Filme com link privado.
 
 **Atualização de 2026-12-18 (auditor integral pronto).** Três portas antes do vídeo (roteiro, storyboard, leitura da IA), com rostos cobertos: `docs/fabrica.md`, parte 6. Na prova às cegas, pegou 9 de 9 erros conhecidos da dança e 9 de 10 do Natal. **Falta:** ligar a trava em `scripts/video-pago.ts` (lugar exato na 6.2), auditar a versão nova do storyboard da dança antes de mostrá-la, e o dono dizer se o custo do auditor (cerca de 2,60 US$ por filme de 45 s) entra no preço.
@@ -771,7 +773,7 @@ O plano anterior era uma fábrica de memes. As entregas abaixo foram feitas e co
 
 ## 7. Prompt da próxima sessão
 
-**Site, fase 2 (2026-12-18):** "Leia `docs/fabrica.md`, partes 3 (3.1 a 3.5) e 7, e `src/modelo.ts`. Faça a primeira fatia da Sala do Filme, só no PC e sem gasto: servidor local em Node sem dependências, link privado por pedido com código longo, validade e cancelamento, e página de celular em que se vê uma peça, se escolhe por letra e se aprova, usando `Pedidos.prever`, `propor` e `aprovar`. Use a família fictícia. Nada publicado na internet. Rode /security-review antes do commit."
+**Site, depois da Sala do Filme (2026-12-18):** "Leia `docs/fabrica.md`, parte 8, e `src/sala.ts`. Ligue a geração ao pedido, sem gastar: `scripts/video-pago.ts` passa a usar `Pedidos.iniciar` e o `Livro` do pedido no lugar do livro próprio, o resultado entra por `Salas.anexar`, e o painel chama a montagem (`src/montador.ts`) com os textos do cliente. Prove com cartelas e com o modo sem custo. Nada publicado na internet. Rode /security-review antes do commit."
 
 **Atualização de 2026-12-18 (venda no Brasil), substitui o prompt de marketing logo abaixo:** depois da resposta do dono à BR1, a próxima sessão de loja (Sonnet, sem gasto) é: "Leia a resposta à BR1 em `docs/decisoes.md` e `venda/natal/README.md`. Ponha os preços aprovados em `venda/natal/parametros.json` e `venda/natal/landing/config.js`, rode `node venda/natal/gerar.ts` e confira as duas páginas num servidor local. Se o dono cortar os 7 dias nos Estados Unidos, ajuste os textos em inglês. Não publicar nem enviar nada."
 

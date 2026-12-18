@@ -122,7 +122,7 @@ pedido
 | Fila e banco | `src/fila.ts`, `src/db.ts`, `src/servico.ts` | estados e versões de pedido; hoje a fila serve a geração no PC |
 | Autorização das pessoas | `src/consentimento.ts` | versão por página, uma confirmação por pessoa |
 | História a partir da conversa | feito à mão nesta conversa | uma API de IA contratada para uso comercial (a assinatura pessoal não serve: ficha C6) |
-| Sala do Filme e painel do dono | nada | tudo |
+| Sala do Filme e painel do dono | primeira versão, só no PC (parte 8) | hospedagem, aviso ao cliente e ligação com a geração paga |
 | Pagamento | página de venda em rascunho; Stripe escolhida | conta, cobrança e retorno automático |
 | Hospedagem | nada | servidor pequeno para página, banco e montagem; o PC de casa não deve receber clientes |
 
@@ -141,7 +141,7 @@ pedido
 | Fase | O que fica pronto | O que prova |
 |---|---|---|
 | **1. Pedido em arquivo** (feita em 2026-12-18, parte 7) | o filme de Natal roda a partir de um arquivo de pedido, sem nome nem cena fixos no código | que outra família pode ter o mesmo filme trocando só os dados |
-| **2. Sala do Filme, com link privado** | etapas 3 a 7 no celular: escolher por letra, apontar quadro, aprovar; o estúdio opera por trás | que um conhecido chega ao filme sem conversar com o dono |
+| **2. Sala do Filme, com link privado** (primeira versão, só no PC, em 2026-12-18, parte 8) | etapas 3 a 7 no celular: escolher por letra, apontar quadro, aprovar; o estúdio opera por trás | que um conhecido chega ao filme sem conversar com o dono |
 | **3. História e fotos pela página** | entrevista, fotos e autorizações sem ajuda | que o pedido nasce completo |
 | **4. Pagamento e abertura ao público** | cobrança, limites por nível, avisos e apagamento automáticos | que o dono só confere |
 
@@ -414,7 +414,9 @@ Custo esperado em US$, com metade dos clipes repetida. `node scripts/orcamento.t
 - **O filme de Natal atual não aproveita as duas camadas:** só 2 dos 11 clipes (7,3 dos 40 s) não levam o cliente. Serve de prova do sistema, não de modelo barato. Os conceitos A e B foram desenhados ao contrário.
 - O 15,93 é conta, não medição: refaz 60 s de vídeo e metade outra vez. As 11 imagens do estúdio nesse filme são estimativa.
 
-### 7.5 O que falta para a fase 2, a Sala do Filme com link privado
+### 7.5 O que faltava para a fase 2, a Sala do Filme com link privado
+
+Os itens 1, 2 e 5 e parte do 6 foram feitos na parte 8. A lista atual do que falta está em 8.6.
 
 1. Servidor web com página para celular: ver, escolher por letra, apontar quadro e aprovar. Hoje só há regras, sem tela.
 2. Link privado por pedido: código longo, com validade e cancelável, e limite de tentativas.
@@ -424,3 +426,62 @@ Custo esperado em US$, com metade dos clipes repetida. `node scripts/orcamento.t
 6. Painel do estúdio: fila do que conferir, refazer e montar, com a montagem chamada pelo pedido.
 7. Marca de prévia nos vídeos antes do pagamento, e aviso ao cliente quando algo o espera.
 8. Um modelo feito para as duas camadas (A ou B), que depende do ok do dono e de verba.
+
+## Parte 8. A Sala do Filme, primeira versão (2026-12-18)
+
+O cliente abre um link no celular e vai da história à entrega sem conversar com ninguém. O estúdio trabalha num painel à parte. **Roda só neste PC, não gera nem cobra nada, e nada foi publicado.** O nome "Sala do Filme" é provisório.
+
+### 8.1 Como abrir
+
+| Comando | O que faz |
+|---|---|
+| `node scripts/sala-cartelas.ts` | desenha as cartelas de teste (uma vez; usa o Edge e o ffmpeg do PC) |
+| `npm run sala -- --demo` | abre o pedido fictício e mostra o link do cliente e o do painel |
+| `npm run sala` | o mesmo para pedidos de verdade, em `data/sala`, fora do Git |
+| `npm run sala -- publicar <modelo.json>` | publica um filme para os pedidos novos |
+
+Na demonstração, o botão "Encenar a parte do estúdio" faz o trabalho do estúdio com cartelas e passa pelas mesmas portas de um pedido real.
+
+### 8.2 As etapas
+
+| Etapa | O que o cliente faz | O que o estúdio precisa antes |
+|---|---|---|
+| História | nome no cartão e mania | nada |
+| Pessoas | autorização de cada adulto e só depois as fotos | nada |
+| Imagem principal (opcional, vem do modelo) | escolhe A, B ou C | laudo aprovado e liberação |
+| História em imagens | escolhe por letra em cada cena | laudo aprovado e liberação, cena a cena |
+| Prévia | vê as imagens aprovadas no tempo do filme | liberação |
+| Pagamento | nada: aparece desligado | a decisão 3.7 |
+| Filme | aprova ou diz o segundo que incomoda | conferência dos clipes e do filme, assinada por uma pessoa |
+| Entrega | baixa o filme | liberação |
+
+### 8.3 Regras
+
+1. **Toda mudança mostra antes o que será refeito e se dá custo ao estúdio.** O cliente nunca vê valores. O cálculo é o mesmo das dependências do pedido (parte 4).
+2. **O estúdio recebe o motivo, a opção em que a pessoa tocou e o ponto marcado sobre a imagem.**
+3. **Nada aprovado se perde:** a versão antiga vale até o cliente aprovar a nova.
+4. **Não chega ao cliente** nada sem laudo aprovado e sem liberação. Trocar o arquivo depois do laudo fecha a porta de novo.
+5. **Acima do teto, ou numa cena que é igual para todos,** o pedido vira pergunta ao estúdio, não tarefa.
+6. **"Registrar tarefa" só reserva o valor.** A geração continua fora daqui. O resultado e o laudo entram pela pasta de trabalho do pedido, `data/sala/pedidos/<nº>/trabalho`, que o painel mostra.
+7. **Entregue, o filme fecha.** Reabrir é conversa com o estúdio.
+
+### 8.4 Link e fotos
+
+- Código de 256 bits por pedido. O banco guarda só a impressão dele. Validade de 1 a 90 dias, cancelável. Código errado, vencido ou cancelado dá a mesma resposta, e insistir em códigos errados é freado.
+- Cliente e painel são dois servidores separados, os dois em 127.0.0.1. O painel recusa pedidos vindos de outra página.
+- Foto: só JPEG de até 12 MB, com local e aparelho retirados do arquivo. A página converte as outras no próprio celular. Até 6 por pessoa.
+- **Apagar:** 30 dias depois da entrega ou, sem entrega, 30 dias depois do último movimento (escolha técnica, ajustável). O cliente também pode apagar na hora. Vai junto a pasta de trabalho, com os originais do estúdio: **o que for produzido fora dela não é apagado.** Ficam só datas e valores gastos. A rotina roda enquanto o servidor está aberto e quando ele abre.
+
+### 8.5 Onde está
+
+`src/sala.ts` (regras), `src/sala-links.ts`, `src/sala-arquivos.ts` (fotos), `src/sala-apresentacao.ts` (textos do filme em pt e en), `src/sala-web.ts` (servidores), `src/sala-demo.ts`, `web/sala/` (páginas). O filme fictício é `dados/modelos/farol.json`, com desenhos próprios em `dados/sala/farol/`.
+
+### 8.6 O que falta
+
+1. **Hospedagem:** hoje o link só abre neste PC. Antes de sair daqui: HTTPS, cópia de segurança e guarda de arquivos com apagamento também na cópia.
+2. **Aviso ao cliente** quando algo o espera. Hoje ele precisa voltar ao link.
+3. **Ligar a geração paga ao pedido** (`scripts/video-pago.ts` usa livro próprio) e chamar a montagem pelo painel.
+4. **Trocar fotos depois de fechar o pedido.** As regras já preveem; falta a tela. Hoje a página avisa antes.
+5. **Marca de prévia** nos vídeos, se o pagamento vier antes do filme (3.7).
+6. **Login no painel,** se um dia ele sair deste PC.
+7. **Um filme de verdade** feito para as duas camadas. O de demonstração é desenho, e o cartão dele não leva o nome do cliente.

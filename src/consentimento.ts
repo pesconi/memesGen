@@ -146,6 +146,15 @@ export class Registro {
     return Number(r.lastInsertRowid);
   }
 
+  /** A pessoa trocou uma foto por outra: apaga só esta, do disco e do registro. A autorização continua. */
+  apagarArquivo(arquivoId: number): void {
+    const a = this.db.prepare('SELECT pessoa_id, caminho FROM arquivos WHERE id = ? AND apagado_em IS NULL').get(arquivoId) as { pessoa_id: number; caminho: string } | undefined;
+    if (!a) return;
+    rmSync(this.dentro(a.caminho), { force: true });
+    this.db.prepare('UPDATE arquivos SET apagado_em = ? WHERE id = ?').run(this.agora(), arquivoId);
+    this.evento(a.pessoa_id, 'arquivo_apagado', `#${arquivoId}`);
+  }
+
   /** Porteiro do consentimento: o arquivo só entra num pedido se esta consulta disser ok. */
   podeUsar(arquivoId: number, uso: Uso, opcoes: { iaExterna?: boolean } = {}): Veredito {
     const a = this.db.prepare('SELECT * FROM arquivos WHERE id = ?').get(arquivoId) as

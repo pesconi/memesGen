@@ -542,6 +542,20 @@ export class Pedidos {
     });
   }
 
+  /**
+   * Fim do prazo de guarda: apaga peças, versões e textos do pedido. Ficam a linha do pedido, sem título, e os
+   * registros de dinheiro e de etapas, que não têm dados de ninguém.
+   */
+  esquecer(pedidoId: number): void {
+    atomico(this.db, () => {
+      this.db.prepare('UPDATE pecas SET vigente_id = NULL WHERE pedido_id = ?').run(pedidoId);
+      for (const t of ['dependencias', 'versoes']) this.db.prepare(`DELETE FROM ${t} WHERE peca_id IN (SELECT id FROM pecas WHERE pedido_id = ?)`).run(pedidoId);
+      this.db.prepare('DELETE FROM pecas WHERE pedido_id = ?').run(pedidoId);
+      this.db.prepare("UPDATE pedidos SET titulo = 'apagado' WHERE id = ?").run(pedidoId);
+      this.anotar(pedidoId, 'apagado');
+    });
+  }
+
   /** "Fico com a que já estava": as candidatas vencem e nada mais muda. */
   manter(pedidoId: number, chave: string, quem: string): void {
     atomico(this.db, () => {
