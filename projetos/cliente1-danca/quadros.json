@@ -359,5 +359,71 @@
    "prompt": "Same camera as the previous group frame. The exact pose of the group photo, whole bodies visible, left to right: P1 with hands on hips, P2 with hands slightly forward and a faint blue glow, P3 with arms at his sides, P4 with arms crossed, P5 with closed fists at his sides, P6 with one hand on her hip and a faint green glow. Same faces and expressions as in the photo. Clean floor, no ramp visible. Exactly six people."
   }
  ],
- "rostoMestre": "Quando o dono escolher um retrato, ele entra logo depois do recorte original da mesma pessoa, nunca no lugar dele: rosto-mestre/aprovado/pN.png"
+ "rostoMestre": "Quando o dono escolher um retrato, ele entra logo depois do recorte original da mesma pessoa, nunca no lugar dele: rosto-mestre/aprovado/pN.png",
+ "folgada": {
+  "tomada": "T2",
+  "quadros": [
+   "2a",
+   "2b",
+   "2d",
+   "2e",
+   "3a"
+  ],
+  "novos": [
+   {
+    "id": "2b",
+    "s": 12.92,
+    "pessoas": [
+     "P5",
+     "P6"
+    ],
+    "fundo": [
+     "P1",
+     "P2"
+    ],
+    "refs": [
+     "cenario/terraco.png",
+     "recortes/p5-rosto.png",
+     "recortes/p6-rosto.png",
+     "figurino/p5.png",
+     "figurino/p6.png",
+     "figurino/p1.png",
+     "figurino/p2.png"
+    ],
+    "prompt": "The concrete rooftop terrace, camera in front of the right end of the group line and turned slightly to the left, looking along the line. Two-shot from the thighs up, faces large: P6 on the right stands in place, the last green sparks leaving her hands, closed-mouth smile; P5 on the left has just arrived beside her and turned to the camera, weight settling, smiling. Far away at the left end of the line, small and out of focus, P1 and P2 seen from behind, faces not visible, a few blue sparks around P2. Between them the golden column of light rises from the floor; high in the sky above it, two tiny flying figures."
+   },
+   {
+    "id": "2d",
+    "s": 14.77,
+    "pessoas": [
+     "P5",
+     "P6"
+    ],
+    "refs": [
+     "cenario/terraco.png",
+     "recortes/p5-rosto.png",
+     "recortes/p6-rosto.png",
+     "figurino/p5.png",
+     "figurino/p6.png"
+    ],
+    "prompt": "Same terrace, camera at the right end of the line. Two-shot from the thighs up, faces large: P6 on the right leads the dance, one hand on her hip, the other snapping her fingers, weight on one leg, closed-mouth smile; P5 on the left keeps a light bounce, fists low, smiling. Both face the camera. At the left edge of the frame the golden column of light is still on."
+   },
+   {
+    "id": "2e",
+    "s": 18.46,
+    "pessoas": [
+     "P3",
+     "P4"
+    ],
+    "refs": [
+     "cenario/terraco.png",
+     "recortes/p3-rosto.png",
+     "recortes/p4-rosto.png",
+     "figurino/p3.png",
+     "figurino/p4.png"
+    ],
+    "prompt": "Same terrace, camera at the center of the line. Two-shot from the knees up, faces large: P3 on the left and P4 on the right touch down side by side exactly on the beat, knees softly bent, small dust puff, faces up toward the camera, big smiles, P4 already opening his arms from a crossed position. The column of light is gone and the floor is clean."
+   }
+  ]
+ }
 }

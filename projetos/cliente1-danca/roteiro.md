@@ -1,6 +1,6 @@
 # Cliente 1: "O chamado" (dança, 30 s)
 
-Escrito em 2026-12-18. Substitui a versão rejeitada (`.claude/retomada/venda1.md`). **Nada foi gerado nem enviado; o valor ainda não foi autorizado.** Textos dos quadros em `quadros.json`; conferência e custo em `node scripts/cliente1.ts`.
+Escrito em 2026-12-18. Substitui a versão rejeitada (`.claude/retomada/venda1.md`). **História aprovada pelo dono em 2026-12-18** ("Aprovo a história"). Nada foi gerado nem enviado; o valor do storyboard e do filme **não** está autorizado. Textos dos quadros em `quadros.json`; conferência e custo em `node scripts/cliente1.ts`.
 
 ## Pedido (palavras do dono)
 
@@ -64,6 +64,23 @@ Música a 130 batidas por minuto: uma batida tem 0,46 s e um compasso, 1,85 s.
 | 29,1 a 30 | 3d | **A formação da foto**, parada. "Feito com IA" pequeno | parada |
 
 Tempo com cada grupo no quadro: uma ou duas pessoas em destaque, 25 s; os seis juntos, 4,2 s; nuvem sem ninguém, cerca de 0,7 s.
+
+### Tomada 2 folgada (pronta, recomendada; não é a versão aprovada)
+
+A chegada acima põe quatro pessoas novas em destaque em 3,7 s. Aqui cada dupla chega **quando a câmera chega nela**, e o destaque nesses 3,7 s cai para duas. Mesmos lugares, estilos, ordem de dança, emendas e 30 s; tomadas 1 e 3 não mudam.
+
+| Tempo | Quadros | O que acontece | Câmera |
+|---|---|---|---|
+| 11,1 a 12 | 2a → | A nuvem se abre na ponta direita da fila: **P6** está no lugar dela. O rastro de faíscas azuis foge para a esquerda | sai da nuvem olhando ao longo da fila, para a esquerda |
+| 12 a 12,9 | → 2b | **P5** chega num trote, para ao lado de P6 e se vira. Na outra ponta, pequenos e desfocados, P1 já parou e as faíscas azuis se fecham em P2. No alto, P3 e P4 ainda voam, dois pontinhos em volta da coluna | parada |
+| 12,9 a 14,8 | → 2d | P5 e P6 entram no balanço; a música prende a respiração | parada, deriva leve |
+| 14,8 a 18,5 | 2d → 2e | **Entra o grave.** P6 puxa 4 batidas, P5 puxa 4. Nas 2 últimas, P3 e P4 descem | parada; desliza nas 2 últimas batidas |
+| 18,5 a 22,15 | 2e → 3a | **P3 e P4 pousam na batida**, a coluna se apaga e eles já saem dançando: P4 puxa 4, P3 puxa 4 e para na batida | parada; desliza nas 2 últimas batidas |
+
+- **Ganha:** P5 já não passa atrás de ninguém, ninguém desce por cima de ninguém, há 1,9 s de folga antes do grave e um quadro a menos (o 2c sai). O risco da tomada cai de muito alto para **alto**.
+- **Perde:** P3 e P4 pousam depois de o grave entrar, e não antes. A chegada de P1 e P2 só se vê ao longe.
+- **Cuidado:** P3 e P4 ficam 11 s no ar; por isso aparecem como pontinhos em volta da coluna no 2b. A coluna fica acesa até 18,46 s e aparece na borda do 2d.
+- Conferência e custo: `node scripts/cliente1.ts --folgada` (0,04 US$ a menos por passagem). Textos: `pedidos --folgada`. Esta versão não passou pelo revisor.
 
 ## As seis pessoas
 
