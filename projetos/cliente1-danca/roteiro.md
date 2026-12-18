@@ -108,6 +108,22 @@ Só existe uma foto, de 1271x715, com um ângulo e uma expressão por pessoa. Al
 - **Mais atenção:** braço cruzado do P4 (H2d), mãos do P1 na cintura (H2e).
 - Antes de mostrar ao dono: lista 5.2 de `docs/fabrica.md` em **todos** os quadros. Como fotos de clientes não vão ao Claude, mãos e bordas são contadas no PC e pelo dono.
 
+### Storyboard feito (2026-12-18, 2,50 US$)
+
+| Quadro | Versão | Quadro | Versão |
+|---|---|---|---|
+| B1 | 2 | G1 | 5 |
+| C1 | 3 | G2 | 3 |
+| D1 | 2 | H1e | 5 |
+| E1 | 3 | H2e | 4 |
+| E2 | 6 (**refazer:** as duas pessoas ficaram baixas) | H1d | 5 |
+| F1 | 4 | H2d | 2 |
+| F2 | 3 | | |
+
+- **O que funcionou:** pedir cada quadro como **edição do mesmo fundo** vertical e nítido. Na primeira rodada o céu e os prédios mudavam entre o começo e o fim do plano; agora o céu coincide de 0,98 a 1,00.
+- **O que falhou no caminho:** intrusos nas bordas, pessoa repetida, lados trocados e imagem dividida em painéis. Nenhum desses ficou na versão escolhida.
+- **A vigiar no vídeo:** em F, as pessoas crescem bastante do primeiro para o último quadro; em H1e, P2 ergue os dois punhos.
+
 ## Música
 
 `cenas/venda1/musica/funk_s9102.flac` **serve**, do segundo 0 ao fim, sem cortar nem gerar outra. Tem 32 s; a batida acaba em 29,54 s e o resto é eco. Medido: 130 BPM; calma até 7,4 s, cresce até 14,8 s e **o grave entra em 14,77 s**.

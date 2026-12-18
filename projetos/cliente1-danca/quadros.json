@@ -12,14 +12,14 @@
   "kling4_720p": 0.157,
   "kling4_1080p": 0.235
  },
- "comum": "Photorealistic cinematic film still, vertical 9:16, natural skin with real texture, 50 mm lens, people at three meters or more, not a selfie. Dusk, deep violet-blue sky with a thin warm band on the horizon behind them, soft key light from the front right, same light in every frame. Generic invented city, no recognizable building. All people are adults. No text, no letters, no logos, no weapons, no masks, no lightning bolts, no stars. Only the named people are in the picture; nobody else at the edges or in the background. Every visible hand belongs to an arm that is visible up to the shoulder; an arm that hangs down stays close to the body and leaves the picture only at the bottom edge. Anatomically correct hands with five fingers.",
+ "comum": "Photorealistic cinematic film still, vertical 9:16, natural skin with real texture, 50 mm lens, not a selfie. Dusk, deep violet-blue sky with a thin warm band on the horizon behind them, soft key light from the front right, same light in every frame. Generic invented city, no recognizable building. All people are adults. No text, no letters, no logos, no weapons, no masks, no lightning bolts, no stars. Only the named people are in the picture; nobody else at the edges or in the background. Every visible hand belongs to an arm that is visible up to the shoulder; an arm that hangs down stays close to the body and leaves the picture only at the bottom edge. Anatomically correct hands with five fingers.",
  "identidade": "The face of each person comes only from that person's face photos: keep the same facial features, age, skin tone, hair and glasses; eyes at natural opening; head turned at most 30 degrees from the camera. The costume pictures define only the clothes. If a background or framing picture shows people, ignore their faces.",
  "pessoas": {
   "P1": "the bearded man with short dark hair and black-framed glasses, dark armored suit with copper-orange accents, plain hollow bronze hexagon on the chest, brown utility belt with pouches",
   "P2": "the woman with the teal-blue bob haircut with bangs and red lipstick, teal and black armored suit, long teal cape, plain teal drop-shaped emblem on the chest",
-  "P3": "the man with short styled dark hair, blue and gold armored suit, plain solid gold diamond on the chest, gold belt",
-  "P4": "the young man with curly black hair, deep purple and black armored suit with gold trim, plain gold disc on the chest; no red, no silver",
-  "P5": "the man with short neat black hair, dark blue and silver armored suit, one small plain silver plate high on the center of the chest",
+  "P3": "the man with short styled dark hair and short beard, blue and gold armored suit, plain solid gold diamond on the chest, gold belt",
+  "P4": "the young man with curly black hair, clean-shaven, deep purple and black armored suit with gold trim, plain gold disc on the chest; no red, no silver",
+  "P5": "the man with short neat black hair, clean-shaven, dark blue and silver armored suit, one small plain silver plate high on the center of the chest",
   "P6": "the woman with long wavy brown hair and black rectangular glasses, green and bronze armored suit, plain bronze leaf on the chest"
  },
  "preparo": [
@@ -160,8 +160,9 @@
     "recortes/p5-rosto.png",
     "figurino/p5.png"
    ],
-   "prompt": "A quiet city street, camera at chest height. Two-shot from the chest up, faces large and toward the camera: P1 on the left and P5 on the right, side by side, start to run toward the camera: bodies leaning forward, elbows bent, both fists of each one at chest height, chest emblems glowing softly gold, excited closed-mouth smiles.",
-   "maos": 4
+   "prompt": "P1 on the left and P5 on the right, side by side, start to run toward the camera: bodies leaning forward, elbows bent, both fists of each one at chest height, chest emblems glowing softly gold, excited closed-mouth smiles.",
+   "maos": 4,
+   "enquadramento": "perto"
   },
   {
    "id": "C1",
@@ -178,8 +179,9 @@
     "recortes/p4-rosto.png",
     "figurino/p4.png"
    ],
-   "prompt": "A flat low rooftop above the street, camera at chest height. Two-shot from the chest up, faces large and toward the camera: P3 on the left and P4 on the right dip down to jump, both forearms of each one raised in front of the body, fists at chest height, chest emblems glowing softly gold, hair moved by the wind, big smiles, plenty of sky above them.",
-   "maos": 4
+   "prompt": "P3 on the left and P4 on the right dip down to jump, both forearms of each one raised in front of the body, fists at chest height, chest emblems glowing softly gold, hair moved by the wind, big smiles, plenty of sky above them.",
+   "maos": 4,
+   "enquadramento": "perto"
   },
   {
    "id": "D1",
@@ -196,8 +198,9 @@
     "recortes/p6-rosto.png",
     "figurino/p6.png"
    ],
-   "prompt": "An open balcony high on a building, camera at chest height. Two-shot from the chest up, faces large and toward the camera: P2 on the left and P6 on the right raise both hands in front of the chest; small soft blue sparks around the hands of P2 and small soft green sparks around the hands of P6, chest emblems glowing softly gold, hair moved by the wind, knowing closed-mouth smiles.",
-   "maos": 4
+   "prompt": "P2 on the left and P6 on the right raise both hands in front of the chest; small soft blue sparks around the hands of P2 and small soft green sparks around the hands of P6, chest emblems glowing softly gold, hair moved by the wind, knowing closed-mouth smiles.",
+   "maos": 4,
+   "enquadramento": "perto"
   },
   {
    "id": "E1",
@@ -210,8 +213,9 @@
     "recortes/p6-rosto.png",
     "figurino/p6.png"
    ],
-   "prompt": "The concrete rooftop terrace, camera in front of the group line at chest height, still. Shot from the chest up, face large and toward the camera: P6 in the right half of the picture, the left half empty, swaying, one hand snapping fingers beside her head with the elbow bent, the other arm down, the last soft green sparks vanishing around her, closed-mouth smile. Chest emblems still glowing softly gold.",
-   "maos": 1
+   "prompt": "P6 a little to the right of the center, swaying, one hand snapping fingers beside her head with the elbow bent, the other arm down, the last soft green sparks vanishing around her, closed-mouth smile. Chest emblems still glowing softly gold.",
+   "maos": 1,
+   "enquadramento": "perto"
   },
   {
    "id": "E2",
@@ -228,8 +232,9 @@
     "recortes/p6-rosto.png",
     "figurino/p6.png"
    ],
-   "prompt": "The concrete rooftop terrace, camera in front of the group line at chest height, still. Two-shot from the chest up, faces large and toward the camera: P5 on the left and P6 on the right raise the right hand above the head at the same time, elbow bent, left arm down, eyes and chin slightly up, smiling, P6 with the mouth closed. Chest emblems still glowing softly gold.",
-   "maos": 2
+   "prompt": "P5, the man in the blue suit, stands on the LEFT side of the picture; P6, the woman in the green suit, stands on the RIGHT side of the picture. Both raise the right hand above the head at the same time, elbow bent, left arm down, eyes and chin slightly up, smiling, P6 with the mouth closed. Chest emblems still glowing softly gold.",
+   "maos": 2,
+   "enquadramento": "perto"
   },
   {
    "id": "F1",
@@ -238,7 +243,7 @@
     "P4"
    ],
    "refs": [
-    "cenario/terraco.png",
+    "cenario/terraco-centro.png",
     "rosto-mestre/aprovado/p3.png",
     "recortes/p3-rosto.png",
     "figurino/p3.png",
@@ -246,8 +251,9 @@
     "recortes/p4-rosto.png",
     "figurino/p4.png"
    ],
-   "prompt": "The concrete rooftop terrace, camera in front of the group line at chest height, still. Two-shot from the hips up, faces toward the camera: P3 on the left and P4 on the right are coming down from the air, placed high in the picture with their heads near the top edge, hair and belts lifted by the fall, both forearms of each one raised in front of the body, big smiles. Chest emblems still glowing softly gold.",
-   "maos": 4
+   "prompt": "P3 on the left and P4 on the right are coming down from the air, faces toward the camera and complete, tops of the heads a little below the top edge of the picture, hair and belts lifted by the fall, both forearms of each one raised in front of the body, big smiles. Chest emblems still glowing softly gold.",
+   "maos": 4,
+   "enquadramento": "perto"
   },
   {
    "id": "F2",
@@ -256,7 +262,7 @@
     "P4"
    ],
    "refs": [
-    "cenario/terraco.png",
+    "cenario/terraco-centro.png",
     "rosto-mestre/aprovado/p3.png",
     "recortes/p3-rosto.png",
     "figurino/p3.png",
@@ -264,8 +270,9 @@
     "recortes/p4-rosto.png",
     "figurino/p4.png"
    ],
-   "prompt": "The concrete rooftop terrace, camera in front of the group line at chest height, still. Two-shot from the chest up, faces large and toward the camera: P3 on the left points up to the upper left corner with his right hand at head height, elbow bent, left arm down; P4 on the right bounces with both fists at chest height, curls in motion, both smiling. Chest emblems still glowing softly gold.",
-   "maos": 3
+   "prompt": "P3 on the left points up to the upper left corner with his right hand at head height, elbow bent, left arm down; P4 on the right bounces with both fists at chest height, curls in motion, both smiling. Chest emblems still glowing softly gold.",
+   "maos": 3,
+   "enquadramento": "perto"
   },
   {
    "id": "G1",
@@ -278,8 +285,9 @@
     "recortes/p2-rosto.png",
     "figurino/p2.png"
    ],
-   "prompt": "The concrete rooftop terrace, camera in front of the group line at chest height, still. Shot from the chest up, face large and toward the camera: P2 in the right half of the picture, the left half empty, in the middle of an arm wave with elbows bent and both hands in front of her shoulders, cape swinging, the last soft blue sparks vanishing around her, closed-mouth smile. Chest emblems still glowing softly gold.",
-   "maos": 2
+   "prompt": "P2 a little to the right of the center, in the middle of an arm wave with elbows bent and both hands in front of her shoulders, cape swinging, the last soft blue sparks vanishing around her, closed-mouth smile. Chest emblems still glowing softly gold.",
+   "maos": 2,
+   "enquadramento": "perto"
   },
   {
    "id": "G2",
@@ -296,8 +304,9 @@
     "recortes/p2-rosto.png",
     "figurino/p2.png"
    ],
-   "prompt": "The concrete rooftop terrace, camera in front of the group line at chest height, still. Two-shot from the chest up, faces large and toward the camera: P1 on the left and P2 on the right raise the right fist beside the head at the same time, elbow bent, left arm down, one shoulder of P1 popped forward, cape of P2 swinging, confident closed-mouth smiles. Chest emblems still glowing softly gold.",
-   "maos": 2
+   "prompt": "P1 on the left and P2 on the right raise the right fist beside the head at the same time, elbow bent, left arm down, one shoulder of P1 popped forward, cape of P2 swinging, confident closed-mouth smiles. Chest emblems still glowing softly gold.",
+   "maos": 2,
+   "enquadramento": "perto"
   },
   {
    "id": "H1e",
@@ -307,7 +316,7 @@
     "P3"
    ],
    "refs": [
-    "cenario/terraco-esq.png",
+    "cenario/seis-esq.png",
     "rosto-mestre/aprovado/p1.png",
     "recortes/p1-rosto.png",
     "figurino/p1.png",
@@ -318,8 +327,9 @@
     "recortes/p3-rosto.png",
     "figurino/p3.png"
    ],
-   "prompt": "The concrete rooftop terrace, camera in front of the group line at chest height, still. Three people in a line, whole bodies, left to right P1, P2, P3, same spacing and heights as in the group photo, each with the right fist raised above the shoulder and the left arm down, smiling at the camera. Empty floor at the right edge.",
-   "maos": 6
+   "prompt": "Three people in a line, left to right P1, P2, P3. All three, P2 included, raise the right fist beside the head with the elbow bent, only one fist per person is raised; the left arm of each one hangs straight down with the open hand beside the thigh, smiling at the camera; P2 wears her long cape.",
+   "maos": 6,
+   "enquadramento": "inteiro"
   },
   {
    "id": "H2e",
@@ -329,7 +339,7 @@
     "P3"
    ],
    "refs": [
-    "cenario/terraco-esq.png",
+    "cenario/seis-esq.png",
     "rosto-mestre/aprovado/p1.png",
     "recortes/p1-rosto.png",
     "figurino/p1.png",
@@ -340,9 +350,10 @@
     "recortes/p3-rosto.png",
     "figurino/p3.png"
    ],
-   "prompt": "The concrete rooftop terrace, camera in front of the group line at chest height, still. Three people in a line, whole bodies, left to right, in the pose of the group photo: P1 with both hands on his hips, P2 with both hands slightly forward and a faint blue glow, P3 with both arms at his sides. Same expressions as in the photo. Empty floor at the right edge.",
+   "prompt": "Three people in a line, left to right, in the pose of the group photo: P1 with both hands on his hips, P2 with both hands slightly forward and a faint blue glow, P3 with both arms at his sides. Same expressions as in the photo.",
    "maos": 6,
-   "parado": true
+   "parado": true,
+   "enquadramento": "inteiro"
   },
   {
    "id": "H1d",
@@ -352,7 +363,7 @@
     "P6"
    ],
    "refs": [
-    "cenario/terraco-dir.png",
+    "cenario/seis-dir.png",
     "rosto-mestre/aprovado/p4.png",
     "recortes/p4-rosto.png",
     "figurino/p4.png",
@@ -363,8 +374,9 @@
     "recortes/p6-rosto.png",
     "figurino/p6.png"
    ],
-   "prompt": "The concrete rooftop terrace, camera in front of the group line at chest height, still. Three people in a line, whole bodies, left to right P4, P5, P6, same spacing and heights as in the group photo, each with the right fist raised above the shoulder and the left arm down, smiling at the camera. Empty floor at the left edge.",
-   "maos": 6
+   "prompt": "Three people in a line, left to right P4, P5, P6. Each one raises only the right fist beside the head with the elbow bent, only one fist per person is raised; the left arm of each one hangs straight down with the open hand beside the thigh, smiling at the camera.",
+   "maos": 6,
+   "enquadramento": "inteiro"
   },
   {
    "id": "H2d",
@@ -374,7 +386,7 @@
     "P6"
    ],
    "refs": [
-    "cenario/terraco-dir.png",
+    "cenario/seis-dir.png",
     "rosto-mestre/aprovado/p4.png",
     "recortes/p4-rosto.png",
     "figurino/p4.png",
@@ -385,9 +397,10 @@
     "recortes/p6-rosto.png",
     "figurino/p6.png"
    ],
-   "prompt": "The concrete rooftop terrace, camera in front of the group line at chest height, still. Three people in a line, whole bodies, left to right, in the pose of the group photo: P4 with arms crossed, P5 with closed fists at his sides, P6 with one hand on her hip, the other arm down, and a faint green glow. Same expressions as in the photo. Empty floor at the left edge.",
+   "prompt": "Three people in a line, left to right, in the pose of the group photo: P4 with arms crossed, P5 with closed fists at his sides, P6 with one hand on her hip, the other arm down, and a faint green glow. Same expressions as in the photo.",
    "maos": 6,
-   "parado": true
+   "parado": true,
+   "enquadramento": "inteiro"
   }
  ]
 }

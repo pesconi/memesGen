@@ -7,6 +7,7 @@ import { readFileSync } from 'node:fs';
 export interface Quadro { id: string; pessoas: string[]; refs: string[]; prompt: string;
   /** Mãos que têm de aparecer; as outras saem pela borda de baixo. */
   maos: number;
+  enquadramento: 'perto' | 'inteiro';
   /** Pose final: a única em que ninguém precisa estar em movimento. */
   parado?: boolean }
 interface Pontas { primeiro: string | null; ultimo: string | null; segundosPagos: number }
@@ -74,12 +75,21 @@ export function custo(p: Plano, r: Resolucao) {
   return { preparo, quadros, video, total: preparo + quadros + video };
 }
 
+/** Todo quadro é uma edição do mesmo fundo: sem isso, o céu e os prédios mudavam entre o começo e o fim do plano (v1). */
+const FUNDO = 'Edit picture 1: keep that place exactly as it is, same camera, same framing, same sky and clouds, same buildings, same floor, same light, and only add the people in front of it.';
+const PERTO = 'The bottom edge of the picture cuts the bodies just below the chest; waist, legs and boots are out of the picture. Each head, hair included, is about one fifth of the picture height.';
+function enquadramento(x: Quadro): string {
+  if (x.enquadramento === 'inteiro') return 'One single continuous photograph, not a collage, no panels, no dividing lines. The three stand side by side on the same floor with small gaps between them, the one in the middle at the center of the picture; a strip of empty background stays visible at the left edge and at the right edge, nobody touches the edges. Tops of the heads at one third of the picture height, boots near the bottom edge, all visible.';
+  if (x.pessoas.length === 1) return `Medium close-up of one single person standing one meter from the camera. This person appears only once; everything else in the picture is the empty place. ${PERTO}`;
+  return `Medium close-up of two people standing one meter from the camera, close together, one head at one third and the other at two thirds of the picture width, faces and raised arms complete inside the picture. ${PERTO}`;
+}
+
 export function textoDoQuadro(p: Plano, x: Quadro): string {
   const n = x.pessoas.length;
   const quem = x.pessoas.map((i) => `${i} is ${p.pessoas[i]}.`).join(' ');
   const conta = n ? `Exactly ${n} ${n > 1 ? 'people' : 'person'} and exactly ${x.maos} ${x.maos > 1 ? 'hands' : 'hand'} visible in the whole picture.` : '';
   const vivo = n && !x.parado ? 'Caught in the middle of a movement, never standing still like a statue.' : '';
-  return [x.prompt, vivo, quem, conta, n ? p.identidade : '', n ? p.comum : 'Photorealistic, vertical 9:16, no text, no logos.'].filter(Boolean).join(' ');
+  return [n ? FUNDO : '', n ? enquadramento(x) : '', x.prompt, vivo, quem, conta, n ? p.identidade : '', n ? p.comum : 'Photorealistic, vertical 9:16, no text, no logos.'].filter(Boolean).join(' ');
 }
 
 if (import.meta.main) {
