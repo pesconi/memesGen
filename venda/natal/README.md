@@ -1,6 +1,6 @@
 # Kit de venda do Natal (entrega S2) — só texto
 
-**Estado:** rascunho para o dono ler e aprovar. **Nada foi enviado, publicado ou cobrado.** Sem revisão de advogado nem do contabilista: ver `saida/12-perguntas-advogado.md`.
+**Estado:** rascunho para o dono ler; segue as decisões N1 a N5 (opção A) já aprovadas. **Nada foi enviado, publicado ou cobrado.** Sem revisão de advogado nem do contabilista: ver `saida/12-perguntas-advogado.md`.
 
 ## O que tem aqui
 
@@ -17,7 +17,7 @@
 | `10-lista-de-conferencia.md` | lista de conferência de um pedido |
 | `11-contabilista.md` | mensagem ao contabilista e texto da fatura |
 | `12-perguntas-advogado.md` | o que foi simplificado, para janeiro |
-| `00-se-a-resposta-for-outra.md` | o que muda se as respostas do dono (N1, N3, N4, N5) forem outras |
+| `00-decisoes-aprovadas.md` | as decisões N1 a N5 (opção A) que os textos seguem |
 
 `fontes/` tem os textos com campos entre chaves duplas; `saida/` tem os textos prontos; `parametros.json` tem **todos os números**.
 
@@ -56,13 +56,13 @@ O gerador **recusa** gravar dados reais dentro do repositório. Os campos entre 
 1. Ler `saida/` na ordem; aprovar ou pedir mudanças.
 2. Enviar hoje `11-contabilista.md` (parte A) ao contabilista.
 3. Preencher os dados da empresa (acima).
-4. **Só depois do portão de sábado, 12h** (primeira encomenda pronta e aprovada; licenças lidas, S1; barreira da pasta de clientes, S3): enviar a oferta a conhecidos, um a um. Antes disso, nada é oferecido com preço.
+4. **Só depois do portão de sábado, 20h** (primeira encomenda pronta e aprovada; licenças lidas, S1; barreira da pasta de clientes, S3): enviar a oferta a conhecidos, um a um. Antes disso, nada é oferecido com preço.
 5. Por pedido: `10-lista-de-conferencia.md`.
 6. Hoje ou sábado: `09-primeira-encomenda-6-pessoas.md`.
 
 ## Regras internas (não vão ao cliente)
 
-- **Vagas condicionais:** as vagas condicionais (`vagas_condicionais`) só abrem depois de um vídeo inteiro entregue no tempo previsto. A oferta fala só das vagas firmes.
+- **Vagas condicionais** (`vagas_condicionais`): abrem no portão de sábado só se a primeira encomenda, cronometrada inteira, tiver custado até 5 horas de placa (regra do plano). A oferta fala só das vagas firmes.
 - **Regra de parada** (`regra_de_parada`): o pedido que não cabe é avisado.
 - **Nenhuma sessão envia, publica ou cobra.** Quem envia é o dono.
 - **Mudanças em relação ao plano:** a regra "12 horas sem resposta, vai para o fim da fila" foi acrescentada por este kit (o plano só dá as 12 horas); confira.

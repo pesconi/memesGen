@@ -24,7 +24,7 @@ Adapte o tratamento. Todas valem para a oferta de Natal; números vêm dos parâ
 ## "Já não há vagas" / "E se eu pedir tarde?"
 > As 2 vagas deste Natal estão ocupadas. Se quiseres, ponho-te na lista de reserva para janeiro, sem pagar nada agora. Não prometo data.
 
-## "Tem mais vagas?" (interno: só abrir as 2 vagas condicionais depois de um vídeo inteiro entregue no tempo; ver README)
+## "Tem mais vagas?" (interno: as 2 vagas condicionais só abrem se o portão de sábado as liberar, ver README)
 Se ainda não abriu:
 > Por agora são só 2 vagas. Se abrir mais alguma, aviso-te primeiro. Queres ficar na lista?
 

@@ -24,7 +24,7 @@ Adapte o tratamento. Todas valem para a oferta de Natal; números vêm dos parâ
 ## "Já não há vagas" / "E se eu pedir tarde?"
 > As {{VAGAS_FIRMES_TXT}} deste Natal estão ocupadas. Se quiseres, ponho-te na lista de reserva para janeiro, sem pagar nada agora. Não prometo data.
 
-## "Tem mais vagas?" (interno: só abrir as {{VAGAS_COND_TXT}} condicionais depois de um vídeo inteiro entregue no tempo; ver README)
+## "Tem mais vagas?" (interno: as {{VAGAS_COND_TXT}} condicionais só abrem se o portão de sábado as liberar, ver README)
 Se ainda não abriu:
 > Por agora são só {{VAGAS_FIRMES_TXT}}. Se abrir mais alguma, aviso-te primeiro. Queres ficar na lista?
 

@@ -40,7 +40,7 @@ const T: Record<string, string> = {
   VAGAS_FIRMES: String(P.vagas_firmes), VAGAS_FIRMES_TXT: plural(P.vagas_firmes, 'vaga', 'vagas'),
   VAGAS_COND: String(P.vagas_condicionais), VAGAS_COND_TXT: plural(P.vagas_condicionais, 'vaga', 'vagas'),
   RESERVA_MAX: String(P.reserva_max),
-  ENTRADA_FECHA: P.entrada_fecha, PARADA: P.regra_de_parada, ENTREGA_ATE: P.entrega_ate,
+  ENTRADA_FECHA: P.entrada_fecha, PORTAO: P.portao_da_oferta, PARADA: P.regra_de_parada, ENTREGA_ATE: P.entrega_ate,
   HORAS_PREVIA: String(P.horas_para_responder_previa), AJUSTES_TXT: plural(P.rodadas_de_ajuste, 'rodada de ajustes', 'rodadas de ajustes'),
   APAGAR_DIAS: String(P.apagar_fotos_dias), DESCONTO_ATRASO: String(P.desconto_atraso_pct),
   VALIDADE_AUTORIZACAO: `${P.validade_autorizacao_meses} meses`, DURACAO: P.duracao_video, MAX_PESSOAS: String(P.max_pessoas),
