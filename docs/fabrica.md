@@ -247,3 +247,42 @@ Nada abaixo foi tocado, porque o vídeo-prova ainda usa estes arquivos:
 - `scripts/montagem-sequencia.ts` e `som-prova.ts`: leem a peça "montagem".
 - Falta no modelo: acrescentar, tirar ou reordenar cenas depois de o pedido existir (hoje é recusado com aviso); apagar o pedido em 30 dias; limite de mudanças por nível.
 - O teto acompanha os dois pagamentos: pequeno até o segundo, depois o custo previsto do filme.
+
+## Parte 5. Lista de conferência antes de mostrar ao cliente (2026-12-18)
+
+Nasceu da auditoria do vídeo-prova de Natal (`projetos/natal/auditoria-v2.md`). Lá, uma mão sem braço passou por três quadros aprovados, e dois defeitos graves só foram vistos pelo dono. Quem confere não é quem montou, e confere **todos** os quadros da lista, não uma amostra. Um item reprovado para o trabalho: não vira "defeito que fica".
+
+### 5.1 No roteiro, antes de qualquer imagem
+
+- Cada plano tem **uma ação principal** e cabe em 3 a 6 s. Fala longa é a exceção, com as pessoas paradas.
+- Onde a câmera muda muito (mais de uns 30 graus, ou de aberto para fechado) ou alguém muda de lugar na tela, **há um corte planejado**, com o motivo escrito: no olhar, no gesto, no escuro, num objeto em primeiro plano ou num som.
+- Quem entra em cena **começa fora do quadro**: o primeiro quadro do plano não tem a pessoa.
+- Toda mão em destaque tem o braço inteiro dentro do quadro. Se o objeto que ela toca fica atrás da pessoa, muda-se a encenação.
+- A duração do filme é fechada depois dos clipes, não antes.
+
+### 5.2 Em cada quadro-chave, antes de pagar vídeo
+
+- **Contar mãos e braços:** duas e dois por pessoa, cada mão ligada a um braço que se vê ou que cabe atrás do corpo. Olhar as quatro bordas do quadro.
+- **Pôr os quadros vizinhos lado a lado** e conferir: mesma roupa e mesmo gorro em cada personagem; mesmos objetos na mesa, na mesma contagem; mesma luz; a pessoa no mesmo lugar ou num lugar que o plano explica.
+- **Câmera:** dois quadros do mesmo clipe têm a mesma câmera ou quase. Movimento de câmera não se imita recortando um quadro parado.
+- **Rosto de cliente:** feito das fotos originais, com 250 px ou mais de altura em 720p. Abaixo disso o modelo de vídeo redesenha o rosto.
+- **Expressão:** o quadro mostra o que o roteiro pede (susto é susto; boca fechada é sem dentes). O vídeo copia o quadro, e não o texto.
+- Texto e quadro não podem discordar: quando discordam, o modelo segue o quadro.
+
+### 5.3 Em cada clipe, antes de montar
+
+- **Medir os saltos:** `ffmpeg -i clipe.mp4 -vf "select='gte(scene,0)',metadata=print:file=saltos.txt" -f null -`. Salto acima de 0,15 é corte do modelo; entre 0,02 e 0,15, olhar quadro a quadro.
+- **Se o modelo cortou,** o plano estava pedindo demais: divide-se o plano num corte limpo. Não se paga ponte e não se deforma uma imagem na outra.
+- Olhar o clipe inteiro a 8 quadros por segundo: mãos, objetos que somem ou aparecem, pessoas que somem atrás de outras, dentes, roupa.
+- O primeiro quadro pedido apareceu? Se o modelo o ignorou, a ação daquele trecho não aconteceu.
+- Rosto de cliente: comparar o primeiro, o do meio e o último quadro do clipe, recortados lado a lado, com o quadro-chave.
+- Nenhum clipe nasce de um quadro tirado de outro vídeo quando há rosto de cliente nele.
+
+### 5.4 No filme montado
+
+- Medir os saltos do filme inteiro: **todo salto acima de 0,10 coincide com um corte planejado** ou com uma mudança de luz do roteiro.
+- Ver o filme a 2 quadros por segundo do começo ao fim e, um segundo antes e depois de cada corte, quadro a quadro.
+- Nenhum trecho acelerado acima de 1,15 vez; nenhuma deformação entre imagens; fusão só entre enquadramentos quase iguais.
+- Recortar o rosto do cliente em um quadro de cada plano e pôr todos lado a lado, junto com uma foto original.
+- Conferir a história frase por frase contra o pedido: cada ação do pedido é **vista** acontecer.
+- Escrever o que ficou com defeito, com o segundo exato, e mostrar isso ao dono junto com o filme.
