@@ -1,6 +1,6 @@
 # Cliente 1: "O chamado" (dança, 30 s)
 
-Escrito em 2026-12-18. Substitui a versão rejeitada (`.claude/retomada/venda1.md`). **História aprovada pelo dono em 2026-12-18** ("Aprovo a história"). Nada foi gerado nem enviado; o valor do storyboard e do filme **não** está autorizado. Textos dos quadros em `quadros.json`; conferência e custo em `node scripts/cliente1.ts`.
+Escrito em 2026-12-18. Substitui a versão rejeitada (`.claude/retomada/venda1.md`). **História aprovada pelo dono em 2026-12-18** ("Aprovo a história"). Só os rostos-mestre foram gerados (0,34 US$); o valor do storyboard e do filme **não** está autorizado. Textos dos quadros em `quadros.json`; conferência e custo em `node scripts/cliente1.ts`.
 
 ## Pedido (palavras do dono)
 
@@ -107,7 +107,7 @@ Só existe uma foto, de 1271x715, com um ângulo e uma expressão por pessoa. Al
 | Risco | médio | médio | médio | alto | alto | **o maior** |
 | Por quê | barba e óculos ajudam | cabelo azul ajuda | rosto maior, dentes visíveis | cachos e dentes | poucos traços marcantes | menor rosto, óculos finos |
 
-- **Recortes:** `cenas/cliente1/recortes/pN-rosto.png` (de 121x132 a 146x162 px), direto da foto, sem ampliar. Conferidos no PC: um rosto em cada um e ninguém ao lado. Recorte de corpo inteiro não serve: os ombros dos vizinhos aparecem.
+- **Recortes:** `cenas/cliente1/recortes/pN-rosto.png` (de 128x141 a 146x162 px), direto da foto, sem ampliar. Conferidos no PC: um rosto em cada um e ninguém ao lado. Recorte de corpo inteiro não serve: os ombros dos vizinhos aparecem.
 - **Roupas:** `cenas/cliente1/roupa/pN-roupa.png`, do pescoço para baixo, da versão feita no PC. O emblema novo entra no storyboard.
 - **No filme:** rosto quase de frente (até 30 graus), porque não temos perfil. Quem aparece de passagem está de costas e pequeno. Na dupla, o rosto fica com cerca de 250 px em 1080p; no grupo, de 78 a 95 px.
 - **O que mais melhoraria o filme:** uma foto de frente, de perto, de cada pessoa. P6, P5 e P4 primeiro.
@@ -169,7 +169,10 @@ Ideia do dono: "talvez usar alguma IA para montar o rosto baseado na imagem (em 
 Descartados: Topaz (0,08 por imagem, sai do ar em 2027-01-16) e Clarity (redesenha e custa mais). Com rosto de 82 a 100 px, **toda rota inventa detalhe**; a diferença é quanto.
 
 - **Como:** `node scripts/rostos-mestre.ts P3 codeformer codeformer70 seedvr seedream`, depois três versões de cada uma das outras, e `folha`. Vai só o recorte da pessoa.
-- **Custo:** 0,05 US$ no P3 e 0,23 nas outras cinco: **0,28 US$**. O dono liberou até 2 US$.
+- **Feito em 2026-12-18**, com o ok do dono na própria sessão (até 2 US$). **Gasto: 0,34 US$**, pela conta do livro; a fatura da fal.ai não foi consultada. São 19 versões, 4 do P3 e 3 das outras, mais uma descartada: o recorte do P6 era estreito demais para o SeedVR2 (mínimo de 128 px) e foi refeito. O CodeFormer entrega 4,7 megapixels, cerca de 0,01 US$ por imagem.
+- **Folha:** `cenas/cliente1/para-ver/rostos-mestre.jpg`, letras A a S; a chave fica em `letras.json`, para a escolha ser às cegas.
+- **Medido no PC, sem abrir as imagens:** reduzidas ao tamanho da foto, as 13 restauradas coincidem com ela (0,993 a 0,997 de 1) no mesmo enquadramento. As 6 reconstruídas mudam o enquadramento e coincidem menos: 0,97 no P5, 0,86 no P4, 0,79 no P1, 0,69 no P2, 0,65 no P3 e 0,51 no P6. Isso mede a imagem, **não a semelhança**.
+- **Falta:** a escolha do dono, por letra.
 - **Escolha:** por letra, pelo dono. Quem ficar sem versão boa usa só o recorte original e planos mais abertos.
 
 ## Riscos por tomada

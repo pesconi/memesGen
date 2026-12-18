@@ -15,7 +15,7 @@ const MANTER = 'Recreate this exact photo as a sharp high-resolution portrait of
 interface Rota { endpoint: string; usd: number; corpo: (img: string, w: number, h: number) => Record<string, unknown> }
 
 const codeformer = (fidelity: number): Rota => ({
-  endpoint: 'fal-ai/codeformer', usd: 0.0021,
+  endpoint: 'fal-ai/codeformer', usd: 0.01, // sai com 4,7 MP (medido), a 0,0021 por MP
   corpo: (img) => ({ image_url: img, fidelity, upscale_factor: 4, face_upscale: true, only_center_face: true, seed: 1 }),
 });
 // Largura e altura mínimas de 1920, na proporção do recorte
@@ -24,7 +24,7 @@ const seedream = (seed: number): Rota => ({
   corpo: (img, w, h) => ({ prompt: MANTER, image_urls: [img], image_size: { width: 1920, height: Math.max(1920, Math.round(1920 * h / w)) }, num_images: 1, max_images: 1, seed }),
 });
 
-// Preços das páginas da fal.ai em 2026-12-18. A restauração cobra por megapixel: conta-se 1 (CodeFormer) e 4 (SeedVR2), por folga.
+// Preços das páginas da fal.ai em 2026-12-18. A restauração cobra por megapixel: conta-se 4,7 (CodeFormer, medido) e 4 (SeedVR2, sai com 2,1).
 export const ROTAS: Record<string, Rota> = {
   codeformer: codeformer(0.95),
   codeformer70: codeformer(0.7),
