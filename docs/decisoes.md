@@ -2,6 +2,238 @@
 
 ## Pendentes
 
+### Sprint de Natal: 5 decisões para responder HOJE (sexta, 18 de dezembro)
+
+Em 2026-12-18 você decidiu que os vídeos personalizados são o produto principal e que a meta é faturar ainda neste Natal. As fichas antigas (F1 a F19) foram escritas para vender só em janeiro. Estas 5 fichas novas (N1 a N5) juntam o que delas é preciso para vender **nesta semana**. Cada uma diz quais fichas antigas ela resolve. Pode responder só com as letras, por exemplo: "N1 A, N2 A, N3 A, N4 A, N5 A".
+
+**O que sobra para você fazer hoje se disser sim a tudo** (cerca de 1 hora):
+1. Assistir à primeira encomenda quando ficar pronta e dizer se serve de exemplo.
+2. Mandar ao contabilista da empresa a mensagem que uma sessão deixa pronta (ficha N2).
+3. Entrar no Hugging Face e aceitar os termos dos modelos, para uma sessão ler as licenças (5 minutos; ficha N1).
+
+**Calendário curto** (o detalhe fica no plano, seção "Sprint de Natal"):
+- sexta 18: decisões, mensagem ao contabilista, licenças lidas, textos prontos;
+- sábado 19, 12h: portão. A oferta só sai se a primeira encomenda estiver pronta, aprovada por você e cronometrada, e as licenças lidas;
+- sábado 19 e domingo 20: oferta por mensagem direta aos conhecidos; o primeiro pedido já é produzido;
+- segunda 21, 12h: fecha a entrada de pedidos para o Natal;
+- quarta 23, 22h: último vídeo entregue; quinta 24 é só folga para imprevisto.
+
+---
+
+### DECISÃO N1 — Começar a cobrar já, neste Natal (muda a regra "não vender ainda")
+
+**O que você está aprovando:** a partir de hoje o estúdio pode cobrar por vídeos personalizados, mesmo sem os termos revistos por advogado. Com quatro condições: (1) só o pacote Dança, só adultos, só gente que chega por você ou por indicação direta, sem anúncio e sem publicação aberta; (2) a oferta só é enviada depois de uma sessão ler as licenças de tudo o que entra no vídeo e de se trocar o que não permitir venda; (3) a oferta só é enviada depois de a primeira encomenda estar pronta, com a ampliação final, cronometrada e aprovada por você, até sábado, 19, ao meio-dia; se não estiver, neste Natal só há vídeos grátis para conhecidos; (4) cada cliente recebe, antes de encomendar, uma página de condições curta e responde por escrito que aceita. O advogado revê tudo em janeiro, antes de qualquer anúncio ou venda a desconhecidos.
+
+**Por que agora:** a regra em vigor (decisão D2, de 17 de dezembro) diz: "sem cobrar; venda só depois de provar qualidade, conferir licenças e revisar o termo com advogado". Enquanto ela valer, nada do Sprint pode ser cobrado. Um advogado não revê termos antes do dia 24.
+
+**Contexto que você precisa saber:**
+- Qualidade: a única prova é a primeira encomenda (6 pessoas dançando), que ainda está sendo terminada nesta madrugada (fato: a sessão dela ainda não entregou). Por isso a condição 3 tem dia e hora.
+- Licenças (fato: `docs/viabilidade.md` e `docs/operacao.md`, seção 7.4). O gerador de vídeo (LTX-2.5) permite uso comercial grátis abaixo de 10 milhões de dólares de receita, segundo a página do modelo; o texto completo não foi lido. O editor de imagem (FLUX.3 Klein), usado na primeira encomenda para trocar as fantasias, tem licença **não lida**: a nota do projeto diz "não usar em trabalho vendido até conferir". A música (ACE-Step) tem licença MIT, que permite venda. Também estão por ler: os dois programas auxiliares que leem o texto dos pedidos (Gemma e Qwen3), o que suaviza o movimento (RIFE) e a fonte das legendas. Alguns textos pedem login no Hugging Face: por isso precisa de você por 5 minutos.
+- Se o editor de imagem não puder ser usado em venda, trocá-lo não é rápido: é baixar outro, refazer o fluxo e testar se os rostos continuam parecidos. Pode comer um dia do Sprint. Por isso as licenças são lidas antes de a oferta sair, e não depois.
+- Lei do consumidor em Portugal (leitura nossa da lei das vendas à distância, DL 24/2014; não confirmada por advogado). Quem compra pela internet tem 14 dias para desistir. A exceção para coisas "feitas por encomenda" é para bens; um vídeo entregue por link é serviço ou conteúdo digital, e aí o direito de desistir só acaba se o cliente pedir por escrito que o trabalho comece já e reconhecer que perde esse direito quando o vídeo for entregue. Essa frase entra na página de condições. É preciso dizer antes da compra quem vende (nome da empresa, número fiscal, morada), o preço total e o prazo, e indicar a entidade de resolução de conflitos de consumo (Lei 144/2015).
+- Livro de reclamações eletrônico: obrigatório para quem vende ao público, mesmo só online e mesmo sem site (basta um e-mail para receber reclamações). Custo e passos a confirmar no site oficial; a sua empresa talvez já o tenha (fontes: guias sobre o DL 74/2017).
+- Regra europeia de IA: desde 2 de agosto de 2026, vídeo que mostra pessoa real gerada por IA tem de dizer que é IA (fonte: escritórios de advocacia sobre o artigo 50 do Regulamento de IA). O nosso acabamento já põe esse aviso no vídeo.
+- Não há seguro. Se alguém reclamar do uso da imagem, "apagar e devolver o dinheiro" pode não bastar: pode haver pedido de indenização ou queixa à autoridade de proteção de dados (CNPD). Quem responde é quem fatura (ficha N2).
+- Os termos de serviço completos já estão rascunhados no plano comercial; a página de condições curta sai deles.
+- Preciso saber: **a primeira encomenda (do seu amigo) foi ou vai ser cobrada?** Se já foi paga, a fatura dela tem prazo e entra na conversa com o contabilista (ficha N2).
+
+**Opções:**
+- **A) Cobrar já, com as quatro condições acima (recomendada).**
+  - Ganho: clientes reais e dinheiro neste Natal; o processo é testado com gente conhecida, que perdoa falhas.
+  - Riscos: um cliente desistir ou reclamar com base num direito que a página curta não previu (chance baixa entre conhecidos; impacto baixo: devolve-se o valor). Uma pessoa da foto dizer que não autorizou (chance baixa com as regras da ficha N4; impacto alto: apagar tudo, devolver, e possível indenização). A licença do editor de imagem proibir venda (chance média; impacto médio a alto: perde-se até um dia, ou o Sprint vira vídeos grátis).
+  - Custo: nenhum em dinheiro. Dá para voltar atrás? Sim: para de vender; o que foi vendido continua valendo.
+- **B) Cobrar já e abrir ao público (publicações abertas e anúncio pago).**
+  - Ganho: mais alcance.
+  - Riscos: desconhecidos com termos não revistos e fotos de terceiros sem controle (chance média, impacto alto); mais pedidos do que o PC entrega até o dia 24 (chance alta, impacto alto: atraso no Natal não tem conserto).
+  - Custo: o do anúncio. Dá para voltar atrás? Com custo de imagem.
+- **C) Manter a regra: neste Natal só vídeos grátis para conhecidos; vender em janeiro.**
+  - Ganho: zero risco legal e fiscal agora; os mesmos tempos e depoimentos são medidos.
+  - Riscos: perde a data mais forte do ano e contraria a sua decisão de hoje (certo).
+  - Custo: a receita do Natal, que nas vagas propostas é de 138 a 276 €. Dá para voltar atrás? Sim.
+
+**Recomendação:** A. O risco maior (pessoa real sem autorização, cliente desconhecido) fica de fora, e os dois portões (licenças e primeira encomenda aprovada) fecham antes de qualquer oferta.
+**Segunda opinião (Fable):** concorda com A, com três correções que já entraram na ficha: licenças lidas antes da oferta e não antes da entrega; a frase de início imediato com renúncia aos 14 dias na página de condições; e a primeira encomenda inteira e cronometrada até sábado ao meio-dia, senão vale a opção C.
+**Se você não responder:** as sessões preparam textos e ferramentas, mas nada é oferecido com preço.
+
+**Responda:** A, B ou C; e diga se a primeira encomenda é cobrada.
+
+---
+
+### DECISÃO N2 — Como receber o dinheiro dentro da lei, já nesta semana: pela sua empresa
+
+**O que você está aprovando:** as vendas do Sprint são faturadas pela sua empresa (a sociedade por quotas que você já tem, de software), e não em seu nome pessoal. O cliente paga por transferência para a conta da empresa; a fatura sai do programa de faturação da empresa, com o IVA do regime em que ela está. Hoje você manda ao contabilista da empresa uma mensagem (o texto fica pronto) pedindo três coisas: confirmar que pode faturar já, acrescentar nas Finanças a atividade de produção de vídeo, e tratar da mudança do objeto social. Não se abre atividade em seu nome.
+
+**Por que agora:** sem fatura não há venda legal. Você informou hoje que já tem uma empresa, o que dispensa abrir atividade como pessoa. Mas a empresa não tem a atividade de vídeo, e isso precisa de um passo do contabilista. É a decisão que destrava a cobrança.
+
+**Antes de responder, preciso de quatro informações:**
+- a empresa cobra IVA normalmente (23 %) ou está no regime de isenção de pequenas empresas?
+- a empresa tem outros sócios além de você? (atividade nova, com risco próprio, pede o acordo deles)
+- o contabilista responde nesta semana?
+- a empresa já tem programa de faturação e livro de reclamações eletrônico?
+
+**Contexto que você precisa saber:**
+- A empresa (fato: certidão permanente, lida pelo maestro): sociedade por quotas, você é o gerente e assina sozinho. O objeto é programação, consultoria e serviços de informática, portais web, consultoria de gestão e comércio de computadores e programas. A atividade principal é programação informática (código 62100) e há seis secundárias, todas de informática, consultoria ou comércio. **Não há atividade de produção de vídeo, e o objeto não fala de vídeo.**
+- Dá para faturar já mesmo assim? Leitura nossa, a confirmar com o contabilista: sim. A lei das sociedades (artigo 6.º do Código das Sociedades Comerciais) diz que o objeto não limita o que a empresa pode validamente contratar; ele obriga o gerente a não sair dele. Ou seja, a venda e a fatura valem, mas a situação tem de ser regularizada. Chamar o vídeo de "serviço de informática" para caber nas atividades atuais seria forçar a descrição: a fatura deve dizer o que é ("produção de vídeo personalizado").
+- Acrescentar a atividade nas Finanças: é uma declaração de alterações, feita online no Portal das Finanças; o código próprio é "produção de filmes e vídeos" (59110, a confirmar na tabela em vigor). Numa empresa, quem entrega essa declaração é normalmente o contabilista certificado (não confirmado em fonte oficial). O prazo legal para comunicar uma atividade nova é de 15 dias (memória nossa, não verificada).
+- Só que as Finanças aceitam a atividade nova se ela couber no objeto social (fonte: guia sobre códigos de atividade de empresas). Como o objeto não fala de vídeo, o caminho completo é: decisão dos sócios, alteração do contrato da sociedade e registo, que se pede online no serviço Empresa Online (fonte: gov.pt). O custo do registo é da ordem de 200 € (memória nossa, não verificada; o contabilista confirma) e é um gasto: precisa do seu ok. É improvável que fique registado antes do dia 24; pela leitura acima, não precisa ficar para a primeira fatura sair.
+- IVA: se a empresa está no regime normal, os 69 € já incluem 23 % de IVA; ficam cerca de 56 € para a empresa por vídeo. No Sprint inteiro, a diferença é de uns 50 a 65 €.
+- Dinheiro de empresa entra na conta da empresa: a lei obriga as sociedades a movimentar a atividade por conta bancária própria (artigo 63.º-C da Lei Geral Tributária). Por isso o cliente paga por transferência para a conta da empresa (a transferência imediata é grátis na maioria dos bancos), e **não** por MB WAY para o seu número pessoal.
+- Vantagem que não é fiscal: se alguém processar por uso de imagem, quem responde é a empresa, com o patrimônio dela, e não a sua casa. Isso resolve a antiga dúvida "pessoa ou empresa". O reverso: a atividade nova, com fotos de pessoas reais, passa a ser um risco da sua empresa de software.
+- A alternativa pessoal (abrir atividade como trabalhador independente, grátis e online) não cobraria IVA até 15 000 € por ano e aceitaria MB WAY pessoal, mas põe o risco no seu nome, cria uma segunda situação fiscal e de Segurança Social para acompanhar, e o desconto de imposto do primeiro ano não vale para quem recebe salário (fonte: artigo 31.º do código do IRS).
+- Clientes no Brasil neste Natal: só por transferência internacional para a conta da empresa. A recomendação é vender neste Natal só a quem está em Portugal.
+- Isto é um mapa, não aconselhamento fiscal. Em empresa, quem dá a palavra final é o contabilista certificado.
+
+**Opções:**
+- **A) Vender pela empresa; mensagem ao contabilista hoje; cobrar só depois de a prévia ser aprovada (recomendada).**
+  - Na prática: os pedidos entram já. Como o cliente só paga depois de aprovar a prévia (ficha N3, opção A), as primeiras faturas caem entre 21 e 23 de dezembro, e o contabilista tem até lá para confirmar e entregar a declaração.
+  - Ganho: nenhuma abertura nova; fatura, conta e contabilista já existem; o risco de imagem fica na empresa, não em você.
+  - Riscos: o contabilista não responder antes da primeira cobrança (chance média; impacto médio: a cobrança espera, o vídeo é entregue e a fatura sai quando ele confirmar). Faturar fora do objeto e ser notado antes da regularização (chance baixa; impacto baixo: é falha de cadastro, corrige-se com a declaração e o registo). Uma reclamação de imagem atingir a empresa de software (chance baixa com as regras da ficha N4; impacto alto). Outros sócios não concordarem (só se existirem).
+  - Custo: 23 % de IVA se a empresa estiver no regime normal; registo do objeto, cerca de 200 € (a confirmar; só com o seu ok). Dá para voltar atrás? Sim: para de faturar vídeos; a alteração do objeto não atrapalha a empresa.
+- **B) Vender pela empresa só depois de o contabilista confirmar por escrito.**
+  - Ganho: nenhuma fatura sai sem o aval de quem responde pela contabilidade.
+  - Riscos: se ele só responder depois do Natal, o Sprint entrega os vídeos sem cobrar (chance média; impacto: a receita de dezembro vira receita de janeiro).
+  - Custo: tempo. Dá para voltar atrás? Sim.
+- **C) Abrir atividade em seu nome e deixar a empresa de fora.**
+  - Ganho: sem IVA até 15 000 € por ano; MB WAY pessoal; a empresa de software fica isolada desse risco.
+  - Riscos: você responde com o seu patrimônio pessoal por uma reclamação de imagem (chance baixa, impacto alto). Duas situações fiscais para manter (certo). Efeitos na Segurança Social por acumular com a gerência (não verificados).
+  - Custo: 0 € para abrir. Dá para voltar atrás? Fechar é grátis, com efeitos no imposto por 5 anos.
+- **D) Não cobrar em dezembro.**
+  - Ganho: nenhum risco fiscal agora.
+  - Riscos: sem receita no Natal (certo).
+
+**Recomendação:** A. A empresa já tem tudo o que demoraria a montar, e limita o risco ao patrimônio dela. A condição é a mensagem ao contabilista sair hoje.
+**Segunda opinião (Fable):** o revisor leu a versão anterior desta ficha, que propunha abrir atividade em seu nome. Avisou que esse caminho custaria mais imposto do que parecia (até cerca de 1 000 € somados em 2027 e 2028 se o negócio crescer), que faturas avulsas para várias vendas não se sustentam, e que o MB WAY pessoal para uso comercial devia ser confirmado com o banco. A versão pela empresa foi escrita depois, com o fato novo que você deu, e ainda não passou por segunda opinião: o maestro passa-a pelo revisor antes de registrar a sua resposta.
+**Se você não responder:** nada é cobrado. Uma sessão deixa pronta a mensagem ao contabilista e o texto da fatura.
+
+**Responda:** A, B, C ou D, mais as quatro informações de "antes de responder".
+
+---
+
+### DECISÃO N3 — O que vender no Natal, por quanto, quantas vagas e como cobrar
+
+**O que você está aprovando:** neste Natal vende-se um produto só, o vídeo "Dança": 20 a 30 segundos, vertical, até 6 adultos de uma foto, cada um dançando 3 a 4 segundos, sem fala, com música original do estúdio e, se o cliente quiser, roupas de Natal ou fantasias originais. Preço: 69 €, com IVA incluído se a empresa o cobrar. **2 vagas firmes com entrega até quarta, 23 de dezembro, às 22h, e mais 2 que só abrem depois de um vídeo inteiro ter sido entregue no tempo previsto.** O pedido só entra na fila quando a foto e a autorização de cada pessoa chegaram; a entrada fecha na segunda, 21, às 12h. O cliente paga tudo depois de aprovar a prévia, e tem 12 horas para responder a ela. Uma rodada de ajustes na prévia. Quem chegar depois das vagas entra numa lista de reserva para janeiro, sem pagar nada agora (no máximo 4 nomes).
+
+**Por que agora:** sem produto, preço, número de vagas e prazo não há mensagem de oferta. E vender mais do que o PC entrega até o dia 24 é o erro que não tem conserto.
+
+**Contexto que você precisa saber:**
+- **Nenhum vídeo inteiro foi entregue ainda.** A primeira encomenda está sendo terminada nesta madrugada, e a ampliação final de um vídeo de dança nunca foi cronometrada. O erro das nossas estimativas pode chegar a 50 % (fato: `docs/operacao.md`).
+- A estimativa é de 4 horas de placa de vídeo por Dança, ou 6 horas se o erro for o máximo, mais 1h30 a 2h30 do seu tempo por pedido (não medido).
+- O cenário prudente do nosso próprio plano de operação é cerca de 4 horas vendáveis de placa por dia, com alguém presente: **um Dança por dia**. De sábado a quarta, isso dá 4 no melhor caso, e só se os pedidos não chegarem todos no fim.
+- O que mais atrasa não é a placa: são as 6 autorizações por pedido e as respostas do cliente (uma prévia para aprovar). Se 4 pedidos ficarem completos só na segunda, são 16 a 24 horas de placa em dois dias.
+- A prévia é mostrada em resolução baixa, com marca d'água, antes da etapa mais cara (a ampliação, mais da metade do tempo). Depois da ampliação os rostos são conferidos outra vez, porque ela pode mudar a pele e os traços.
+- Vídeo com fala fica fora: a fala acerta 2 em cada 3 tentativas e a etapa de voz não está pronta (fato: decisão D9 e painel do plano). Por isso não entram o "Surpresa" nem o "Postal de Natal".
+- A música é sempre original. O cliente não recebe o sucesso famoso; pode pôr o áudio que quiser por cima ao publicar, por conta dele. Fantasias e emblemas de marcas são trocados por desenhos originais. Isso é dito antes da compra.
+- Dinheiro: 2 vagas são 138 €; 4 são 276 € (menos o IVA, se a empresa o cobrar). O Sprint vale pela prova, pelos tempos medidos e pelos depoimentos, não pelo valor.
+- Por que pagar depois da prévia: ninguém paga por algo que não viu, cada cliente tem uma fatura só, não há dinheiro a devolver se falharmos o prazo, e o contabilista ganha dias para confirmar a faturação (ficha N2).
+- Por que a reserva de janeiro é sem pagamento: dinheiro recebido antes obriga a faturar já, dá ao cliente o direito de desistir, e quem vai aparecer no vídeo ainda nem autorizou.
+
+**Opções:**
+- **A) Dança a 69 €; 2 vagas firmes mais 2 condicionais; pagamento depois da prévia aprovada; reserva de janeiro sem pagamento (recomendada).**
+  - Ganho: promessa que o PC cumpre mesmo se as estimativas estiverem erradas pela metade.
+  - Riscos: sobrar capacidade e vender menos do que dava (chance média; impacto baixo: abrem-se as 2 condicionais). Cliente sumir depois de 4 horas de máquina (chance baixa entre conhecidos, impacto médio). Uma entrega falhar mesmo assim (chance baixa; impacto alto para aquele cliente: ele não pagou nada e recebe o vídeo depois, se ainda quiser).
+  - Custo: nenhum. Dá para voltar atrás? Sim, para as vagas ainda não vendidas.
+- **B) Igual à A, com preço de Natal de 89 €.**
+  - Ganho: 40 a 80 € a mais no total; filtra curiosos.
+  - Riscos: os primeiros clientes são conhecidos e o preço alto esfria a indicação (chance média, impacto médio).
+  - Custo: nenhum. Dá para voltar atrás? Baixar é fácil.
+- **C) 4 vagas firmes e uma quinta de reserva, entrada até segunda às 20h.**
+  - Ganho: até 345 €.
+  - Riscos: atraso na véspera de Natal se os pedidos chegarem juntos ou se a ampliação demorar mais do que a conta (chance média a alta; impacto alto, e atraso no Natal não tem conserto).
+  - Custo: a reputação, se falhar.
+- **D) Cobrar um sinal de 50 % para reservar a vaga, e o resto depois da prévia.**
+  - Ganho: afasta quem reserva e some.
+  - Riscos: duas faturas por cliente; dinheiro a devolver se o prazo falhar; a primeira fatura sai antes de o contabilista confirmar (chance média, impacto médio).
+  - Pode ser combinada: responda "A + D" ou "C + D".
+
+**Recomendação:** A. Se a primeira encomenda mostrar tempos melhores do que a conta, as 2 vagas condicionais abrem já no sábado.
+**Segunda opinião (Fable):** discordou da primeira versão desta ficha (4 vagas firmes, sinal de 50 %, vale-presente pago): "cabe com folga" não se sustentava, porque nenhum vídeo inteiro foi entregue e o cenário prudente é um Dança por dia. Propôs 2 vagas firmes mais 2 condicionais, cobrança só depois da prévia e reserva de janeiro sem dinheiro adiantado. A opção A já é essa proposta; só a hora de fecho ficou na segunda às 12h, e não no domingo às 20h como ele sugeriu, para dar tempo de recolher 6 autorizações.
+**Se você não responder:** os textos são escritos com a opção A e esperam o seu ok antes de irem a alguém.
+
+**Responda:** A, B, C, "A + D", ou uma letra com ajuste (preço, número de vagas).
+
+---
+
+### DECISÃO N4 — Regras para fotos de pessoas reais neste Natal
+
+**O que você está aprovando:** cinco regras para o Sprint. (1) Só adultos aparecem nos vídeos; fotos com crianças ou adolescentes são recusadas ou recortadas. (2) Cada pessoa que aparece manda ela mesma, do próprio celular, a autorização por escrito com texto fixo e um áudio curto dizendo o nome, que é maior de idade e que autoriza; o "ele deixou" do cliente não vale. (3) Quem confere os rostos em cada vídeo de cliente é você; nenhuma foto ou quadro de cliente é enviado a uma IA externa, e a pasta dos clientes fica fora do alcance das sessões do Claude. (4) As fotos chegam por WhatsApp (como documento) ou e-mail, são copiadas para o PC em até 24 horas e apagadas do celular; a prova da autorização é guardada antes; tudo é apagado 30 dias depois da entrega. (5) A promessa ao cliente é "processado no nosso computador e apagado em 30 dias", não "nunca sai do nosso computador".
+
+**Por que agora:** é o maior risco do negócio. Vídeo de IA com o rosto de alguém que não autorizou é o problema que termos nenhuns resolvem. E as regras têm de estar no texto de oferta antes do primeiro pedido.
+
+**Contexto que você precisa saber:**
+- Lei: em Portugal o retrato de uma pessoa não pode ser usado sem o consentimento dela (Código Civil, artigo 79.º), e a regra de proteção de dados pede consentimento claro, com finalidade e direito de retirar (fonte: plano comercial, seção fiscal e de imagem).
+- O que o texto de autorização tem de dizer (fonte: `docs/operacao.md`, seção 7.2, e o rascunho de `docs/consentimento.md`, ainda não revisto por jurista): quem é o responsável (a empresa), para que serve (um vídeo de dança, com ou sem fantasia), por quanto tempo as fotos ficam, como retirar a autorização, e o direito de reclamar à CNPD. E uma frase que hoje falta: **quem encomendou recebe o arquivo e pode compartilhá-lo; retirar a autorização depois apaga as nossas cópias, mas não recolhe o vídeo que já foi entregue.** Uma política de privacidade curta acompanha a página de condições.
+- Autorização por WhatsApp é prova fraca: o número não prova quem é a pessoa nem a idade. O áudio com nome e "sou maior e autorizo" reforça, e é guardado junto com a mensagem (exportação da conversa), dentro do registro de autorizações que o sistema já tem.
+- Fotos por WhatsApp: só quem enviou consegue apagar para todos; ficam cópias no celular do cliente e nos backups. Do nosso lado: desligar o download automático e a sincronização da galeria, pedir o envio como documento, copiar para o PC e apagar do celular.
+- Regra permanente do projeto: fotos só de adultos, ou de menores com autorização do responsável, e que aceitaram participar. A regra (1) é mais apertada que isso, de propósito, só para o Sprint.
+- Seis pessoas na foto são seis autorizações a recolher. É o que mais atrasa um pedido: por isso o prazo só conta com todas recebidas.
+- Hoje a conferência de rostos é feita por uma sessão do Claude, que recebe recortes dos rostos: é um serviço externo, e a assinatura é de uso individual (fato: `docs/operacao.md`). O conferidor automático que roda no PC não vê rosto trocado (0 de 6 nos testes). Conferir um Dança no olho custa a você 10 a 15 minutos por vídeo, duas vezes: na prévia e depois da ampliação (estimativa).
+- A regra (3) só vale com barreira técnica: os programas rodam sozinhos e geram para você uma folha com os rostos lado a lado, que você abre no PC; as sessões não leem essa pasta. Essa barreira é uma entrega do Sprint (S3) e tem de existir antes do primeiro pedido.
+- A primeira encomenda foi conferida pelo caminho antigo: recortes dos rostos dos seus 6 conhecidos foram vistos por uma sessão do Claude. Pedir o "ok" agora não conserta o que já aconteceu. O correto é contar a eles, apagar os recortes guardados e não repetir.
+- Divulgação: usar o vídeo de um cliente como exemplo pede uma autorização à parte ("publicar"), de cada pessoa, pedida depois da entrega e sem desconto em troca.
+
+**Opções:**
+- **A) As cinco regras como estão (recomendada).**
+  - Ganho: o risco mais grave fica fechado; a promessa de privacidade é verdadeira.
+  - Riscos: perder pedidos de família com crianças, que no Natal são muitos (chance alta, impacto médio). Atraso por autorização que não chega (chance alta; o prazo só conta com todas). Você não ter tempo de conferir (chance média; o número de vagas já conta com isso). Alguém mandar a autorização no lugar de outra pessoa (chance baixa com o áudio; impacto alto).
+  - Custo: 20 a 30 minutos seus por vídeo. Dá para voltar atrás? Sim.
+- **B) Aceitar menores com autorização escrita do pai ou da mãe e a concordância do menor.**
+  - Ganho: atende o pedido mais comum do Natal.
+  - Riscos: imagem de criança gerada por IA sem termos revistos por advogado; um dos pais autorizar e o outro não (chance baixa, impacto muito alto).
+  - Custo: nenhum em dinheiro. Dá para voltar atrás? Não para o vídeo já entregue.
+- **C) Deixar a sessão do Claude conferir os rostos, com uma frase a mais na autorização de cada pessoa.**
+  - Ganho: poupa o seu tempo; pega defeitos que o olho cansado deixa passar.
+  - Riscos: fotos de clientes num serviço externo cuja assinatura é de uso individual (chance média de violar as regras do serviço; impacto médio); a promessa de privacidade enfraquece.
+  - Custo: nenhum. Dá para voltar atrás? Sim.
+
+**Recomendação:** A. Menores e IA externa voltam à mesa em janeiro, com advogado.
+**Segunda opinião (Fable):** concorda com A, com três reforços que já entraram na ficha: texto de autorização completo (inclui que o comprador recebe o arquivo e pode compartilhar), áudio de confirmação de cada pessoa, e pasta de clientes bloqueada às sessões. Lembrou também que a autorização pedida depois não vale para a primeira encomenda: informar as 6 pessoas e apagar os recortes.
+**Se você não responder:** vale a opção A, que é a mais apertada, e nenhuma foto de cliente é aceita fora dela.
+
+**Responda:** A, B ou C (pode combinar, por exemplo "A, mas com C").
+
+---
+
+### DECISÃO N5 — Com que nome e por onde vender neste Natal
+
+**O que você está aprovando:** neste Natal a venda é feita sem marca nova: quem vende e fatura é a sua empresa (ficha N2), e a conversa é por mensagem direta, sua, a família, amigos e indicações. Nada de publicação aberta, anúncio ou site. As fotos e o dinheiro vêm direto do cliente para você e para a conta da empresa, nunca por intermédio de sócios ou amigos. Uma sessão prepara hoje a mensagem de oferta e a página única "como funciona e condições" (arquivo que se manda no WhatsApp). O nome do estúdio, o perfil próprio, o site e o anúncio ficam para janeiro; a lista de 5 nomes conferidos fica pronta até lá.
+
+**Por que agora:** as mensagens têm de sair no sábado para caberem no calendário. Criar marca, perfil e site antes disso gasta o dia de hoje e não traz um pedido a mais para 2 a 4 vagas.
+
+**Contexto que você precisa saber:**
+- A página de condições tem de identificar quem vende: nome da empresa, número fiscal e morada (regra das vendas à distância; ficha N1). Esses dados são preenchidos por você e não ficam guardados no repositório do projeto.
+- Com 2 a 4 vagas, a rede próxima basta: o primeiro pedido veio de um amigo sem nenhuma divulgação (fato). Uma publicação aberta no Instagram chega a desconhecidos, que a ficha N1 deixa de fora, e traz mais pedidos do que o PC entrega.
+- O vídeo da primeira encomenda **não serve de peça pública**: as fantasias foram adaptadas de heróis conhecidos (o nosso plano de operação admite que isso pode ser visto como cópia), e parte dos programas usados tem licença ainda não lida. Serve para mostrar em privado, de pessoa para pessoa, e só se as 6 pessoas autorizarem. A alternativa é um exemplo com personagens inventados.
+- Sócios e amigos podem indicar, mas não recolhem fotos nem recebem dinheiro: cada intermediário é mais uma cópia das fotos e mais uma conta a acertar. Comissão exige fatura de quem recebe; fica para janeiro. Os sócios no Brasil ficam fora deste Sprint.
+- Usar o WhatsApp pessoal para vender pode não caber nos termos do aplicativo (não conferido); o WhatsApp Business é grátis, mas é uma conta nova e fica para janeiro.
+- Trocar de nome depois de publicar custa (perfil, endereço, termos). Escolher com pressa aumenta a chance de trocar.
+- Nenhuma sessão cria conta, publica ou envia mensagem: os textos ficam prontos e quem manda é você.
+
+**Opções:**
+- **A) Sem marca nova, só mensagens diretas a conhecidos, sem anúncio; nome do estúdio em janeiro (recomendada).**
+  - Ganho: começa no sábado; nenhuma conta nova; nada a desfazer.
+  - Riscos: parecer amador (chance média, impacto baixo entre conhecidos). Misturar conversa pessoal e pedidos (chance média, impacto baixo com poucas vagas). Poucos pedidos por falta de alcance (chance média; impacto baixo: as vagas são poucas).
+  - Custo: nenhum. Dá para voltar atrás? Sim.
+- **B) Escolher o nome hoje e abrir o Instagram do estúdio, ainda sem anúncio.**
+  - Ganho: o que for publicado no Natal já constrói a marca.
+  - Riscos: nome escolhido sem conferir marca registrada (chance baixa, impacto médio); meio dia a menos para vender; publicação aberta atrai desconhecidos (chance alta, impacto médio).
+  - Custo: nenhum em dinheiro. Dá para voltar atrás? Com custo.
+- **C) Como a B, mais um anúncio pequeno (até 30 €) em Portugal.**
+  - Ganho: testa o anúncio na melhor semana do ano.
+  - Riscos: pedidos de desconhecidos sem termos revistos e acima da capacidade (chance alta, impacto alto); dinheiro gasto sem vaga para vender.
+  - Custo: até 30 €. Dá para voltar atrás? Desliga-se o anúncio.
+
+**Recomendação:** A. O anúncio só faz sentido quando houver mais vagas do que pedidos e termos revistos.
+**Segunda opinião (Fable):** concorda com A, restrita a mensagens diretas (uma publicação aberta contradiz "só conhecidos"). A primeira encomenda só serve de exemplo em privado e com as 6 autorizações; fotos e pagamentos nunca passam pelos sócios. Esses pontos já entraram na ficha.
+**Se você não responder:** a mensagem de oferta e a página de condições ficam prontas, sem nome de estúdio, à espera do seu envio.
+
+**Responda:** A, B ou C; e diga se quer pedir às 6 pessoas da primeira encomenda a autorização para mostrar o vídeo em privado.
+
+---
+
+### Fichas antigas (F1 a F19), escritas em 2026-12-17 e 18 para vender só em janeiro
+
+As fichas N1 a N5, acima, substituem para o Sprint de Natal o que era urgente nestas. As que sobram ficam para janeiro; nenhuma foi apagada.
+
 **19 fichas de venda e operação sem resposta (F1 a F19).** Nenhuma bloqueia a fase A (o vídeo de Natal). Todas bloqueiam alguma entrega da fase E (venda e operação). As fichas técnicas mais abaixo (D6, D8, D9) estão respondidas ou encerradas.
 
 ### Ordem de resposta, da que mais trava para a que menos trava
