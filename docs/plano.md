@@ -624,6 +624,7 @@ Em ordem de execução:
 
 O plano anterior era uma fábrica de memes. As entregas abaixo foram feitas e continuam valendo. Os testes de qualidade TQ1 a TQ4B estão em [testes-qualidade.md](testes-qualidade.md): Pipo, texto composto, seed 3003 e a deriva do laço da caixa.
 
+- **2026-12-18, venda 1 (Dança, 6 pessoas adultas com consentimento):** foto de grupo, vídeo 9:16 de 27 s (Klein isola cada pessoa e troca emblemas parecidos com marcas, LTX 4 s por pessoa com 3 passos alternados, SeedVR2+RIFE, `scripts/montagem-venda1.ts`) e funk instrumental original do ACE-Step (MIT). `scripts/venda1.ts` separa a codificação do texto (SaveConditioning/ConditioningLoader + /free) porque o carregamento dinâmico de VRAM do ComfyUI 0.49 levava a RAM livre a 1,5 GB; piso só do vídeo 2,0 GB/10 s e 1,0 GB na hora (maestro); mínimo real 2,8 a 3,9 GB. Conferência de rostos pelo dono (sem subagente); aceite pendente: autorização de divulgação.
 - **2026-12-18, estratégia comercial e operacional:** `docs/operacao.md` novo (capacidade de um PC, agenda, pagamento por etapas, página do pedido, fotos e marcas), `docs/comercial.md` na versão 3 (canal próprio, funil, pacote Dança), fase E no plano (E1 a E13) e fichas F12 a F19 em `docs/decisoes.md`. Só documentação; nenhuma venda autorizada.
 - **2026-12-17, A6:** conferência com Qwen3-VL 4B (`scripts/conferir.ts`) para texto na imagem, mãos e objeto; rosto e boca precisam de outro revisor.
 - **2026-12-17, A4 fechada com regra nova (D9):** fala em até 3 seeds por cena; o 3 de 3 com fala não foi atingido.
