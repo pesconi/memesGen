@@ -70,11 +70,13 @@ Imagens: 2,52 US$ no total, limite de 3,00. O Papai Noel passou a ser o clássic
 
 ### Os segundos de prova (2026-12-18)
 
-7,5 s, cinco trechos em 1080p, todos aproveitados na primeira tentativa. **Imagens: 2,72 US$ no total. Vídeo: 3,78 de 5,00 US$.** Laudo do auditor antes de pagar: liberado, sem grave. Esperando o dono responder "isto ainda é novelinha?".
+7,5 s, cinco trechos, dois deles refeitos a pedido do dono. **Imagens: 2,84 US$ no total. Vídeo: 4,97 de 5,00 US$** (acabou: nada mais sem novo ok). Laudo do auditor antes de pagar: liberado, sem grave. Esperando o dono responder "isto ainda é novelinha?".
 
 - Cortes em múltiplos de meio segundo (trilha a 120 por minuto); a orquestra entra inteira no corte da descida. Montagem em `scripts/fragil-montagem.ts`.
 - Trilha e vento gerados no PC. Baque, rodas e tampa vêm do próprio clipe. O cliente não tem voz: o riso só se vê.
 - Antes de vender: o vento usa o Stable Audio, que pede registro comercial (`docs/audio.md`).
+- Correções do dono (2026-12-18): o cliente estava de cabelo comprido na descida e "Sossega" saiu com "ê". "Vento no cabelo" faz a IA alongar o cabelo: o texto passou a dizer que ele é curto em todos os quadros, e o vento fica no casaco. Para a vogal aberta, a fala vai escrita "Sosséga", com "wide open é, as in café". A abertura se mede no som (`cenas/fragil/retoque/vogal.py`): de 331 a 408 Hz antes, de 550 a 594 Hz agora.
+- O trecho da fala foi gerado em 720p e ampliado, para caber no limite; os outros são 1080p.
 - O que funcionou: imagem já no meio da ação, uma ação por plano, vento e luz passando, câmera presa ao veículo. Para caber um adulto, mostrar a tampa mais larga que o Papai Noel e esconder as pernas com a parede da caixa.
 
 ## 3. Como o dono julga

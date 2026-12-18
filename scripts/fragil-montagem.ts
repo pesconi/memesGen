@@ -5,7 +5,7 @@ import { execFileSync } from 'node:child_process';
 const CLIPES = 'cenas/fragil/clipes', SOM = 'cenas/a7/audio', SAIDA = 'cenas/fragil/prova.mp4';
 /** Duração no filme: múltiplos de meio segundo, uma batida. `de` = início no clipe. */
 export const CORTES: { id: string; de: number; dur: number; arq?: string }[] = [
-  { id: '1', de: 0.35, dur: 1 }, { id: '2', de: 0, dur: 1.5, arq: 'p2-l' }, { id: '4', de: 0.9, dur: 1.5 }, { id: '9', de: 1.7, dur: 2 }, { id: '10', de: 1.5, dur: 1.5 },
+  { id: '1', de: 0.35, dur: 1 }, { id: '2', de: 0.2, dur: 1.5, arq: 'p2-l' }, { id: '4', de: 0.9, dur: 1.5 }, { id: '9', de: 0.2, dur: 2 }, { id: '10', de: 1.5, dur: 1.5 },
 ];
 const inicio = (id: string) => CORTES.slice(0, CORTES.findIndex((c) => c.id === id)).reduce((s, c) => s + c.dur, 0);
 export const TOTAL = CORTES.reduce((s, c) => s + c.dur, 0);
@@ -34,7 +34,7 @@ export function montar(): void {
   const fala = inicio('2');
   f.push(`[${n}:a]atrim=0:${TOTAL},volume='if(between(t,${fala - 0.1},${fala + 1.1}),0.25,if(gte(t,${inicio('9') - 0.02}),1.5,0.75))':eval=frame,afade=t=out:st=${tampa - 0.02}:d=0.06,aresample=48000[mus]`);
   // Voz do Papai Noel, do próprio clipe
-  f.push(`[1:a]atrim=0:1.35,asetpts=PTS-STARTPTS,highpass=f=70,loudnorm=I=-15:TP=-2,aresample=48000,afade=t=out:st=1.2:d=0.15,adelay=${fala * 1000}:all=1[voz]`);
+  f.push(`[1:a]atrim=0.2:1.55,asetpts=PTS-STARTPTS,highpass=f=70,loudnorm=I=-15:TP=-2,aresample=48000,afade=t=out:st=1.2:d=0.15,adelay=${fala * 1000}:all=1[voz]`);
   const sons = ['[mus]', '[voz]'];
   EFEITOS.forEach((e, i) => {
     entradas.push('-i', e.arq);

@@ -135,9 +135,6 @@ async function enviar(nomes: string[]) {
   await lote(prod, lista);
 }
 
-// A voz fixa só estava registrada a 720p; o mesmo serviço aceita 1080p, ao preço do kling4hd. Vale só para este filme.
-MODELOS.kling4vozhd = { ...MODELOS.kling4voz, usdPorSeg: MODELOS.kling4hd.usdPorSeg, corpo: (p) => ({ ...MODELOS.kling4voz.corpo(p), resolution: '1080p' }) };
-
 const FILME = 'Photorealistic live-action film footage with natural motion and real weight. Faces, hands and objects keep their shape; nothing appears or disappears. No cut, no slow motion, no writing. Sound: only the real sounds of the scene, no music.';
 const VOZ = 'Natural lip sync. He speaks with the voice of @Voice1: very deep, rough, low and commanding, unhurried.';
 export interface Clipe { id: string; modelo: string; imagem: string; seg: number; prompt: string; saida: string; voz?: string }
@@ -147,9 +144,9 @@ export function clipes(f: Filme, ids = PROVA): Clipe[] {
   return ids.map((id) => {
     const p = f.planos.find((x) => x.id === id);
     if (!p?.movimento) throw new Error(`plano ${id} sem texto de movimento`);
-    const fala = p.movimento.includes('Sossega');
+    const fala = /Soss[eé]ga/.test(p.movimento);
     return {
-      id, modelo: fala ? 'kling4vozhd' : 'kling4hd', imagem: referencia(p.quadros[0]), seg: p.segundos, saida: `${BASE}/clipes/p${id}.mp4`,
+      id, modelo: fala ? 'kling4voz' : 'kling4hd', imagem: referencia(p.quadros[0]), seg: p.segundos, saida: `${BASE}/clipes/p${id}.mp4`,
       prompt: [p.movimento, ...(fala ? [VOZ] : []), FILME].join(' '), ...(fala && { voz: JSON.parse(readFileSync('cenas/prova/voz-noel.json', 'utf8')).id as string }),
     };
   });
