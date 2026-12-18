@@ -5,7 +5,7 @@
 //   node scripts/fragil.ts conferir                  valida as respostas da porta 1 e lista graves e médios
 //   node scripts/fragil.ts continuidade              grava a tabela corte a corte em projetos/natal/fragil-continuidade.md
 //   node scripts/fragil.ts quadros                   tira dos clipes pagos os quadros reais em que a prova de continuidade se apoia
-//   node scripts/fragil.ts auditar [continuidade]    grava o pedido das portas 2 e 3 para scripts/auditor.ts
+//   node scripts/fragil.ts auditar [continuidade|filme]  grava o pedido das portas 2 e 3 para scripts/auditor.ts
 //   node scripts/fragil.ts enviar <etapa...>         gera; só com o ok do dono anotado em cenas/fragil/teto.json
 //   node scripts/fragil.ts escolher <papel> <img>    grava a imagem escolhida como referência das etapas seguintes
 //   node scripts/fragil.ts video [plano...]          sem plano, mostra o custo; com plano, gera (exige laudo e aprovação)
@@ -33,15 +33,16 @@ const TETO = `${BASE}/teto.json`;
 const AUDITORIA = `${BASE}/auditoria`;
 const PORTA1 = `${BASE}/porta1`;
 /** Imagens: 1,50 pedidos ao dono mais 1,50 para refazer (ele liberou sem valor; o limite é nosso). Um teto.json maior não vale. */
-export const MAXIMO = { imagens: 3, video: 5, 'continuidade-imagens': 0.5, 'continuidade-video': 2.6 } as const;
+export const MAXIMO = { imagens: 3, video: 5, 'continuidade-imagens': 0.5, 'continuidade-video': 2.6, 'resto-imagens': 3.5 } as const;
 type Parte = keyof typeof MAXIMO;
 /** Planos dos segundos de prova; nenhum outro vídeo é liberado. */
 export const PROVA = ['1', '2', '4', '9', '10'];
 /** Prova de continuidade: 7 > 9 > 9b > 10 seguidos; só o 7 e o 9b são novos. */
 export const CONTINUIDADE = ['7', '9b'];
-const ETAPAS_CONTINUIDADE = ['q7a', 'q7b', 'q9v'];
+/** De que verba sai cada etapa; as do resto do filme começam com r. */
+export const verba = (etapa: string): Parte => (['q7a', 'q7b', 'q9v'].includes(etapa) ? 'continuidade-imagens' : etapa.startsWith('r') ? 'resto-imagens' : 'imagens');
 /** Feitas no computador, sem etapa que as gere: quadros reais do clipe 9 e o esboço do 7 (scripts/fragil-previa.py). */
-export const DO_PC = ['q9i', 'q9b', 'guia7'];
+export const DO_PC = ['q3', 'q9i', 'q9b', 'guia7', 'morro', 'tampa', 'r12', 'esb13', 'esb19', 'chita', 'r17'];
 
 export const filme = (): Filme => JSON.parse(readFileSync('projetos/natal/fragil.json', 'utf8'));
 export const referencia = (papel: string) => `${BASE}/ref/${papel}.jpg`;
@@ -147,8 +148,8 @@ function auditar(etapa?: string) {
   mkdirSync(AUDITORIA, { recursive: true });
   const f = filme();
   // O 9 já está pronto: compara-se o primeiro quadro real dele, não a foto que lhe deu origem
-  if (etapa === 'continuidade') f.planos = f.planos.map((p) => (p.id === '9' ? { ...p, quadros: ['q9i'] } : p));
-  writeFileSync(`${AUDITORIA}/pedido.json`, JSON.stringify(pedidoAuditoria(f, etapa === 'continuidade' ? ['7', '9', '9b', '10'] : [...PROVA, '16']), null, 1));
+  if (etapa) f.planos = f.planos.map((p) => (p.id === '9' ? { ...p, quadros: ['q9i'] } : p));
+  writeFileSync(`${AUDITORIA}/pedido.json`, JSON.stringify(pedidoAuditoria(f, etapa === 'continuidade' ? ['7', '9', '9b', '10'] : etapa === 'filme' ? undefined : [...PROVA, '16']), null, 1));
   console.log(`${AUDITORIA}/pedido.json`);
 }
 
@@ -162,9 +163,9 @@ function escolher(papel: string, img: string) {
 
 async function enviar(nomes: string[]) {
   if (!nomes.length) throw new Error('diga as etapas a enviar');
-  const novas = nomes.filter((n) => ETAPAS_CONTINUIDADE.includes(n)).length;
-  if (novas && novas < nomes.length) throw new Error('etapas de provas diferentes: envie em separado');
-  const prod = producao(existsSync(TETO) ? JSON.parse(readFileSync(TETO, 'utf8')) : null, novas ? 'continuidade-imagens' : 'imagens');
+  const partes = [...new Set(nomes.map(verba))];
+  if (partes.length > 1) throw new Error('etapas de verbas diferentes: envie em separado');
+  const prod = producao(existsSync(TETO) ? JSON.parse(readFileSync(TETO, 'utf8')) : null, partes[0]);
   const lista = pedidos(filme(), nomes);
   const faltam = [...new Set(lista.flatMap((p) => p.refs ?? []))].filter((r) => !existsSync(r));
   if (faltam.length) throw new Error(`faltam referências: ${faltam.join(', ')}`);

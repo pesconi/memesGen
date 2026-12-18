@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { clipes, CONTINUIDADE, custo, custoClipes, DO_PC, filme, MAXIMO, pedidoAuditoria, pedidos, producao, PROVA } from '../scripts/fragil.ts';
+import { clipes, CONTINUIDADE, custo, custoClipes, DO_PC, filme, MAXIMO, pedidoAuditoria, pedidos, producao, PROVA, verba } from '../scripts/fragil.ts';
 
 test('Frágil: pedidos cabem no teto e o rosto do cliente vem só das fotos originais', () => {
   const f = filme(), lista = pedidos(f);
-  assert.ok(custo(lista) <= MAXIMO.imagens);
+  for (const v of ['imagens', 'continuidade-imagens', 'resto-imagens'] as const) assert.ok(custo(pedidos(f, Object.keys(f.etapas).filter((e) => verba(e) === v))) <= MAXIMO[v], v);
   assert.equal(new Set(lista.map((p) => p.saida)).size, lista.length);
   assert.ok(lista.every((p) => !/[{}]/.test(p.prompt)));
   const papeis = new Set(Object.values(f.etapas).map((e) => e.papel));

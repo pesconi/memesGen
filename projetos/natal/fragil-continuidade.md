@@ -76,7 +76,7 @@ Gerado por `node scripts/fragil.ts continuidade` a partir de `fragil.json`; não
 
 | | |
 |---|---|
-| Começa | A etiqueta nítida à direita; ele atrás, já de olhos baixos. |
+| Começa | A etiqueta nítida na frente; ele atrás, já de olhos baixos. |
 | Papai Noel | mãos no guidão; só os olhos descem |
 | Cliente | dentro da caixa, escondido; empurra a tampa |
 | Caixa | caixa de adulto, tampa posta, laço mostarda inteiro; a tampa dá um tranco |
@@ -160,14 +160,14 @@ Gerado por `node scripts/fragil.ts continuidade` a partir de `fragil.json`; não
 
 | | |
 |---|---|
-| Começa | O canto da caixa já encostado; o dedo a um palmo da campainha, vindo da esquerda. |
+| Começa | O canto da caixa já encostado; o dedo, vindo da esquerda, encostado no botão. |
 | Papai Noel | só a luva preta de punho branco, pela esquerda (de dentro da casa, ele estará à direita) |
 | Cliente | dentro da caixa, escondido |
 | Caixa | caixa de adulto, tampa posta; só o canto, embaixo à direita |
 | Triciclo | já parado na rua, não se vê |
 | Luz | luminária âmbar da porta, à esquerda |
 | Movimento | o dedo aperta |
-| Termina | O dedo na campainha. |
+| Termina | O dedo no botão, apertado. |
 | **Corte** | Causa e efeito: a campainha toca, a porta se abre. Método: quadro limpo, mudam lugar ou tamanho. |
 
 ## 13 (17,5 a 19,0 s)
@@ -175,20 +175,20 @@ Gerado por `node scripts/fragil.ts continuidade` a partir de `fragil.json`; não
 | | |
 |---|---|
 | Começa | As duas folhas da porta fechadas, com a luz quente da casa; uma fresta azul entre elas. |
-| Papai Noel | em pé, à direita da tela; prancheta debaixo do braço; uma fresta do forro de chita |
+| Papai Noel | em pé, à direita da tela; prancheta na mão esquerda; a direita segura a ponta do casaco, logo acima da caixa; o forro de chita à vista |
 | Cliente | dentro da caixa, escondido |
 | Caixa | caixa de adulto, tampa posta, laço mostarda inteiro; etiqueta à direita; face do adesivo para longe da câmera |
 | Triciclo | parado na rua, plataforma vazia, reboque ainda coberto |
 | Luz | quente da casa, vinda da câmera, mais forte à esquerda; rua azul |
 | Movimento | a porta abre, do centro para os lados |
-| Termina | Ele ao lado da caixa fechada, à direita da tela, a mão direita já saindo do lado do corpo em direção à tampa. |
+| Termina | Ele ao lado da caixa fechada, à direita da tela, a mão direita logo acima da tampa. |
 | **Corte** | Parte e todo: ele baixa a mão para a tampa; a música prende. Método: quadro limpo, mudam lugar ou tamanho. |
 
 ## 14 (19,0 a 20,0 s)
 
 | | |
 |---|---|
-| Começa | A luva a um dedo da tampa, entrando pela direita. |
+| Começa | A luva fechada sobre a tampa, entrando pela direita. |
 | Papai Noel | só a luva direita, entrando pela direita da tela: dois toques |
 | Cliente | dentro da caixa, escondido |
 | Caixa | caixa de adulto, tampa posta, laço mostarda inteiro |
@@ -258,13 +258,13 @@ Gerado por `node scripts/fragil.ts continuidade` a partir de `fragil.json`; não
 
 | | |
 |---|---|
-| Começa | A outra caixa no ar, fita verde já à vista, o pano cinza meio caído. |
-| Papai Noel | só o ombro, desfocado, à esquerda |
+| Começa | A outra caixa no ar, fita verde à vista; o pano cinza já no chão. |
+| Papai Noel | fora do quadro, atrás da câmera |
 | Cliente | fora do quadro, à esquerda |
 | Caixa | a do cliente não se vê; a outra, de fita verde, pula no reboque |
 | Triciclo | o reboque, atrás e à direita |
 | Luz | poste âmbar à esquerda, rua azul |
-| Movimento | a caixa pula, o pano cai |
+| Movimento | a caixa cai de volta no reboque |
 | Termina | A outra caixa à mostra, no reboque. |
 | **Corte** | Causa e efeito: ele ouviu o baque. Método: quadro limpo, mudam lugar ou tamanho. |
 
@@ -272,7 +272,7 @@ Gerado por `node scripts/fragil.ts continuidade` a partir de `fragil.json`; não
 
 | | |
 |---|---|
-| Começa | Ele de frente, olhos abertos, a outra caixa desfocada atrás; a prancheta está abaixo do quadro. |
+| Começa | Ele de frente, olhos abertos, a outra caixa desfocada atrás; já sem a prancheta, braço solto. |
 | Papai Noel | em pé, de frente; fecha os olhos devagar |
 | Cliente | fora do quadro |
 | Caixa | só a outra, vermelha e verde, desfocada |

@@ -178,6 +178,12 @@ Ordem: 9b primeiro (não precisa de imagem nova: nasce do clipe pago), depois a 
 
 **Filme pronto: cerca de 26 US$** (7,81 já gastos, até 3,10 na prova, 15,60 no resto), contra os 22 calculados no começo.
 
+**Imagens feitas (2026-12-18): 2,76 de 3,50 US$**, liberadas pela frase do dono: "Libero o envio das minhas fotos e das imagens e trechos já feitos do Frágil para a fal.ai, para fazer as imagens do resto do filme, até US$ 3,50." O vídeo não está liberado.
+
+- Auditor, duas leituras do filme inteiro. A primeira achou 2 graves, no 19 (caixa sem fundo e cenário diferente entre começo e fim); a segunda, 1 (falha de recorte na tampa do 19). Os três foram consertados no PC; o último conserto foi conferido só por esta sessão, sem terceira leitura.
+- Ficou fraco: 6 (etiqueta central, e à direita no 7); 13 (o casaco parece ter duas camadas); 14 (poste do lado oposto e sem etiqueta); 16, 17 e 18 (morro de luzes atrás do cliente, rua sem morro atrás do Papai Noel; alguns papéis no mesmo lugar no começo e no fim); 19 e 20 (reboque com laterais altas num e baixas no outro); "Dona Lúcia?" e "Entrega." apertados em 2,5 s.
+- Na montagem, e não na IA: chita que varre a lente no 3, porta que se abre no 13, cartão do 20.
+
 ### Cada cliente seguinte
 
 | | De primeira | Com a repetição medida |
