@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
-import { MODELOS, custoEstimado, gastoTotal, lerChave, tipoMidia } from '../scripts/video-pago.ts';
+import { IMAGENS, MODELOS, PRODUCOES, custoEstimado, exigirVerba, gastoTotal, lerChave, tipoMidia } from '../scripts/video-pago.ts';
 
 test('custo estimado usa o preço com ou sem áudio', () => {
   assert.equal(custoEstimado(MODELOS.kling3, 5, true), 0.84);
@@ -32,4 +32,30 @@ test('tipo da mídia vem do conteúdo, não do nome', () => {
   assert.equal(tipoMidia(Buffer.from([0x89, 0x50, 0x4e, 0x47])), 'image/png');
   assert.equal(tipoMidia(Buffer.from('\0\0\0\x20ftypisom', 'latin1')), 'video/mp4');
   assert.throws(() => tipoMidia(Buffer.from('texto')));
+});
+
+test('a produção da prova tem livro e teto próprios, e não gera vídeo antes da aprovação', () => {
+  assert.notEqual(PRODUCOES.prova.livro, PRODUCOES.qualidade.livro);
+  assert.equal(PRODUCOES.prova.teto, 21);
+  assert.equal(PRODUCOES.prova.video, false);
+});
+
+test('a verba para no limite da etapa e conta as chamadas em curso', () => {
+  const d = mkdtempSync(join(tmpdir(), 'pago-'));
+  const livro = join(d, 'g.jsonl');
+  writeFileSync(livro, JSON.stringify({ usd: 3.9, cobrado: true }) + '\n');
+  const p = { livro, teto: 21, tetoEtapa: 4, video: false };
+  assert.equal(exigirVerba(p, 0.08), 3.9);
+  assert.throws(() => exigirVerba(p, 0.15), /recusado/);
+  assert.throws(() => exigirVerba(p, 0.08, 0.08), /recusado/);
+  assert.equal(exigirVerba({ ...p, tetoEtapa: undefined }, 5), 3.9);
+  assert.throws(() => exigirVerba({ ...p, tetoEtapa: undefined }, 17.2), /recusado/);
+});
+
+test('imagem com referências manda todas na ordem; Kling 4 recebe o quadro final só quando há', () => {
+  assert.deepEqual(IMAGENS.nano2.corpo('p', ['a', 'b']).image_urls, ['a', 'b']);
+  assert.equal(IMAGENS.kontext.corpo('p', ['a']).image_url, 'a');
+  const base = { img: 'i', prompt: 'p', seg: 3, audio: true };
+  assert.equal(MODELOS.kling4.corpo({ ...base, fim: 'f' }).end_image_url, 'f');
+  assert.equal('end_image_url' in MODELOS.kling4.corpo(base), false);
 });

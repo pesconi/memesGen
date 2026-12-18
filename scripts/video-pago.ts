@@ -1,9 +1,12 @@
 // Rota B do teste de qualidade (2026-12-18): vídeo e voz em serviços pagos, com teto de gasto somando todos.
 // Chaves só em .env.local (FAL_KEY, RUNWAY_API_KEY, GEMINI_API_KEY, ELEVENLABS_API_KEY); nunca impressas.
 // Antes de cada chamada estima o custo pelo preço publicado e recusa se o total passar do teto.
-// Cada chamada (feita ou falhada depois do envio) entra em cenas/qualidade/gastos.jsonl.
+// Cada chamada (feita ou falhada depois do envio) entra no livro de gastos da produção.
+// Sem --producao vale o livro do teste de rotas; cada produção tem livro e teto próprios (PRODUCOES).
 //
-//   node scripts/video-pago.ts gerar <modelo> <imagem.png> <saida.mp4> <segundos> "<prompt>" [--sem-audio] [--guia <video.mp4>]
+//   node scripts/video-pago.ts --producao prova imagem <modelo> <saida.png> "<prompt>" [ref1.jpg ref2.png ...]
+//   node scripts/video-pago.ts --producao prova lote <pedidos.json>   ([{modelo, saida, prompt, refs}], pula o que já existe)
+//   node scripts/video-pago.ts gerar <modelo> <imagem.png> <saida.mp4> <segundos> "<prompt>" [--sem-audio] [--guia <video.mp4>] [--final <imagem.png>]
 //   node scripts/video-pago.ts voz <voice_id> <saida.mp3> "<texto>"
 //   node scripts/video-pago.ts vozes [filtro]       (lista vozes da ElevenLabs)
 //   node scripts/video-pago.ts gasto | precos | chaves
@@ -14,13 +17,39 @@ import { dirname } from 'node:path';
 export const TETO_EUR = 20; // teto do dono
 export const EUR_USD = 1.05; // câmbio conservador (o real em dez/2026 é maior), para o teto em US$ nunca passar de 20 €
 export const TETO_USD = Math.floor(TETO_EUR * EUR_USD * 100) / 100;
-const LIVRO = 'cenas/qualidade/gastos.jsonl';
+
+export interface Producao {
+  livro: string;
+  /** Teto da produção inteira, em US$. */
+  teto: number;
+  /** Limite da etapa em curso; some ou aumenta quando o dono libera a etapa seguinte. */
+  tetoEtapa?: number;
+  /** false enquanto os quadros não foram aprovados: nenhum clipe é gerado. */
+  video: boolean;
+}
+
+export const PRODUCOES: Record<string, Producao> = {
+  qualidade: { livro: 'cenas/qualidade/gastos.jsonl', teto: TETO_USD, video: true },
+  // Vídeo-prova de Natal: 21 US$ no total; a etapa dos quadros para em 4 US$ e não gera vídeo.
+  prova: { livro: 'cenas/prova/gastos.jsonl', teto: 21, tetoEtapa: 4, video: false },
+};
+
+/** Lança erro se a chamada passar do teto da produção ou do limite da etapa. `reservado` = chamadas em curso. */
+export function exigirVerba(p: Producao, usd: number, reservado = 0): number {
+  const antes = gastoTotal(p.livro);
+  const limite = Math.min(p.teto, p.tetoEtapa ?? p.teto);
+  if (antes + reservado + usd > limite + 1e-9) {
+    throw new Error(`recusado: gasto ${(antes + reservado).toFixed(2)} + ${usd} > limite ${limite} US$`);
+  }
+  return antes;
+}
+
 const dormir = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 type Servico = 'fal' | 'runway' | 'gemini';
 const CHAVE: Record<Servico | 'eleven', string> = { fal: 'FAL_KEY', runway: 'RUNWAY_API_KEY', gemini: 'GEMINI_API_KEY', eleven: 'ELEVENLABS_API_KEY' };
 
-interface Pedido { img: string; prompt: string; seg: number; audio: boolean; guia?: string }
+interface Pedido { img: string; prompt: string; seg: number; audio: boolean; guia?: string; fim?: string }
 interface Modelo {
   servico: Servico;
   endpoint: string;
@@ -28,6 +57,8 @@ interface Modelo {
   usdPorSeg: { audio: number; mudo: number };
   duracoes: number[];
   precisaGuia?: boolean;
+  /** Aceita quadro final fixo. */
+  aceitaFim?: boolean;
   corpo: (p: Pedido) => Record<string, unknown>;
 }
 
@@ -40,8 +71,8 @@ export const MODELOS: Record<string, Modelo> = {
   kling4: {
     // 0,157 US$/s a 720p (0,235 a 1080p); o som vem sempre incluído, sem opção de desligar
     servico: 'fal', endpoint: 'kling/v4/image-to-video',
-    usdPorSeg: { audio: 0.157, mudo: 0.157 }, duracoes: [3, 4, 5, 6, 7, 8, 9, 10],
-    corpo: (p) => ({ start_image_url: p.img, prompt: p.prompt, duration: p.seg, resolution: '720p' }),
+    usdPorSeg: { audio: 0.157, mudo: 0.157 }, duracoes: [3, 4, 5, 6, 7, 8, 9, 10], aceitaFim: true,
+    corpo: (p) => ({ start_image_url: p.img, ...(p.fim && { end_image_url: p.fim }), prompt: p.prompt, duration: p.seg, resolution: '720p' }),
   },
   veo31fast: {
     servico: 'fal', endpoint: 'fal-ai/veo3.1/fast/image-to-video',
@@ -126,7 +157,7 @@ export function custoEstimado(m: Modelo, seg: number, audio: boolean): number {
   return Math.round(m.usdPorSeg[audio ? 'audio' : 'mudo'] * seg * 1000) / 1000;
 }
 
-export function gastoTotal(livro = LIVRO): number {
+export function gastoTotal(livro = PRODUCOES.qualidade.livro): number {
   if (!existsSync(livro)) return 0;
   return readFileSync(livro, 'utf8').split('\n').filter(Boolean)
     .map((l) => JSON.parse(l) as { usd?: number; cobrado?: boolean })
@@ -219,84 +250,143 @@ async function executar(m: Modelo, p: Pedido, saida: string, aoEnviar: () => voi
   return res.id ?? '';
 }
 
-async function gerar(nome: string, imagem: string, saida: string, seg: number, prompt: string, audio: boolean, guia?: string) {
+async function gerar(prod: Producao, nome: string, imagem: string, saida: string, seg: number, prompt: string, audio: boolean, guia?: string, fim?: string) {
+  if (!prod.video) throw new Error('vídeo bloqueado nesta produção: primeiro o dono aprova os quadros');
   const m = MODELOS[nome];
   if (!m) throw new Error(`modelo desconhecido: ${nome} (use: ${Object.keys(MODELOS).join(', ')})`);
+  if (fim && !m.aceitaFim) throw new Error(`${nome} não aceita quadro final`);
   if (m.precisaGuia) {
     if (!guia) throw new Error(`${nome} precisa de --guia <video.mp4>`);
     seg = Math.ceil(duracaoVideo(guia));
   }
   if (!m.duracoes.includes(seg)) throw new Error(`${nome} aceita ${m.duracoes.join('/')} s`);
   const usd = custoEstimado(m, seg, audio);
-  const antes = gastoTotal();
-  if (antes + usd > TETO_USD) throw new Error(`recusado: gasto ${antes.toFixed(2)} + ${usd} > teto ${TETO_USD} US$`);
+  const antes = exigirVerba(prod, usd);
   chave(CHAVE[m.servico]); // falha cedo, sem registrar gasto
   const inicio = Date.now();
-  const registro = { quando: new Date().toISOString(), modelo: nome, endpoint: m.endpoint, imagem, guia, saida, seg, audio, usd, prompt };
+  const registro = { quando: new Date().toISOString(), modelo: nome, endpoint: m.endpoint, imagem, guia, fim, saida, seg, audio, usd, prompt };
   let enviado = false;
   try {
-    const id = await executar(m, { img: dataUri(imagem), prompt, seg, audio, guia: guia && dataUri(guia) }, saida, () => {
+    const id = await executar(m, { img: dataUri(imagem), prompt, seg, audio, guia: guia && dataUri(guia), fim: fim && dataUri(fim) }, saida, () => {
       enviado = true;
       console.log(`enviado ${nome} (${usd} US$ estimado)`);
     });
     const segundos = Math.round((Date.now() - inicio) / 1000);
-    appendFileSync(LIVRO, JSON.stringify({ ...registro, request: id, segundos, cobrado: true }) + '\n');
+    appendFileSync(prod.livro, JSON.stringify({ ...registro, request: id, segundos, cobrado: true }) + '\n');
     console.log(JSON.stringify({ saida, usd, segundos, total: Math.round((antes + usd) * 100) / 100 }));
   } catch (e) {
     // Erro antes do envio não é cobrado; depois do envio conta como cobrado (lado seguro do teto).
-    appendFileSync(LIVRO, JSON.stringify({ ...registro, erro: (e as Error).message.slice(0, 300), cobrado: enviado }) + '\n');
+    appendFileSync(prod.livro, JSON.stringify({ ...registro, erro: (e as Error).message.slice(0, 300), cobrado: enviado }) + '\n');
     throw e;
   }
 }
 
-async function voz(voiceId: string, saida: string, texto: string) {
+async function voz(prod: Producao, voiceId: string, saida: string, texto: string) {
   const usd = Math.round(texto.length * USD_POR_CARACTERE_VOZ * 1000) / 1000;
-  const antes = gastoTotal();
-  if (antes + usd > TETO_USD) throw new Error(`recusado: teto ${TETO_USD} US$`);
+  exigirVerba(prod, usd);
   const r = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${voiceId}?output_format=mp3_44100_128`, {
     method: 'POST', headers: { 'xi-api-key': chave(CHAVE.eleven), 'Content-Type': 'application/json' },
     body: JSON.stringify({ text: texto, model_id: 'eleven_multilingual_v2' }),
   });
   const reg = { quando: new Date().toISOString(), modelo: 'elevenlabs', saida, usd, texto };
   if (!r.ok) {
-    appendFileSync(LIVRO, JSON.stringify({ ...reg, erro: `HTTP ${r.status}`, cobrado: false }) + '\n');
+    appendFileSync(prod.livro, JSON.stringify({ ...reg, erro: `HTTP ${r.status}`, cobrado: false }) + '\n');
     throw new Error(`ElevenLabs HTTP ${r.status}: ${(await r.text()).slice(0, 300)}`);
   }
   mkdirSync(dirname(saida), { recursive: true });
   writeFileSync(saida, Buffer.from(await r.arrayBuffer()));
-  appendFileSync(LIVRO, JSON.stringify({ ...reg, cobrado: true }) + '\n');
+  appendFileSync(prod.livro, JSON.stringify({ ...reg, cobrado: true }) + '\n');
   console.log(JSON.stringify({ saida, usd }));
 }
 
-/** Imagens no fal.ai (texto para imagem ou edição que mantém o rosto). Preço por imagem da página do modelo. */
-export const IMAGENS: Record<string, { endpoint: string; usd: number; corpo: (prompt: string, ref?: string) => Record<string, unknown> }> = {
-  fluxultra: { endpoint: 'fal-ai/flux-pro/v1.1-ultra', usd: 0.06, corpo: (prompt) => ({ prompt, aspect_ratio: '9:16', raw: true, num_images: 1, safety_tolerance: '2' }) },
-  kontext: { endpoint: 'fal-ai/flux-pro/kontext', usd: 0.04, corpo: (prompt, ref) => ({ prompt, image_url: ref, aspect_ratio: '9:16', num_images: 1, safety_tolerance: '2' }) },
+interface ModeloImagem {
+  endpoint: string;
+  /** Endpoint usado quando não há referência (os de edição recusam pedido sem imagem). */
+  endpointTexto?: string;
+  /** US$ por imagem 9:16, conforme o número de referências (página do modelo na fal.ai, 2026-12-18). */
+  usd: (refs: number) => number;
+  maxRefs: number;
+  corpo: (prompt: string, refs: string[]) => Record<string, unknown>;
+}
+
+/** Imagens na fal.ai: texto para imagem (esboço) e edição com referências, que mantém rosto, roupa e cenário. */
+export const IMAGENS: Record<string, ModeloImagem> = {
+  fluxultra: {
+    endpoint: 'fal-ai/flux-pro/v1.1-ultra', usd: () => 0.06, maxRefs: 0,
+    corpo: (prompt) => ({ prompt, aspect_ratio: '9:16', raw: true, num_images: 1, safety_tolerance: '2' }),
+  },
+  kontext: {
+    endpoint: 'fal-ai/flux-pro/kontext', usd: () => 0.04, maxRefs: 1,
+    corpo: (prompt, [ref]) => ({ prompt, image_url: ref, aspect_ratio: '9:16', num_images: 1, safety_tolerance: '2' }),
+  },
+  esboco: {
+    // 0,008 US$ por megapixel; 576x1024 arredonda para 1
+    endpoint: 'fal-ai/flux-2/turbo', usd: () => 0.008, maxRefs: 0,
+    corpo: (prompt) => ({ prompt, image_size: { width: 576, height: 1024 }, num_images: 1 }),
+  },
+  nano2: {
+    endpoint: 'fal-ai/nano-banana-2/edit', endpointTexto: 'fal-ai/nano-banana-2', usd: () => 0.08, maxRefs: 14,
+    corpo: (prompt, refs) => ({ prompt, ...(refs.length && { image_urls: refs }), aspect_ratio: '9:16', resolution: '1K', num_images: 1, limit_generations: true }),
+  },
+  nanopro: {
+    endpoint: 'fal-ai/nano-banana-pro/edit', endpointTexto: 'fal-ai/nano-banana-pro', usd: () => 0.15, maxRefs: 14,
+    corpo: (prompt, refs) => ({ prompt, ...(refs.length && { image_urls: refs }), aspect_ratio: '9:16', resolution: '1K', num_images: 1, limit_generations: true }),
+  },
+  seedream45: {
+    endpoint: 'fal-ai/bytedance/seedream/v4.5/edit', usd: () => 0.04, maxRefs: 10,
+    corpo: (prompt, refs) => ({ prompt, image_urls: refs, image_size: { width: 1440, height: 2560 }, num_images: 1, max_images: 1 }),
+  },
 };
 
-async function imagem(nome: string, saida: string, prompt: string, ref?: string) {
-  const m = IMAGENS[nome];
+export interface PedidoImagem { modelo: string; saida: string; prompt: string; refs?: string[] }
+
+let reservado = 0; // soma das imagens em curso neste processo, para o teto valer também no lote
+
+async function imagem(prod: Producao, { modelo, saida, prompt, refs = [] }: PedidoImagem) {
+  const m = IMAGENS[modelo];
   if (!m) throw new Error(`imagem: use ${Object.keys(IMAGENS).join(', ')}`);
-  const antes = gastoTotal();
-  if (antes + m.usd > TETO_USD) throw new Error(`recusado: teto ${TETO_USD} US$`);
+  if (refs.length > m.maxRefs) throw new Error(`${modelo} aceita até ${m.maxRefs} referências`);
+  const usd = m.usd(refs.length);
+  exigirVerba(prod, usd, reservado);
   const h = cabecalhos('fal', chave(CHAVE.fal));
-  const reg = { quando: new Date().toISOString(), modelo: nome, endpoint: m.endpoint, imagem: ref, saida, usd: m.usd, prompt };
+  const uris = refs.map(dataUri);
+  const endpoint = (!refs.length && m.endpointTexto) || m.endpoint;
+  reservado += usd;
+  const reg = { quando: new Date().toISOString(), modelo, endpoint, refs, saida, usd, prompt };
   let enviado = false;
   const inicio = Date.now();
   try {
-    const sub = await pedir(`https://queue.fal.run/${m.endpoint}`, h, { method: 'POST', body: JSON.stringify(m.corpo(prompt, ref && dataUri(ref))) });
+    const sub = await pedir(`https://queue.fal.run/${endpoint}`, h, { method: 'POST', body: JSON.stringify(m.corpo(prompt, uris)) });
     enviado = true;
     for (;;) { await dormir(3000); if ((await pedir(sub.status_url, h)).status === 'COMPLETED') break; if (Date.now() - inicio > 5 * 60_000) throw new Error('imagem passou de 5 min'); }
     const res = await pedir(sub.response_url, h);
     const url = res.images?.[0]?.url;
     if (!url) throw new Error(`resposta sem imagem: ${JSON.stringify(res).slice(0, 300)}`);
     await baixar(url, saida);
-    appendFileSync(LIVRO, JSON.stringify({ ...reg, request: sub.request_id, segundos: Math.round((Date.now() - inicio) / 1000), cobrado: true }) + '\n');
-    console.log(JSON.stringify({ saida, usd: m.usd }));
+    appendFileSync(prod.livro, JSON.stringify({ ...reg, request: sub.request_id, segundos: Math.round((Date.now() - inicio) / 1000), cobrado: true }) + '\n');
+    console.log(JSON.stringify({ saida, usd }));
   } catch (e) {
-    appendFileSync(LIVRO, JSON.stringify({ ...reg, erro: (e as Error).message.slice(0, 300), cobrado: enviado }) + '\n');
+    // A fal.ai só cobra saída entregue; pedido recusado na validação (422) com certeza não gerou nada.
+    const recusado = /^HTTP 422/.test((e as Error).message);
+    appendFileSync(prod.livro, JSON.stringify({ ...reg, erro: (e as Error).message.slice(0, 300), cobrado: enviado && !recusado }) + '\n');
     throw e;
+  } finally {
+    reservado -= usd;
   }
+}
+
+/** Várias imagens, até 4 ao mesmo tempo; pula as que já existem, para poder repetir o comando sem pagar de novo. */
+export async function lote(prod: Producao, pedidos: PedidoImagem[]) {
+  const fila = pedidos.filter((p) => !existsSync(p.saida));
+  let falhas = 0;
+  const operario = async () => {
+    for (let p = fila.shift(); p; p = fila.shift()) {
+      try { await imagem(prod, p); } catch (e) { falhas++; console.error(`${p.saida}: ${(e as Error).message}`); }
+    }
+  };
+  await Promise.all([1, 2, 3, 4].map(operario));
+  console.log(`gasto: ${gastoTotal(prod.livro).toFixed(2)} US$; falhas: ${falhas}`);
+  if (falhas) process.exitCode = 1;
 }
 
 async function vozes(filtro = '') {
@@ -308,25 +398,33 @@ async function vozes(filtro = '') {
 }
 
 if (import.meta.main) {
-  const [cmd, ...a] = process.argv.slice(2);
-  mkdirSync(dirname(LIVRO), { recursive: true });
+  const args = process.argv.slice(2);
+  const pi = args.indexOf('--producao');
+  const nomeProd = pi >= 0 ? args.splice(pi, 2)[1] : 'qualidade';
+  const prod = PRODUCOES[nomeProd];
+  if (!prod) throw new Error(`produção desconhecida: ${nomeProd} (use: ${Object.keys(PRODUCOES).join(', ')})`);
+  const [cmd, ...a] = args;
+  const opcao = (nome: string) => { const i = a.indexOf(nome); return i >= 0 ? a[i + 1] : undefined; };
+  mkdirSync(dirname(prod.livro), { recursive: true });
   if (cmd === 'gerar') {
     const [nome, img, saida, seg, prompt] = a;
-    const gi = a.indexOf('--guia');
-    await gerar(nome, img, saida, Number(seg), prompt, !a.includes('--sem-audio'), gi >= 0 ? a[gi + 1] : undefined);
+    await gerar(prod, nome, img, saida, Number(seg), prompt, !a.includes('--sem-audio'), opcao('--guia'), opcao('--final'));
   } else if (cmd === 'imagem') {
-    await imagem(a[0], a[1], a[2], a[3]);
+    const [modelo, saida, prompt, ...refs] = a;
+    await imagem(prod, { modelo, saida, prompt, refs });
+  } else if (cmd === 'lote') {
+    await lote(prod, JSON.parse(readFileSync(a[0], 'utf8')) as PedidoImagem[]);
   } else if (cmd === 'voz') {
-    await voz(a[0], a[1], a[2]);
+    await voz(prod, a[0], a[1], a[2]);
   } else if (cmd === 'vozes') {
     await vozes(a[0]);
   } else if (cmd === 'gasto') {
-    console.log(`gasto: ${gastoTotal().toFixed(2)} US$ de ${TETO_USD}`);
+    console.log(`gasto (${nomeProd}): ${gastoTotal(prod.livro).toFixed(2)} US$ de ${prod.teto}${prod.tetoEtapa ? `; etapa para em ${prod.tetoEtapa}` : ''}`);
   } else if (cmd === 'precos') {
     for (const [n, m] of Object.entries(MODELOS)) console.log(n, m.servico, m.endpoint, m.usdPorSeg, 'durações', m.duracoes.join('/'));
   } else if (cmd === 'chaves') {
     for (const [s, n] of Object.entries(CHAVE)) console.log(s, n, lerChave(n) ? 'presente' : 'ausente');
   } else {
-    console.log('uso: gerar <modelo> <imagem> <saida.mp4> <seg> "<prompt>" [--sem-audio] [--guia v.mp4] | imagem <fluxultra|kontext> <saida.png> "<prompt>" [ref.png] | voz <voice_id> <saida.mp3> "<texto>" | vozes [filtro] | gasto | precos | chaves');
+    console.log('uso: [--producao prova] gerar <modelo> <imagem> <saida.mp4> <seg> "<prompt>" [--sem-audio] [--guia v.mp4] [--final img] | imagem <modelo> <saida.png> "<prompt>" [refs...] | lote <pedidos.json> | voz <voice_id> <saida.mp3> "<texto>" | vozes [filtro] | gasto | precos | chaves');
   }
 }

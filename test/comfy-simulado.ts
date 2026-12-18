@@ -12,6 +12,7 @@ export class ComfySimulado {
   ramLivreGB = 14;
   vramLivreGB = 23.9;
   falhasConsulta = 0;          // próximas N consultas /history e /system_stats falham (500)
+  consultas = 0;               // consultas /history recebidas (> 0 = o trabalhador já está vigiando a geração)
   ignorarInterrupt = false;
   jobs = new Map<string, Job>();
   envios: string[] = [];       // todo prompt_id recebido (para provar que não há duplicata)
@@ -57,6 +58,7 @@ export class ComfySimulado {
       return j(200, { prompt_id: id });
     }
     if (caminho.startsWith('/history/')) {
+      this.consultas++;
       if (falha()) return j(500, {});
       const id = decodeURIComponent(caminho.slice(9));
       const job = this.jobs.get(id);

@@ -11,7 +11,7 @@ test('pedido de 3 cenas gera todas, uma por vez, e libera a memória a cada cena
     assert.equal(c.sim.maxSimultaneos, 1);
     assert.equal(c.sim.envios.length, 3);
     assert.equal(new Set(c.sim.envios).size, 3);
-    assert.ok(c.sim.frees >= 3);
+    await esperar(() => c.sim.frees >= 3); // a última liberação vem logo depois de o pedido ficar pronto
     assert.ok(c.fila.cenas(id).every((x) => x.estado === 'pronta' && x.saida));
   } finally { await c.fim(); }
 });
@@ -43,7 +43,7 @@ test('falha de consulta isolada não é servidor morto: a cena termina normalmen
   const c = await cenario({ falhasParaMorto: 3 });
   try {
     const id = c.fila.criarPedido('t', cenasFalsas(1)); c.fila.enviar(id);
-    await esperar(() => c.sim.envios.length === 1);
+    await esperar(() => c.sim.consultas > 0);
     c.sim.falhasConsulta = 2; // menos que 3 seguidas
     await esperar(() => c.fila.pedido(id)!.estado === 'pronta');
     assert.equal(c.fila.tentativas(c.fila.cenas(id)[0]!.id).length, 1);
@@ -56,7 +56,8 @@ test('várias falhas seguidas com a porta ABERTA também não matam a cena', asy
   try {
     c.sim.duracaoMs = 400;
     const id = c.fila.criarPedido('t', cenasFalsas(1)); c.fila.enviar(id);
-    await esperar(() => c.sim.envios.length === 1);
+    // Só depois da reconferência do portão, que também lê o servidor: aqui se testa a consulta da geração.
+    await esperar(() => c.sim.consultas > 0);
     c.sim.falhasConsulta = 7;
     await esperar(() => c.fila.pedido(id)!.estado === 'pronta');
     assert.equal(c.sim.envios.length, 1);
