@@ -1,13 +1,13 @@
-// O herói exausto que sai voando (projetos/heroi-voo/cena.md): uma cena de 15 s, quatro planos numa geração só, por referências.
+// O herói exausto que sai voando (projetos/heroi-voo/cena.md): t4: seis planos, 15 s, numa geração só, por referências.
 //
 //   node scripts/heroi-voo.ts                       mostra textos, referências que faltam e conta; não envia nada
 //   node scripts/heroi-voo.ts imagens [traje|lugar]  gera as versões do traje e do lugar, sem rosto (pago)
 //   node scripts/heroi-voo.ts imagens rosto         retoca os ferimentos no rosto aprovado (pago, envia o rosto)
 //   node scripts/heroi-voo.ts pedido                escreve o pedido do auditor, depois que traje.png e lugar.png foram escolhidos
-//   node scripts/heroi-voo.ts video <nome> [A B C D] [--hd]   gera a cena, ou só os planos pedidos (pago, envia o rosto)
+//   node scripts/heroi-voo.ts video <nome> [1 2 3 4 5 6] [--hd]   gera a cena, ou só os planos pedidos (pago, envia o rosto)
 //
 // Envio só com a frase do dono em cenas/heroi-voo/teto.json (fora do Git):
-//   { "imagens": { "usd": 0.88, "frase": "..." }, "video": { "usd": 5.03, "frase": "...", "nomes": ["t3"], "hd": false } }
+//   { "imagens": { "usd": 0.88, "frase": "..." }, "video": { "usd": 5.03, "frase": "...", "nomes": ["t4"], "hd": false } }
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { sha, type PedidoAuditoria } from '../src/auditor.ts';
 import { custoEstimado, gerar, IMAGENS, lote, MODELOS, type Cena, type PedidoImagem, type Producao } from './video-pago.ts';

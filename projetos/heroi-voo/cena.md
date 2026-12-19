@@ -1,6 +1,6 @@
 # O herói que ainda se levanta
 
-Uma cena vertical. **Vale a versão 3 (seção 9): quatro planos, 15 s.** As seções 1 a 8 contam o caminho da primeira versão, de 12 s. Textos completos em `cena.json`; rodar com `scripts/heroi-voo.ts`.
+Uma cena vertical. **Vale a versão 4 (seção 10).** As seções 1 a 9 contam o caminho até ela. Textos completos em `cena.json`; rodar com `scripts/heroi-voo.ts`.
 
 ## 1. Direção
 
@@ -101,3 +101,32 @@ O dono viu a v2: "bem melhor, mas ainda não chegamos lá". Quer suor e machucad
 **Conta:** retoque do rosto, 0,24; cena em 720p, 2,355. Já gasto: 3,309. Com a v3: **5,904**. O limite total no código continua em 6,92: os 0,24 a mais das imagens saíram do limite do vídeo. A versão em 1080p desta cena custaria 3,525 e **não cabe** nesse total; pede novo ok do dono.
 
 **Leitura do revisor:** nenhum grave. As trocas de palavras dos 9 médios foram aplicadas e não relidas; no A a respiração ofegante foi mantida, com menos letras.
+
+## 10. Versão 4: o ponto sem volta (2026-12-19)
+
+Do teste 3 ficam A e B. A concentração e o voo são refeitos. O dono: "o heroi decide que ali é um ponto sem volta... ele tira as amarras do poder dele e não mede consequências". A força vem do contraste: 12 s de preparo quase imóvel, menos de 1 s de voo.
+
+**Montagem final, cerca de 22 s** (cortes em 4,17 e 7,17 s do `t3`):
+
+| Ordem | Plano | Tempo | O que se vê | Som |
+|---|---|---|---|---|
+| 1 | A do t3 | 4,2 | caído; a sombra; ergue o rosto | respiração, gemido longe |
+| 2 | B do t3 | 3 | levanta, quase cai, fica de pé | esforço, capa pesada |
+| 3 | 1 do t4 | 2 | a bota firma, a pedra estala, o pó foge em anel | baque, zumbido baixo começa |
+| 4 | 2 do t4 | 2 | rosto muito perto, olhos fechados, o ar sai devagar | só a respiração |
+| 5 | 3 do t4 | 2 | o punho fecha; pedrinhas passam subindo, uma a uma | couro, zumbido cresce |
+| 6 | 4 do t4 | 4 | pó e pedras giram lentos, o ar ondula, fios de brasa na poeira, a capa flutua; aperta a cada segundo | zumbido grave, cheio |
+| 7 | 5 do t4 | 2 | tudo para no ar; os olhos abrem | **silêncio** |
+| 8 | 6 do t4 | 3 | figura pequena some num estalo; o chão afunda em cratera; fica o estrago | um estalo, o tranco, pedras |
+
+- O silêncio do plano 5 é feito na montagem: o zumbido é cortado seco exatamente no corte do 4 para o 5. É o que faz a parada ser sentida.
+- O plano 6 é visto de três metros de altura: do chão, a cratera mal apareceria.
+- Semelhança a vigiar: capa, pedras subindo e disparo com cratera lembram de longe o primeiro voo de um filme de herói de 2013. É do gênero, não cópia; por isso, pose ereta, nenhum punho no chão, nenhum emblema.
+- A força aparece no ambiente, não no corpo: sem chama, raio ou cabelo mudando.
+- A capa está presa aos dois ombros desde o primeiro quadro de todo plano.
+- **Limites do Kling, no esquema oficial:** 512 letras e de 1 a 30 s por plano, 3 a 30 s no total. Nenhum máximo de planos é publicado; seis juntos ainda não foram testados. Refazer um plano de 2 s sozinho não dá: o mínimo é 3 s.
+- **No medidor, o plano 5 vai acusar travado: é de propósito.** No 2, 3 e 4, conferir nas folhas se algo se mexe sempre.
+
+**Conta:** 2,355. Já gasto 5,904; total **8,26**, acima dos 6,92 mostrados ao dono. O código recusa até ele aprovar e o limite ser mudado.
+
+**Leitura do revisor:** 1 grave e 12 médios na primeira; nenhum dos dois na segunda. Se a cratera limpa durar pouco, segurar o fim na montagem.

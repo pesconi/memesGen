@@ -76,7 +76,7 @@ export function exigirClipeAuditado(p: Producao, imagens: (string | undefined)[]
 interface Pedido { img: string; prompt: string; seg: number; audio: boolean; guia?: string; fim?: string; voz?: string; meio?: string[]; rosto?: string[]; cena?: Cena }
 /** Cena por referências, sem quadro inicial: a imagem do pedido é a @Image1, `refs` segue dali e o rosto é o @Element1. */
 export interface Cena { refs: string[]; planos: { prompt: string; segundos: number }[] }
-/** Letras por plano: limite publicado para planos múltiplos em 2026-12-18; a página do modo de referência não informa outro. */
+/** Letras por plano: limite do esquema oficial do modo de referência (2026-12-19); cada plano tem de 1 a 30 s, sem máximo de planos publicado. */
 export const MAX_LETRAS_PLANO = 512;
 interface Modelo {
   servico: Servico;

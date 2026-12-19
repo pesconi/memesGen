@@ -11,8 +11,9 @@ test('a cena cabe nos limites do modelo, cita as três referências e custa o qu
   const r = roteiro(), c = cena(r);
   for (const x of c.planos) {
     assert.ok(x.prompt.length <= MAX_LETRAS_PLANO, `${x.prompt.length} letras`);
-    for (const ref of ['@Element1', '@Image1', '@Image2']) assert.ok(x.prompt.includes(ref));
+    for (const ref of ['@Image1', '@Image2']) assert.ok(x.prompt.includes(ref));
   }
+  assert.deepEqual(r.planos.filter((x) => !x.movimento.includes('@Element1')).map((x) => x.id), ['1', '3'], 'só os detalhes de bota e mão ficam sem rosto');
   assert.equal(c.planos.reduce((t, x) => t + x.segundos, 0), 15);
   assert.equal(custoEstimado(MODELOS.kling4ref!, 15, true), 2.355);
   assert.ok(MAXIMO.imagens + MAXIMO.video <= 6.92 + 1e-9, 'o total mostrado ao dono não cresce');
