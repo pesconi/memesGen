@@ -7,7 +7,7 @@ Versão 2, 2026-12-19 (corrigida depois do primeiro teste, no fim do arquivo). �
 2. **Pessoas e referências.** Quem aparece, quem é pessoa real, traje, lugar, objetos que se repetem. Cada referência tem um papel escrito. Para pessoa real, o rosto precisa de variações com a expressão e o ângulo de cada plano.
 3. **Roteiro.** Um parágrafo, o momento principal da cena e a curva de tensão. Cada ação do pedido precisa ser **vista** acontecer.
 4. **Planos.** Uma ação principal por plano, 3 a 6 s por geração (um corte menor sai de um clipe maior). Cada plano tem a ficha abaixo.
-5. **Mapa de risco.** Cada ficha passa pelas 16 perguntas. O resultado diz quais imagens gerar.
+5. **Mapa de risco.** Cada ficha passa pelas 17 perguntas. O resultado diz quais imagens gerar.
 6. **Conferência em duas vezes.** (a) No papel: outro leitor, que não escreveu, repete a leitura. (b) Com as imagens prontas, **todas lado a lado**: mesma roupa, mesmos objetos e contagem, mesma luz, mesmo rosto e cabelo, expressão pedida, mãos com braço, pessoa no lugar certo. O papel não enxerga erro de imagem. Nada grave em aberto vai ao cliente.
 7. **Cliente.** Aprova primeiro a história, depois o storyboard e a prévia com som. Antes de cada mudança, vê o que será refeito.
 
@@ -21,7 +21,7 @@ Versão 2, 2026-12-19 (corrigida depois do primeiro teste, no fim do arquivo). �
 - **Emenda:** o que liga ao plano seguinte, e o que muda entre os dois. Um corte pode saltar no tempo quando o que foi pulado é óbvio (andar até a cadeira), nunca quando é algo que o cliente pediu para ver.
 - **Segundos:** gerados e usados.
 
-## As 16 perguntas do mapa de risco
+## As 17 perguntas do mapa de risco
 1. **Origem:** algo aparece, some ou muda de quantidade sem causa visível? O texto diz de onde vem, e o quadro mostra?
 2. **Rosto e expressão:** a expressão, os olhos e a boca pedidos são iguais aos da imagem de referência? Se não, a IA tende a seguir a imagem.
 3. **Tamanho do rosto:** um rosto que precisa ser reconhecido fica pequeno no quadro (menos de 250 px de altura em 720p)?
@@ -38,6 +38,7 @@ Versão 2, 2026-12-19 (corrigida depois do primeiro teste, no fim do arquivo). �
 14. **Luz e eixo:** a luz muda dentro do plano (então é antes e depois)? A câmera passa para o lado oposto (então o sol troca de lado e o cenário precisa de outra vista)?
 15. **Fala:** cabe no tempo (cerca de 2 palavras por segundo)? Há boca cheia, ou outra pessoa no quadro que pode mexer a boca no lugar de quem fala?
 16. **Letras em cena:** bilhete, placa ou tela são aplicados na imagem com letra de verdade, com a câmera parada, ou entram na montagem.
+17. **Causa e efeito:** para cada coisa que acontece, escrever "acontece porque...". A causa é vista antes do efeito, ou no mesmo quadro. Um efeito que aparece antes da causa obriga a trocar a ordem dos planos.
 
 ## Que imagens gerar
 - **Inicial:** em todo plano.
@@ -65,3 +66,4 @@ Dois leitores receberam só a ideia e montaram o filme; depois leram o plano ant
 - **Natal, "Um prato pro Papai Noel", contra os 18 defeitos de `projetos/natal/auditoria-v2.md`:** previu com clareza 5 (números 5, 6, 9, 15 e 17), em parte 6 (3, 4, 7, 10, 12 e 13) e não viu 7 (1, 2, 8, 11, 14, 16 e 18). Dos 7, quatro nasceram nas imagens e um na montagem: nenhum aparece no papel. Dois foram invenção do modelo de vídeo.
 - **Herói, versão 4:** previu os 3 erros conhecidos, mas não conta: as perguntas nasceram deles.
 - **O que mudou nesta versão:** perguntas 13 a 16, conferência com as imagens lado a lado, critério e teto de imagens, som na ficha, chance além da gravidade.
+- **Depois, pelo dono:** na história do herói, as pedrinhas subiam antes de ele se concentrar, que é a causa. Nasceu a pergunta 17.
