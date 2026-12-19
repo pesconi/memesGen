@@ -1,0 +1,109 @@
+{
+ "pedido": "O ponto sem volta: planos 4, 5 e 6",
+ "historia": "Um herói exausto e machucado se levantou diante de uma ameaça enorme ao longe. Ele bufa e decide (4). Ele se concentra (5). A força dele distorce a gravidade em volta, e as pedras sobem por causa disso (6). Depois, em planos que não estão aqui, ele abre os olhos e dispara para o céu.",
+ "comum": "Vertical, filmado de verdade, tempo real, corte seco entre planos, câmera parada em todos. Uma geração por plano, com os quadros dados como começo, meio e fim. Sol baixo da esquerda da tela. Traje carvão e bronze com rasgos, luvas sem dedos, capa ocre presa aos dois ombros. Corte na sobrancelha e arranhão na maçã do rosto, do lado perto da câmera. Ninguém fala. Só os planos 4 e 6 serão gerados agora; o 5 está aqui para conferir a continuidade.",
+ "pessoas": {
+  "heroi": "O herói, homem adulto de cabelo escuro curto e barba curta"
+ },
+ "alturaVideo": 1280,
+ "quadros": [
+  {
+   "id": "4i",
+   "arquivo": "cenas/heroi-estudio/quadros/4i.png",
+   "pedido": "Rosto de perto, sem fôlego, boca entreaberta, olhar no alto à esquerda",
+   "pessoas": [
+    "heroi"
+   ]
+  },
+  {
+   "id": "4f",
+   "arquivo": "cenas/heroi-estudio/quadros/4f.png",
+   "pedido": "O mesmo enquadramento: boca fechada, maxilar travado, decidido; leve vapor da respiração",
+   "pessoas": [
+    "heroi"
+   ]
+  },
+  {
+   "id": "5i",
+   "arquivo": "cenas/heroi-estudio/quadros/5i.png",
+   "pedido": "Da cabeça ao quadril, mãos soltas, boca fechada, olhos abertos",
+   "pessoas": [
+    "heroi"
+   ]
+  },
+  {
+   "id": "5f",
+   "arquivo": "cenas/heroi-estudio/quadros/5f.png",
+   "pedido": "O mesmo enquadramento: olhos fechados, punhos fechados, ar ondulando de leve nos ombros, nada flutua",
+   "pessoas": [
+    "heroi"
+   ]
+  },
+  {
+   "id": "6i",
+   "arquivo": "cenas/heroi-estudio/quadros/6i.png",
+   "pedido": "Corpo inteiro, câmera baixa, olhos e punhos fechados, pedras no chão, capa caída; as pedras que vão subir já estão pousadas junto às botas",
+   "pessoas": [
+    "heroi"
+   ]
+  },
+  {
+   "id": "6m",
+   "arquivo": "cenas/heroi-estudio/quadros/6m.png",
+   "pedido": "O mesmo enquadramento: pó baixo, pedras pequenas acabaram de sair do chão, barra da capa começa a subir",
+   "pessoas": [
+    "heroi"
+   ]
+  },
+  {
+   "id": "6f",
+   "arquivo": "cenas/heroi-estudio/quadros/6f.png",
+   "pedido": "O mesmo enquadramento: pedras de todos os tamanhos suspensas até o peito, laje quebrada, capa aberta, pó com pontinhos de brasa; as pedras grandes são pedaços da laje que quebrou, e as mais perto da câmera ficam no chão",
+   "pessoas": [
+    "heroi"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "4",
+   "segundos": 3,
+   "noFilme": 2,
+   "acao": "Sem fôlego, ele fecha a boca, bufa forte pelo nariz e trava o maxilar: decidiu.",
+   "movimento": "Locked-off close-up, real time, live action. He is exhausted and catching his breath with his mouth open. He closes his mouth and forces one hard breath out through his nose: the nostrils flare, the shoulders drop slightly, the jaw clenches. His brows come down and his eyes harden, fixed on the same point far up to the left the whole time. The cheeks stay flat. He does not speak. The camera does not move. Sound: one strong breath out through the nose, low wind, no music.",
+   "saida": "Boca fechada, maxilar travado, olhar firme.",
+   "quadros": [
+    "4i",
+    "4f"
+   ],
+   "corte": "corte seco para o 5, mais aberto"
+  },
+  {
+   "id": "5",
+   "segundos": 4,
+   "noFilme": 3,
+   "acao": "Ele fecha os olhos, inspira fundo e fecha os punhos. Nada flutua ainda.",
+   "movimento": "Locked-off medium shot, real time, live action. He slowly closes his eyes, draws one deep breath in through his nose so his chest rises, and closes both hands into tight fists beside his body. The cape hangs still. Nothing floats. At the very end the air around his shoulders starts to ripple like heat haze. The camera does not move. Sound: the wind fades to silence, one slow breath in, no music.",
+   "saida": "Olhos e punhos fechados.",
+   "quadros": [
+    "5i",
+    "5f"
+   ],
+   "corte": "corte seco para o 6, corpo inteiro"
+  },
+  {
+   "id": "6",
+   "segundos": 4,
+   "noFilme": 3.5,
+   "parado": true,
+   "acao": "A concentração dele distorce a gravidade: as pedrinhas saem do chão de onde estavam, depois a laje quebra e os pedaços sobem também, sem peso.",
+   "movimento": "Locked-off low camera, real time, live action. He stands still with eyes and fists closed; his concentration is bending gravity around him. The small stones lying by his boots shake and lift straight up off the ground through low dust, weightless. Then the slab around his boots cracks apart and its broken pieces lift too, large ones low, small ones up to his chest, and they keep hanging in the air, turning. The cape, fastened to both shoulders, floats open. A few ember sparks drift in the dust. His face, body and feet stay still. The stones closest to the camera stay on the ground. The camera does not move. Sound: a deep rumble that grows, stone cracking, no voice, no music.",
+   "saida": "Pedras suspensas até o peito, capa aberta, olhos fechados.",
+   "quadros": [
+    "6i",
+    "6m",
+    "6f"
+   ]
+  }
+ ]
+}

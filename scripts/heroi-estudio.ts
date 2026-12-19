@@ -1,13 +1,20 @@
 // Storyboard do herói pelo método do estúdio (docs/metodo-estudio.md).
 //   node scripts/heroi-estudio.ts                 mostra os quadros e o que já foi gasto
 //   node scripts/heroi-estudio.ts <id> [<id>...]  gera os quadros pedidos (pago; os que têm rosto enviam as fotos)
+//   node scripts/heroi-estudio.ts video <plano>   gera o vídeo do plano (pago; exige o laudo do auditor)
 // Quadro que já existe não é refeito: para refazer, guarde o antigo com outro nome.
-import { existsSync, readFileSync } from 'node:fs';
-import { IMAGENS, gastoTotal, lote } from './video-pago.ts';
+import { existsSync, mkdirSync, readFileSync } from 'node:fs';
+import type { PedidoAuditoria } from '../src/auditor.ts';
+import { IMAGENS, gastoTotal, gerar, lote } from './video-pago.ts';
 
 const BASE = 'cenas/heroi-estudio';
-/** Aprovado pelo dono em 2026-12-19: "Pode, até US$ 2,80". Só imagens. */
-export const PROD = { livro: `${BASE}/gastos-imagens.jsonl`, teto: 2.80, video: [] as string[], modelosVideo: [] as string[] };
+/** Aprovado pelo dono em 2026-12-19: "Pode, até US$ 2,80"; mais 0,24 para os punhos, dentro de "Pode, até US$ 1,40". Só imagens. */
+export const PROD = { livro: `${BASE}/gastos-imagens.jsonl`, teto: 2.88, video: [] as string[], modelosVideo: [] as string[] };
+/** Teste de vídeo: "Pode, até US$ 1,40" (2026-12-19), menos 0,24 das imagens dos punhos. */
+export const TESTE = {
+  livro: `${BASE}/gastos-video.jsonl`, teto: 1.16, video: ['p4', 'p6'], modelosVideo: ['kling4'],
+  auditoria: { pedido: 'projetos/heroi-estudio/pedido.json', laudo: `${BASE}/auditoria/laudo.json` },
+};
 interface Quadro { id: string; refs: string[]; texto: string }
 interface Historia { arquivos: Record<string, string>; estilo: string; quadros: Quadro[] }
 
@@ -22,7 +29,19 @@ export function pedidos(h: Historia, ids: string[]) {
   });
 }
 
-if (import.meta.main) {
+/** O que vai ao Kling: o primeiro quadro é o começo, o último é o fim, e o resto são os do meio. */
+export function pedidoVideo(p: PedidoAuditoria, id: string) {
+  const x = p.planos.find((y) => y.id === id);
+  if (!x) throw new Error(`plano ${id} não existe`);
+  const a = x.quadros.map((q) => p.quadros.find((y) => y.id === q)!.arquivo);
+  return { inicio: a[0]!, meio: a.slice(1, -1), fim: a.length > 1 ? a.at(-1) : undefined, seg: x.segundos, prompt: x.movimento, saida: `${BASE}/clipes/p${id}.mp4` };
+}
+
+if (import.meta.main && process.argv[2] === 'video') {
+  mkdirSync(`${BASE}/clipes`, { recursive: true });
+  const v = pedidoVideo(JSON.parse(readFileSync(TESTE.auditoria.pedido, 'utf8')), process.argv[3] ?? '');
+  await gerar(TESTE, 'kling4', v.inicio, v.saida, v.seg, v.prompt, true, undefined, v.fim, undefined, v.meio);
+} else if (import.meta.main) {
   const h: Historia = JSON.parse(readFileSync('projetos/heroi-estudio/storyboard.json', 'utf8')), ids = process.argv.slice(2);
   if (ids.length) {
     const p = pedidos(h, ids).filter((x) => !existsSync(x.saida));

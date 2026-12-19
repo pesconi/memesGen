@@ -16,7 +16,7 @@ Versão 2, 2026-12-19 (corrigida depois do primeiro teste, no fim do arquivo). �
 - **Começo:** o que se vê no primeiro quadro (pessoas, pose, olhos, boca, mãos, objetos, luz).
 - **Ação:** uma, física, que cabe no tempo.
 - **Fim:** o que se vê no último quadro.
-- **Origem:** de onde vem cada coisa que aparece, e para onde vai cada coisa que some. A origem precisa estar dentro do quadro ou ter sido vista antes.
+- **Origem:** de onde vem cada coisa que aparece, e para onde vai cada coisa que some. A origem precisa estar dentro do quadro ou ter sido vista antes. Vale também entre as imagens: o que flutua na imagem do meio tem de estar pousado na inicial, no mesmo lugar.
 - **Som:** fala, ruído principal ou silêncio.
 - **Emenda:** o que liga ao plano seguinte, e o que muda entre os dois. Um corte pode saltar no tempo quando o que foi pulado é óbvio (andar até a cadeira), nunca quando é algo que o cliente pediu para ver.
 - **Segundos:** gerados e usados.
@@ -67,3 +67,6 @@ Dois leitores receberam só a ideia e montaram o filme; depois leram o plano ant
 - **Herói, versão 4:** previu os 3 erros conhecidos, mas não conta: as perguntas nasceram deles.
 - **O que mudou nesta versão:** perguntas 13 a 16, conferência com as imagens lado a lado, critério e teto de imagens, som na ficha, chance além da gravidade.
 - **Depois, pelo dono:** na história do herói, as pedrinhas subiam antes de ele se concentrar, que é a causa. Nasceu a pergunta 17.
+
+## Primeiro teste em vídeo (2026-12-19, Kling 4, 1,10 US$)
+Planos 4 (expressão, começo e fim) e 6 (efeito, começo, meio e fim) do herói, uma geração cada, sem repetir. Os dois seguiram os quadros. Antes de pagar, o revisor achou pedras do quadro do meio que não existiam no primeiro: conserto no PC. Defeito que chegou ao vídeo: duas nuvens de pó no céu que já estavam no quadro final e ninguém marcou. O modelo fica quase parado até a imagem do meio e faz a mudança grande em cerca de 1 s.

@@ -100,24 +100,26 @@
   {
    "id": "6i",
    "refs": [
-    "heroi"
+    "6i-v1",
+    "5f"
    ],
-   "texto": "Image 1 is the man in his costume in the quarry: keep him, the costume, the bare fingers, the pale cliff behind and the light exactly. New photograph from a new position: the lens is five centimetres above the ground, looking slightly up at him, wide 24mm, the horizon is in the lower fifth of the frame and he towers against the cliff and the sky. In the foreground, across the bottom of the frame, very close and sharp, small stones, chips and dust rest on the cracked slab. Behind them, in the centre, he stands full body from head to boots, upright, feet together at shoulder width, three-quarter view facing screen left, eyes closed, fists closed beside the body, the ochre cape hanging straight down. Every stone lies on the ground, nothing floats, the air is clear. Low sun from screen left."
+   "texto": "Edit image 1. Change only both hands: they are now closed into tight fists, fingers curled in, knuckles forward, same fingerless gloves, arms in the same position beside the body, exactly like the fists in image 2. Everything else is identical: framing, man, closed eyes, costume, cape, every stone, dust, cliff, sky and light."
   },
   {
    "id": "6m",
    "refs": [
-    "6i"
+    "6m-v1",
+    "5f"
    ],
-   "texto": "Image 1 is the frame to edit. Keep the camera, the man, his pose, closed eyes, fists, place and light exactly. Change only this: gravity is starting to fail around him. Low dust has lifted off the slab, and the small foreground stones have just come off the ground and hang between ankle and knee height, each one above the spot where it lay, with its own small shadow on the slab below. Bigger stones still rest on the ground. The hem of the cape is just starting to lift."
+   "texto": "Edit image 1. Change only both hands: they are now closed into tight fists, fingers curled in, knuckles forward, same fingerless gloves, arms in the same position beside the body, exactly like the fists in image 2. Everything else is identical: framing, man, closed eyes, costume, cape, every stone, dust, cliff, sky and light."
   },
   {
    "id": "6f",
    "refs": [
-    "6m",
-    "6i"
+    "6f-v1",
+    "5f"
    ],
-   "texto": "Image 1 is the frame to edit, image 2 is how it began. Keep the camera, the man, his pose, closed eyes, fists, place and light. Gravity has now failed around him: many stones of all sizes, from gravel to rocks as big as a head, hang weightless from the ground up to his chest, the biggest nearest the ground. The cracked slab has broken into tilted pieces around his boots. Thick dust hangs around him with scattered tiny ember-orange sparks drifting inside it, like ash above a fire. The air ripples like heat haze. The ochre cape floats wide behind him, still fastened to both shoulders. No ring, no circle, no beam, no flame on his body."
+   "texto": "Edit image 1. Change only both hands: they are now closed into tight fists, fingers curled in, knuckles forward, same fingerless gloves, arms in the same position beside the body, exactly like the fists in image 2. Everything else is identical: framing, man, closed eyes, costume, cape, every stone, dust, cliff, sky and light."
   },
   {
    "id": "7i",
