@@ -1,0 +1,184 @@
+{
+ "arquivos": {
+  "rosto": "cenas/heroi-voo/ref/rosto-aprovado.png",
+  "frente": "cenas/heroi-voo/ref/rosto-frente.png",
+  "quarto": "cenas/heroi-voo/ref/rosto-tresquartos.png",
+  "traje": "cenas/heroi-voo/ref/traje.png",
+  "lugar": "cenas/heroi-voo/ref/lugar.png"
+ },
+ "estilo": "Live-action film still, real camera, real skin with pores and sweat, natural colours, fine film grain. One single full-bleed vertical photograph, no text, no border, no split image.",
+ "quadros": [
+  {
+   "id": "heroi",
+   "refs": [
+    "rosto",
+    "frente",
+    "quarto",
+    "traje",
+    "lugar"
+   ],
+   "texto": "Images 1, 2 and 3 are the same man: keep his exact face, bone structure, age, hair and stubble; the dry cut at the outer end of his left eyebrow, the dark red scrape on his left cheekbone and the sweat come from image 1. Image 4 is his costume, worn complete: charcoal and bronze suit, gauntlets, gloves, boots, and the long torn burnt ochre cape fastened to both shoulders. Image 5 is the place. He stands in the quarry, seen from the knees up, three-quarter view, body and face turned to screen left, slightly hunched with exhaustion, arms hanging, hands open, mouth slightly open, eyes looking up and to the left. The cape hangs straight down behind him. Low sun from screen left lights his face."
+  },
+  {
+   "id": "ameaca",
+   "refs": [
+    "lugar"
+   ],
+   "texto": "Image 1 is a quarry. Show the same quarry looking straight toward the sunrise: camera at chest height, wide 24mm view over the cracked stone floor to the far rim. The low sun is ahead, slightly left of centre, half hidden behind one enormous column of dark smoke that rises from beyond the rim. The base of the smoke glows deep red from inside, and within it the vague silhouette of something gigantic can barely be made out, shapeless, far taller than the cliffs. Long shadows come toward the camera. Cold dawn, dust in the air. No people."
+  },
+  {
+   "id": "1i",
+   "refs": [
+    "rosto",
+    "heroi"
+   ],
+   "texto": "Image 1 is the man: keep his exact face, bone structure, age, hair, stubble, the small dark dry cut at the outer end of his left eyebrow and the thin dark red scrape on his left cheekbone. Image 2 is the same man in his full costume in the same place: keep the suit, gauntlets, fingerless gloves with bare fingers, boots, torn burnt ochre cape, rock and light exactly. He has collapsed: on both knees on the cracked stone, body folded forward, side view, facing screen left. His right palm is pressed flat on the stone, elbow straight, holding his weight; his left forearm rests on his thigh. His head hangs low, eyes looking at the ground, lips parted, brow and temple wet with sweat. The heavy cape is fastened to both shoulders, lies over his back and spreads on the ground behind him, screen right. Low camera near the ground, whole kneeling body in frame, low sun from screen left."
+  },
+  {
+   "id": "2i",
+   "refs": [
+    "rosto",
+    "busto",
+    "1i"
+   ],
+   "texto": "Image 1 is the man: keep his exact face, bone structure, age, hair, stubble, the small dark dry cut at the outer end of his left eyebrow and the thin dark red scrape on his left cheekbone. Image 2 shows the collar, shoulder armour, cape and pale cliff: copy only those materials and the light, not its framing. Image 3 is the previous shot: same pose, same moment. New photograph, nothing pasted: a close-up filling the frame, only head, collar and shoulder visible: of his head and shoulder, camera low, three-quarter side view facing screen left. His head hangs, chin near the chest, eyes looking down at the ground, lips parted, sweat on brow and temple. The ochre cape is on his shoulder. Warm low sun from screen left is on his face."
+  },
+  {
+   "id": "2f",
+   "refs": [
+    "2sol"
+   ],
+   "texto": "Edit this photograph. Change only the light: something enormous outside the frame has blocked the sun, so the man is now completely in shade. His face, hair, collar, cape and armour lose all warm sunlight and highlights and become dark, cool and bluish, about two stops darker, still readable. The blurred cliff behind him stays warm and sunlit. Remove the dark rock in the top right corner. Everything else is identical: framing, face, eyes, expression, cuts, clothes."
+  },
+  {
+   "id": "3i",
+   "refs": [
+    "ameaca",
+    "heroi"
+   ],
+   "texto": "Image 1 is the place and the threat: keep the quarry, the smoke column, the red glow, the gigantic vague silhouette and the sun exactly. Image 2 is the man and his costume. Wide shot from behind him, camera at chest height: he is on one knee on the cracked slab, seen fully from the back, right foot planted, right hand pushing on his right knee, head raised toward the smoke. The long torn burnt ochre cape hangs from both shoulders and spreads on the stone. He is one third of the frame height, in the lower centre, small against the threat. His face is not visible."
+  },
+  {
+   "id": "3f",
+   "refs": [
+    "3f-v1"
+   ],
+   "texto": "Edit this photograph. Change only the length of the cape: it now hangs straight and ends at his ankles with a torn, frayed hem, not touching the ground. Both boots are visible side by side on the stone below the hem. Everything else is identical: man, pose, place, smoke, sun, light."
+  },
+  {
+   "id": "4i",
+   "refs": [
+    "rosto",
+    "busto"
+   ],
+   "texto": "Image 1 is the man: keep his exact face, bone structure, age, hair, stubble, the small dark dry cut at the outer end of his left eyebrow and the thin dark red scrape on his left cheekbone. Image 2 shows the collar, shoulder armour, cape and pale cliff: copy only those materials and the light, not its framing. New photograph: close-up, his head fills two thirds of the frame height, only collar and the top of the shoulders visible at the bottom edge, no body, no hands, three-quarter view facing screen left, standing. Out of breath: lips parted, brow raised by effort, eyes fixed up and far to the left. Ochre cape on the shoulder, quarry blurred behind, low sun from screen left."
+  },
+  {
+   "id": "4f",
+   "refs": [
+    "4i",
+    "rosto"
+   ],
+   "texto": "Image 1 is the frame to edit; image 2 is the same man, for his exact face. Keep camera, framing, clothes, light and background exactly. Change only his expression: lips firmly closed, jaw clenched, cheeks flat, nostrils flared, brows low, eyes hard and decided, still fixed up and far to the left. A thin faint breath of vapour leaves his nose, barely visible."
+  },
+  {
+   "id": "5i",
+   "refs": [
+    "5base",
+    "4f"
+   ],
+   "texto": "Edit image 1 and keep its framing, body, costume, belt, fingerless gloves, bare fingers, cape, light and background exactly, only sharper and more detailed. Image 2 is the same man a moment earlier. Change only his face, to match image 2: lips firmly closed, jaw clenched, brows low, eyes hard, looking up and to the left. Same cuts."
+  },
+  {
+   "id": "5f",
+   "refs": [
+    "5i",
+    "7i"
+   ],
+   "texto": "Edit image 1 and keep framing, costume, cape hanging straight, light and place exactly. Image 2 only shows how his closed eyes look; ignore its stones and sparks. Changes: his eyes are closed, brow relaxed, lips closed, calm and concentrated; his chest is lifted by a deep breath; both hands are closed into tight fists beside the body, fingerless gloves. The air near his shoulders ripples very slightly like heat haze. Clear air: no stones, no dust, no sparks."
+  },
+  {
+   "id": "6i",
+   "refs": [
+    "heroi"
+   ],
+   "texto": "Image 1 is the man in his costume in the quarry: keep him, the costume, the bare fingers, the pale cliff behind and the light exactly. New photograph from a new position: the lens is five centimetres above the ground, looking slightly up at him, wide 24mm, the horizon is in the lower fifth of the frame and he towers against the cliff and the sky. In the foreground, across the bottom of the frame, very close and sharp, small stones, chips and dust rest on the cracked slab. Behind them, in the centre, he stands full body from head to boots, upright, feet together at shoulder width, three-quarter view facing screen left, eyes closed, fists closed beside the body, the ochre cape hanging straight down. Every stone lies on the ground, nothing floats, the air is clear. Low sun from screen left."
+  },
+  {
+   "id": "6m",
+   "refs": [
+    "6i"
+   ],
+   "texto": "Image 1 is the frame to edit. Keep the camera, the man, his pose, closed eyes, fists, place and light exactly. Change only this: gravity is starting to fail around him. Low dust has lifted off the slab, and the small foreground stones have just come off the ground and hang between ankle and knee height, each one above the spot where it lay, with its own small shadow on the slab below. Bigger stones still rest on the ground. The hem of the cape is just starting to lift."
+  },
+  {
+   "id": "6f",
+   "refs": [
+    "6m",
+    "6i"
+   ],
+   "texto": "Image 1 is the frame to edit, image 2 is how it began. Keep the camera, the man, his pose, closed eyes, fists, place and light. Gravity has now failed around him: many stones of all sizes, from gravel to rocks as big as a head, hang weightless from the ground up to his chest, the biggest nearest the ground. The cracked slab has broken into tilted pieces around his boots. Thick dust hangs around him with scattered tiny ember-orange sparks drifting inside it, like ash above a fire. The air ripples like heat haze. The ochre cape floats wide behind him, still fastened to both shoulders. No ring, no circle, no beam, no flame on his body."
+  },
+  {
+   "id": "7i",
+   "refs": [
+    "4f",
+    "6f"
+   ],
+   "texto": "Edit image 1: same man, same framing, same clothes, same light, same cliff behind. Image 2 shows what is happening around him. Two changes only. First: his eyes are closed, brow relaxed, lips closed, completely calm. Second: small pale stones, fine dust and a few tiny ember-orange sparks hang motionless in the air around his head, some blurred close to the lens, some far behind, none touching his face."
+  },
+  {
+   "id": "7f",
+   "refs": [
+    "7i",
+    "rosto"
+   ],
+   "texto": "Image 1 is the frame to edit; image 2 is the same man, for his exact face. Keep everything exactly: camera, framing, every stone in the same position, light, clothes. Change only his eyes: they are now wide open, steady, fierce and final, looking up and far to the left. Lips closed, jaw firm."
+  },
+  {
+   "id": "8i",
+   "refs": [
+    "8i-v1"
+   ],
+   "texto": "Edit this photograph. Change only his legs: he stands tall and upright, legs almost straight and close together, boots side by side directly under his hips, on the ground between the two tilted slabs. Both boots fully visible. Everything else is identical: face, arms, fists, cape, floating stones, slabs, cliff, sky, light."
+  },
+  {
+   "id": "8m",
+   "refs": [
+    "8i"
+   ],
+   "texto": "Edit image 1, one third of a second later. Keep camera, cliff, sky and light exactly. He has launched like a projectile: now near the top left of the frame, small, seen from below and behind, body one straight line pointing up and to the left, legs together and straight, arms pressed back along the body, strong motion blur along his direction, the ochre cape a blurred streak behind him. One single thin line of dust joins the exact spot where he stood to the soles of his boots, leaning the same way he flies. On the ground at that spot, slabs tilt and sink inward and a low wave of dust bursts outward. The stones that were floating are being thrown outward."
+  },
+  {
+   "id": "8f",
+   "refs": [
+    "8m",
+    "8i"
+   ],
+   "texto": "Image 1 is the frame to edit, image 2 is how it began. Keep camera, place and light exactly. He is gone, nobody in frame. Where he stood there is now one wide deep crater with broken slabs tilted into it and long cracks running outward. Dust drifts away low, the last small stones are falling back. The sky is empty except for a thin straight trail of dust rising to the upper left."
+  },
+  {
+   "id": "9i",
+   "refs": [
+    "ameaca",
+    "8f"
+   ],
+   "texto": "Image 1 is the threat and the direction: keep the smoke column, red glow, gigantic silhouette, sun and far rim. Image 2 is the crater. View from high above, camera fifty metres up behind the crater, looking toward the smoke: the wide crater with broken slabs and long cracks is in the lower half of the frame, the smoke column rises in the upper half, far away. Dust hangs over the crater. Nobody in frame."
+  },
+  {
+   "id": "9m",
+   "refs": [
+    "9i",
+    "heroi"
+   ],
+   "texto": "Edit image 1; image 2 is the man, for his costume only. Keep camera and place exactly. Add only him, flying away from us toward the base of the smoke, already far: his whole body is about one tenth of the frame height, just below the horizon, in the centre. He flies horizontally, head first like an arrow, so we look at the soles of his boots, his legs together and the ochre cape streaming flat back over them; arms along the body, no raised arm. Motion blur. One thin straight trail of dust runs from the crater to his boots."
+  },
+  {
+   "id": "9f",
+   "refs": [
+    "9m"
+   ],
+   "texto": "Image 1 is the frame to edit. Keep camera, place, crater, smoke and light exactly. Change only the man: he is now far away, a tiny dark point about to enter the red glow of the smoke, at the end of one long straight thin trail of dust that begins at the crater."
+  }
+ ]
+}
