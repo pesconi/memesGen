@@ -1,6 +1,6 @@
 # O herói que ainda se levanta
 
-Uma cena, 12 s, vertical. Preparada em 2026-12-19 **sem gastar nada e sem enviar rosto**. Textos completos em `cena.json`; rodar com `scripts/heroi-voo.ts`.
+Uma cena vertical. **Vale a versão 3 (seção 9): quatro planos, 15 s.** As seções 1 a 8 contam o caminho da primeira versão, de 12 s. Textos completos em `cena.json`; rodar com `scripts/heroi-voo.ts`.
 
 ## 1. Direção
 
@@ -82,3 +82,20 @@ Nada sai sem a frase do dono em `cenas/heroi-voo/teto.json`, dentro do máximo; 
 O Kling aceitou o rosto. Corpo e arranque ficam. O plano do rosto é refeito por 0,785, mudando uma intenção só, de retrato para atuação: ele ficou de frente, centrado e olhando para a lente, com respiração tímida e vapor em bola. O corpo já filmado começa com **os dois joelhos** no chão e a mão apoiada à esquerda da tela; o rosto novo termina assim.
 
 **Rachadura que some no arranque:** fazer no PC. O chão ali fica parado até o salto e, com a espera cortada, aparece por pouco tempo; refazer por 0,471 arrisca perder um salto bom, sem garantia de rachadura igual.
+
+## 9. Versão 3: a decisão (2026-12-19)
+
+O dono viu a v2: "bem melhor, mas ainda não chegamos lá". Quer suor e machucado no rosto, o rosto igual ao do teste 2 em tudo, e um momento de concentração antes do voo, com o chão trepidando: "agora ou ele bate e mata o bixo ou ele morre no processo".
+
+| Plano | Corpo | Câmera |
+|---|---|---|
+| A, 4 s | de joelhos, cabeça caída, suor pingando; a sombra, ele congela; olhos, depois cabeça; boca fechada, ar pelo nariz | médio, baixa, rosto fora do centro |
+| B, 3 s | levanta com esforço, um joelho de cada vez, cambaleia e se segura | médio, sobe com ele, rosto grande |
+| C, 5 s | **curvado, punhos fecham, olhos fecham; o chão trepida, a laje racha, pedrinhas sobem, a capa começa a levantar; os olhos reabrem decididos** | baixa, a pedra na frente, aproxima da coxa ao peito |
+| D, 3 s | pés na largura dos ombros, um à frente; joelhos dobram curto, punho nas costelas, arranca; pó e pedras | geral, no chão, sobe atrasada |
+
+**Rosto:** o quadro que o dono aprovou, com o ferimento retocado uma vez, vira a foto principal; as de frente e três quartos ficam como ângulos. O modelo aceita 1 principal e até 3 ângulos, então caberiam todas. **Sai a séria**: menos fotos de rosto limpo, menos chance de o ferimento sumir. Assim o machucado e a semelhança vêm do mesmo lugar em todos os planos.
+
+**No texto, só o que se quer ver.** O que deu errado não é citado, nem para proibir.
+
+**Conta:** retoque do rosto, 0,24; cena em 720p, 2,355. Já gasto: 3,309. Com a v3: **5,904**. O limite total no código continua em 6,92: os 0,24 a mais das imagens saíram do limite do vídeo. A versão em 1080p desta cena custaria 3,525 e **não cabe** nesse total; pede novo ok do dono.

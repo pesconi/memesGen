@@ -475,6 +475,11 @@ export const IMAGENS: Record<string, ModeloImagem> = {
     endpoint: 'fal-ai/nano-banana-2/edit', endpointTexto: 'fal-ai/nano-banana-2', usd: () => 0.08, maxRefs: 14,
     corpo: (prompt, refs) => ({ prompt, ...(refs.length && { image_urls: refs }), aspect_ratio: '9:16', resolution: '1K', num_images: 1, limit_generations: true }),
   },
+  nano2rosto: {
+    // Retoque de rosto: base quadrada e saída quadrada, para o modelo não inventar o que está fora do quadro
+    endpoint: 'fal-ai/nano-banana-2/edit', usd: () => 0.08, maxRefs: 1,
+    corpo: (prompt, refs) => ({ prompt, image_urls: refs, aspect_ratio: '1:1', resolution: '1K', num_images: 1, limit_generations: true }),
+  },
   nanopro: {
     endpoint: 'fal-ai/nano-banana-pro/edit', endpointTexto: 'fal-ai/nano-banana-pro', usd: () => 0.15, maxRefs: 14,
     corpo: (prompt, refs) => ({ prompt, ...(refs.length && { image_urls: refs }), aspect_ratio: '9:16', resolution: '1K', num_images: 1, limit_generations: true }),

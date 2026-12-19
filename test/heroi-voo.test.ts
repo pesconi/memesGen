@@ -4,8 +4,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { alvos, conferirPedido, fazerLaudo } from '../src/auditor.ts';
-import { cena, pedidoAuditoria, pedidosImagem, producao, roteiro } from '../scripts/heroi-voo.ts';
-import { MAX_LETRAS_PLANO, MODELOS, custoEstimado, gerar, type Producao } from '../scripts/video-pago.ts';
+import { cena, MAXIMO, pedidoAuditoria, pedidosImagem, producao, roteiro } from '../scripts/heroi-voo.ts';
+import { IMAGENS, MAX_LETRAS_PLANO, MODELOS, custoEstimado, gerar, type Producao } from '../scripts/video-pago.ts';
 
 test('a cena cabe nos limites do modelo, cita as três referências e custa o que foi dito ao dono', () => {
   const r = roteiro(), c = cena(r);
@@ -13,10 +13,13 @@ test('a cena cabe nos limites do modelo, cita as três referências e custa o qu
     assert.ok(x.prompt.length <= MAX_LETRAS_PLANO, `${x.prompt.length} letras`);
     for (const ref of ['@Element1', '@Image1', '@Image2']) assert.ok(x.prompt.includes(ref));
   }
-  assert.equal(c.planos.reduce((t, x) => t + x.segundos, 0), 12);
-  assert.equal(custoEstimado(MODELOS.kling4ref!, 12, true), 1.884);
-  assert.equal(custoEstimado(MODELOS.kling4refhd!, 12, true), 2.82);
-  assert.ok(pedidosImagem(r).every((x) => !x.refs?.length), 'nenhum rosto vai nas imagens');
+  assert.equal(c.planos.reduce((t, x) => t + x.segundos, 0), 15);
+  assert.equal(custoEstimado(MODELOS.kling4ref!, 15, true), 2.355);
+  assert.ok(MAXIMO.imagens + MAXIMO.video <= 6.92 + 1e-9, 'o total mostrado ao dono não cresce');
+  assert.ok(pedidosImagem(r).every((x) => !x.refs?.length), 'traje e lugar vão sem rosto');
+  const rosto = pedidosImagem(r, 'rosto');
+  assert.deepEqual([rosto.length, rosto[0]!.refs], [3, [r.imagens.rostoBase]]);
+  assert.equal(rosto.reduce((t, x) => t + IMAGENS[x.modelo]!.usd(1), 0).toFixed(2), '0.24');
   assert.throws(() => cena(r, ['Z']), /não existe/);
 });
 
@@ -61,6 +64,6 @@ test('a cena por referências passa pelas travas de auditoria e de verba antes d
   await assert.rejects(pagar({ refs: [arq('fora')], planos: [a!] }), /não passou pelo auditor/);
   await assert.rejects(pagar(undefined, []), /fotos do rosto/);
   await assert.rejects(pagar(undefined, undefined, 'kling4'), /não aceita cena/);
-  await assert.rejects(pagar(), /recusado: gasto 0\.00 \+ 1\.884/, 'cobra a soma dos planos');
+  await assert.rejects(pagar(), /recusado: gasto 0\.00 \+ 2\.355/, 'cobra a soma dos planos');
   assert.equal(existsSync(prod.livro), false);
 });
