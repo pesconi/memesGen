@@ -16,7 +16,7 @@ test('a cena cabe nos limites do modelo, cita as três referências e custa o qu
   assert.deepEqual(r.planos.filter((x) => !x.movimento.includes('@Element1')).map((x) => x.id), ['1', '3'], 'só os detalhes de bota e mão ficam sem rosto');
   assert.equal(c.planos.reduce((t, x) => t + x.segundos, 0), 15);
   assert.equal(custoEstimado(MODELOS.kling4ref!, 15, true), 2.355);
-  assert.ok(MAXIMO.imagens + MAXIMO.video <= 6.92 + 1e-9, 'o total mostrado ao dono não cresce');
+  assert.ok(MAXIMO.imagens + MAXIMO.video <= 8.26 + 1e-9, 'o total mostrado ao dono não cresce');
   assert.ok(pedidosImagem(r).every((x) => !x.refs?.length), 'traje e lugar vão sem rosto');
   const rosto = pedidosImagem(r, 'rosto');
   assert.deepEqual([rosto.length, rosto[0]!.refs], [3, [r.imagens.rostoBase]]);

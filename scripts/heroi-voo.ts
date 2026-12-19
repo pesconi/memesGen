@@ -13,8 +13,8 @@ import { sha, type PedidoAuditoria } from '../src/auditor.ts';
 import { custoEstimado, gerar, IMAGENS, lote, MODELOS, type Cena, type PedidoImagem, type Producao } from './video-pago.ts';
 
 const BASE = 'cenas/heroi-voo';
-/** Máximos: o total de 6,92 mostrado ao dono não mudou; os 0,24 do retoque do rosto saíram do vídeo. Um teto.json maior não vale. */
-export const MAXIMO = { imagens: 0.88, video: 6.04 };
+/** Máximos: total de 8,26 aprovado pelo dono em 2026-12-19 para a versão 4 (antes 6,92). Um teto.json maior não vale. */
+export const MAXIMO = { imagens: 0.88, video: 7.38 };
 export interface Roteiro {
   historia: string; comum: string; pessoas: Record<string, string>; rosto: string[]; traje: string; lugar: string;
   planos: { id: string; segundos: number; acao: string; saida: string; movimento: string }[];
