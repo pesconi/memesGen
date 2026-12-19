@@ -42,6 +42,17 @@ Para os outros cinco:
 - pôr a pessoa mais para o lado oposto ao do chute;
 - usar o fundo baixo de mureta (`compor-d3.py`): o gerador de imagem faz a mureta alta demais e troca o facho por um poste. Guardar o fundo limpo, para apagar o que o programa inventar atrás da cabeça.
 
+## As outras cinco danças e as partidas (2026-12-19)
+
+Seis imagens (a do P4 foi feita duas vezes), cinco danças e quatro partidas custaram **5,58 US$**; o filme inteiro fechou em **11,55 US$**. Nenhum vídeo desta rodada foi refeito.
+
+- **Engasgo:** a saída tem 30 quadros por segundo, mas um em cada cinco é repetido (resto 3). Tirar os repetidos e usar os outros um para um deixa o passo liso e 1,25 vez mais rápido.
+- **Braços para fora:** medir no guia até onde vão as mãos, em fração da altura do corpo, e só então decidir o tamanho e o lugar da pessoa na imagem. Dois graves do auditor vieram daí (P5 e P6), os dois consertados no PC.
+- **Rosto:** o limite de 170 px vale na altura do vídeo (1920), e não na da imagem (2560).
+- **Borrões:** a dança do P2 se desfaz em algumas passagens rápidas; o trecho usado foge delas.
+- **Prédio aceso inventado** ao lado da cabeça (P1): apagado no PC com o fundo limpo.
+- **Cortes entre danças:** poeira e faíscas do PC cobrem a troca, e o céu de todas as imagens foi igualado.
+
 ## Licença
 
 | Fonte | Uso comercial e alteração | Uso com IA | Pessoas que aparecem |

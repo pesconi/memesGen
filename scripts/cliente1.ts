@@ -162,7 +162,7 @@ const ENGANOS: Record<string, number[][]> = { E1: [[1166, 1346, 104, 150]] };
 
 const LUGAR: Record<string, string> = {
   'parede-rua': 'Lugar: rua vazia, escura e desfocada ao fundo', 'parede-laje': 'Lugar: laje de um prédio baixo, escura e desfocada ao fundo', 'parede-varanda': 'Lugar: varanda alta, com grade, escura e desfocada ao fundo',
-  ...Object.fromEntries(['centro', 'pouso', 'perto-esq', 'perto-dir', 'trio-esq', 'trio-dir'].map((x) => [`noite-${x}`, 'Lugar: o terraço, com a coluna de luz acesa'])),
+  ...Object.fromEntries(['centro', 'pouso', 'perto-esq', 'perto-dir', 'trio-esq', 'trio-dir', 'solo-esq', 'solo-dir'].map((x) => [`noite-${x}`, 'Lugar: o terraço, com a coluna de luz acesa'])),
 };
 
 /** O que o auditor recebe. Os caminhos são os mesmos arquivos que vão ao vídeo: a trava compara byte a byte. */
@@ -202,7 +202,7 @@ export function pedidoDaDanca(p: Plano, id: string, fimDoAnterior: string): Pedi
   const usados = planos.flatMap((x) => x.quadros), pessoas = todo.quadros.find((q) => q.id === antes.quadros[0])!.pessoas;
   return {
     ...todo, pedido: `cliente1-danca-${id}`, planos,
-    quadros: [...todo.quadros.filter((q) => usados.includes(q.id)), { id: 'fim-anterior', arquivo: fimDoAnterior, pessoas, pedido: `quadro real em que termina o pedaço usado do plano ${antes.id}, já gerado` }],
+    quadros: [...todo.quadros.filter((q) => usados.includes(q.id)), { id: 'fim-anterior', arquivo: fimDoAnterior, pessoas, pedido: `quadro em que termina o pedaço usado do plano ${antes.id}; é imagem parada com efeito quando o plano é feito no PC` }],
     anexos: [[`${BASE}/${c.guia}`, 'passos vistos quadro a quadro na sessão'], ...rostoDe(id.replace('D', 'P')).map((x) => [x, 'rosto aprovado pelo dono'])].map(([arquivo, conferido]) => ({ arquivo: arquivo!, sha: sha(readFileSync(arquivo!)), conferido: conferido! })),
   };
 }
@@ -228,7 +228,7 @@ const QUADRO: Record<Quadro['enquadramento'], string> = {
   impacto: `${UMA} Full bodies, from the hair to the boots, camera low, at knee height, close to them. The two are big: together they fill the whole width and the lower two thirds of the picture, shoulders overlapping a little, the one on the right half a step behind. Each head, hair included, is one sixth of the picture height; the tops of the heads are one third of the way down from the top, with the sky and the column of light above them. The low wall is several meters behind both of them, small, and crosses the picture behind their hips. The boots almost touch the bottom edge: hardly any empty floor in front of them.`,
   trio: `${UMA} Three people from mid-thigh up, filling the whole width of the picture, shoulders overlapping, camera at waist height looking slightly up. Each head, hair included, is one seventh of the picture height; the tops of the heads are one third of the way down from the top, with sky above them. The bottom edge of the picture cuts the legs at mid-thigh; knees and boots are out of the picture.`,
   corrida: `${UMA} Full bodies, from the hair to the boots, camera low, at knee height, close to them. The two fill the whole width and the whole height of the picture and overlap a little, the one on the right half a step behind. Each head, hair included, is one seventh of the picture height. Dust hides the ground around the boots.`,
-  solo: `${UMA} Full body of one single person, from the hair to the boots, in the center of the picture, camera at waist height. The body, hair to boots, takes 60 percent of the picture height, with wide clear space above the hair and at both sides and some floor under the boots, so that raised arms and wide steps never leave the picture.`,
+  solo: `${UMA} Full body of one single person, from the hair to the boots, in the center of the picture, camera at waist height. The body, hair to boots, takes 70 percent of the picture height: there is a wide band of empty sky above the hair, one fifth of the picture, and the boots stand in the lowest tenth. Clear space at both sides. The low wall behind is knee-high: its top edge crosses behind the knees, exactly as in picture 1, and the city is seen behind the hips.`,
   grupo: `${UMA} Full bodies, from the hair to the boots, camera at waist height. The three stand side by side on the same floor, shoulders almost touching, the one in the middle at the center of the picture; nobody touches the left or right edge. All three heads have the same size and height, the bodies fill the width of the picture.`,
 };
 
