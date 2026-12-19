@@ -1,0 +1,67 @@
+# Método do estúdio: da ideia ao storyboard
+
+Versão 2, 2026-12-19 (corrigida depois do primeiro teste, no fim do arquivo). É o que o sistema faz com a ideia do cliente antes de gerar qualquer imagem ou vídeo. Quem executa não conhece IA de vídeo nem precisa; as regras fazem isso por ele.
+
+## Etapas
+1. **Ideia.** Guardar as palavras do cliente. Elas mandam sobre o resto. Listar o que falta e só perguntar o que muda o filme (no máximo 5 perguntas); o que for detalhe, decidir e avisar.
+2. **Pessoas e referências.** Quem aparece, quem é pessoa real, traje, lugar, objetos que se repetem. Cada referência tem um papel escrito. Para pessoa real, o rosto precisa de variações com a expressão e o ângulo de cada plano.
+3. **Roteiro.** Um parágrafo, o momento principal da cena e a curva de tensão. Cada ação do pedido precisa ser **vista** acontecer.
+4. **Planos.** Uma ação principal por plano, 3 a 6 s por geração (um corte menor sai de um clipe maior). Cada plano tem a ficha abaixo.
+5. **Mapa de risco.** Cada ficha passa pelas 16 perguntas. O resultado diz quais imagens gerar.
+6. **Conferência em duas vezes.** (a) No papel: outro leitor, que não escreveu, repete a leitura. (b) Com as imagens prontas, **todas lado a lado**: mesma roupa, mesmos objetos e contagem, mesma luz, mesmo rosto e cabelo, expressão pedida, mãos com braço, pessoa no lugar certo. O papel não enxerga erro de imagem. Nada grave em aberto vai ao cliente.
+7. **Cliente.** Aprova primeiro a história, depois o storyboard e a prévia com som. Antes de cada mudança, vê o que será refeito.
+
+## Ficha do plano
+- Câmera: distância, altura, lado, movimento.
+- **Começo:** o que se vê no primeiro quadro (pessoas, pose, olhos, boca, mãos, objetos, luz).
+- **Ação:** uma, física, que cabe no tempo.
+- **Fim:** o que se vê no último quadro.
+- **Origem:** de onde vem cada coisa que aparece, e para onde vai cada coisa que some. A origem precisa estar dentro do quadro ou ter sido vista antes.
+- **Som:** fala, ruído principal ou silêncio.
+- **Emenda:** o que liga ao plano seguinte, e o que muda entre os dois. Um corte pode saltar no tempo quando o que foi pulado é óbvio (andar até a cadeira), nunca quando é algo que o cliente pediu para ver.
+- **Segundos:** gerados e usados.
+
+## As 16 perguntas do mapa de risco
+1. **Origem:** algo aparece, some ou muda de quantidade sem causa visível? O texto diz de onde vem, e o quadro mostra?
+2. **Rosto e expressão:** a expressão, os olhos e a boca pedidos são iguais aos da imagem de referência? Se não, a IA tende a seguir a imagem.
+3. **Tamanho do rosto:** um rosto que precisa ser reconhecido fica pequeno no quadro (menos de 250 px de altura em 720p)?
+4. **Mãos:** há mão em destaque? Ela tem braço possível, e o que ela toca está ao alcance?
+5. **Efeito:** há fumaça, energia, luz, pó ou quebra? Palavras de forma ou de giro podem virar desenho literal (anel, espiral, fio). Há uma imagem de como deve ficar no auge?
+6. **Ação com antes e depois:** o estado final é diferente do inicial? Ele tem imagem própria?
+7. **Excesso:** há mais de uma ação, ou ação demais para o tempo?
+8. **Câmera:** o começo e o fim do mesmo plano têm câmeras muito diferentes (mais de uns 30 graus, ou de aberto para fechado)? Então são dois planos com corte.
+9. **Continuidade:** roupa, objetos, contagem, lugar das pessoas, lado da tela, luz e estado do cenário são os mesmos do plano vizinho?
+10. **Entrada e saída:** quem entra começa fora do quadro? Quem sai, sai à vista?
+11. **Texto:** texto e imagens dizem a mesma coisa? Há palavra vaga, negativa ou com dois sentidos?
+12. **Clareza:** quem vê sem explicação entende o que aconteceu e por quê?
+13. **Fidelidade:** cada coisa que o cliente pediu aparece em algum plano? Fazer a lista, item por item.
+14. **Luz e eixo:** a luz muda dentro do plano (então é antes e depois)? A câmera passa para o lado oposto (então o sol troca de lado e o cenário precisa de outra vista)?
+15. **Fala:** cabe no tempo (cerca de 2 palavras por segundo)? Há boca cheia, ou outra pessoa no quadro que pode mexer a boca no lugar de quem fala?
+16. **Letras em cena:** bilhete, placa ou tela são aplicados na imagem com letra de verdade, com a câmera parada, ou entram na montagem.
+
+## Que imagens gerar
+- **Inicial:** em todo plano.
+- **Final:** quando a expressão muda dentro do plano, quando algo muda de lugar, de dono ou de estado, ou quando alguém entra. Dispensar quando só há respiração, câmera ou um gesto que volta ao mesmo lugar. Se a expressão não muda, basta a inicial já estar certa.
+- **Meio:** só em dois casos: um objeto sai do corpo ou do chão, ou um efeito tem auge diferente do começo e do fim.
+- **Teto:** até 2 imagens por plano na média. Passou disso, simplificar o plano antes de pagar mais imagem. Referências novas contam no total.
+- O último quadro de um plano pode servir de primeiro do seguinte se a câmera for a mesma.
+
+## Rosto e enquadramento
+Em vertical a 720p: rosto e ombros, seguro; da cintura para cima, no limite; corpo inteiro ou grupo, o rosto não é garantido. Em grupo, o cliente fica em primeiro plano. Plano aberto não serve para reconhecer ninguém.
+
+## Uma geração ou várias
+Um plano por geração é o padrão: se sair ruim, refaz-se só ele. Juntar planos, ou filmar tudo de uma vez, obriga a IA a inventar os caminhos. Só se junta quando a câmera e o lugar são os mesmos.
+
+## Gravidade
+- **Grave:** qualquer pessoa nota na primeira vez, ou quebra a história, ou obriga a IA a inventar ou cortar.
+- **Média:** nota quem olha com atenção.
+- **Leve:** acabamento.
+
+Anotar também a **chance** de acontecer (alta, média, baixa). Conserta-se primeiro o que é grave e provável.
+
+## Primeiro teste (2026-12-19, sem gasto externo)
+Dois leitores receberam só a ideia e montaram o filme; depois leram o plano antigo e previram erros. Os leitores receberam, sem querer, parte do contexto do projeto, então **não foi um teste cego de verdade**.
+
+- **Natal, "Um prato pro Papai Noel", contra os 18 defeitos de `projetos/natal/auditoria-v2.md`:** previu com clareza 5 (números 5, 6, 9, 15 e 17), em parte 6 (3, 4, 7, 10, 12 e 13) e não viu 7 (1, 2, 8, 11, 14, 16 e 18). Dos 7, quatro nasceram nas imagens e um na montagem: nenhum aparece no papel. Dois foram invenção do modelo de vídeo.
+- **Herói, versão 4:** previu os 3 erros conhecidos, mas não conta: as perguntas nasceram deles.
+- **O que mudou nesta versão:** perguntas 13 a 16, conferência com as imagens lado a lado, critério e teto de imagens, som na ficha, chance além da gravidade.
