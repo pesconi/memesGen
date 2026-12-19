@@ -9,7 +9,7 @@ Gerado por `node scripts/fragil.ts continuidade` a partir de `fragil.json`; não
 | Começa | A caixa no ar, torta, ninguém no depósito. |
 | Papai Noel | não aparece |
 | Cliente | dentro da caixa, escondido |
-| Caixa | caixa de adulto, tampa posta, laço mostarda inteiro; adesivo FRÁGIL na face da frente; etiqueta à direita |
+| Caixa | caixa de adulto, tampa posta, laço mostarda inteiro; etiqueta à direita |
 | Triciclo | não aparece |
 | Luz | lâmpada quente do teto, azul pela porta do fundo |
 | Movimento | cai, de cima para baixo |
@@ -51,7 +51,7 @@ Gerado por `node scripts/fragil.ts continuidade` a partir de `fragil.json`; não
 | Começa | O triciclo já correndo, saindo do depósito. |
 | Papai Noel | pedala atrás da caixa; duas mãos no guidão; casaco fechado |
 | Cliente | dentro da caixa, escondido |
-| Caixa | caixa de adulto, tampa posta, laço mostarda inteiro; etiqueta parda à direita; face do adesivo virada para longe |
+| Caixa | caixa de adulto, tampa posta, laço mostarda inteiro; etiqueta parda à direita |
 | Triciclo | verde-escuro; caixa na plataforma da frente; reboque coberto de pano cinza, à direita |
 | Luz | porta âmbar atrás, rua azul |
 | Movimento | vem para a câmera |
@@ -177,7 +177,7 @@ Gerado por `node scripts/fragil.ts continuidade` a partir de `fragil.json`; não
 | Começa | As duas folhas da porta fechadas, com a luz quente da casa; uma fresta azul entre elas. |
 | Papai Noel | em pé, à direita da tela; prancheta na mão esquerda; a direita segura a ponta do casaco, logo acima da caixa; o forro de chita à vista |
 | Cliente | dentro da caixa, escondido |
-| Caixa | caixa de adulto, tampa posta, laço mostarda inteiro; etiqueta à direita; face do adesivo para longe da câmera |
+| Caixa | caixa de adulto, tampa posta, laço mostarda inteiro; etiqueta à direita |
 | Triciclo | parado na rua, plataforma vazia, reboque ainda coberto |
 | Luz | quente da casa, vinda da câmera, mais forte à esquerda; rua azul |
 | Movimento | a porta abre, do centro para os lados |
@@ -219,8 +219,8 @@ Gerado por `node scripts/fragil.ts continuidade` a partir de `fragil.json`; não
 | Começa | O cliente já de pé na caixa, na chuva de papel. |
 | Papai Noel | fora do quadro, à direita |
 | Cliente | de pé, braços para baixo; mesma roupa, gola deitada como no 9; cabelo tão curto quanto no 9; olhos abertos |
-| Caixa | aberta, abaixo do quadro |
-| Triciclo | não se vê; rua desfocada |
+| Caixa | aberta; só a borda da frente, desfocada, no pé do quadro |
+| Triciclo | o reboque ainda coberto, desfocado, à esquerda |
 | Luz | quente da casa, mais forte à esquerda; rua azul |
 | Movimento | papel cai; ele vira o rosto para nós |
 | Termina | O cliente olhando para nós, meio sorriso de boca fechada. |
@@ -233,8 +233,8 @@ Gerado por `node scripts/fragil.ts continuidade` a partir de `fragil.json`; não
 | Começa | A prancheta já estendida para a lente. |
 | Papai Noel | em pé, à direita da caixa; uma mão estende a prancheta |
 | Cliente | fora do quadro, à esquerda |
-| Caixa | fora do quadro, à esquerda |
-| Triciclo | atrás, desfocado |
+| Caixa | aberta, a quina embaixo à esquerda |
+| Triciclo | fora do quadro, à esquerda |
 | Luz | a mesma do 16 |
 | Movimento | quase parado; só a fala e o papel caindo |
 | Termina | Ele encarando a câmera, prancheta estendida. |
@@ -247,8 +247,8 @@ Gerado por `node scripts/fragil.ts continuidade` a partir de `fragil.json`; não
 | Começa | O cliente olhando para nós, papel dourado no ombro. |
 | Papai Noel | fora do quadro, à direita |
 | Cliente | o mesmo do 16, na mesma tomada; só olhos e sobrancelha se mexem |
-| Caixa | abaixo do quadro |
-| Triciclo | não se vê |
+| Caixa | a borda fica abaixo do corte, mais fechado que o 16 |
+| Triciclo | o reboque ainda coberto, desfocado, à esquerda |
 | Luz | a mesma do 16 |
 | Movimento | os olhos vão para a direita |
 | Termina | O cliente de sobrancelha erguida. |

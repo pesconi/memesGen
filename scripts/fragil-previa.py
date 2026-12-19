@@ -4,11 +4,11 @@
 # Tempos e ordem vêm de projetos/natal/fragil.json. Imagem parada mostra quadro, lugar e tempo, não a atuação.
 import json, math, os, random, subprocess, sys
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 B, W, H, FPS = 'cenas/fragil/', 1080, 1920, 24
 TMP = B + 'para-ver/tmp-previa/'
-CLIPES = {'1': ('p1', .35), '2': ('p2-l', .2), '4': ('p4', .9), '9': ('p9-n', .04), '10': ('p10', 1.5), '7': ('p7', 0), '9b': ('p9b', 0)}  # arquivo, início
+CLIPES = {'1': ('p1-s', .35), '2': ('p2-l', .2), '4': ('p4', .9), '9': ('p9-n', .04), '10': ('p10', 1.5), '7': ('p7', 0), '9b': ('p9b', 0)}  # arquivo, início
 # clipes mais longos que o plano: (quadro no filme, quadro no clipe); entre os pontos, em linha reta
 RITMO = {'7': ((0, 5), (25, 32), (43, 51), (52, 66), (59, 96)), '9b': ((0, 2), (17, 29), (21, 41), (22, 47), (28, 57), (35, 66))}
 LEGENDA = {'6': 'Frágil. Ronca.', '7': 'Chega atrasado.', '12': 'Dona Lúcia?', '13': 'Entrega.', '17': 'Assina aqui. Sem devolução.'}
@@ -105,7 +105,6 @@ def anda(q, t, de, ate, cx=.5, cy=.5, tremor=0):
 def p5(t): return anda('q5', t, 1.05, 1.3, .45, .42, 1)
 def p11(t): return anda('q11', t, 1.04, 1.2, .5, .6, 1.5)
 def p12(t): return anda('q12', t, 1.0, 1.1, .45, .45)
-def p17(t): return papeis(anda('q17', t, 1.0, 1.04, .45, .4), t + 2, 14, 4)
 
 
 def p6(t):
@@ -134,18 +133,39 @@ def p15(t):
     return Image.blend(camera(Q['q15'], 1 + 1.3 * x * x, .5, .48), Image.new('RGB', (W, H), CASA), .9 * fase(x, .62, 1))
 
 
-def p16(t): return papeis(anda('q16', t, 1.0, 1.03, .5, .4), t, 26, 5)
+def chuva(im, t, n, escala=1.0, rosto=None):
+    """Papel dourado que cai de cima para baixo, em três distâncias da lente; só na montagem, nunca na IA."""
+    livre = Image.new('L', (W, H))
+    if rosto: ImageDraw.Draw(livre).ellipse(rosto, fill=255)  # nenhum papel na frente do rosto
+    livre = borra(livre, 12)
+    for k, (parte, tam, foco, sem) in enumerate(((.45, .55, 1, 21), (.4, 1, 2.5, 22), (.15, 2.4, 9, 23))):
+        c, m = Image.new('RGB', (W, H), (214, 158, 60)), Image.new('RGB', (W, H))
+        papeis(m, t * (1 + .35 * k), round(n * parte), sem, escala * tam)
+        a = borra(m.convert('L').point(lambda v: 255 if v > 40 else 0), foco)
+        papeis(c, t * (1 + .35 * k), round(n * parte), sem, escala * tam)
+        a = ImageChops.multiply(a.point(lambda v: int(v * .92)), ImageChops.invert(livre))
+        im.paste(c, (0, 0), a)
+    return im
+
+
+def p16(t):
+    s = 1 - (1 - min(1, t / .42)) ** 3  # vem subindo de dentro da caixa, ainda no clarão do 15
+    f = chuva(camera(Q['q16'], 1.30 - .27 * s, .5, .5, dy=-290 * (1 - s)), t, 120 - 45 * s, 1, (350, 360 + round(240 * (1 - s)), 790, 1010 + round(240 * (1 - s))))
+    return Image.blend(f, Image.new('RGB', (W, H), CASA), .9 * (1 - fase(t, 0, .22)))
+
+
+def p17(t): return chuva(anda('q17', t, 1.0, 1.04, .6, .4), t + 1.5, 55, 1, (330, 100, 1010, 1760))
 
 
 def p18(t):
-    k = fase(t, .1, .3)
-    return papeis(camera(Image.blend(Q['q16'], Q['q18'], k), 1.35, .5, .36), t + 1.5, 16, 5, 1.3)
+    return chuva(camera(Image.blend(Q['q16'], Q['q18'], fase(t, .1, .3)), 1.35, .5, .36), t + 3.5, 45, 1.2, (270, 300, 870, 1180))
 
 
 def p19(t):
     k = fase(t, .06, .18)  # cai e pousa
     b = 30 * max(0, 1 - abs(t - .22) / .08)
-    return camera(Q['q19b'], 1.08, .5, .5, dy=b) if k >= 1 else camera(Q['q19'], 1.08, .5, .5, dy=-85 * k)
+    f = camera(Q['q19b'], 1.08, .5, .5, dy=b) if k >= 1 else camera(Q['q19'], 1.08, .5, .5, dy=-85 * k)
+    return chuva(f, t + 2.5, 30)
 
 
 def p20(t):

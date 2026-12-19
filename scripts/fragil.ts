@@ -5,7 +5,7 @@
 //   node scripts/fragil.ts conferir                  valida as respostas da porta 1 e lista graves e médios
 //   node scripts/fragil.ts continuidade              grava a tabela corte a corte em projetos/natal/fragil-continuidade.md
 //   node scripts/fragil.ts quadros                   tira dos clipes pagos os quadros reais em que a prova de continuidade se apoia
-//   node scripts/fragil.ts auditar [continuidade|filme]  grava o pedido das portas 2 e 3 para scripts/auditor.ts
+//   node scripts/fragil.ts auditar [continuidade|filme|1,2,6]  grava o pedido das portas 2 e 3 para scripts/auditor.ts
 //   node scripts/fragil.ts enviar <etapa...>         gera; só com o ok do dono anotado em cenas/fragil/teto.json
 //   node scripts/fragil.ts escolher <papel> <img>    grava a imagem escolhida como referência das etapas seguintes
 //   node scripts/fragil.ts video [plano...]          sem plano, mostra o custo; com plano, gera (exige laudo e aprovação)
@@ -42,7 +42,7 @@ export const CONTINUIDADE = ['7', '9b'];
 /** De que verba sai cada etapa; as do resto do filme começam com r. */
 export const verba = (etapa: string): Parte => (['q7a', 'q7b', 'q9v'].includes(etapa) ? 'continuidade-imagens' : etapa.startsWith('r') ? 'resto-imagens' : 'imagens');
 /** Feitas no computador, sem etapa que as gere: quadros reais do clipe 9 e o esboço do 7 (scripts/fragil-previa.py). */
-export const DO_PC = ['q3', 'q9i', 'q9b', 'guia7', 'morro', 'tampa', 'r12', 'esb13', 'esb19', 'chita', 'r17'];
+export const DO_PC = ['q3', 'q9i', 'q9b', 'guia7', 'morro', 'tampa', 'r12', 'esb13', 'esb19', 'chita', 'r17', 'rua'];
 
 export const filme = (): Filme => JSON.parse(readFileSync('projetos/natal/fragil.json', 'utf8'));
 export const referencia = (papel: string) => `${BASE}/ref/${papel}.jpg`;
@@ -149,7 +149,7 @@ function auditar(etapa?: string) {
   const f = filme();
   // O 9 já está pronto: compara-se o primeiro quadro real dele, não a foto que lhe deu origem
   if (etapa) f.planos = f.planos.map((p) => (p.id === '9' ? { ...p, quadros: ['q9i'] } : p));
-  writeFileSync(`${AUDITORIA}/pedido.json`, JSON.stringify(pedidoAuditoria(f, etapa === 'continuidade' ? ['7', '9', '9b', '10'] : etapa === 'filme' ? undefined : [...PROVA, '16']), null, 1));
+  writeFileSync(`${AUDITORIA}/pedido.json`, JSON.stringify(pedidoAuditoria(f, etapa === 'continuidade' ? ['7', '9', '9b', '10'] : etapa === 'filme' ? undefined : etapa ? etapa.split(',') : [...PROVA, '16']), null, 1));
   console.log(`${AUDITORIA}/pedido.json`);
 }
 
