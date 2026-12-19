@@ -1,5 +1,5 @@
 {
-  "historia": "Um herói exausto e machucado, com um joelho no chão de uma pedreira. A sombra de algo enorme passa por ele: a ameaça não terminou. Ele ergue os olhos, bufa, junta forças e arranca para o céu.",
+  "historia": "Um herói exausto e machucado, de joelhos no chão de uma pedreira. A sombra de algo enorme passa por ele: a ameaça não terminou. Ele ergue os olhos, bufa, junta forças e arranca para o céu.",
   "comum": "Uma geração só, vertical, três planos com corte seco, tempo real. Uma luz: o sol baixo, sempre vindo da esquerda da tela; o resto é sombra fria. No primeiro plano algo enorme passa diante do sol e a sombra cai sobre ele e recua para a esquerda, de onde veio; antes do corte o sol já voltou. A ameaça está fora do quadro, à esquerda, um pouco acima do sol, e nunca aparece; é para lá que ele olha e voa. Ar frio: a respiração dele sempre solta vapor. Sem fala, música, texto, raio nem brilho no corpo. A capa é pesada e só se mexe por causa física: fica caída para trás e para a direita da tela, longe das botas; arrasta no pó quando ele se move; no arranque é arrancada do chão por último, e a barra é a última a sair do quadro.",
   "pessoas": {
     "Herói": "pessoa real, adulta, que aceitou participar. O rosto e o cabelo vêm só das três fotos do rosto; a roupa dessas fotos é ignorada. O traje vem só da imagem do manequim sem cabeça: tecido denso cor de carvão com painéis esculpidos, bordas de bronze fosco, manoplas, botas altas, corte fundo nas costelas e uma capa longa ocre, pesada, rasgada e queimada na barra. Sem capacete nem máscara."
@@ -15,9 +15,9 @@
     {
       "id": "A",
       "segundos": 5,
-      "acao": "Close. Já ofegante, os ombros sobem e descem sob o peso da capa. No primeiro segundo a sombra cai sobre o rosto e ele prende o ar; só os olhos sobem, à esquerda; a sombra recua para a esquerda, o sol volta, e ele bufa com força pelo nariz: o vapor estoura na luz.",
-      "saida": "Rosto de novo no sol, olhos presos à esquerda, um pouco acima do horizonte; ainda de joelho.",
-      "movimento": "Close-up, 75mm, handheld. Face and hair only from @Element1; suit and heavy ochre cape only from @Image1. He kneels in the quarry of @Image2, bareheaded, dust and dried blood on his brow, already gasping at the first frame, faint vapour, shoulders heaving. Low sun from screen left. At once a groan; a huge shadow falls over his face; he holds his breath. Only his eyes rise, up and left. The shadow slides back to the left, sun returns, and he snorts hard through his nose: white vapour bursts. No eye contact."
+      "acao": "Plano médio, três quartos, ele virado para a esquerda da tela, câmera quase no chão, o rosto à direita do centro. De joelhos, cabeça caída, olhos na pedra, boca aberta com um fio de saliva, puxando ar com costelas e ombros; a mão direita, cravada na pedra à esquerda da tela, treme. A sombra cobre tudo e ele congela no meio da respiração; sobem os olhos, depois a cabeça; a sombra sai, o maxilar trava e ele bufa com o corpo: narinas, peito, ombros, e só um sopro fino de vapor.",
+      "saida": "De joelhos, a mão ainda apoiada na pedra do lado esquerdo da tela, cabeça erguida, olhos no alto à esquerda, sol da esquerda. É como o plano B já filmado começa.",
+      "movimento": "Facing screen left, three-quarter medium shot, 50mm, handheld, low, head right of centre. Face, hair only from @Element1; suit, ochre cape only from @Image1; quarry of @Image2, sun from screen left. On both knees, head hanging, eyes down; right palm stays on stone, screen left, trembling. Sweat, dust, a thread of spit; open mouth, shoulders heaving, faint vapour. A groan; a huge shadow covers him: he freezes mid-breath. Eyes rise up left, then his head. Sun returns; jaw set, a hard chest snort, thin vapour."
     },
     {
       "id": "B",

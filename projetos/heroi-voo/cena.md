@@ -10,9 +10,9 @@ Uma cena, 12 s, vertical. Preparada em 2026-12-19 **sem gastar nada e sem enviar
 
 | Tempo | Corpo e capa | Câmera | Som |
 |---|---|---|---|
-| 0 a 1 | já ofegante, vapor fraco, ombros subindo sob a capa; pó e sangue seco | close, 75 mm, na mão | respiração áspera, vento fraco |
-| 1 a 3,5 | a sombra cai sobre o rosto; ele prende o ar; só os olhos sobem, à esquerda | a mesma, quase parada | gemido grave, longe |
-| 3,5 a 5 | a sombra recua para a esquerda, o sol volta; ele bufa e o vapor estoura na luz | a mesma | o sopro, perto |
+| 0 a 1,7 | de joelhos, cabeça caída, olhos na pedra, fio de saliva, ar puxado com o corpo todo; a mão cravada na pedra treme | médio, três quartos, virado para a esquerda da tela, câmera baixa, 50 mm, rosto fora do centro | respiração áspera |
+| 1,7 a 3,5 | a sombra cobre tudo; congela no meio da respiração; sobem os olhos, depois a cabeça | a mesma | gemido grave, longe; a respiração some |
+| 3,5 a 5 | o sol volta; maxilar trava; bufa com narinas, peito e ombros, só um sopro fino de vapor | a mesma | o sopro, perto |
 | 5 a 6,5 | a palma já soltando, o joelho sai do chão, as botas plantam; a capa arrasta no pó | corpo inteiro, altura do joelho, 40 mm, sem avançar | capa arrastando, bota na pedra |
 | 6,5 a 9 | cai pesado no agachamento, coxas tremendo; a laje racha e cede alguns centímetros | a mesma | pedra rachando |
 | 9 a 9,5 | parado, comprimido, capa caída na pedra | geral, no chão, 24 mm, três quartos, ele com 1/3 da altura | **silêncio** |
@@ -76,3 +76,9 @@ Antes de mostrar ao dono: (a) todo trecho acusado é olhado na folha e tem de mo
 ## 7. Travas
 
 Nada sai sem a frase do dono em `cenas/heroi-voo/teto.json`, dentro do máximo; cada tentativa é liberada pelo nome; 1080p tem liberação própria; rosto, traje, lugar e cada texto ficam presos ao laudo do auditor, que ainda falta (só leitura do roteiro, sem custo na fal.ai).
+
+## 8. Teste 1 (2026-12-19, 1,884 US$)
+
+O Kling aceitou o rosto. Corpo e arranque ficam. O plano do rosto é refeito por 0,785, mudando uma intenção só, de retrato para atuação: ele ficou de frente, centrado e olhando para a lente, com respiração tímida e vapor em bola. O corpo já filmado começa com **os dois joelhos** no chão e a mão apoiada à esquerda da tela; o rosto novo termina assim.
+
+**Rachadura que some no arranque:** fazer no PC. O chão ali fica parado até o salto e, com a espera cortada, aparece por pouco tempo; refazer por 0,471 arrisca perder um salto bom, sem garantia de rachadura igual.
