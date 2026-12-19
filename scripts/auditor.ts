@@ -18,6 +18,7 @@ const gravar = (arq: string, v: unknown) => writeFileSync(arq, typeof v === 'str
 interface Coberto { ok: boolean; motivo: string | null; aviso: string | null; altura: number; caixas: number[][] }
 
 function cobrir(p: PedidoAuditoria, dir: string): Medida[] {
+  if (!p.quadros.length) return []; // cena por referências: não há quadro a cobrir
   const lista = join(dir, 'lista-rostos.json');
   gravar(lista, p.quadros.map((q) => ({ entrada: q.arquivo, saida: join(dir, 'cobertos', `${q.id}.jpg`), pessoas: q.pessoas.length, ficticias: q.ficticias ?? 0, ...(q.caixas ? { caixas: q.caixas } : {}) })));
   const linhas = execFileSync('powershell', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', 'scripts/cobrir-rostos.ps1', '-Lista', lista], { encoding: 'utf8' }).trim().split(/\r?\n/).map((l) => JSON.parse(l) as Coberto);

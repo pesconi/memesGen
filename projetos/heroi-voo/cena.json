@@ -1,0 +1,33 @@
+{
+  "historia": "Um herói exausto e machucado, com um joelho no chão de uma pedreira. A sombra de algo enorme passa por ele: a ameaça não terminou. Ele ergue os olhos, bufa, junta forças e arranca para o céu.",
+  "comum": "Uma geração só, vertical, três planos com corte seco, tempo real. Uma luz: o sol baixo, sempre vindo da esquerda da tela; o resto é sombra fria. A ameaça está fora do quadro, no alto à esquerda, e nunca aparece; é para lá que ele olha e voa. Sem fala, música, texto, raio nem brilho no corpo.",
+  "pessoas": { "Herói": "pessoa real, adulta, que aceitou participar; traje gasto de lona e couro, faixa mostarda" },
+  "rosto": ["cenas/heroi-voo/ref/rosto-frente.png", "cenas/heroi-voo/ref/rosto-tresquartos.png", "cenas/heroi-voo/ref/rosto-serio.png"],
+  "traje": "cenas/heroi-voo/ref/traje.png",
+  "lugar": "cenas/heroi-voo/ref/lugar.png",
+  "planos": [
+    {
+      "id": "A", "segundos": 5,
+      "acao": "Close. Já ofegante, um joelho no chão, a mão de apoio tremendo. A sombra cobre o rosto; a respiração para; sobem só os olhos, depois a cabeça; o maxilar trava.",
+      "saida": "Rosto na sombra, olhos presos no alto à esquerda, ainda de joelho.",
+      "movimento": "Close-up, 75mm, handheld. @Element1 kneels on one knee in the quarry of @Image2, wearing the torn suit of @Image1, dust and dried blood on his brow. Already gasping at the first frame: shoulders heave, his bracing arm trembles. Low sun from screen left. A deep groan off-screen; a huge shadow slides over him and his face goes dark. His breath stops. Only his eyes rise, up and left; then his head follows, his jaw sets. He never looks at the lens. Real-time speed. No music, no speech."
+    },
+    {
+      "id": "B", "segundos": 3,
+      "acao": "Médio, da altura do joelho. Bufa pelo nariz, o ar sai branco na luz; puxa o pé de trás para baixo do corpo, o peso desce para as pernas e a laje racha e afunda.",
+      "saida": "Agachado fundo, comprimido, as duas botas na laje rachada, olhos no mesmo ponto.",
+      "movimento": "Medium shot from knee height, 40mm, handheld creeping closer. @Element1, same suit of @Image1, same quarry of @Image2, sun from screen left, still on one knee, eyes locked up and left. He snorts hard through his nose: white breath bursts into the cold light. He drags his back foot under him and his whole weight sinks into bent legs. The stone slab cracks under his boots and drops a hand's width; dust jumps. He ends in a deep, coiled crouch. Real-time speed. No music, no speech."
+    },
+    {
+      "id": "C", "segundos": 4,
+      "acao": "Geral, câmera no chão. Um segundo de silêncio; as pernas estouram e ele some pelo alto à esquerda; o sopro joga pó e sacode a câmera, que sobe atrasada e não o acha; as pedras caem no buraco vazio.",
+      "saida": "Ninguém no quadro: rastro de pó contra o céu, pedras ainda batendo no chão.",
+      "movimento": "Wide shot, 24mm, camera on the ground. @Element1, full body, suit of @Image1, quarry of @Image2, in a deep crouch. One second of stillness and silence, only dust drifts. Then his legs snap straight and he rockets up and left, out of frame in an instant. The ground bursts after him: a ring of dust and grit slams the lens and shakes the camera, which tilts up too late and finds only a dust trail in the sky. Stones rain down and bounce in the empty crater. Real-time speed. No glow, no music."
+    }
+  ],
+  "imagens": {
+    "versoes": 3,
+    "traje": "Costume reference photograph for a live-action film: one complete outfit on a headless, faceless matte grey tailor's mannequin, full length from collar to boots, standing straight, three-quarter front view, on a plain seamless light grey background, soft even studio light. The outfit: a heavy hip-length jacket of waxed petrol-blue canvas, quilted at the ribs, stiff with use; a thick saddle-brown leather guard buckled over the left shoulder only, its edge torn and its iron rivets dull; a frayed mustard wool sash tied round the waist with one long loose end; dark canvas trousers with scuffed leather knee patches; cloth-wrapped forearms; heavy worn brown work boots. One sleeve is ripped at the elbow. Everything looks hand-stitched, heavy, mended many times, caked with pale stone dust. No cape, no emblem, no letters, no armour plates, no weapon, no glow, no person, no text. One single photograph, one mannequin, one view.",
+    "lugar": "Location photograph for a live-action film, vertical, no people: the floor of an abandoned limestone quarry at cold dawn. Camera at knee height, 35mm lens. Wide flat pale stone slabs, dry, cracked, covered with fine dust and loose chips; stepped quarry walls rise far behind on both sides, half lost in haze; a tall open sky fills the upper half. One single light source: the low sun just outside the left edge of the frame, raking across the slabs from left to right with long shadows; everything out of the sun is in cold blue shade. Fine dust hangs in the light. Real stone texture, natural colours, fine film grain. No people, no machines, no buildings, no water, no plants in the foreground, no text. One single full-bleed photograph."
+  }
+}

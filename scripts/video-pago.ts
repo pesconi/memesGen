@@ -73,7 +73,11 @@ export function exigirClipeAuditado(p: Producao, imagens: (string | undefined)[]
   exigirAuditoria(p.auditoria.pedido, p.auditoria.laudo, { imagens: imagens.filter((x) => x !== undefined), prompt });
 }
 
-interface Pedido { img: string; prompt: string; seg: number; audio: boolean; guia?: string; fim?: string; voz?: string; meio?: string[]; rosto?: string[] }
+interface Pedido { img: string; prompt: string; seg: number; audio: boolean; guia?: string; fim?: string; voz?: string; meio?: string[]; rosto?: string[]; cena?: Cena }
+/** Cena por referências, sem quadro inicial: a imagem do pedido é a @Image1, `refs` segue dali e o rosto é o @Element1. */
+export interface Cena { refs: string[]; planos: { prompt: string; segundos: number }[] }
+/** Letras por plano: limite publicado para planos múltiplos em 2026-12-18; a página do modo de referência não informa outro. */
+export const MAX_LETRAS_PLANO = 512;
 interface Modelo {
   servico: Servico;
   endpoint: string;
@@ -96,10 +100,24 @@ interface Modelo {
   guiaPorEndereco?: boolean;
   /** Quantas imagens de reforço do rosto aceita: a primeira de frente e ao menos mais uma. */
   maxRosto?: number;
+  /** Cena por referências, com vários planos na mesma geração: exige rosto e planos. */
+  porReferencia?: boolean;
   corpo: (p: Pedido) => Record<string, unknown>;
 }
 
+const kling4ref = (resolution: '720p' | '1080p', usd: number): Modelo => ({
+  // Rosto = 1 foto de frente e 1 a 3 ângulos. A página não publica semente: repetir o pedido dá outro vídeo, inclusive em 1080p
+  servico: 'fal', endpoint: 'kling/v4/reference-to-video',
+  usdPorSeg: { audio: usd, mudo: usd }, duracoes: Array.from({ length: 28 }, (_, i) => i + 3), maxRosto: 4, porReferencia: true,
+  corpo: (p) => ({
+    multi_prompt: p.cena!.planos.map((x) => ({ prompt: x.prompt, duration: x.segundos })), duration: p.seg, image_urls: [p.img, ...p.cena!.refs],
+    elements: [{ frontal_image_url: p.rosto![0], reference_image_urls: p.rosto!.slice(1) }], resolution, aspect_ratio: '9:16',
+  }),
+});
+
 export const MODELOS: Record<string, Modelo> = {
+  kling4ref: kling4ref('720p', 0.157),
+  kling4refhd: kling4ref('1080p', 0.235),
   kling3: {
     servico: 'fal', endpoint: 'fal-ai/kling-video/v3/pro/image-to-video',
     usdPorSeg: { audio: 0.168, mudo: 0.112 }, duracoes: [3, 4, 5, 6, 7, 8, 9, 10],
@@ -345,12 +363,22 @@ export function ladoMenorPng(arq: string): number {
   return Math.min(b.readUInt32BE(16), b.readUInt32BE(20));
 }
 
-export async function gerar(prod: Producao, nome: string, imagem: string, saida: string, seg: number, prompt: string, audio: boolean, guia?: string, fim?: string, voz?: string, meio: string[] = [], rosto: string[] = []) {
+export async function gerar(prod: Producao, nome: string, imagem: string, saida: string, seg: number, prompt: string, audio: boolean, guia?: string, fim?: string, voz?: string, meio: string[] = [], rosto: string[] = [], cena?: Cena) {
   exigirVideoLiberado(prod, saida);
-  exigirClipeAuditado(prod, [imagem, ...meio, fim, guia, ...rosto], prompt); // guia e rosto constam do pedido como anexos
+  // Na cena por referências, cada plano tem de ser um texto auditado
+  for (const texto of cena ? cena.planos.map((x) => x.prompt) : [prompt]) exigirClipeAuditado(prod, [imagem, ...meio, fim, guia, ...rosto, ...(cena?.refs ?? [])], texto); // guia e rosto constam do pedido como anexos
   const m = MODELOS[nome];
   if (prod.modelosVideo && !prod.modelosVideo.includes(nome)) throw new Error(`${nome} não está liberado nesta etapa`);
   if (!m) throw new Error(`modelo desconhecido: ${nome} (use: ${Object.keys(MODELOS).join(', ')})`);
+  if (!!m.porReferencia !== !!cena) throw new Error(`${nome} ${cena ? 'não aceita' : 'precisa de'} cena por referências`);
+  if (cena) {
+    if (!cena.planos.length || cena.planos.some((x) => !Number.isInteger(x.segundos) || x.segundos < 1)) throw new Error('cada plano precisa de segundos inteiros');
+    const longo = cena.planos.find((x) => x.prompt.length > MAX_LETRAS_PLANO);
+    if (longo) throw new Error(`plano com ${longo.prompt.length} letras; o máximo é ${MAX_LETRAS_PLANO}`);
+    if (!rosto.length) throw new Error(`${nome} precisa das fotos do rosto`);
+    seg = cena.planos.reduce((t, x) => t + x.segundos, 0); // a duração cobrada é a soma dos planos
+    prompt = cena.planos.map((x) => x.prompt).join('\n');
+  }
   if (fim && !m.aceitaFim) throw new Error(`${nome} não aceita quadro final`);
   if (meio.length > (m.maxMeio ?? 0)) throw new Error(`${nome} aceita até ${m.maxMeio ?? 0} quadros intermediários`);
   if (rosto.length && (rosto.length < 2 || rosto.length > (m.maxRosto ?? 0))) throw new Error(`${nome}: reforço de rosto leva de 2 a ${m.maxRosto ?? 0} imagens, se o modelo aceitar`);
@@ -365,10 +393,10 @@ export async function gerar(prod: Producao, nome: string, imagem: string, saida:
   const antes = exigirVerba(prod, usd);
   chave(CHAVE[m.servico]); // falha cedo, sem registrar gasto
   const inicio = Date.now();
-  const registro = { quando: new Date().toISOString(), modelo: nome, endpoint: m.endpoint, imagem, guia, meio: meio.length ? meio : undefined, rosto: rosto.length ? rosto : undefined, fim, voz, saida, seg, audio, usd, prompt };
+  const registro = { quando: new Date().toISOString(), modelo: nome, endpoint: m.endpoint, imagem, guia, meio: meio.length ? meio : undefined, rosto: rosto.length ? rosto : undefined, fim, voz, cena, saida, seg, audio, usd, prompt };
   let enviado = false;
   try {
-    const id = await executar(m, { img: dataUri(imagem), prompt, seg, audio, guia: guia && (m.guiaPorEndereco ? await subirGuiaFal(guia) : dataUri(guia)), fim: fim && dataUri(fim), voz, meio: meio.map(dataUri), rosto: rosto.map(dataUri) }, saida, () => {
+    const id = await executar(m, { img: dataUri(imagem), prompt, seg, audio, guia: guia && (m.guiaPorEndereco ? await subirGuiaFal(guia) : dataUri(guia)), fim: fim && dataUri(fim), voz, meio: meio.map(dataUri), rosto: rosto.map(dataUri), cena: cena && { ...cena, refs: cena.refs.map(dataUri) } }, saida, () => {
       enviado = true;
       console.log(`enviado ${nome} (${usd} US$ estimado)`);
     });
