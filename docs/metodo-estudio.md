@@ -70,3 +70,5 @@ Dois leitores receberam só a ideia e montaram o filme; depois leram o plano ant
 
 ## Primeiro teste em vídeo (2026-12-19, Kling 4, 1,10 US$)
 Planos 4 (expressão, começo e fim) e 6 (efeito, começo, meio e fim) do herói, uma geração cada, sem repetir. Os dois seguiram os quadros. Antes de pagar, o revisor achou pedras do quadro do meio que não existiam no primeiro: conserto no PC. Defeito que chegou ao vídeo: duas nuvens de pó no céu que já estavam no quadro final e ninguém marcou. O modelo fica quase parado até a imagem do meio e faz a mudança grande em cerca de 1 s.
+
+O dono pediu o plano 6 mais lento e a capa viva. Com 6 s e quatro quadros, a subida passou de cerca de 1 s para cerca de 2 s. A capa abriu em etapas, mas parou entre um quadro e outro: **pedir movimento contínuo no texto não basta, porque o modelo leva o tecido até o quadro e congela.** As ondas foram postas no PC, só no tecido. Regra: roupa solta, cabelo e fumaça entram na ficha do plano como algo que reage o tempo todo, e a conferência do vídeo olha se eles param.

@@ -56,6 +56,14 @@
    ]
   },
   {
+   "id": "6q",
+   "arquivo": "cenas/heroi-estudio/quadros/6q.png",
+   "pedido": "O mesmo enquadramento, tirado do primeiro teste: a capa já inflou, a laje está quebrando e se inclinando, pedaços e pedras estão subindo no meio do pó",
+   "pessoas": [
+    "heroi"
+   ]
+  },
+  {
    "id": "6f",
    "arquivo": "cenas/heroi-estudio/quadros/6f.png",
    "pedido": "O mesmo enquadramento: pedras de todos os tamanhos suspensas até o peito, laje quebrada, capa aberta, pó com pontinhos de brasa; as pedras grandes são pedaços da laje que quebrou, e as mais perto da câmera ficam no chão",
@@ -93,15 +101,16 @@
   },
   {
    "id": "6",
-   "segundos": 4,
-   "noFilme": 3.5,
+   "segundos": 6,
+   "noFilme": 6,
    "parado": true,
-   "acao": "A concentração dele distorce a gravidade: as pedrinhas saem do chão de onde estavam, depois a laje quebra e os pedaços sobem também, sem peso.",
-   "movimento": "Locked-off low camera, real time, live action. He stands still with eyes and fists closed; his concentration is bending gravity around him. The small stones lying by his boots shake and lift straight up off the ground through low dust, weightless. Then the slab around his boots cracks apart and its broken pieces lift too, large ones low, small ones up to his chest, and they keep hanging in the air, turning. The cape, fastened to both shoulders, floats open. A few ember sparks drift in the dust. His face, body and feet stay still. The stones closest to the camera stay on the ground. The camera does not move. Sound: a deep rumble that grows, stone cracking, no voice, no music.",
+   "acao": "A concentração dele distorce a gravidade, devagar e cada vez mais. A capa é a primeira a sentir: a barra treme, ondas sobem pelo tecido, ela infla e fica ondulando. As pedrinhas saem do chão, depois a laje quebra e os pedaços sobem, sem peso.",
+   "movimento": "Locked-off low camera, real time, live action. He stands still, eyes and fists closed; his concentration is slowly bending gravity around him, stronger every second. The heavy torn cape, fastened to both shoulders, feels it first: the hem stirs, slow waves travel up the cloth, it swells, folds and billows as if under water, loose and alive, never stiff, still rippling in the last frame. The small stones by his boots shake and drift straight up off the ground through low dust. Then the slab around his boots slowly cracks apart and its broken pieces rise, heavy ones low, small ones up to his chest, and hang there turning. Everything rises slowly and steadily, no burst, no explosion, no wind. Small ember sparks appear in the dust. His face, body and feet stay still. The stones closest to the camera stay on the ground. Sound: a deep rumble that slowly grows, heavy cloth moving, stone cracking, no voice, no music.",
    "saida": "Pedras suspensas até o peito, capa aberta, olhos fechados.",
    "quadros": [
     "6i",
     "6m",
+    "6q",
     "6f"
    ]
   }
