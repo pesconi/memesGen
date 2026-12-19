@@ -90,12 +90,14 @@ O dono viu a v2: "bem melhor, mas ainda não chegamos lá". Quer suor e machucad
 | Plano | Corpo | Câmera |
 |---|---|---|
 | A, 4 s | de joelhos, cabeça caída, suor pingando; a sombra, ele congela; olhos, depois cabeça; boca fechada, ar pelo nariz | médio, baixa, rosto fora do centro |
-| B, 3 s | levanta com esforço, um joelho de cada vez, cambaleia e se segura | médio, sobe com ele, rosto grande |
-| C, 5 s | **curvado, punhos fecham, olhos fecham; o chão trepida, a laje racha, pedrinhas sobem, a capa começa a levantar; os olhos reabrem decididos** | baixa, a pedra na frente, aproxima da coxa ao peito |
+| B, 3 s | levanta com esforço, um joelho de cada vez, cambaleia e se segura | de lado, da cintura para cima, 85 mm, sobe com ele, rosto grande |
+| C, 5 s | **curvado, punhos fecham, olhos fecham; o chão trepida, a laje racha, pedrinhas sobem, as pontas da capa começam a levantar; os olhos reabrem decididos** | baixa, a pedra na frente, aproxima da coxa ao peito e sobe até o rosto |
 | D, 3 s | pés na largura dos ombros, um à frente; joelhos dobram curto, punho nas costelas, arranca; pó e pedras | geral, no chão, sobe atrasada |
 
-**Rosto:** o quadro que o dono aprovou, com o ferimento retocado uma vez, vira a foto principal; as de frente e três quartos ficam como ângulos. O modelo aceita 1 principal e até 3 ângulos, então caberiam todas. **Sai a séria**: menos fotos de rosto limpo, menos chance de o ferimento sumir. Assim o machucado e a semelhança vêm do mesmo lugar em todos os planos.
+**Rosto:** o quadro que o dono aprovou, com o ferimento retocado uma vez, vira a foto principal; as de frente e três quartos ficam como ângulos. O modelo aceita 1 principal e até 3 ângulos, então caberiam todas. **Sai a séria**: menos fotos de rosto limpo, menos chance de o ferimento sumir. Assim o machucado e a semelhança vêm do mesmo lugar em todos os planos. O ferimento fica do lado esquerdo dele, o mais perto da câmera: corte na ponta de fora da sobrancelha e arranhão na maçã do rosto. Sem pó claro no rosto.
 
 **No texto, só o que se quer ver.** O que deu errado não é citado, nem para proibir.
 
 **Conta:** retoque do rosto, 0,24; cena em 720p, 2,355. Já gasto: 3,309. Com a v3: **5,904**. O limite total no código continua em 6,92: os 0,24 a mais das imagens saíram do limite do vídeo. A versão em 1080p desta cena custaria 3,525 e **não cabe** nesse total; pede novo ok do dono.
+
+**Leitura do revisor:** nenhum grave. As trocas de palavras dos 9 médios foram aplicadas e não relidas; no A a respiração ofegante foi mantida, com menos letras.
