@@ -8,11 +8,11 @@ import type { PedidoAuditoria } from '../src/auditor.ts';
 import { IMAGENS, gastoTotal, gerar, lote } from './video-pago.ts';
 
 const BASE = 'cenas/heroi-estudio';
-/** Aprovado pelo dono em 2026-12-19: "Pode, até US$ 2,80"; mais 0,24 para os punhos, dentro de "Pode, até US$ 1,40". Só imagens. */
-export const PROD = { livro: `${BASE}/gastos-imagens.jsonl`, teto: 2.88, video: [] as string[], modelosVideo: [] as string[] };
-/** Teste de vídeo: "Pode, até US$ 1,40" (2026-12-19), menos 0,24 das imagens dos punhos; mais 0,94 para o plano 6 com 6 s, que ele pediu mais lento e com a capa viva. */
+/** Aprovado pelo dono em 2026-12-19: "Pode, até US$ 2,80"; mais 0,24 para os punhos, dentro de "Pode, até US$ 1,40"; mais até 0,40 de "Pode, até US$ 4,50". Só imagens. */
+export const PROD = { livro: `${BASE}/gastos-imagens.jsonl`, teto: 3.28, video: [] as string[], modelosVideo: [] as string[] };
+/** Teste de vídeo: "Pode, até US$ 1,40" (2026-12-19), menos 0,24 das imagens dos punhos; mais 0,94 para o plano 6 com 6 s, que ele pediu mais lento e com a capa viva; mais 4,08 de "Pode, até US$ 4,50" (7 planos e uma repetição). */
 export const TESTE = {
-  livro: `${BASE}/gastos-video.jsonl`, teto: 2.05, video: ['p4', 'p6'], modelosVideo: ['kling4'],
+  livro: `${BASE}/gastos-video.jsonl`, teto: 6.13, video: /^p[1-9]$/, modelosVideo: ['kling4'],
   auditoria: { pedido: 'projetos/heroi-estudio/pedido.json', laudo: `${BASE}/auditoria/laudo.json` },
 };
 interface Quadro { id: string; refs: string[]; texto: string }

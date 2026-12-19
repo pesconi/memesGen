@@ -21,6 +21,8 @@ export interface Quadro {
   ficticias?: number;
   /** Rostos marcados à mão, em pixels, quando o detector não acha todos. */
   caixas?: number[][];
+  /** Todos de costas: a cabeça é coberta, mas não há rosto a reconhecer nem a medir. */
+  costas?: boolean;
 }
 export interface Plano {
   id: string; segundos: number; acao: string; movimento: string; saida: string;
@@ -124,6 +126,7 @@ export const ROSTO_PERDIDO = 170;
 export function medir(p: PedidoAuditoria, medidas: Medida[]): Achado[] {
   return medidas.flatMap((m): Achado[] => {
     const q = p.quadros.find((x) => x.id === m.quadro)!, parado = p.planos.filter((x) => x.quadros.includes(q.id)).every((x) => x.parado);
+    if (q.costas) return [];
     // Caixa a mais é engano do detector: valem as maiores, uma por pessoa
     const menor = m.caixas.map((c) => Math.round(c[3]! * p.alturaVideo / m.alturaImagem)).sort((a, b) => b - a).slice(0, q.pessoas.length).at(-1);
     if (menor === undefined || menor >= ROSTO_MINIMO) return [];

@@ -67,6 +67,8 @@ test('rodadas somam: o mesmo defeito vira um, com a gravidade maior', () => {
 
 test('rosto pequeno é medido, e pesa menos com a pessoa parada', () => {
   assert.deepEqual(medir(pedido(), medidas(400)), []);
+  const deCostas = pedido(); for (const q of deCostas.quadros) q.costas = true;
+  assert.deepEqual(medir(deCostas, medidas(60)), [], 'de costas não há rosto a medir');
   assert.deepEqual(medir(pedido(), medidas(200)).map((a) => [a.alvo, a.gravidade]), [['q2', 'media'], ['q3', 'media']]);
   const p = pedido(); p.planos[2]!.parado = true;
   assert.deepEqual(medir(p, medidas(150)).map((a) => a.gravidade), ['grave', 'media']);

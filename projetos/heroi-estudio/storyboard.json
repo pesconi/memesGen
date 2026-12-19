@@ -92,10 +92,9 @@
   {
    "id": "5f",
    "refs": [
-    "5i",
-    "7i"
+    "5f-fios"
    ],
-   "texto": "Edit image 1 and keep framing, costume, cape hanging straight, light and place exactly. Image 2 only shows how his closed eyes look; ignore its stones and sparks. Changes: his eyes are closed, brow relaxed, lips closed, calm and concentrated; his chest is lifted by a deep breath; both hands are closed into tight fists beside the body, fingerless gloves. The air near his shoulders ripples very slightly like heat haze. Clear air: no stones, no dust, no sparks."
+   "texto": "Edit this photograph. Remove the thin swirling lines and wisps in the air around his shoulders and arms, so the cliff behind him is clean, blurred and continuous. Everything else is identical: man, closed eyes, fists, costume, cape, framing, light."
   },
   {
    "id": "6i",
@@ -147,17 +146,17 @@
   {
    "id": "8m",
    "refs": [
-    "8i"
+    "8m-antes",
+    "heroi"
    ],
-   "texto": "Edit image 1, one third of a second later. Keep camera, cliff, sky and light exactly. He has launched like a projectile: now near the top left of the frame, small, seen from below and behind, body one straight line pointing up and to the left, legs together and straight, arms pressed back along the body, strong motion blur along his direction, the ochre cape a blurred streak behind him. One single thin line of dust joins the exact spot where he stood to the soles of his boots, leaning the same way he flies. On the ground at that spot, slabs tilt and sink inward and a low wave of dust bursts outward. The stones that were floating are being thrown outward."
+   "texto": "Edit image 1. Image 2 is the same man, for his costume. Change only the flying man, same place, same size, same direction, same slight motion blur: he now clearly wears the complete charcoal and bronze suit with belt, shoulder plates, gauntlets and boots, both arms pressed back along the body, legs together, the burnt ochre cape with torn hem streaming behind him, fastened to both shoulders. Everything else is identical."
   },
   {
    "id": "8f",
    "refs": [
-    "8m",
-    "8i"
+    "8m-antes"
    ],
-   "texto": "Image 1 is the frame to edit, image 2 is how it began. Keep camera, place and light exactly. He is gone, nobody in frame. Where he stood there is now one wide deep crater with broken slabs tilted into it and long cracks running outward. Dust drifts away low, the last small stones are falling back. The sky is empty except for a thin straight trail of dust rising to the upper left."
+   "texto": "Edit this photograph, two seconds later. The camera has not moved at all: the cliff line, the horizon, the sky and all the stones at the bottom of the frame stay at exactly the same height and place. The flying man is gone. The ground in the middle distance, where the dust burst is, has sunk into a wide shallow crater seen at the same low angle: broken slabs tilt inward around a dark hollow. The floating stones have fallen. Dust still hangs low and half covers the crater. The thin trail in the sky is fading."
   },
   {
    "id": "9i",
