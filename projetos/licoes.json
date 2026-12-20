@@ -1,0 +1,131 @@
+[
+ {
+  "id": "causa-antes-do-efeito",
+  "revisada": "2026-12-20",
+  "origem": "dono",
+  "erro": "As pedras subiam antes de o personagem se concentrar.",
+  "causa": "A ordem dos planos punha o efeito antes da causa.",
+  "regra": "A causa é vista antes do efeito ou no mesmo quadro.",
+  "pergunta": "Para cada coisa que se move, muda, aparece ou some: o que a causou, e essa causa foi vista antes?",
+  "onde": [
+   "roteiro",
+   "movimento",
+   "filme"
+  ],
+  "ativa": true
+ },
+ {
+  "id": "velocidade-fisica",
+  "revisada": "2026-12-20",
+  "origem": "dono",
+  "erro": "A explosão era rápida, mas quem voava saía devagar da tela.",
+  "causa": "Havia uma imagem dele parada no meio do caminho, e a IA passa devagar por cada imagem dada.",
+  "regra": "Coisa rápida não ganha imagem no meio do caminho; some em poucos quadros.",
+  "pergunta": "Para cada coisa rápida (voo, queda, golpe, tiro, explosão): quantos quadros ela fica na tela a 24 por segundo, e quantos metros anda por quadro? Combina com a velocidade que a história promete? Há imagem dela parada no meio do caminho?",
+  "onde": [
+   "roteiro",
+   "movimento",
+   "filme"
+  ],
+  "ativa": true
+ },
+ {
+  "id": "mesmo-evento-mesmo-ritmo",
+  "revisada": "2026-12-20",
+  "origem": "dono",
+  "erro": "Som e chão reagiam rápido e o corpo, devagar.",
+  "causa": "Cada parte do mesmo acontecimento foi feita com um tempo próprio.",
+  "regra": "Corpo, chão, poeira, objetos e câmera reagem ao mesmo acontecimento no mesmo ritmo.",
+  "pergunta": "Em cada impacto ou disparo, tudo o que reage a ele (corpo, chão, poeira, pedras, roupa, câmera) começa junto e tem peso e ritmo compatíveis? Algo cai, sobe ou flutua mais devagar do que deveria?",
+  "onde": [
+   "filme"
+  ],
+  "ativa": true
+ },
+ {
+  "id": "rastro-com-razao",
+  "revisada": "2026-12-20",
+  "origem": "dono",
+  "erro": "Um rastro de poeira sem razão seguia quem voava.",
+  "causa": "O pedido descrevia o rastro como enfeite.",
+  "regra": "Poeira, fumaça, luz e partículas têm fonte física visível e se espalham como na vida real.",
+  "pergunta": "Cada poeira, fumaça, faísca, brilho ou rastro: de onde sai, por que está ali e se espalha como na vida real? Algum parece um risco, um fio ou um enfeite?",
+  "onde": [
+   "quadros",
+   "movimento",
+   "filme"
+  ],
+  "ativa": true
+ },
+ {
+  "id": "efeito-literal",
+  "revisada": "2026-12-20",
+  "origem": "dono",
+  "erro": "Energia virou anéis e fios desenhados em volta do corpo.",
+  "causa": "Palavras de forma ou de giro no texto viram desenho.",
+  "regra": "Efeito é descrito pelo que faz às coisas em volta, não pela forma dele.",
+  "pergunta": "Algum efeito parece desenhado por cima da imagem (anel, espiral, fio, halo), ou o texto pede forma ou giro que pode virar isso?",
+  "onde": [
+   "roteiro",
+   "quadros",
+   "filme"
+  ],
+  "ativa": true
+ },
+ {
+  "id": "tecido-vivo",
+  "revisada": "2026-12-20",
+  "origem": "dono",
+  "erro": "A capa abria e congelava entre uma imagem e outra.",
+  "causa": "O modelo leva o tecido até a imagem dada e para.",
+  "regra": "Roupa solta, cabelo e fumaça reagem o tempo todo ao vento, ao corpo e à força da cena.",
+  "pergunta": "Roupa solta, cabelo e fumaça continuam se mexendo do começo ao fim, com motivo, ou param de repente? Viram, dobram ou atravessam o corpo de um jeito impossível?",
+  "onde": [
+   "roteiro",
+   "filme"
+  ],
+  "ativa": true
+ },
+ {
+  "id": "estado-atravessa-o-corte",
+  "revisada": "2026-12-20",
+  "origem": "dono",
+  "erro": "A luz, a sombra e o paredão mudavam de um plano para o outro sem explicação.",
+  "causa": "Cada imagem foi feita sozinha, e a comparação olhou só o par vizinho.",
+  "regra": "Luz, sombra, machucado, sujeira, roupa, pose, mãos, objetos soltos e estado do chão passam de um plano ao outro.",
+  "pergunta": "Em cada corte, e também entre planos distantes do mesmo lugar, compare um por um: direção e cor da luz, sombra, machucados, sujeira e rasgos, pose e mãos, capa, pedras e objetos no chão, fumaça ao fundo. O que mudou sem que nada tenha causado?",
+  "onde": [
+   "movimento",
+   "filme"
+  ],
+  "ativa": true
+ },
+ {
+  "id": "posicao-no-espaco",
+  "revisada": "2026-12-20",
+  "origem": "dono",
+  "erro": "Quem já tinha sumido no alto reaparecia grande e perto.",
+  "causa": "A passagem de lugar entre dois planos não foi medida.",
+  "regra": "Onde alguém está no começo de um plano tem de ser alcançável a partir do fim do anterior.",
+  "pergunta": "Em cada corte, onde está cada pessoa no fim de um plano e no começo do seguinte (distância, altura, lado, direção)? Dá para ir de um ponto ao outro no tempo que passou? Alguém parece sair ou chegar duas vezes?",
+  "onde": [
+   "roteiro",
+   "movimento",
+   "filme"
+  ],
+  "ativa": true
+ },
+ {
+  "id": "cara-de-ia",
+  "revisada": "2026-12-20",
+  "origem": "dono",
+  "erro": "O filme inteiro estava correto por partes e mesmo assim parecia feito por IA.",
+  "causa": "Ninguém independente viu o vídeo pronto, só imagens paradas.",
+  "regra": "O vídeo pronto é visto por quem não o fez, com o tempo marcado.",
+  "pergunta": "Diga os 3 momentos, com o segundo, em que uma pessoa comum mais perceberia que é IA: deslize sem peso, rosto ou traje que fica liso, começo e parada bruscos, câmera que não reage, detalhe que se refaz. Se não achar nenhum, explique por quê.",
+  "onde": [
+   "filme"
+  ],
+  "ativa": true
+ }
+]

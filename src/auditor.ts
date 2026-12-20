@@ -3,6 +3,7 @@
 // Quem olha é um revisor que não criou o pedido, só com cópias de rosto coberto (scripts/cobrir-rostos.ps1, scripts/auditor.ts).
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
+import { faltaNasLicoes, lerLicoes, shaLicoes, type Licao, type Lugar, type RespostaLicao } from './licoes.ts';
 
 export const PORTAS = ['roteiro', 'storyboard', 'leitura'] as const;
 export type Porta = (typeof PORTAS)[number];
@@ -53,11 +54,11 @@ export interface PedidoAuditoria {
 }
 
 export interface Descricao { alvo: string; texto: string }
-export interface Achado { alvo: string; porta: Porta; categoria: Categoria; vejo: string; problema: string; gravidade: Gravidade; conserto: { tipo: TipoConserto; como: string } }
+export interface Achado { alvo: string; porta: Porta; categoria: Categoria; vejo: string; problema: string; gravidade: Gravidade; conserto: { tipo: TipoConserto; como: string }; /** Lição que apontou o defeito. */ licao?: string }
 export const PARTES = ['roteiro', 'quadros', 'movimento'] as const;
 export type Parte = (typeof PARTES)[number];
 /** O que um revisor devolve. */
-export interface Resposta { parte: Parte; descricoes: Descricao[]; achados: Achado[] }
+export interface Resposta { parte: Parte; descricoes: Descricao[]; achados: Achado[]; licoes?: RespostaLicao[] }
 
 export const sha = (b: string | Buffer) => createHash('sha256').update(b).digest('hex');
 export const shaPedido = (p: PedidoAuditoria) => sha(JSON.stringify(p));
@@ -97,25 +98,29 @@ const texto = (v: unknown): v is string => typeof v === 'string' && v.trim().len
 const um = <T extends string>(lista: readonly T[], v: unknown): v is T => lista.includes(v as T);
 const PORTAS_DA_PARTE: Record<Parte, readonly Porta[]> = { roteiro: ['roteiro'], quadros: ['storyboard'], movimento: ['storyboard', 'leitura'] };
 
-/** Recusa resposta malformada ou que pulou algum alvo: auditoria por amostra não abre porta. */
-export function lerResposta(bruto: unknown, parte: Parte, p: PedidoAuditoria): Resposta {
-  const r = bruto as Partial<Resposta> | null, erros: string[] = [];
-  if (!Array.isArray(r?.descricoes) || !Array.isArray(r.achados)) throw new Error(`${parte}: faltam descricoes ou achados`);
-  const todos = alvos(p), vistos = new Set(r.descricoes.filter((d) => texto(d?.texto)).map((d) => d.alvo));
-  const faltam = todos[parte].filter((a) => !vistos.has(a));
+export interface Regras<P extends string> { nome: Lugar; exigidos: string[]; validos: string[]; portas: readonly P[]; licoes: Licao[] }
+/** Recusa resposta malformada, que pulou algum alvo ou que não respondeu às lições: auditoria por amostra não abre porta. */
+export function conferirResposta<P extends string>(bruto: unknown, x: Regras<P>): { descricoes: Descricao[]; achados: (Omit<Achado, 'porta'> & { porta: P })[]; licoes: RespostaLicao[] } {
+  const r = bruto as { descricoes?: Descricao[]; achados?: (Omit<Achado, 'porta'> & { porta: P })[]; licoes?: RespostaLicao[] } | null, erros: string[] = [];
+  if (!Array.isArray(r?.descricoes) || !Array.isArray(r.achados)) throw new Error(`${x.nome}: faltam descricoes ou achados`);
+  const vistos = new Set(r.descricoes.filter((d) => texto(d?.texto)).map((d) => d.alvo)), faltam = x.exigidos.filter((a) => !vistos.has(a)), validos = new Set(x.validos);
   if (faltam.length) erros.push(`sem descrição: ${faltam.join(', ')}`);
-  const validos = new Set(parte === 'movimento' ? [...todos.movimento, ...todos.roteiro] : todos[parte]);
   r.achados.forEach((a, i) => {
     const erro = (m: string) => erros.push(`achado ${i + 1}: ${m}`);
     if (!validos.has(a?.alvo)) erro(`alvo ${a?.alvo} não existe`);
-    if (!um(PORTAS_DA_PARTE[parte], a?.porta)) erro(`porta ${a?.porta}`);
+    if (!um(x.portas, a?.porta)) erro(`porta ${a?.porta}`);
     if (!um(CATEGORIAS, a?.categoria)) erro(`categoria ${a?.categoria}`);
     if (!um(GRAVIDADES, a?.gravidade)) erro(`gravidade ${a?.gravidade}`);
     if (!um(CONSERTOS, a?.conserto?.tipo) || !texto(a?.conserto?.como)) erro('conserto');
     if (!texto(a?.vejo) || !texto(a?.problema)) erro('falta o que se vê ou o problema');
   });
-  if (erros.length) throw new Error(`${parte}: ${erros.join('; ')}`);
-  return { parte, descricoes: r.descricoes, achados: r.achados };
+  erros.push(...faltaNasLicoes(x.licoes, x.nome, r.licoes, r.achados));
+  if (erros.length) throw new Error(`${x.nome}: ${erros.join('; ')}`);
+  return { descricoes: r.descricoes, achados: r.achados, licoes: r.licoes ?? [] };
+}
+export function lerResposta(bruto: unknown, parte: Parte, p: PedidoAuditoria, licoes: Licao[] = []): Resposta {
+  const t = alvos(p);
+  return { parte, ...conferirResposta<Porta>(bruto, { nome: parte, exigidos: t[parte], validos: parte === 'movimento' ? [...t.movimento, ...t.roteiro] : t[parte], portas: PORTAS_DA_PARTE[parte], licoes }) };
 }
 
 export interface Medida { quadro: string; alturaImagem: number; caixas: number[][]; aviso?: string | null }
@@ -141,17 +146,30 @@ export function medir(p: PedidoAuditoria, medidas: Medida[]): Achado[] {
 
 // ---------- O laudo e a trava ----------
 
+/** Quem conduz pode aceitar um defeito médio, por escrito; um grave, não. */
+export const CONDUTOR = 'maestro';
 /** Um defeito grave só sai por imagem ou texto novo (nova auditoria) ou porque uma pessoa, com nome e motivo, disse que é engano. */
 export interface Baixa { achado: string; quem: string; motivo: string }
 export interface AchadoNumerado extends Achado { id: string; vezes: number; baixa?: Baixa }
 export interface EstadoPorta { aberta: boolean; graves: number; motivo: string | null }
 export interface Laudo {
   versao: 1; pedido: string; pedidoSha: string; /** Impressão digital de cada imagem, por quadro. */ imagens: Record<string, string>; auditadoEm: string;
-  partes: Parte[]; achados: AchadoNumerado[]; portas: Record<Porta, EstadoPorta>; liberado: boolean; pessoaConfere: string[];
+  partes: Parte[]; /** Perguntas das lições que valiam no dia. */ licoesSha?: string; achados: AchadoNumerado[]; portas: Record<Porta, EstadoPorta>; liberado: boolean; pessoaConfere: string[];
 }
 const PARTES_DA_PORTA: Record<Porta, Parte[]> = { roteiro: ['roteiro'], storyboard: ['quadros', 'movimento'], leitura: ['movimento'] };
 export const SO_PESSOA = ['semelhança de cada rosto', 'expressão, olhos, boca e dentes (os rostos foram cobertos para o auditor)', 'se a história agrada'];
 const peso = (g: Gravidade) => GRAVIDADES.indexOf(g);
+/** Médio não passa calado: ou some numa nova auditoria, ou alguém o aceita com motivo, que vai escrito ao dono. */
+export const mediosAbertos = (achados: AchadoNumerado[], porta: Porta) => achados.filter((a) => a.porta === porta && a.gravidade === 'media' && !a.baixa).length;
+export function darBaixas<T extends { id: string; gravidade: Gravidade; baixa?: Baixa }>(achados: T[], baixas: Baixa[]): void {
+  for (const b of baixas) {
+    const a = achados.find((x) => x.id === b.achado);
+    if (!a) throw new Error(`baixa de achado que não existe: ${b.achado}`);
+    if (!texto(b.quem) || !texto(b.motivo)) throw new Error(`baixa de ${b.achado} sem quem ou motivo`);
+    if (a.gravidade === 'grave' && b.quem.trim().toLowerCase() === CONDUTOR) throw new Error(`${b.achado} é grave: só uma pessoa pode aceitar`);
+    a.baixa = b;
+  }
+}
 export const gravesAbertos = (achados: AchadoNumerado[], porta: Porta) => achados.filter((a) => a.porta === porta && a.gravidade === 'grave' && !a.baixa).length;
 
 /** Achados iguais de rodadas diferentes (mesma porta, alvo e categoria) viram um, com a gravidade maior. */
@@ -167,23 +185,18 @@ export function juntar(achados: Achado[]): AchadoNumerado[] {
   return [...m.values()].sort((a, b) => ordem(a) - ordem(b));
 }
 
-export interface DadosLaudo { pedido: PedidoAuditoria; imagens: Record<string, string>; respostas: Resposta[]; medidas: Medida[]; baixas?: Baixa[]; agora: string }
-export function fazerLaudo({ pedido, imagens, respostas, medidas, baixas = [], agora }: DadosLaudo): Laudo {
+export interface DadosLaudo { pedido: PedidoAuditoria; imagens: Record<string, string>; respostas: Resposta[]; medidas: Medida[]; baixas?: Baixa[]; licoes?: Licao[]; agora: string }
+export function fazerLaudo({ pedido, imagens, respostas, medidas, baixas = [], licoes = [], agora }: DadosLaudo): Laudo {
   const achados = juntar([...respostas.flatMap((r) => r.achados), ...medir(pedido, medidas)]), partes = PARTES.filter((x) => respostas.some((r) => r.parte === x));
-  for (const b of baixas) {
-    const a = achados.find((x) => x.id === b.achado);
-    if (!a) throw new Error(`baixa de achado que não existe: ${b.achado}`);
-    if (!texto(b.quem) || !texto(b.motivo)) throw new Error(`baixa de ${b.achado} sem quem ou motivo`);
-    a.baixa = b;
-  }
+  darBaixas(achados, baixas);
   const semMedida = pedido.quadros.some((q) => !medidas.some((m) => m.quadro === q.id));
   const portas = Object.fromEntries(PORTAS.map((porta): [Porta, EstadoPorta] => {
-    const graves = gravesAbertos(achados, porta), falta: string[] = PARTES_DA_PORTA[porta].filter((x) => !partes.includes(x));
+    const graves = gravesAbertos(achados, porta), medios = mediosAbertos(achados, porta), falta: string[] = PARTES_DA_PORTA[porta].filter((x) => !partes.includes(x));
     if (porta === 'leitura' && semMedida) falta.push('medida dos rostos');
-    const motivo = falta.length ? `falta auditar: ${falta.join(', ')}` : graves ? `${graves} defeito(s) grave(s) em aberto` : null;
+    const motivo = falta.length ? `falta auditar: ${falta.join(', ')}` : graves ? `${graves} defeito(s) grave(s) em aberto` : medios ? `${medios} defeito(s) médio(s) sem conserto nem aceite escrito` : null;
     return [porta, { aberta: !motivo, graves, motivo }];
   })) as Record<Porta, EstadoPorta>;
-  return { versao: 1, pedido: pedido.pedido, pedidoSha: shaPedido(pedido), imagens, auditadoEm: agora, partes, achados, portas, liberado: PORTAS.every((x) => portas[x].aberta), pessoaConfere: SO_PESSOA };
+  return { versao: 1, pedido: pedido.pedido, pedidoSha: shaPedido(pedido), imagens, auditadoEm: agora, partes, licoesSha: shaLicoes(licoes, PARTES), achados, portas, liberado: PORTAS.every((x) => portas[x].aberta), pessoaConfere: SO_PESSOA };
 }
 
 const NOME_PORTA: Record<Porta, string> = { roteiro: 'Roteiro', storyboard: 'Storyboard', leitura: 'Leitura da IA de vídeo' };
@@ -197,7 +210,7 @@ export function textoLaudo(l: Laudo): string {
     `${de('grave').length} grave(s), ${de('media').length} médio(s), ${de('leve').length} leve(s). Auditado em ${l.auditadoEm}.`, '',
     ...PORTAS.map((p) => `- ${NOME_PORTA[p]}: ${l.portas[p].aberta ? 'aberta' : `fechada (${l.portas[p].motivo})`}`),
     ...bloco('grave', 'Graves: consertar antes de tudo'), ...bloco('media', 'Médios'), ...bloco('leve', 'Leves'),
-    ...(baixados.length ? ['', '## Dispensados por uma pessoa', '', ...baixados.map((a) => `- **${a.alvo}**: ${a.vejo} Dispensado por ${a.baixa!.quem}: ${a.baixa!.motivo}`)] : []),
+    ...(baixados.length ? ['', '## Aceitos sem conserto', '', ...baixados.map((a) => `- **${a.alvo}**: ${a.vejo} Aceito por ${a.baixa!.quem}: ${a.baixa!.motivo}`)] : []),
     '', '## Só uma pessoa pode conferir', '', ...l.pessoaConfere.map((x) => `- ${x}`), '',
   ].join('\n');
 }
@@ -208,15 +221,16 @@ export interface Envio { /** Arquivos das imagens que vão ao modelo. */ imagens
  * Trava da etapa de vídeo, para chamar logo antes de pagar. Lança se não há laudo, se ele é de outro texto ou de outras imagens,
  * se alguma porta está fechada ou se o clipe leva um quadro ou um texto que o auditor não viu.
  */
-export function exigirAuditoria(arqPedido: string, arqLaudo: string, envio: Envio): Laudo {
+export function exigirAuditoria(arqPedido: string, arqLaudo: string, envio: Envio, licoes: Licao[] = lerLicoes()): Laudo {
   if (!existsSync(arqPedido) || !existsSync(arqLaudo)) throw new AuditoriaPendente(`sem laudo do auditor em ${arqLaudo}`);
   const pedido = JSON.parse(readFileSync(arqPedido, 'utf8')) as PedidoAuditoria, laudo = JSON.parse(readFileSync(arqLaudo, 'utf8')) as Laudo;
   if (laudo.pedidoSha !== shaPedido(pedido)) throw new AuditoriaPendente('o pedido mudou depois da auditoria');
   for (const q of pedido.quadros) if (!existsSync(q.arquivo) || laudo.imagens[q.id] !== sha(readFileSync(q.arquivo))) throw new AuditoriaPendente(`o quadro ${q.id} mudou depois da auditoria`);
+  if (laudo.licoesSha !== shaLicoes(licoes, PARTES)) throw new AuditoriaPendente('há lição nova depois da auditoria: o revisor precisa responder a ela');
   // Os graves são recontados: um "liberado" escrito à mão não basta
   for (const porta of PORTAS) {
     const graves = gravesAbertos(laudo.achados, porta), e = laudo.portas[porta];
-    if (graves || !e?.aberta) throw new AuditoriaPendente(`porta ${porta} fechada: ${e?.motivo ?? `${graves} defeito(s) grave(s) em aberto`}`);
+    if (graves || mediosAbertos(laudo.achados, porta) || !e?.aberta) throw new AuditoriaPendente(`porta ${porta} fechada: ${e?.motivo ?? `${graves} grave(s) ou médio(s) em aberto`}`);
   }
   const vistos = new Set([...Object.values(laudo.imagens), ...(pedido.anexos ?? []).map((a) => a.sha)]);
   for (const i of envio.imagens) if (!vistos.has(sha(readFileSync(i)))) throw new AuditoriaPendente(`${i} não passou pelo auditor`);

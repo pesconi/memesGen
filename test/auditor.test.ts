@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { alvos, AuditoriaPendente, conferirPedido, deQuadrosJson, emendas, exigirAuditoria, fazerLaudo, juntar, lerResposta, medir, pares, sha, textoLaudo, type Achado, type DadosLaudo, type Medida, type Parte, type PedidoAuditoria, type Resposta } from '../src/auditor.ts';
+import { lerLicoes } from '../src/licoes.ts';
 import { textoPedido } from '../src/auditor-perguntas.ts';
 
 const pedido = (dir = 'x'): PedidoAuditoria => ({
@@ -18,7 +19,7 @@ const pedido = (dir = 'x'): PedidoAuditoria => ({
 const achado = (x: Partial<Achado> = {}): Achado => ({ alvo: 'q2', porta: 'storyboard', categoria: 'apoio', vejo: 'sem chão', problema: 'flutua', gravidade: 'grave', conserto: { tipo: 'pc', como: 'mover' }, ...x });
 const resposta = (parte: Parte, achados: Achado[] = [], p = pedido()): Resposta => ({ parte, descricoes: alvos(p)[parte].map((alvo) => ({ alvo, texto: 'visto' })), achados });
 const medidas = (altura = 400): Medida[] => [{ quadro: 'q1', alturaImagem: 1920, caixas: [] }, ...['q2', 'q3'].map((quadro) => ({ quadro, alturaImagem: 1920, caixas: [[0, 0, altura, altura]] }))];
-const dados = (x: Partial<DadosLaudo> = {}): DadosLaudo => ({ pedido: pedido(), imagens: {}, respostas: [resposta('roteiro'), resposta('quadros'), resposta('movimento')], medidas: medidas(), agora: 'hoje', ...x });
+const dados = (x: Partial<DadosLaudo> = {}): DadosLaudo => ({ pedido: pedido(), imagens: {}, respostas: [resposta('roteiro'), resposta('quadros'), resposta('movimento')], medidas: medidas(), licoes: lerLicoes(), agora: 'hoje', ...x });
 
 test('alvos: pares dentro do plano, emenda entre planos com imagem, nada com plano feito no PC', () => {
   assert.deepEqual(pares(pedido()).map((x) => x.alvo), ['B: q1>q2']);
@@ -56,7 +57,10 @@ test('porta só abre auditada por inteiro e sem grave; baixa exige pessoa e moti
   const id = preso.achados[0]!.id;
   assert.throws(() => fazerLaudo(dados({ respostas, baixas: [{ achado: id, quem: 'dono', motivo: ' ' }] })), /sem quem ou motivo/);
   assert.throws(() => fazerLaudo(dados({ respostas, baixas: [{ achado: 'nada', quem: 'dono', motivo: 'x' }] })), /não existe/);
-  assert.equal(fazerLaudo(dados({ respostas, baixas: [{ achado: id, quem: 'dono', motivo: 'é reflexo' }] })).liberado, true);
+  const so = fazerLaudo(dados({ respostas, baixas: [{ achado: id, quem: 'dono', motivo: 'é reflexo' }] })), medio = preso.achados.find((x) => x.gravidade === 'media')!.id;
+  assert.equal(so.liberado, false); assert.match(so.portas.storyboard.motivo!, /médio/, 'médio não passa calado');
+  assert.throws(() => fazerLaudo(dados({ respostas, baixas: [{ achado: id, quem: 'maestro', motivo: 'x' }] })), /só uma pessoa/);
+  assert.equal(fazerLaudo(dados({ respostas, baixas: [{ achado: id, quem: 'dono', motivo: 'é reflexo' }, { achado: medio, quem: 'maestro', motivo: 'sai na montagem' }] })).liberado, true);
 });
 
 test('rodadas somam: o mesmo defeito vira um, com a gravidade maior', () => {
@@ -92,6 +96,7 @@ test('trava do vídeo: recusa sem laudo, com grave, com imagem trocada, texto tr
     assert.throws(exige, /storyboard fechada/);
     const forjado = { ...fazerLaudo(dados({ pedido: p, imagens })), achados: juntar([achado()]) };
     writeFileSync(arqL, JSON.stringify(forjado)); assert.throws(exige, /fechada/, 'liberado escrito à mão não basta');
+    grava({ licoes: [] }); assert.throws(exige, /lição nova/, 'laudo feito com perguntas antigas não vale');
     grava(); writeFileSync(q('q2'), 'nova versão'); assert.throws(exige, /q2 mudou/);
     writeFileSync(q('q2'), 'q2'); writeFileSync(arqP, JSON.stringify({ ...p, historia: 'outra' })); assert.throws(exige, /pedido mudou/);
   } finally { rmSync(dir, { recursive: true, force: true }); }

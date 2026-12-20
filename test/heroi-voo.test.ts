@@ -6,6 +6,7 @@ import { test } from 'node:test';
 import { alvos, conferirPedido, fazerLaudo } from '../src/auditor.ts';
 import { cena, MAXIMO, pedidoAuditoria, pedidosImagem, producao, roteiro } from '../scripts/heroi-voo.ts';
 import { IMAGENS, MAX_LETRAS_PLANO, MODELOS, custoEstimado, gerar, type Producao } from '../scripts/video-pago.ts';
+import { lerLicoes } from '../src/licoes.ts';
 
 test('a cena cabe nos limites do modelo, cita as três referências e custa o que foi dito ao dono', () => {
   const r = roteiro(), c = cena(r);
@@ -54,7 +55,7 @@ test('a cena por referências passa pelas travas de auditoria e de verba antes d
   const pagar = (c = cena(r), rosto = r.rosto, modelo = 'kling4ref', nome = 't1') => gerar(prod, modelo, r.traje, join(d, `${nome}.mp4`), 0, '', true, undefined, undefined, undefined, [], rosto, c);
 
   await assert.rejects(pagar(), /sem laudo/);
-  writeFileSync(auditoria.laudo, JSON.stringify(fazerLaudo({
+  writeFileSync(auditoria.laudo, JSON.stringify(fazerLaudo({ licoes: lerLicoes(),
     pedido, agora: 'hoje', imagens: {}, medidas: [],
     respostas: (['roteiro', 'quadros', 'movimento'] as const).map((parte) => ({ parte, descricoes: alvos(pedido)[parte].map((alvo) => ({ alvo, texto: 'visto' })), achados: [] })),
   })));

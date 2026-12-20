@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { IMAGENS, MODELOS, PRODUCOES, custoEstimado, exigirVerba, exigirClipeAuditado, exigirVideoLiberado, gastoTotal, gerar, lerChave, tipoMidia, type Producao } from '../scripts/video-pago.ts';
 import { alvos, AuditoriaPendente, fazerLaudo, sha, type Achado, type PedidoAuditoria } from '../src/auditor.ts';
+import { lerLicoes } from '../src/licoes.ts';
 
 test('custo estimado usa o preço com ou sem áudio', () => {
   assert.equal(custoEstimado(MODELOS.kling3, 5, true), 0.84);
@@ -73,7 +74,7 @@ test('nenhum vídeo é pago sem auditoria, com defeito grave em aberto ou com qu
     planos: [{ id: 'P', segundos: 5, acao: 'chega', movimento: 'Ana walks in.', quadros: ['a', 'b'], saida: 'fim' }],
   };
   const auditoria = { pedido: join(d, 'pedido.json'), laudo: join(d, 'laudo.json') };
-  const gravarLaudo = (achados: Achado[]) => writeFileSync(auditoria.laudo, JSON.stringify(fazerLaudo({
+  const gravarLaudo = (achados: Achado[]) => writeFileSync(auditoria.laudo, JSON.stringify(fazerLaudo({ licoes: lerLicoes(),
     pedido, agora: 'hoje', imagens: Object.fromEntries(pedido.quadros.map((x) => [x.id, sha(readFileSync(x.arquivo))])),
     medidas: pedido.quadros.map((x) => ({ quadro: x.id, alturaImagem: 1280, caixas: [] })),
     respostas: (['roteiro', 'quadros', 'movimento'] as const).map((parte) => ({ parte, descricoes: alvos(pedido)[parte].map((alvo) => ({ alvo, texto: 'visto' })), achados: parte === 'quadros' ? achados : [] })),

@@ -3,7 +3,8 @@ import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { conferirPedido, exigirAuditoria, PORTAS, sha, shaPedido } from '../src/auditor.ts';
+import { conferirPedido, exigirAuditoria, PARTES, PORTAS, sha, shaPedido } from '../src/auditor.ts';
+import { lerLicoes, shaLicoes } from '../src/licoes.ts';
 import { conferir, custo, lerPlano as ler, LIMITE_DONO, pedidoAuditor, refsDo, segundo, textoDoQuadro } from '../scripts/cliente1.ts';
 import { envios, ORDEM, producao } from '../scripts/filme-cliente1.ts';
 import { passos, quadrosDoCorte, RITMO } from '../scripts/previa-cliente1.ts';
@@ -129,7 +130,7 @@ test('cliente 1: a trava recusa um quadro trocado depois da auditoria', () => {
   p.quadros.forEach((q, i) => { q.arquivo = join(dir, `${i}.png`); writeFileSync(q.arquivo, q.id); });
   const aberta = { aberta: true, motivo: 'ok' }, [pedido, laudo] = [join(dir, 'pedido.json'), join(dir, 'laudo.json')];
   writeFileSync(pedido, JSON.stringify(p));
-  writeFileSync(laudo, JSON.stringify({ pedidoSha: shaPedido(p), imagens: Object.fromEntries(p.quadros.map((q) => [q.id, sha(q.id)])), achados: [], portas: Object.fromEntries(PORTAS.map((x) => [x, aberta])) }));
+  writeFileSync(laudo, JSON.stringify({ pedidoSha: shaPedido(p), licoesSha: shaLicoes(lerLicoes(), PARTES), imagens: Object.fromEntries(p.quadros.map((q) => [q.id, sha(q.id)])), achados: [], portas: Object.fromEntries(PORTAS.map((x) => [x, aberta])) }));
   const envio = { imagens: [p.quadros[0]!.arquivo], prompt: p.planos.find((x) => x.movimento)!.movimento };
   assert.doesNotThrow(() => exigirAuditoria(pedido, laudo, envio));
   writeFileSync(p.quadros[0]!.arquivo, 'reduzida no envio');
@@ -156,7 +157,7 @@ test('cliente 1: a dança leva guia, rosto em dobro e som desligado, e a trava c
   const p = { ...pedidoAuditor(ler()), quadros: [{ id: 'q', arquivo: arq('q'), pessoas: [], pedido: '' }], anexos: [{ arquivo: arq('guia'), sha: sha('guia'), conferido: 'visto' }] };
   const aberta = { aberta: true, motivo: 'ok' };
   writeFileSync(arq('p.json'), JSON.stringify(p));
-  writeFileSync(arq('l.json'), JSON.stringify({ pedidoSha: shaPedido(p), imagens: { q: sha('q') }, achados: [], portas: Object.fromEntries(PORTAS.map((x) => [x, aberta])) }));
+  writeFileSync(arq('l.json'), JSON.stringify({ pedidoSha: shaPedido(p), licoesSha: shaLicoes(lerLicoes(), PARTES), imagens: { q: sha('q') }, achados: [], portas: Object.fromEntries(PORTAS.map((x) => [x, aberta])) }));
   const exigir = (...n: string[]) => exigirAuditoria(arq('p.json'), arq('l.json'), { imagens: n.map(arq) });
   assert.doesNotThrow(() => exigir('q', 'guia'));
   assert.throws(() => exigir('q', 'guia', 'rosto'), /não passou pelo auditor/);

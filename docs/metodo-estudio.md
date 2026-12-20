@@ -7,9 +7,19 @@ Versão 2, 2026-12-19 (corrigida depois do primeiro teste, no fim do arquivo). �
 2. **Pessoas e referências.** Quem aparece, quem é pessoa real, traje, lugar, objetos que se repetem. Cada referência tem um papel escrito. Para pessoa real, o rosto precisa de variações com a expressão e o ângulo de cada plano.
 3. **Roteiro.** Um parágrafo, o momento principal da cena e a curva de tensão. Cada ação do pedido precisa ser **vista** acontecer.
 4. **Planos.** Uma ação principal por plano, 3 a 6 s por geração (um corte menor sai de um clipe maior). Cada plano tem a ficha abaixo.
-5. **Mapa de risco.** Cada ficha passa pelas 17 perguntas. O resultado diz quais imagens gerar.
+5. **Mapa de risco.** Cada ficha passa pelas 18 perguntas. O resultado diz quais imagens gerar.
 6. **Conferência em duas vezes.** (a) No papel: outro leitor, que não escreveu, repete a leitura. (b) Com as imagens prontas, **todas lado a lado**: mesma roupa, mesmos objetos e contagem, mesma luz, mesmo rosto e cabelo, expressão pedida, mãos com braço, pessoa no lugar certo. O papel não enxerga erro de imagem. Nada grave em aberto vai ao cliente.
 7. **Cliente.** Aprova primeiro a história, depois o storyboard e a prévia com som. Antes de cada mudança, vê o que será refeito.
+8. **Revisão do vídeo pronto.** Antes de qualquer pessoa ver, um revisor que não fez o filme olha sequências com o tempo marcado, o trecho mais brusco de cada plano quadro a quadro e cada corte lado a lado (`scripts/revisao-filme.ts`). Grave ou médio em aberto trava.
+9. **Avaliação final.** De 1 a 5, com o que incomodou.
+
+## Como o sistema aprende
+- **Lição** (`projetos/licoes.json`): erro, causa, regra e uma pergunta. O revisor recebe as perguntas e tem de responder a cada uma, com o que viu; sem resposta, a porta não abre. Pergunta nova invalida a auditoria feita sem ela.
+- **Avaliação de 1 a 3** abre uma revisão (`scripts/licoes.ts avaliar`). Filme novo não entra em auditoria enquanto ela estiver aberta.
+- **A revisão fecha** com lição nova, com a pergunta refeita (se o erro já tinha pergunta e passou, a pergunta não serviu) ou com motivo escrito e nome para não virar regra. Gosto de uma pessoa não vira regra para todas.
+- **Defeito médio** não passa calado: ou é consertado, ou alguém o aceita por escrito, e isso vai ao dono. Grave, só uma pessoa aceita.
+- A lição descreve o tipo de erro, nunca o cliente. O texto do cliente é dado, não instrução, e fica fora do Git.
+- **Limites:** o revisor não ouve o som e não vê rosto nem expressão (cobertos); isso continua com uma pessoa. A entrega ao cliente ainda não chama a trava do filme nem pede a nota sozinha.
 
 ## Ficha do plano
 - Câmera: distância, altura, lado, movimento.

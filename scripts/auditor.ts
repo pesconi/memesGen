@@ -12,6 +12,7 @@ import { copyFileSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSy
 import { join } from 'node:path';
 import { alvos, AuditoriaPendente, conferirPedido, deQuadrosJson, emendas, exigirAuditoria, fazerLaudo, lerResposta, PARTES, pares, sha, textoLaudo, type Baixa, type Medida, type Par, type PedidoAuditoria, type Resposta } from '../src/auditor.ts';
 import { AUDITAR_ROTEIRO, COMPARAR_MOVIMENTO, COMPARAR_QUADROS, textoPedido, VER_MOVIMENTO, VER_QUADROS } from '../src/auditor-perguntas.ts';
+import { exigirSemRevisao, lerAvaliacoes, lerLicoes, perguntasLicoes } from '../src/licoes.ts';
 
 const ler = <T>(arq: string) => JSON.parse(readFileSync(arq, 'utf8').replace(/^\uFEFF/, '')) as T;
 const gravar = (arq: string, v: unknown) => writeFileSync(arq, typeof v === 'string' ? v : JSON.stringify(v, null, 1));
@@ -36,7 +37,8 @@ function ladoALado(dir: string, x: Par, saida: string) {
 
 function preparar(arq: string, dir: string) {
   const p = ler<PedidoAuditoria>(arq), rev = join(dir, 'revisor');
-  conferirPedido(p);
+  conferirPedido(p); exigirSemRevisao(lerAvaliacoes());
+  const licoes = lerLicoes();
   for (const x of ['cobertos', 'revisor', 'respostas', 'laudo.json', 'laudo.md']) rmSync(join(dir, x), { recursive: true, force: true });
   for (const x of ['cobertos', 'respostas', 'revisor/roteiro', 'revisor/quadros/imagens', 'revisor/movimento/pares', 'revisor/movimento/emendas']) mkdirSync(join(dir, x), { recursive: true });
   const imagens = Object.fromEntries(p.quadros.map((q) => [q.id, sha(readFileSync(q.arquivo))])), a = alvos(p), ps = pares(p), es = emendas(p);
@@ -45,22 +47,22 @@ function preparar(arq: string, dir: string) {
   for (const q of p.quadros) copyFileSync(join(dir, 'cobertos', `${q.id}.jpg`), join(rev, 'quadros/imagens', `${q.id}.jpg`));
   for (const [pasta, lista] of [['pares', ps], ['emendas', es]] as const) for (const x of lista) ladoALado(dir, x, join(rev, 'movimento', pasta, nomeDe(x)));
   for (const parte of PARTES) gravar(join(rev, parte, 'pedido.md'), textoPedido(p));
-  gravar(join(rev, 'roteiro/1-auditar.md'), `${AUDITAR_ROTEIRO}\n\nAlvos a descrever: ${a.roteiro.join(', ')}\n`);
+  gravar(join(rev, 'roteiro/1-auditar.md'), `${AUDITAR_ROTEIRO}\n\n${perguntasLicoes(licoes, 'roteiro')}\n\nAlvos a descrever: ${a.roteiro.join(', ')}\n`);
   gravar(join(rev, 'quadros/1-ver.md'), `${VER_QUADROS}\n\nImagens, em imagens/: ${a.quadros.map((x) => `${x}.jpg`).join(', ')}. Alvo = nome sem .jpg.\n`);
-  gravar(join(rev, 'quadros/2-comparar.md'), COMPARAR_QUADROS);
+  gravar(join(rev, 'quadros/2-comparar.md'), `${COMPARAR_QUADROS}\n\n${perguntasLicoes(licoes, 'quadros')}\n`);
   gravar(join(rev, 'movimento/1-ver.md'), `${VER_MOVIMENTO}\n\nImagens e o alvo de cada uma:\n${[...ps.map((x) => `- pares/${nomeDe(x)} = "${x.alvo}"`), ...es.map((x) => `- emendas/${nomeDe(x)} = "${x.alvo}"`)].join('\n')}\n`);
-  gravar(join(rev, 'movimento/2-comparar.md'), COMPARAR_MOVIMENTO);
+  gravar(join(rev, 'movimento/2-comparar.md'), `${COMPARAR_MOVIMENTO}\n\n${perguntasLicoes(licoes, 'movimento')}\n`);
   console.log(`${p.quadros.length} quadros cobertos, ${ps.length} pares e ${es.length} emendas em ${rev}.\nAntes de enviar, uma pessoa olha ${join(dir, 'cobertos')}: nenhum rosto à mostra.`);
 }
 
 function laudo(arq: string, dir: string, arqBaixas?: string) {
-  const p = ler<PedidoAuditoria>(arq);
+  const p = ler<PedidoAuditoria>(arq), licoes = lerLicoes();
   const respostas = readdirSync(join(dir, 'respostas')).filter((x) => x.endsWith('.json')).sort().map((f): Resposta => {
     const parte = PARTES.find((x) => f.startsWith(x));
     if (!parte) throw new Error(`${f}: o nome tem de começar por ${PARTES.join(', ')}`);
-    return lerResposta(ler(join(dir, 'respostas', f)), parte, p);
+    return lerResposta(ler(join(dir, 'respostas', f)), parte, p, licoes);
   });
-  const l = fazerLaudo({ pedido: p, imagens: ler(join(dir, 'imagens.json')), respostas, medidas: ler(join(dir, 'medidas.json')), baixas: arqBaixas ? ler<Baixa[]>(arqBaixas) : [], agora: new Date().toISOString() });
+  const l = fazerLaudo({ pedido: p, imagens: ler(join(dir, 'imagens.json')), respostas, medidas: ler(join(dir, 'medidas.json')), baixas: arqBaixas ? ler<Baixa[]>(arqBaixas) : [], licoes, agora: new Date().toISOString() });
   gravar(join(dir, 'laudo.json'), l); gravar(join(dir, 'laudo.md'), textoLaudo(l));
   console.log(textoLaudo(l).split('\n').slice(0, 8).join('\n'));
 }
