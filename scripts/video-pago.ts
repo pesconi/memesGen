@@ -165,6 +165,12 @@ export const MODELOS: Record<string, Modelo> = {
     usdPorSeg: { audio: 0.025, mudo: 0.025 }, sobraSeg: 0.7, duracoes: { min: 1, max: 15 }, aceitaFim: true,
     corpo: (p) => ({ image_url: p.img, ...(p.fim && { end_image_url: p.fim }), prompt: p.prompt, duration: p.seg, resolution: '480P' }),
   },
+  h3turbo768: {
+    // Mesmo modelo a 768P (0,04 US$/s): close de rosto do herói, plano 7, depois de o Kling recusar as imagens (2026-12-20)
+    servico: 'fal', endpoint: 'minimax/h3-max-turbo/image-to-video',
+    usdPorSeg: { audio: 0.04, mudo: 0.04 }, sobraSeg: 0.7, duracoes: { min: 1, max: 15 }, aceitaFim: true,
+    corpo: (p) => ({ image_url: p.img, ...(p.fim && { end_image_url: p.fim }), prompt: p.prompt, duration: p.seg, resolution: '768P' }),
+  },
   veo31fast: {
     servico: 'fal', endpoint: 'fal-ai/veo3.1/fast/image-to-video',
     usdPorSeg: { audio: 0.15, mudo: 0.1 }, duracoes: [4, 6, 8],

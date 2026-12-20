@@ -92,4 +92,4 @@ O dono pediu o plano 6 mais lento e a capa viva. Com 6 s e quatro quadros, a sub
 
 ## O serviço de vídeo pode recusar um plano
 
-No filme do herói (2026-12-20), o plano do olhar foi recusado duas vezes pelo filtro de conteúdo do serviço, sem cobrança e sem motivo. Regra: uma nova tentativa com texto que descreve só o que se vê; recusou de novo, para, e o dono decide. Saída sem custo que funcionou: cortar do plano aberto direto para a foto aprovada, com a câmera avançando, brasas passando e uma batida de som.
+No filme do herói (2026-12-20), o plano do olhar foi recusado duas vezes pelo filtro de conteúdo do serviço, sem cobrança e sem motivo. Regra: uma nova tentativa com texto que descreve só o que se vê; recusou de novo, para, e o dono decide. Foto animada no clímax **não serve** (o dono: o clímax parado derruba o vídeo inteiro). O que resolveu: as mesmas imagens no MiniMax H3 turbo a 768P pela fal (US$ 0,15 por 3 s), aceitas na primeira. Regra: o plano do clímax é gerado e aprovado primeiro, antes de pagar os outros; e todo plano de rosto tem um segundo serviço pronto.
