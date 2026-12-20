@@ -24,7 +24,7 @@ function preparar(arq: string, dir: string) {
   const quadro = (x: PlanoFilme, n: number) => {
     const s = join(tmp, `${n}.jpg`);
     if (feito.has(n)) return s;
-    const caixas = p.rostoLiberado ? [] : cabecasEm(x, n / p.fps, p.fps).map(([a, b, w, h]) => `drawbox=x=${Math.max(0, a!)}:y=${Math.max(0, b!)}:w=${w}:h=${h}:color=gray:t=fill`);
+    const caixas = !p.cobrirRostos ? [] : cabecasEm(x, n / p.fps, p.fps).map(([a, b, w, h]) => `drawbox=x=${Math.max(0, a!)}:y=${Math.max(0, b!)}:w=${w}:h=${h}:color=gray:t=fill`);
     const letra = `drawtext=font=Arial:text='${(n / p.fps).toFixed(2)} s':x=8:y=8:fontsize=${Math.round(p.altura / 28)}:fontcolor=white:box=1:boxcolor=black@0.7`;
     ff([/* meio quadro antes: o corte cai no quadro n, e não no seguinte, que teria outra cabeça */ '-ss', String(Math.max(0, (n - 0.5) / p.fps)), '-i', p.arquivo, '-frames:v', '1', '-vf', [...caixas, letra, 'scale=-2:900'].join(','), '-q:v', '3', s]);
     feito.add(n); return s;
@@ -46,7 +46,7 @@ function preparar(arq: string, dir: string) {
     const n = Math.round(c.ate.de * p.fps), s = join(rev, 'cortes', `${c.alvo.replace('|', '-')}.jpg`);
     ff(['-i', quadro(c.de, n - 1), '-i', quadro(c.ate, n), '-filter_complex', 'hstack', '-frames:v', '1', '-q:v', '3', s]);
   }
-  if (p.rostoLiberado) {
+  if (!p.cobrirRostos) {
     // Rosto no meio do tempo em que está na tela, ampliado: é onde olhos, dentes, pele e machucados se comparam
     const rs = p.planos.flatMap((x) => { const m = x.cabecas?.[0], t = m ? (m[0]![0]! + m.at(-1)![0]!) / 2 : x.de, c = cabecasEm(x, t, p.fps, 0.25)[0]; return c ? [{ t, c }] : []; });
     if (rs.length) ff([...rs.flatMap((r) => ['-ss', String(r.t), '-i', p.arquivo]), '-filter_complex', `${rs.map(({ c: [x, y, w, h] }, i) => { const a = Math.max(0, x!), b = Math.max(0, y!); return `[${i}]crop=${Math.min(w!, p.largura - a)}:${Math.min(h!, p.altura - b)}:${a}:${b},scale=-2:700,setsar=1[v${i}]`; }).join(';')};${rs.map((_, i) => `[v${i}]`).join('')}${rs.length > 1 ? `hstack=${rs.length}` : 'null'}`, '-frames:v', '1', '-q:v', '2', join(rev, 'rostos.jpg')]);
@@ -55,7 +55,7 @@ function preparar(arq: string, dir: string) {
   writeFileSync(join(rev, 'som.md'), textoSom(niveis, p));
   writeFileSync(join(rev, 'instrucoes.md'), instrucoesFilme(p, lerLicoes()));
   writeFileSync(join(dir, 'arquivo.sha'), sha(readFileSync(p.arquivo)));
-  console.log(`${p.planos.length} planos e ${cortesFilme(p).length} cortes em ${rev}. Antes de enviar, ${p.rostoLiberado ? `confira a autorização: ${p.rostoLiberado}` : 'olhe as folhas: nenhum rosto à mostra'}.`);
+  console.log(`${p.planos.length} planos e ${cortesFilme(p).length} cortes em ${rev}. ${p.cobrirRostos ? 'Antes de enviar, olhe as folhas: nenhum rosto à mostra.' : 'Rostos à vista para o revisor.'}`);
 }
 
 const [cmd, a, b, c] = process.argv.slice(2);

@@ -49,8 +49,8 @@ export interface PedidoAuditoria {
   quadros: Quadro[]; planos: Plano[];
   /** Arquivos que vão ao modelo e o revisor não vê (vídeo-guia, retrato já aprovado pelo dono): entram na trava, byte a byte. */
   anexos?: { arquivo: string; sha: string; conferido: string }[];
-  /** Quem autorizou o revisor a ver os rostos, e quando. Ausente = rostos cobertos. */
-  rostoLiberado?: string;
+  /** Só quando alguém pede. O padrão é o revisor ver e conferir os rostos: a autorização da pessoa já cobre isso (dono, 2026-12-20). */
+  cobrirRostos?: boolean;
   /** Porta 1 também descreve cada corte, um a um: fim de um plano contra o começo do seguinte. */
   cortes?: boolean;
 }
@@ -159,8 +159,8 @@ export interface Laudo {
   partes: Parte[]; /** Perguntas das lições que valiam no dia. */ licoesSha?: string; achados: AchadoNumerado[]; portas: Record<Porta, EstadoPorta>; liberado: boolean; pessoaConfere: string[];
 }
 const PARTES_DA_PORTA: Record<Porta, Parte[]> = { roteiro: ['roteiro'], storyboard: ['quadros', 'movimento'], leitura: ['movimento'] };
-export const SO_PESSOA_ABERTO = ['semelhança de cada rosto com a pessoa real', 'se a história agrada'];
-export const SO_PESSOA = ['semelhança de cada rosto', 'expressão, olhos, boca e dentes (os rostos foram cobertos para o auditor)', 'se a história agrada'];
+export const SO_PESSOA = ['semelhança de cada rosto com a pessoa real', 'se a história agrada'];
+export const SO_PESSOA_COBERTO = ['semelhança de cada rosto', 'expressão, olhos, boca e dentes (os rostos foram cobertos para o auditor)', 'se a história agrada'];
 const peso = (g: Gravidade) => GRAVIDADES.indexOf(g);
 /** Médio não passa calado: ou some numa nova auditoria, ou alguém o aceita com motivo, que vai escrito ao dono. */
 export const mediosAbertos = (achados: AchadoNumerado[], porta: Porta) => achados.filter((a) => a.porta === porta && a.gravidade === 'media' && !a.baixa).length;
@@ -199,7 +199,7 @@ export function fazerLaudo({ pedido, imagens, respostas, medidas, baixas = [], l
     const motivo = falta.length ? `falta auditar: ${falta.join(', ')}` : graves ? `${graves} defeito(s) grave(s) em aberto` : medios ? `${medios} defeito(s) médio(s) sem conserto nem aceite escrito` : null;
     return [porta, { aberta: !motivo, graves, motivo }];
   })) as Record<Porta, EstadoPorta>;
-  return { versao: 1, pedido: pedido.pedido, pedidoSha: shaPedido(pedido), imagens, auditadoEm: agora, partes, licoesSha: shaLicoes(licoes, PARTES), achados, portas, liberado: PORTAS.every((x) => portas[x].aberta), pessoaConfere: pedido.rostoLiberado ? SO_PESSOA_ABERTO : SO_PESSOA };
+  return { versao: 1, pedido: pedido.pedido, pedidoSha: shaPedido(pedido), imagens, auditadoEm: agora, partes, licoesSha: shaLicoes(licoes, PARTES), achados, portas, liberado: PORTAS.every((x) => portas[x].aberta), pessoaConfere: pedido.cobrirRostos ? SO_PESSOA_COBERTO : SO_PESSOA };
 }
 
 const NOME_PORTA: Record<Porta, string> = { roteiro: 'Roteiro', storyboard: 'Storyboard', leitura: 'Leitura da IA de vídeo' };

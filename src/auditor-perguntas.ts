@@ -15,12 +15,12 @@ Um achado por defeito e por alvo. Se o mesmo defeito está em três quadros, sã
 
 const COBERTO = 'As manchas cinzas lisas e arredondadas são do nosso programa: cobrem rostos por privacidade. Não são defeito. Expressão, olhos, boca, dentes e semelhança são conferidos por uma pessoa, não por você. Uma mancha em cima de algo que não é cabeça é engano do programa.';
 
-const ABERTO = 'Os rostos estão à vista, com autorização. Descreva também expressão, olhos, boca, dentes, pele e machucados, e compare o mesmo rosto entre os quadros. Não diga quem é a pessoa nem opine se ela parece com alguém: isso é com ela.';
-/** Troca o aviso das manchas quando o pedido libera os rostos para o revisor. */
-export const avisoRosto = (texto: string, p: PedidoAuditoria) => (p.rostoLiberado ? texto.replace(COBERTO, ABERTO) : texto);
+const ABERTO = 'Os rostos estão à vista e são o ponto principal: é por eles que a pessoa se reconhece. Descreva também expressão, olhos, boca, dentes, pele e machucados, e compare o mesmo rosto entre os quadros. Não diga quem é a pessoa nem opine se ela parece com alguém: isso é com ela.';
+/** Troca o aviso quando alguém pediu para cobrir os rostos. */
+export const avisoRosto = (texto: string, p: PedidoAuditoria) => (p.cobrirRostos ? texto.replace(ABERTO, COBERTO) : texto);
 
 /** Primeiro olhar dos quadros: sem dizer o que foi pedido. */
-export const VER_QUADROS = `Você é o auditor de um storyboard. Você não o criou e não sabe o que foi pedido. ${COBERTO}
+export const VER_QUADROS = `Você é o auditor de um storyboard. Você não o criou e não sabe o que foi pedido. ${ABERTO}
 
 Abra cada imagem sozinha, uma por vez, e descreva o que está lá, e não o que deveria estar. Para cada quadro, nesta ordem:
 1. Lugar: que chão, parede, mureta, mesa ou móvel existe, e onde cada um começa e acaba na imagem.
@@ -34,7 +34,7 @@ Abra cada imagem sozinha, uma por vez, e descreva o que está lá, e não o que 
 Escreva de 3 a 8 frases por quadro, concretas, com posição.`;
 
 /** Primeiro olhar dos pares e emendas: duas imagens lado a lado, sem o pedido. */
-export const VER_MOVIMENTO = `Você é o auditor de um storyboard. Você não o criou e ainda não leu o pedido. ${COBERTO}
+export const VER_MOVIMENTO = `Você é o auditor de um storyboard. Você não o criou e ainda não leu o pedido. ${ABERTO}
 
 Cada imagem tem dois quadros lado a lado. Nas de "pares", o da esquerda é o começo e o da direita é o fim do mesmo trecho de vídeo. Nas de "emendas", o da esquerda é o último quadro de um plano e o da direita é o primeiro do plano seguinte. Para cada imagem, descreva só as diferenças, de um lado para o outro:
 1. Câmera: mesma posição, altura e distância? O fundo é o mesmo? Use um ponto fixo do cenário para medir.

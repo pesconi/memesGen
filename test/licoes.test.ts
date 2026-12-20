@@ -3,7 +3,8 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { sha } from '../src/auditor.ts';
+import { sha, type PedidoAuditoria } from '../src/auditor.ts';
+import { avisoRosto, VER_MOVIMENTO, VER_QUADROS } from '../src/auditor-perguntas.ts';
 import { doLugar, exigirSemRevisao, faltaNasLicoes, lerLicoes, LUGARES, novaAvaliacao, perguntasLicoes, revisoesAbertas, shaLicoes, tratar, type Licao } from '../src/licoes.ts';
 import { custoOpiniao, exigirTeto } from '../scripts/olho-ouvido.ts';
 import { alvosFilme, cabecasEm, conferirFilme, exigirRevisao, instrucoesFilme, laudoFilme, textoSom, type PedidoFilme } from '../src/revisao-filme.ts';
@@ -59,9 +60,10 @@ test('cabeças: anda entre os pontos, some fora deles, e plano sem declaração 
   conferirFilme(p); delete p.planos[1]!.semRosto; assert.throws(() => conferirFilme(p), /cabeças/);
 });
 
-test('rosto só vai à vista com autorização escrita; o som medido marca os cortes; segunda opinião respeita o teto', () => {
-  const p = filme(), aberto = { ...filme(), rostoLiberado: 'a pessoa, hoje' };
-  assert.match(instrucoesFilme(p, []), /manchas cinzas/); assert.doesNotMatch(instrucoesFilme(aberto, []), /manchas cinzas/); assert.match(instrucoesFilme(aberto, []), /rostos\.jpg/);
+test('o revisor vê os rostos por padrão, e só vão cobertos a pedido; o som medido marca os cortes; segunda opinião respeita o teto', () => {
+  const p = filme(), coberto = { ...filme(), cobrirRostos: true }, a = { cobrirRostos: true } as PedidoAuditoria;
+  assert.match(instrucoesFilme(p, []), /rostos\.jpg/); assert.doesNotMatch(instrucoesFilme(p, []), /manchas cinzas/); assert.match(instrucoesFilme(coberto, []), /manchas cinzas/);
+  assert.doesNotMatch(avisoRosto(VER_QUADROS, {} as PedidoAuditoria), /manchas cinzas/); for (const t of [VER_QUADROS, VER_MOVIMENTO]) assert.match(avisoRosto(t, a), /manchas cinzas/);
   assert.match(textoSom(Array(16).fill(-20), p), /2\.00 s: -20 \(corte para 2\)/);
   assert.equal(custoOpiniao(28.2), 0.06); assert.doesNotThrow(() => exigirTeto(0.94, 0.06, 1)); assert.throws(() => exigirTeto(0.95, 0.06, 1), /teto/);
 });
