@@ -21,7 +21,7 @@ Versão 2, 2026-12-19 (corrigida depois do primeiro teste, no fim do arquivo). �
 - **Emenda:** o que liga ao plano seguinte, e o que muda entre os dois. Um corte pode saltar no tempo quando o que foi pulado é óbvio (andar até a cadeira), nunca quando é algo que o cliente pediu para ver.
 - **Segundos:** gerados e usados.
 
-## As 17 perguntas do mapa de risco
+## As 18 perguntas do mapa de risco
 1. **Origem:** algo aparece, some ou muda de quantidade sem causa visível? O texto diz de onde vem, e o quadro mostra?
 2. **Rosto e expressão:** a expressão, os olhos e a boca pedidos são iguais aos da imagem de referência? Se não, a IA tende a seguir a imagem.
 3. **Tamanho do rosto:** um rosto que precisa ser reconhecido fica pequeno no quadro (menos de 250 px de altura em 720p)?
@@ -39,6 +39,7 @@ Versão 2, 2026-12-19 (corrigida depois do primeiro teste, no fim do arquivo). �
 15. **Fala:** cabe no tempo (cerca de 2 palavras por segundo)? Há boca cheia, ou outra pessoa no quadro que pode mexer a boca no lugar de quem fala?
 16. **Letras em cena:** bilhete, placa ou tela são aplicados na imagem com letra de verdade, com a câmera parada, ou entram na montagem.
 17. **Causa e efeito:** para cada coisa que acontece, escrever "acontece porque...". A causa é vista antes do efeito, ou no mesmo quadro. Um efeito que aparece antes da causa obriga a trocar a ordem dos planos.
+18. **Velocidade:** para cada coisa rápida, escrever quantos metros ela anda por quadro (velocidade ÷ 24) e quantos quadros fica na tela. Se der menos de 3 quadros, nunca gerar imagem dela parada no meio do caminho: a IA passa devagar por cada imagem dada. Gerar só o antes e o depois sem ela, e pôr o risco borrado na montagem. Quem mostra a velocidade é a reação do chão, do ar, da câmera e do som.
 
 ## Que imagens gerar
 - **Inicial:** em todo plano.
@@ -72,3 +73,4 @@ Dois leitores receberam só a ideia e montaram o filme; depois leram o plano ant
 Planos 4 (expressão, começo e fim) e 6 (efeito, começo, meio e fim) do herói, uma geração cada, sem repetir. Os dois seguiram os quadros. Antes de pagar, o revisor achou pedras do quadro do meio que não existiam no primeiro: conserto no PC. Defeito que chegou ao vídeo: duas nuvens de pó no céu que já estavam no quadro final e ninguém marcou. O modelo fica quase parado até a imagem do meio e faz a mudança grande em cerca de 1 s.
 
 O dono pediu o plano 6 mais lento e a capa viva. Com 6 s e quatro quadros, a subida passou de cerca de 1 s para cerca de 2 s. A capa abriu em etapas, mas parou entre um quadro e outro: **pedir movimento contínuo no texto não basta, porque o modelo leva o tecido até o quadro e congela.** As ondas foram postas no PC, só no tecido. Regra: roupa solta, cabelo e fumaça entram na ficha do plano como algo que reage o tempo todo, e a conferência do vídeo olha se eles param.
+- **Depois, pelo dono, no filme inteiro:** na decolagem, o chão estourava rápido e o herói subia devagar, com um rastro de poeira sem razão. A imagem dele no alto, dada como meio do caminho, foi a causa. O revisor também não viu, porque olha quadros e não tempo. Nasceu a pergunta 18.
