@@ -37,33 +37,33 @@
   {
    "id": "2i",
    "refs": [
-    "rosto",
-    "busto",
-    "1i"
+    "2base",
+    "rosto"
    ],
-   "texto": "Image 1 is the man: keep his exact face, bone structure, age, hair, stubble, the small dark dry cut at the outer end of his left eyebrow and the thin dark red scrape on his left cheekbone. Image 2 shows the collar, shoulder armour, cape and pale cliff: copy only those materials and the light, not its framing. Image 3 is the previous shot: same pose, same moment. New photograph, nothing pasted: a close-up filling the frame, only head, collar and shoulder visible: of his head and shoulder, camera low, three-quarter side view facing screen left. His head hangs, chin near the chest, eyes looking down at the ground, lips parted, sweat on brow and temple. The ochre cape is on his shoulder. Warm low sun from screen left is on his face."
+   "texto": "Image 1 is a soft, blown-up crop of the previous shot. Remake it as a sharp photograph and keep its pose exactly: same camera side, same collapsed body, back bent forward, head hanging so far down that the top of the head points to screen left and the face looks at the ground, same arm, same shoulder, cape, collar, rock and light. Image 2 is the same man, only for the exact details of his face, hair, stubble and cuts. Lips parted, eyes down, skin damp with fine sweat that stays on the skin; nothing hangs or drips from his face."
   },
   {
    "id": "2f",
    "refs": [
-    "2sol"
+    "2i",
+    "2f-filme2"
    ],
-   "texto": "Edit this photograph. Change only the light: something enormous outside the frame has blocked the sun, so the man is now completely in shade. His face, hair, collar, cape and armour lose all warm sunlight and highlights and become dark, cool and bluish, about two stops darker, still readable. The blurred cliff behind him stays warm and sunlit. Remove the dark rock in the top right corner. Everything else is identical: framing, face, eyes, expression, cuts, clothes."
+   "texto": "Edit image 1, two seconds later, same camera, same collapsed body, same shoulder, cape and collar. Two changes. First: his head has come up; his face and eyes now look up and far to the left, mouth closed, alert, not scared, brows level; image 2 shows this head angle and this light on the same man. Second: something enormous outside the frame has covered the sun, so he is completely in cool shade, about two stops darker, with no warm light on him; the cliff far behind stays warm and sunlit."
   },
   {
    "id": "3i",
    "refs": [
-    "ameaca",
-    "heroi"
+    "3i-filme2"
    ],
-   "texto": "Image 1 is the place and the threat: keep the quarry, the smoke column, the red glow, the gigantic vague silhouette and the sun exactly. Image 2 is the man and his costume. Wide shot from behind him, camera at chest height: he is on one knee on the cracked slab, seen fully from the back, right foot planted, right hand pushing on his right knee, head raised toward the smoke. The long torn burnt ochre cape hangs from both shoulders and spreads on the stone. He is one third of the frame height, in the lower centre, small against the threat. His face is not visible."
+   "texto": "Edit this photograph. The man, his pose, his cape, the camera, the slab and the cliffs stay identical. Change the sky and the light. The smoke column is now far wider and heavier, a wall of rolling black smoke about half the frame wide, and the sun is completely hidden behind it: no sun disc anywhere, only a thin glowing rim along the left edge of the smoke. So the man and all the ground around him lie in one continuous cool shadow that reaches from the smoke to the camera. Inside the smoke there is a deep red glow and an immense, soft, shapeless dark mass, as tall as the smoke itself, seen only as a darker patch: no legs, no arms, no head, no straight edges, nothing like a robot, a tower or a building."
   },
   {
    "id": "3f",
    "refs": [
-    "3f-v1"
+    "3f-filme2",
+    "3i"
    ],
-   "texto": "Edit this photograph. Change only the length of the cape: it now hangs straight and ends at his ankles with a torn, frayed hem, not touching the ground. Both boots are visible side by side on the stone below the hem. Everything else is identical: man, pose, place, smoke, sun, light."
+   "texto": "Edit image 1 and keep the man, his pose, his cape, his boots, the camera, the slab and the cliffs identical. Image 2 is the same place a few seconds earlier: take the smoke from it, the same wide black wall with the deep red glow and the same immense shapeless mass inside. The whole smoke has now drifted to the right, so the low sun has just come out at its left edge, and warm sunlight reaches the man and the stone around him from the left and ahead. No legs, no arms, no straight edges in the smoke, nothing like a robot or a building."
   },
   {
    "id": "4i",
@@ -92,9 +92,10 @@
   {
    "id": "5f",
    "refs": [
-    "5f-fios"
+    "5f-filme2",
+    "6i"
    ],
-   "texto": "Edit this photograph. Remove the thin swirling lines and wisps in the air around his shoulders and arms, so the cliff behind him is clean, blurred and continuous. Everything else is identical: man, closed eyes, fists, costume, cape, framing, light."
+   "texto": "Edit image 1 and keep its framing, costume, belt, gloves, cape, light and background. Image 2 is the same man one instant later: match his pose and face to it exactly: same body turn, back straight, shoulders level, chin slightly raised, head turned to screen left at the same angle, eyes closed, brow completely smooth and relaxed, lips softly closed, calm, both hands in tight fists beside the body. No frown."
   },
   {
    "id": "6i",
