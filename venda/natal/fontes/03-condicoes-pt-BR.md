@@ -34,8 +34,9 @@
 
 ## 5. Direito de desistir
 
-- Antes de receber o vídeo, você pode desistir a qualquer momento e recebe tudo de volta.
-- **Depois de receber o vídeo, você tem {{DIAS_ARREPENDIMENTO}} dias para se arrepender** e receber de volta todo o valor que nos pagou, sem explicar. Basta escrever para {{EMAIL}} ou para a mesma conversa do pedido. Se desistir, pedimos que apague o vídeo.
+- **Simples e Moderado:** antes de receber o vídeo, você pode desistir a qualquer momento e recebe tudo de volta.
+- **Freedom:** o valor pago vira saldo. Cada etapa tem um preço fixo, que você vê e aprova antes de ela começar. Defeito nosso não desconta. Você pode encerrar quando quiser e recebe de volta o saldo que não usou; a etapa já começada conta como usada, e o que ficou pronto é seu.
+- **Simples e Moderado: depois de receber o vídeo, você tem {{DIAS_ARREPENDIMENTO}} dias para se arrepender** e receber de volta todo o valor que nos pagou, sem explicar. Basta escrever para {{EMAIL}} ou para a mesma conversa do pedido. Se desistir, pedimos que apague o vídeo.
 - Depois disso, se o vídeo tiver defeito (não abre, é diferente da prévia aprovada), corrigimos ou devolvemos o valor.
 
 Ao aprovar a prévia, pedimos que você confirme por escrito: *"Aprovo a prévia e peço que o vídeo final seja entregue logo."* Essa frase não tira o seu direito aos {{DIAS_ARREPENDIMENTO}} dias.

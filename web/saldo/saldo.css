@@ -1,0 +1,44 @@
+/* Saldo por etapa: usa as cores, letras e botões de web/sala/sala.css, que vem antes. */
+.conta { position: sticky; z-index: 5; top: 0; padding: calc(12px + env(safe-area-inset-top)) 18px 14px; background: #0a0d13f2; border-bottom: 1px solid var(--linha); }
+.conta .valores { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-variant-numeric: tabular-nums; }
+.conta .saldo { font: 600 24px/1.1 var(--titulo); }
+.conta .usado { color: var(--apagado); font-size: 15px; }
+.trilho { display: flex; gap: 4px; margin-top: 12px; }
+.trecho { position: relative; min-width: 34px; height: 10px; border-radius: 3px; background: #ffffff24; overflow: hidden; }
+.trecho i { position: absolute; inset: 0; width: 0; background: var(--claro); transition: width .7s ease-out; }
+.trecho.usado i { width: 100%; }
+.trecho.fazendo i { width: 100%; background: repeating-linear-gradient(120deg, var(--marca) 0 8px, #ff6a4a66 8px 16px); background-size: 200% 100%; animation: anda 1.6s linear infinite; }
+@keyframes anda { to { background-position: -37px 0; } }
+.nomes { display: flex; gap: 4px; margin-top: 6px; font-size: 13px; line-height: 1.2; color: var(--apagado); }
+.nomes span { min-width: 34px; }
+.nomes .agora { color: var(--claro); font-weight: 600; }
+main { padding: 22px 18px calc(96px + env(safe-area-inset-bottom)); }
+main h1 { font-size: 32px; outline: none; }
+main > p { margin-top: 10px; color: #d7d8d6; }
+.ideia { display: block; width: 100%; min-height: 132px; margin-top: 16px; padding: 14px; border: 1px solid var(--linha); border-radius: 12px; background: var(--painel); resize: vertical; }
+.precos { list-style: none; padding: 0; margin-top: 20px; border-top: 1px solid var(--linha); }
+.precos li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--linha); font-variant-numeric: tabular-nums; }
+.precos small { display: block; }
+.precos b { white-space: nowrap; font-weight: 600; }
+.roteiro { padding: 0; margin-top: 18px; list-style: none; }
+.roteiro li { padding: 12px 0; border-bottom: 1px solid var(--linha); }
+.roteiro b { color: var(--marca); font: 600 17px/1 var(--titulo); margin-right: 8px; }
+.cenas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 18px; }
+.cenas img { display: block; width: 100%; aspect-ratio: 9/16; object-fit: cover; border-radius: 6px; }
+.caixa-filme { position: relative; margin-top: 18px; border-radius: 12px; overflow: hidden; background: #000; }
+.caixa-filme video { display: block; width: 100%; max-height: 62dvh; }
+.caixa-filme.previa::after { content: "PRÉVIA"; position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; font: 600 64px/1 var(--titulo); color: #ffffff3d; transform: rotate(-18deg); }
+.custa { text-align: center; color: var(--apagado); font-size: 15px; }
+.aviso { margin-top: 16px; padding: 12px 14px; border-radius: 10px; background: #8fd6b41f; color: var(--ok); }
+.espera { display: grid; place-items: center; min-height: 240px; text-align: center; color: var(--apagado); }
+.escolhas { display: grid; gap: 10px; margin-top: 20px; }
+.escolhas button { min-height: 52px; padding: 13px 16px; border: 1px solid var(--linha); border-radius: 12px; background: var(--painel); text-align: left; cursor: pointer; }
+.escolhas button.boa { border-color: var(--claro); }
+.escolhas b { display: block; font-weight: 600; }
+.escolhas span { display: block; color: var(--apagado); font-size: 15px; }
+.notas { display: flex; gap: 8px; margin-top: 14px; }
+.notas button { flex: 1; min-height: 52px; border: 1px solid var(--linha); border-radius: 12px; background: var(--painel); font: 600 22px/1 var(--titulo); cursor: pointer; }
+.notas button[aria-pressed="true"] { background: var(--claro); color: #0b0e14; }
+.demo { position: fixed; z-index: 6; bottom: 0; left: 50%; width: 100%; max-width: 480px; transform: translateX(-50%); display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 18px calc(8px + env(safe-area-inset-bottom)); background: #000; border-top: 1px dashed #ffffff4d; font-size: 14px; color: var(--apagado); }
+.demo button { min-height: 44px; padding: 6px 0; background: none; border: 0; color: var(--claro); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .trecho i { transition: none; } .trecho.fazendo i { animation: none; } }

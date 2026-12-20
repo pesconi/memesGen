@@ -9,7 +9,7 @@ Adapte o tom. Os números vêm dos parâmetros. Em pt-BR primeiro; no fim, as ma
 > Quem aparece precisa ter dado o ok a você antes. Se é surpresa, o melhor é fazer com os filhos e os netos adultos, dedicado a ela: ela só descobre quando assistir.
 
 ## "Quanto custa?"
-> Simples {{SIMPLES_BR}}, Moderado {{MODERADO_BR}}, Freedom {{FREEDOM_BR}}. O pagamento é ao confirmar o pedido. Você aprova uma prévia antes do final e tem {{DIAS_ARREPENDIMENTO}} dias depois de receber para pedir tudo de volta.
+> Simples {{SIMPLES_BR}}, Moderado {{MODERADO_BR}}, Freedom {{FREEDOM_BR}}. O pagamento é ao confirmar o pedido. Você aprova uma prévia antes do final e tem {{DIAS_ARREPENDIMENTO}} dias depois de receber para pedir tudo de volta. No Freedom, cada etapa tem preço fixo e, se parar, você recebe o que não usou.
 
 ## "Dá para pagar no Pix? Dá para parcelar?"
 > Formas de pagamento hoje: {{PAGAMENTO_BR}}. Parcelado, por enquanto, a gente não tem.
@@ -49,7 +49,7 @@ Adapte o tom. Os números vêm dos parâmetros. Em pt-BR primeiro; no fim, as ma
 > Anyone made from a photo appears, reacts and dances, but doesn't speak. We don't have their voice, and a made-up one would break the spell. If the story needs a line, an invented character says it, or it appears on screen.
 
 **"How much is it?"**
-> Simple {{SIMPLES_US}}, Plus {{MODERADO_US}}, Freedom {{FREEDOM_US}}. You pay when you confirm the order. You approve a preview before the final video, and you have {{DIAS_ARREPENDIMENTO}} days after delivery to get all your money back.
+> Simple {{SIMPLES_US}}, Plus {{MODERADO_US}}, Freedom {{FREEDOM_US}}. You pay when you confirm the order. You approve a preview before the final video, and you have {{DIAS_ARREPENDIMENTO}} days after delivery to get all your money back. With Freedom, each stage has a fixed price and, if you stop, you get back what you haven't used.
 
 **"I've seen AI family videos for a lot less."**
 > Those are made automatically in a few minutes. Ours is made one at a time, with a person directing and checking every scene, and you see your own family in a preview before the final video.

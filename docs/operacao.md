@@ -222,6 +222,8 @@ Os prazos contam a partir de aceite e fotos completos e não incluem o tempo em 
 | Até 7 dias depois de receber | — | **Devolve tudo** |
 | Depois da entrega | — | Dá nota de 1 a 5; nota até 3 vira lição (`docs/metodo-estudio.md`) |
 
+**Filme criado do zero (Freedom), decisão REV4:** o valor pago vira saldo, cada etapa desconta um preço fixo aprovado antes, defeito nosso não desconta, e quem encerra recebe o que não usou. Antes de encerrar, o cliente diz o motivo e recebe uma proposta: refazer de graça (uma vez por filme), outro caminho ou falar com uma pessoa. Regras em `src/saldo.ts`, preços em `dados/saldo.json`, tela em `web/saldo/`.
+
 Cada devolução custa ao estúdio a IA já usada e a taxa do pagamento, que não volta. Rever a regra com 20 pedidos.
 
 ### 4.2 Se o estúdio atrasar

@@ -13,7 +13,7 @@
 > - **Moderado, [PREÇO EM REAIS: FICHA BR1]:** o Simples mais 2 cenas mudadas para ficar com a sua cara.
 > - **Freedom, [PREÇO EM REAIS: FICHA BR1]:** um vídeo novo, escrito para vocês, com a sua aprovação em cada etapa.
 >
-> **O pagamento é feito ao confirmar o pedido** ([FORMAS DE PAGAMENTO]). Você vê e aprova uma prévia antes do vídeo final, e tem 7 dias depois de receber para pedir tudo de volta.
+> **O pagamento é feito ao confirmar o pedido** ([FORMAS DE PAGAMENTO]). Você vê e aprova uma prévia antes do vídeo final, e tem 7 dias depois de receber para pedir tudo de volta. No Freedom, cada etapa tem preço fixo e, se parar, você recebe o que não usou.
 >
 > **Para você saber antes:** a sua família aparece, reage e dança, mas não fala; quando tem fala, é de um personagem inventado. A música é original. Só aparecem adultos. O vídeo é feito com IA e leva um aviso dizendo isso.
 >

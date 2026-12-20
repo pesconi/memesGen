@@ -29,3 +29,4 @@ Os textos foram escritos sem revisão jurídica. O que está marcado **[pesquisa
 17. **Pessoas falecidas** em homenagens: quem autoriza? (Hoje não se aceita.)
 18. **Termos dos serviços de IA:** permitem vender os vídeos a particulares?
 19. **Livro de Reclamações e entidade de resolução de litígios:** continuam obrigatórios para uma empresa portuguesa que só vende para fora?
+20. **Freedom por etapas:** o cliente paga adiantado, aprova o preço de cada etapa e, se parar, recebe só o que não usou. No Brasil, dentro dos 7 dias, ele pode exigir também o que já foi usado? O aceite etapa por etapa ajuda? **Precisa de resposta antes de abrir ao público.**

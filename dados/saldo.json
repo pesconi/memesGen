@@ -1,0 +1,15 @@
+{
+ "_ajuda": "Preços em centavos de euro, com IVA dentro. Total = Freedom de Portugal, aprovado pelo dono (149 €). A divisão por etapa e o preço das mudanças são proposta, à espera dele. Brasil e Estados Unidos: preço por aprovar.",
+ "plano": { "moeda": "EUR", "etapas": [
+  { "id": "roteiro", "nome": "Roteiro", "preco": 1900, "mudancas": 2, "precoMudanca": 500 },
+  { "id": "cenas", "nome": "Rostos e cenas", "preco": 3900, "mudancas": 1, "precoMudanca": 300 },
+  { "id": "video", "nome": "Vídeo", "preco": 6900, "mudancas": 1, "precoMudanca": 900 },
+  { "id": "final", "nome": "Som e acabamento", "preco": 2200, "mudancas": 0, "precoMudanca": 900 }
+ ] },
+ "custoUsd": {
+  "roteiro": { "valor": 0.2, "origem": "suposto", "fonte": "docs/fabrica.md 4.5: 0,10 a 0,20" },
+  "cenas": { "valor": 3.2, "origem": "medido", "fonte": "herói-estúdio: 40 imagens, com as refeitas, filme de 28 s sem fala" },
+  "video": { "valor": 5.65, "origem": "medido", "fonte": "herói-estúdio: 10 gerações de vídeo, com as refeitas, filme de 28 s sem fala" },
+  "final": { "valor": 0, "origem": "medido", "fonte": "montagem e som feitos no PC, sem serviço pago" }
+ }
+}

@@ -34,8 +34,9 @@
 
 ## 5. Cancellation and refunds
 
-- Before you receive the video, you can cancel at any time and get everything back.
-- **After you receive the video, you have 7 days to change your mind** and get back everything you paid us, no explanation needed. Write to [E-MAIL DE CONTATO] or reply in the conversation where you ordered. If you cancel, we ask you to delete the video.
+- **Simple and Plus:** before you receive the video, you can cancel at any time and get everything back.
+- **Freedom:** what you pay becomes a balance. Each stage has a fixed price, which you see and approve before it starts. Our mistakes never use your balance. You can stop whenever you like and get back the balance you haven't used; a stage already started counts as used, and whatever is finished is yours.
+- **Simple and Plus: after you receive the video, you have 7 days to change your mind** and get back everything you paid us, no explanation needed. Write to [E-MAIL DE CONTATO] or reply in the conversation where you ordered. If you cancel, we ask you to delete the video.
 - After that, if the video is defective (it won't open, or it differs from the preview you approved), we fix it or refund you.
 
 When you approve the preview, we ask you to confirm in writing: *"I approve the preview and ask for the final video to be delivered right away."* This does not take away your 7 days.
