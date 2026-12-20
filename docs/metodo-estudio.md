@@ -22,6 +22,8 @@ Versão 2, 2026-12-19 (corrigida depois do primeiro teste, no fim do arquivo). �
 - **Rosto:** o revisor vê e confere sempre, nos quadros e no vídeo pronto: defeito, expressão e constância entre planos. A autorização que a pessoa dá para o vídeo já cobre isso (decisão REV1). Dizer se parece com a pessoa continua com ela. `cobrirRostos` existe só para quando alguém pedir.
 - **Som:** o volume é medido no PC e vai ao revisor com os cortes marcados. Ninguém além de uma pessoa julga se soa bem.
 - **IA que vê ou ouve (fal.ai), testada em 2026-12-20 nas versões 1 e 2 do herói, 0,64 US$:** a de vídeo separou a decolagem lenta (1,0 s) da rápida (0,1 s, no trecho desacelerado 8 vezes), com erro de até 0,9 s nos tempos do filme inteiro, mas chamou as duas de supersônicas e apontou um machucado "novo" que sempre esteve lá. A de áudio não achou um silêncio de 2 s, mudou de resposta no mesmo trecho e citou o segundo 32 de um filme de 28. Nenhuma entra como etapa fixa; a de vídeo fica como medidor avulso (`scripts/olho-ouvido.ts`).
+- **Onde barrar (2026-12-20, filme do herói v2):** dos seis erros apontados pelo dono, quatro já se viam nas imagens paradas (pose no corte, sol ao lado da ameaça, rosto franzido antes do rosto calmo, olhar de susto) e um estava no texto (gota de suor). Vídeo só é pago depois que as imagens vizinhas passam lado a lado, com pose e expressão medidas, e o texto que pede líquido caindo trava sozinho.
+- **No máximo 3 versões** por etapa (decisão REV5).
 - **Limite:** a entrega ao cliente ainda não chama a trava do filme nem pede a nota sozinha.
 
 ## Ficha do plano

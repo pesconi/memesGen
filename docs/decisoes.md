@@ -1030,6 +1030,10 @@ Em 2026-12-18 você decidiu que os vídeos personalizados são o produto princip
 
 **Divisão aprovada pelo dono em 2026-12-20 ("Aprovo")** (149 €, com IVA; vale para Portugal): roteiro 19, rostos e cenas 39, vídeo 69, som e acabamento 22. Mudança a mais: 5, 3 e 9 €. Custo medido no filme do herói (28 s, sem fala): 8,85 US$ em serviços de IA, já com o que foi refeito; roteiro suposto em 0,20 US$. Filme com fala custa mais e ainda não foi medido por etapa. **Risco:** no Brasil o cliente pode exigir tudo de volta em 7 dias (pergunta 20 ao advogado); não abrir ao público antes da resposta.
 
+### DECISÃO REV5 — No máximo 3 versões
+
+**Decidida pelo dono em 2026-12-20:** "versão 3 deveria ser nosso limite maior, não da pra deixar a pessoa ficar queimando dinheiro sem ter resultado final". Como se aplica: cada etapa do filme do zero vai no máximo até a 3ª versão, contando mudança do cliente, erro nosso e cortesia; depois o cliente segue ou encerra e recebe o que não usou. Vale também para os nossos testes: a versão 3 do filme do herói é a última. **Aberto:** o que acontece se a 3ª versão ainda tiver defeito nosso (recomendação: devolver o valor da etapa).
+
 ### DECISÃO N4 — Regras para fotos de pessoas reais neste Natal
 
 **O que você está aprovando:** cinco regras para o Sprint. (1) Só adultos aparecem nos vídeos; fotos com crianças ou adolescentes são recusadas ou recortadas. (2) Cada pessoa que aparece manda ela mesma, do próprio celular, a autorização por escrito com texto fixo e um áudio curto dizendo o nome, que é maior de idade e que autoriza; o "ele deixou" do cliente não vale. (3) Quem confere os rostos em cada vídeo de cliente é você; nenhuma foto ou quadro de cliente é enviado a uma IA externa, e a pasta dos clientes fica fora do alcance das sessões do Claude. (4) As fotos chegam por WhatsApp (como documento) ou e-mail, são copiadas para o PC em até 24 horas e apagadas do celular; a prova da autorização é guardada antes; tudo é apagado 30 dias depois da entrega. (5) A promessa ao cliente é "processado no nosso computador e apagado em 30 dias", não "nunca sai do nosso computador".

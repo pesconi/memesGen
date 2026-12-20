@@ -4,6 +4,8 @@
 
 export interface Etapa { id: string; nome: string; preco: number; /** Mudanças de ideia já incluídas no preço. */ mudancas: number; /** Preço de cada mudança além das incluídas. */ precoMudanca: number }
 export interface Plano { moeda: string; etapas: Etapa[] }
+/** Decisão REV5: cada etapa chega no máximo à 3ª versão, seja quem for que pediu para refazer. Refazer sem fim gasta sem entregar. */
+export const VERSOES_MAXIMAS = 3;
 export const MOTIVOS = ['rosto', 'historia', 'visual', 'preco', 'outro'] as const;
 export type Motivo = (typeof MOTIVOS)[number];
 export const OFERTAS = ['refazer', 'caminho', 'conversa'] as const;
@@ -25,6 +27,7 @@ export interface Conta {
   pago: number; usado: number; separado: number; saldo: number;
   entregues: string[]; fazendo: string | null; proxima: Etapa | null;
   mudancas: Record<string, number>;
+  /** Quantas versões cada etapa entregue já teve. */ versoes: Record<string, number>;
   /** Pediu para parar e ainda não respondeu à oferta. */ parando: Motivo | null;
   /** A etapa refeita de graça vale uma vez por filme. */ cortesiaUsada: boolean;
   encerrada: boolean; devolver: number; pronto: boolean;
@@ -46,9 +49,11 @@ export const precoDaMudanca = (p: Plano, c: Conta, etapa: string): number => {
 export const faltaParaMudar = (p: Plano, c: Conta, etapa: string): number =>
   Math.max(0, precoDaMudanca(p, c, etapa) + p.etapas.slice(c.entregues.length).reduce((s, e) => s + e.preco, 0) - c.saldo);
 
+export const versoesRestantes = (c: Conta, etapa: string): number => Math.max(0, VERSOES_MAXIMAS - (c.versoes[etapa] ?? 0));
+
 export function conta(p: Plano, eventos: Evento[]): Conta {
   conferirPlano(p);
-  const c: Conta = { pago: 0, usado: 0, separado: 0, saldo: 0, entregues: [], fazendo: null, proxima: p.etapas[0]!, mudancas: {}, parando: null, cortesiaUsada: false, encerrada: false, devolver: 0, pronto: false };
+  const c: Conta = { pago: 0, usado: 0, separado: 0, saldo: 0, entregues: [], fazendo: null, proxima: p.etapas[0]!, mudancas: {}, versoes: {}, parando: null, cortesiaUsada: false, encerrada: false, devolver: 0, pronto: false };
   for (const e of eventos) {
     if (c.encerrada) throw new Error('o filme foi encerrado');
     if (c.parando && e.tipo !== 'ficou' && e.tipo !== 'encerrou') throw new Error('responda primeiro se quer parar');
@@ -63,23 +68,26 @@ export function conta(p: Plano, eventos: Evento[]): Conta {
       c.separado = c.proxima.preco; c.fazendo = e.etapa;
     } else if (e.tipo === 'entregou' || e.tipo === 'falhou') {
       if (c.fazendo !== e.etapa) throw new Error(`${e.etapa} não está em produção`);
-      if (e.tipo === 'entregou') { c.usado += c.separado; c.entregues.push(e.etapa); c.proxima = p.etapas[c.entregues.length] ?? null; }
+      if (e.tipo === 'entregou') { c.usado += c.separado; c.entregues.push(e.etapa); c.versoes[e.etapa] = 1; c.proxima = p.etapas[c.entregues.length] ?? null; }
       c.separado = 0; c.fazendo = null;
     } else if (e.tipo === 'mudou') {
       if (c.fazendo || c.entregues.at(-1) !== e.etapa) throw new Error('só a última etapa entregue pode mudar');
+      if (!versoesRestantes(c, e.etapa)) throw new Error(`${e.etapa} já está na última versão`);
       if (e.culpa === 'cliente') {
         const preco = precoDaMudanca(p, c, e.etapa);
         if (preco && faltaParaMudar(p, c, e.etapa) > 0) throw new Error('a mudança deixaria o filme sem saldo para acabar');
         c.usado += preco; c.mudancas[e.etapa] = (c.mudancas[e.etapa] ?? 0) + 1;
       }
+      c.versoes[e.etapa]!++;
     } else if (e.tipo === 'quis-parar') {
       if (!c.proxima && !c.fazendo) throw new Error('o filme já está pronto');
       c.parando = e.motivo;
     } else if (e.tipo === 'ficou') {
       if (!c.parando) throw new Error('ninguém pediu para parar');
       if (e.oferta === 'refazer') {
-        if (c.cortesiaUsada || !c.entregues.length) throw new Error('a etapa de graça não está disponível');
-        c.cortesiaUsada = true;
+        const ult = c.entregues.at(-1);
+        if (c.cortesiaUsada || !ult || !versoesRestantes(c, ult)) throw new Error('a etapa de graça não está disponível');
+        c.cortesiaUsada = true; c.versoes[ult]!++;
       }
       c.parando = null;
     } else {
@@ -100,7 +108,7 @@ export function acrescentar(p: Plano, eventos: Evento[], e: Evento): Evento[] { 
 /** O que oferecer a quem quer sair, do mais útil para o menos. Encerrar está sempre disponível ao lado. */
 export function ofertas(c: Conta): Oferta[] {
   const r: Oferta[] = c.parando === 'preco' ? ['conversa'] : c.parando === 'historia' ? ['caminho', 'refazer', 'conversa'] : ['refazer', 'caminho', 'conversa'];
-  return r.filter((x) => x !== 'refazer' || (!c.cortesiaUsada && c.entregues.length > 0 && !c.fazendo));
+  return r.filter((x) => x !== 'refazer' || (!c.cortesiaUsada && c.entregues.length > 0 && !c.fazendo && versoesRestantes(c, c.entregues.at(-1)!) > 0));
 }
 
 export interface Descontos { iva: number; taxa: number; taxaFixa: number; usdPorMoeda: number }

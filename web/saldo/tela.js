@@ -27,7 +27,7 @@ const RESULTADO = {
 function acoes(c) {
   const ult = c.entregues.at(-1), e = c.proxima, preco = precoDaMudanca(plano, c, ult), resta = etapa(ult).mudancas - (c.mudancas[ult] ?? 0);
   return `<div class="acoes">${botao(`${FAZER[e.id]} · ${dinheiro(e.preco)}`, 'fazer')}<p class="custa">Depois sobram ${dinheiro(c.saldo - e.preco)}</p>
-  ${botao('Quero mudar algo', 'mudar', 'secundario')}<p class="custa">${preco === 0 ? (resta === 1 ? '1 mudança incluída' : `${resta} mudanças incluídas`) : `Esta mudança custa ${dinheiro(preco)} a mais`}. Erro nosso não desconta.</p>
+  ${!versoesRestantes(c, ult) ? `<p class="custa">Esta é a versão final desta etapa: cada uma vai até a ${VERSOES_MAXIMAS}ª.</p>` : `${botao('Quero mudar algo', 'mudar', 'secundario')}<p class="custa">Versão ${c.versoes[ult]} de ${VERSOES_MAXIMAS}. ${preco === 0 ? (resta === 1 ? '1 mudança incluída' : `${resta} mudanças incluídas`) : `Esta mudança custa ${dinheiro(preco)} a mais`}. Erro nosso não desconta.</p>`}
   ${botao('Encerrar o filme', 'parar', 'discreto')}</div>`;
 }
 function corpo(c) {

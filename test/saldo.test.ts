@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { valores } from '../src/orcamento.ts';
-import { acrescentar, conta, faltaParaMudar, ofertas, precoDaMudanca, precoTotal, sobraAoParar, type Evento, type Plano } from '../src/saldo.ts';
+import { acrescentar, conta, faltaParaMudar, ofertas, precoDaMudanca, precoTotal, versoesRestantes, sobraAoParar, type Evento, type Plano } from '../src/saldo.ts';
 
 const dados = JSON.parse(readFileSync(new URL('../dados/saldo.json', import.meta.url), 'utf8')) as { plano: Plano; custoUsd: Record<string, { valor: number }> };
 const p = dados.plano, pagou: Evento = { tipo: 'pagou', valor: precoTotal(p) };
@@ -21,7 +21,6 @@ test('cada etapa separa o preço ao começar e só desconta quando sai', () => {
 test('defeito nosso nunca desconta; mudança de ideia desconta só depois das incluídas', () => {
   let ev: Evento[] = [pagou, ...fez('roteiro'), ...fez('cenas')];
   const antes = conta(p, ev).usado;
-  for (let i = 0; i < 4; i++) ev = acrescentar(p, ev, { tipo: 'mudou', etapa: 'cenas', culpa: 'estudio' });
   ev = acrescentar(p, ev, { tipo: 'mudou', etapa: 'cenas', culpa: 'cliente' });
   assert.equal(conta(p, ev).usado, antes);
   assert.equal(precoDaMudanca(p, conta(p, ev), 'cenas'), 300);
@@ -55,4 +54,16 @@ test('os preços de dados/saldo.json somam o Freedom aprovado e nenhuma parada d
   const v = valores(), s = sobraAoParar(p, Object.fromEntries(Object.entries(dados.custoUsd).map(([k, x]) => [k, x.valor])), { iva: v.ivaPortugal, taxa: v.cartaoPercentual, taxaFixa: v.cartaoFixoEur * 100, usdPorMoeda: v.usdPorEur });
   console.log(JSON.stringify(s)); for (const x of s) assert.ok(x.sobra > 0, x.etapa);
   assert.equal(conta(p, [pagou, ...p.etapas.flatMap((e) => fez(e.id))]).pronto, true);
+});
+
+test('cada etapa para na 3ª versão, e o filme segue ou encerra', () => {
+  let ev: Evento[] = [pagou, ...fez('roteiro'), ...fez('cenas')];
+  const usado = conta(p, ev).usado;
+  for (let i = 0; i < 2; i++) ev = acrescentar(p, ev, { tipo: 'mudou', etapa: 'cenas', culpa: 'estudio' });
+  assert.deepEqual([conta(p, ev).usado, versoesRestantes(conta(p, ev), 'cenas')], [usado, 0]);
+  for (const culpa of ['estudio', 'cliente'] as const) assert.throws(() => acrescentar(p, ev, { tipo: 'mudou', etapa: 'cenas', culpa }), /última versão/);
+  const parando = acrescentar(p, ev, { tipo: 'quis-parar', motivo: 'visual' });
+  assert.ok(!ofertas(conta(p, parando)).includes('refazer'));
+  assert.equal(conta(p, acrescentar(p, parando, { tipo: 'encerrou' })).devolver, 14900 - usado);
+  assert.equal(conta(p, [...ev, ...fez('video'), ...fez('final')]).pronto, true);
 });

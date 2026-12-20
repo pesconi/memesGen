@@ -3,6 +3,7 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
+import { lerTexto } from '../src/auditor.ts';
 import { alvos, AuditoriaPendente, conferirPedido, deQuadrosJson, emendas, exigirAuditoria, fazerLaudo, juntar, lerResposta, medir, pares, sha, textoLaudo, type Achado, type DadosLaudo, type Medida, type Parte, type PedidoAuditoria, type Resposta } from '../src/auditor.ts';
 import { lerLicoes } from '../src/licoes.ts';
 import { textoPedido } from '../src/auditor-perguntas.ts';
@@ -111,4 +112,10 @@ test('quadros.json do cliente 1 vira pedido: cenário vazio, metades e plano do 
   assert.deepEqual(p.planos.map((x) => [x.id, x.segundos, x.quadros.join(), !!x.parado]), [['A', 2.77, '', false], ['B', 4, 'B1,rua', false], ['H1', 3, 'H1,H2', true]]);
   assert.deepEqual(p.quadros.at(-1), { id: 'rua', arquivo: 'c/rua.png', pessoas: [], pedido: 'rua vazia' });
   assert.match(textoPedido(p), /rua \(plano B; só cenário, ninguém\): rua vazia/);
+});
+
+test('texto que pede gota caindo trava antes do vídeo; pedra caindo e suor parado, não', () => {
+  const com = (movimento: string) => { const p = pedido(); p.planos[0]!.movimento = movimento; return lerTexto(p).map((a) => a.gravidade); };
+  assert.deepEqual(com('One drop of sweat falls from his forehead.'), ['grave']);
+  assert.deepEqual(com('Sweat stays on his brow. The floating stones drop.'), []);
 });

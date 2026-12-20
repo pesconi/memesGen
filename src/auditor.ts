@@ -146,6 +146,16 @@ export function medir(p: PedidoAuditoria, medidas: Medida[]): Achado[] {
   });
 }
 
+/** Líquido caindo vira fio na mão da IA (lição liquido-tem-peso). Só o caso certo: substantivo e queda na mesma frase. */
+const LIQUIDO_CAINDO = /\b(?:drops?|droplets?|beads?|trickles?) of (?:sweat|blood|water|saliva|tears)\b[^.]{0,60}\b(?:falls?|falling|drips?|dripping|hangs?)\b|\b(?:sweat|blood|saliva|drool|teardrops?)\b[^.]{0,30}\b(?:drips?|dripping|falls)\b/i;
+/** O que o programa lê sozinho no texto que vai à IA de vídeo. */
+export function lerTexto(p: PedidoAuditoria): Achado[] {
+  return p.planos.flatMap((x): Achado[] => {
+    const m = LIQUIDO_CAINDO.exec(x.movimento);
+    return m ? [{ alvo: x.id, porta: 'roteiro', categoria: 'acao', gravidade: 'grave', vejo: `O texto pede: "${m[0]}".`, problema: 'A IA estica a gota num fio comprido saindo do rosto.', conserto: { tipo: 'roteiro', como: 'tirar o líquido que cai; suor fica parado na pele' }, licao: 'liquido-tem-peso' }] : [];
+  });
+}
+
 // ---------- O laudo e a trava ----------
 
 /** Quem conduz pode aceitar um defeito médio, por escrito; um grave, não. */
@@ -190,7 +200,7 @@ export function juntar(achados: Achado[]): AchadoNumerado[] {
 
 export interface DadosLaudo { pedido: PedidoAuditoria; imagens: Record<string, string>; respostas: Resposta[]; medidas: Medida[]; baixas?: Baixa[]; licoes?: Licao[]; agora: string }
 export function fazerLaudo({ pedido, imagens, respostas, medidas, baixas = [], licoes = [], agora }: DadosLaudo): Laudo {
-  const achados = juntar([...respostas.flatMap((r) => r.achados), ...medir(pedido, medidas)]), partes = PARTES.filter((x) => respostas.some((r) => r.parte === x));
+  const achados = juntar([...respostas.flatMap((r) => r.achados), ...medir(pedido, medidas), ...lerTexto(pedido)]), partes = PARTES.filter((x) => respostas.some((r) => r.parte === x));
   darBaixas(achados, baixas);
   const semMedida = pedido.quadros.some((q) => !medidas.some((m) => m.quadro === q.id));
   const portas = Object.fromEntries(PORTAS.map((porta): [Porta, EstadoPorta] => {
