@@ -47,8 +47,8 @@ function preparar(arq: string, dir: string) {
     ff(['-i', quadro(c.de, n - 1), '-i', quadro(c.ate, n), '-filter_complex', 'hstack', '-frames:v', '1', '-q:v', '3', s]);
   }
   if (p.rostoLiberado) {
-    // Rosto do meio de cada plano, ampliado: é onde olhos, dentes, pele e machucados se comparam
-    const rs = p.planos.flatMap((x) => { const t = (x.de + x.ate) / 2, c = cabecasEm(x, Math.min(t, x.cabecas?.[0]?.at(-1)?.[0] ?? t), p.fps, 0.25)[0]; return c ? [{ t, c }] : []; });
+    // Rosto no meio do tempo em que está na tela, ampliado: é onde olhos, dentes, pele e machucados se comparam
+    const rs = p.planos.flatMap((x) => { const m = x.cabecas?.[0], t = m ? (m[0]![0]! + m.at(-1)![0]!) / 2 : x.de, c = cabecasEm(x, t, p.fps, 0.25)[0]; return c ? [{ t, c }] : []; });
     if (rs.length) ff([...rs.flatMap((r) => ['-ss', String(r.t), '-i', p.arquivo]), '-filter_complex', `${rs.map(({ c: [x, y, w, h] }, i) => { const a = Math.max(0, x!), b = Math.max(0, y!); return `[${i}]crop=${Math.min(w!, p.largura - a)}:${Math.min(h!, p.altura - b)}:${a}:${b},scale=-2:700,setsar=1[v${i}]`; }).join(';')};${rs.map((_, i) => `[v${i}]`).join('')}${rs.length > 1 ? `hstack=${rs.length}` : 'null'}`, '-frames:v', '1', '-q:v', '2', join(rev, 'rostos.jpg')]);
   }
   const pcm = ff(['-i', p.arquivo, '-ac', '1', '-ar', '8000', '-f', 's16le', '-']), bloco = 2000, niveis = Array.from({ length: Math.floor(pcm.length / 2 / bloco) }, (_, i) => { let s = 0; for (let k = 0; k < bloco; k++) s += (pcm.readInt16LE((i * bloco + k) * 2) / 32768) ** 2; return 10 * Math.log10(s / bloco + 1e-9); });
