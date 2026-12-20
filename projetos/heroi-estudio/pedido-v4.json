@@ -1,0 +1,140 @@
+{
+ "pedido": "O ponto sem volta: versão 4, ligações de câmera entre os planos",
+ "historia": "Um herói exausto e machucado está caído. A fumaça de uma ameaça gigantesca passa na frente do sol e a sombra dela o cobre. Ele se levanta e vemos a ameaça ao longe: uma massa enorme de fumaça com brilho vermelho. Quando a fumaça se desloca, o sol volta. Ele bufa e decide. Ele se concentra, e a força dele distorce a gravidade em volta: por causa disso as pedras sobem. Os olhos se abrem, com fúria controlada: agora a ameaça não tem mais chance. O chão estoura e ele dispara. Preto, com a pancada.",
+ "comum": "Vertical, filmado de verdade, tempo real. Os planos 1 a 8 já existem; esta versão só gera quatro ligações. Cada ligação começa no último quadro real de um plano e termina no primeiro quadro real do seguinte, com a câmera em movimento contínuo, para que a emenda não apareça. Nenhum momento forte acontece dentro das ligações: elas são só o caminho da câmera. Sol baixo, paredão claro atrás dele, pedreira. Traje carvão e bronze com rasgos, luvas sem dedos, capa ocre. Corte na sobrancelha e arranhão na maçã do rosto. Ninguém fala.",
+ "pessoas": {
+  "heroi": "O herói, homem adulto de cabelo escuro curto e barba curta"
+ },
+ "alturaVideo": 1280,
+ "quadros": [
+  {
+   "id": "e1i",
+   "arquivo": "cenas/heroi-estudio/quadros/e1i.png",
+   "pedido": "Último quadro do plano 3: de costas, de pé no meio da pedreira, olhando a fumaça com o sol voltando",
+   "pessoas": [
+    "heroi"
+   ],
+   "caixas": [
+    [
+     332,
+     512,
+     68,
+     78
+    ]
+   ],
+   "costas": true
+  },
+  {
+   "id": "e1f",
+   "arquivo": "cenas/heroi-estudio/quadros/e1f.png",
+   "pedido": "Primeiro quadro do plano 4: rosto de perto, de frente, sem fôlego, boca entreaberta, olhar no alto à esquerda",
+   "pessoas": [
+    "heroi"
+   ]
+  },
+  {
+   "id": "e2i",
+   "arquivo": "cenas/heroi-estudio/quadros/e2i.png",
+   "pedido": "Último quadro do plano 4: rosto de perto, maxilar travado, olhar firme no alto à esquerda",
+   "pessoas": [
+    "heroi"
+   ]
+  },
+  {
+   "id": "e2f",
+   "arquivo": "cenas/heroi-estudio/quadros/e2f.png",
+   "pedido": "Primeiro quadro do plano 5: da cintura para cima, de pé, cara fechada, olhando à esquerda",
+   "pessoas": [
+    "heroi"
+   ]
+  },
+  {
+   "id": "e3i",
+   "arquivo": "cenas/heroi-estudio/quadros/e3i.png",
+   "pedido": "Último quadro do plano 5: da cintura para cima, olhos fechados, punhos fechados, calmo",
+   "pessoas": [
+    "heroi"
+   ]
+  },
+  {
+   "id": "e3f",
+   "arquivo": "cenas/heroi-estudio/quadros/e3f.png",
+   "pedido": "Primeiro quadro do plano 6: corpo inteiro, de pé, olhos fechados, pedras ainda no chão",
+   "pessoas": [
+    "heroi"
+   ]
+  },
+  {
+   "id": "e4i",
+   "arquivo": "cenas/heroi-estudio/quadros/e4i.png",
+   "pedido": "Último quadro do plano 6: corpo inteiro, pedras e lajes suspensas, capa aberta, olhos fechados",
+   "pessoas": [
+    "heroi"
+   ]
+  },
+  {
+   "id": "e4f",
+   "arquivo": "cenas/heroi-estudio/quadros/e4f.png",
+   "pedido": "Primeiro quadro do plano 7: rosto de perto, de três quartos, olhos fechados, calmo",
+   "pessoas": [
+    "heroi"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "e1",
+   "segundos": 5,
+   "noFilme": 3,
+   "acao": "Ele acabou de se levantar. A câmera dá a volta por trás dele ainda de longe e só no fim se aproxima do rosto, de frente: sem corte. Gerada com 5 s e acelerada na montagem.",
+   "movimento": "One continuous camera move, real time, live action. The camera starts far behind the standing man in the wide quarry and circles around his left side while staying wide; the smoke and the low sun slide out of frame to the left and the pale cliff wall comes into view behind him. Only in the last part does the camera move in to a close-up of his face from the front. He stands in place, out of breath after getting up, head still, eyes kept up at the distant smoke the whole time. The camera moves continuously, like one take on a stabilized rig, and eases to a stop on the last frame. No cuts, no dissolves, no zoom jumps. He stays the same man, same costume, same wounds. Sound: low wind only, no voice, no music.",
+   "saida": "Rosto de perto, sem fôlego.",
+   "quadros": [
+    "e1i",
+    "e1f"
+   ],
+   "corte": "continua no plano 4, mesma câmera"
+  },
+  {
+   "id": "e2",
+   "segundos": 2,
+   "noFilme": 2,
+   "acao": "Depois de bufar, a câmera recua do rosto até a cintura dele.",
+   "movimento": "One continuous camera move, real time, live action. Close-up of the man's face, jaw set, eyes fixed far to the left. The camera pulls back steadily until he is framed from the waist up, standing still, same expression, same direction of gaze. The camera moves smoothly and continuously, like one take on a stabilized rig, and eases to a stop on the last frame. No cuts, no zoom jumps. He stays the same man, same costume, same wounds. Sound: low wind only, no voice, no music.",
+   "saida": "Da cintura para cima, cara fechada.",
+   "quadros": [
+    "e2i",
+    "e2f"
+   ],
+   "corte": "continua no plano 5"
+  },
+  {
+   "id": "e3",
+   "segundos": 3,
+   "noFilme": 3,
+   "acao": "De olhos fechados e punhos fechados, a câmera recua até o corpo inteiro.",
+   "movimento": "One continuous camera move, real time, live action. The man stands still with his eyes closed and fists closed. The camera pulls back steadily and lowers, tilting up, until his whole body is framed from a low angle, with the sky coming into view above the cliff. The small stones on the quarry floor lie completely still on the ground as they come into view. The camera moves continuously, like one take on a stabilized rig, and eases to a stop on the last frame. No cuts, no dissolves, no zoom jumps. He stays the same man, same costume, same wounds. Sound: low wind only, no voice, no music.",
+   "saida": "Corpo inteiro, olhos fechados, pedras no chão.",
+   "quadros": [
+    "e3i",
+    "e3f"
+   ],
+   "corte": "continua no plano 6",
+   "parado": true
+  },
+  {
+   "id": "e4",
+   "segundos": 4,
+   "noFilme": 2,
+   "acao": "Com tudo suspenso, a câmera sobe e avança do corpo inteiro até o rosto, ainda de olhos fechados. Gerada com 4 s e acelerada na montagem.",
+   "movimento": "One continuous camera move, real time, live action. The man stands still with his eyes closed, stones and slabs hanging in the air around him, his cape spread. The camera rises and pushes in steadily toward his face; the hanging stones stay in place and drift out of frame as the camera rises past them. It arrives at a close-up of his face at three-quarters; his head stays still and his brow tightens slightly as the camera arrives. His eyes stay closed the whole time. The camera moves continuously, like one take on a stabilized rig, and eases to a stop on the last frame. No cuts, no dissolves, no zoom jumps. He stays the same man, same costume, same wounds. Sound: low wind only, no voice, no music.",
+   "saida": "Rosto de perto, olhos fechados.",
+   "quadros": [
+    "e4i",
+    "e4f"
+   ],
+   "corte": "continua no plano 7, onde os olhos abrem",
+   "parado": true
+  }
+ ]
+}

@@ -8,12 +8,12 @@ import type { PedidoAuditoria } from '../src/auditor.ts';
 import { IMAGENS, gastoTotal, gerar, lote } from './video-pago.ts';
 
 const BASE = 'cenas/heroi-estudio';
-/** Aprovado pelo dono em 2026-12-19: "Pode, até US$ 2,80"; mais 0,24 para os punhos, dentro de "Pode, até US$ 1,40"; mais até 0,40 de "Pode, até US$ 4,50"; mais até 1,28 da versão 3 (total de 3,70 aprovado em 2026-12-20). Só imagens. */
-export const PROD = { livro: `${BASE}/gastos-imagens.jsonl`, teto: 4.48, video: [] as string[], modelosVideo: [] as string[] };
-/** Teste de vídeo: "Pode, até US$ 1,40" (2026-12-19), menos 0,24 das imagens dos punhos; mais 0,94 para o plano 6 com 6 s, que ele pediu mais lento e com a capa viva; mais 4,08 de "Pode, até US$ 4,50" (7 planos e uma repetição); mais até 2,42 da versão 3, a última, só depois de o dono ver as imagens. O plano 7 recusado no Kling vai ao MiniMax: "Pode tentar" (2026-12-20), até 2 tentativas dentro do que sobrou. */
+/** Aprovado pelo dono em 2026-12-19: "Pode, até US$ 2,80"; mais 0,24 para os punhos, dentro de "Pode, até US$ 1,40"; mais até 0,40 de "Pode, até US$ 4,50"; mais até 1,28 da versão 3 (total de 3,70 aprovado em 2026-12-20); mais até 0,32 da versão 4 ("Pode refazer", 2026-12-20, até US$ 1,50 novos). Só imagens. */
+export const PROD = { livro: `${BASE}/gastos-imagens.jsonl`, teto: 4.80, video: [] as string[], modelosVideo: [] as string[] };
+/** Teste de vídeo: "Pode, até US$ 1,40" (2026-12-19), menos 0,24 das imagens dos punhos; mais 0,94 para o plano 6 com 6 s, que ele pediu mais lento e com a capa viva; mais 4,08 de "Pode, até US$ 4,50" (7 planos e uma repetição); mais até 2,42 da versão 3, a última, só depois de o dono ver as imagens. O plano 7 recusado no Kling vai ao MiniMax: "Pode tentar" (2026-12-20), até 2 tentativas dentro do que sobrou. Versão 4, as ligações de câmera entre os planos: "Pode refazer" (2026-12-20), até 1,18 dos US$ 1,50 novos. */
 export const TESTE = {
-  livro: `${BASE}/gastos-video.jsonl`, teto: 8.07, video: /^p[1-9]$/, modelosVideo: ['kling4', 'h3turbo768'],
-  auditoria: { pedido: 'projetos/heroi-estudio/pedido.json', laudo: `${BASE}/auditoria/laudo.json` },
+  livro: `${BASE}/gastos-video.jsonl`, teto: 9.25, video: /^p([1-9]|e[1-4])$/, modelosVideo: ['kling4', 'h3turbo768'],
+  auditoria: { pedido: 'projetos/heroi-estudio/pedido-v4.json', laudo: `${BASE}/auditoria-v4/laudo.json` },
 };
 interface Quadro { id: string; refs: string[]; texto: string }
 interface Historia { arquivos: Record<string, string>; estilo: string; quadros: Quadro[] }
