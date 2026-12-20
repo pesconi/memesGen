@@ -265,19 +265,19 @@ export function lerChave(nome: string, arq = '.env.local'): string | undefined {
   return linha?.split('=').slice(1).join('=').trim().replace(/^["']|["']$/g, '') || undefined;
 }
 
-function chave(nome: string): string {
+export function chave(nome: string): string {
   const v = lerChave(nome);
   if (!v) throw new Error(`falta ${nome} em .env.local (o dono grava a chave lá)`);
   return v;
 }
 
-function cabecalhos(s: Servico, key: string): Record<string, string> {
+export function cabecalhos(s: Servico, key: string): Record<string, string> {
   if (s === 'fal') return { Authorization: `Key ${key}` };
   if (s === 'runway') return { Authorization: `Bearer ${key}`, 'X-Runway-Version': '2024-11-06' };
   return { 'x-goog-api-key': key };
 }
 
-async function pedir(url: string, h: Record<string, string>, init: RequestInit = {}): Promise<any> {
+export async function pedir(url: string, h: Record<string, string>, init: RequestInit = {}): Promise<any> {
   const r = await fetch(url, { ...init, headers: { 'Content-Type': 'application/json', ...h } });
   const txt = await r.text();
   // A fal diz na resposta quantas unidades cobrou; numa recusa de entrada vem 0

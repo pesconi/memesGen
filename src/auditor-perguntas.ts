@@ -15,6 +15,10 @@ Um achado por defeito e por alvo. Se o mesmo defeito está em três quadros, sã
 
 const COBERTO = 'As manchas cinzas lisas e arredondadas são do nosso programa: cobrem rostos por privacidade. Não são defeito. Expressão, olhos, boca, dentes e semelhança são conferidos por uma pessoa, não por você. Uma mancha em cima de algo que não é cabeça é engano do programa.';
 
+const ABERTO = 'Os rostos estão à vista, com autorização. Descreva também expressão, olhos, boca, dentes, pele e machucados, e compare o mesmo rosto entre os quadros. Não diga quem é a pessoa nem opine se ela parece com alguém: isso é com ela.';
+/** Troca o aviso das manchas quando o pedido libera os rostos para o revisor. */
+export const avisoRosto = (texto: string, p: PedidoAuditoria) => (p.rostoLiberado ? texto.replace(COBERTO, ABERTO) : texto);
+
 /** Primeiro olhar dos quadros: sem dizer o que foi pedido. */
 export const VER_QUADROS = `Você é o auditor de um storyboard. Você não o criou e não sabe o que foi pedido. ${COBERTO}
 

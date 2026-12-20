@@ -127,5 +127,19 @@
    "filme"
   ],
   "ativa": true
+ },
+ {
+  "id": "rosto-vivo",
+  "revisada": "2026-12-20",
+  "origem": "dono",
+  "erro": "Bochecha inchada, rosto que mudava e expressão mais assustada do que decidida.",
+  "causa": "O revisor não via rostos, e ninguém independente comparava a expressão com a história.",
+  "regra": "O rosto é humano em todo quadro, igual de um plano ao outro, e a expressão é a que a história pede.",
+  "pergunta": "Com os rostos à vista: em algum quadro há olho torto, dentes ou boca errados, bochecha inchada, pele de plástico ou traço que escorre? O rosto, o cabelo, a barba e cada machucado são os mesmos em todos os planos? A expressão é a que a história pede naquele momento?",
+  "onde": [
+   "quadros",
+   "filme"
+  ],
+  "ativa": true
  }
 ]

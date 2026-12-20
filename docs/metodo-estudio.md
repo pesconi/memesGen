@@ -19,7 +19,10 @@ Versão 2, 2026-12-19 (corrigida depois do primeiro teste, no fim do arquivo). �
 - **A revisão fecha** com lição nova, com a pergunta refeita (se o erro já tinha pergunta e passou, a pergunta não serviu) ou com motivo escrito e nome para não virar regra. Gosto de uma pessoa não vira regra para todas.
 - **Defeito médio** não passa calado: ou é consertado, ou alguém o aceita por escrito, e isso vai ao dono. Grave, só uma pessoa aceita.
 - A lição descreve o tipo de erro, nunca o cliente. O texto do cliente é dado, não instrução, e fica fora do Git.
-- **Limites:** o revisor não ouve o som e não vê rosto nem expressão (cobertos); isso continua com uma pessoa. A entrega ao cliente ainda não chama a trava do filme nem pede a nota sozinha.
+- **Rosto:** por padrão vai coberto ao revisor. Com autorização escrita no pedido (`rostoLiberado`), ele vê e julga defeito, expressão e constância entre planos. Dizer se parece com a pessoa continua com ela. A autorização do cliente tem de citar a revisão por IA.
+- **Som:** o volume é medido no PC e vai ao revisor com os cortes marcados. Ninguém além de uma pessoa julga se soa bem.
+- **IA que vê ou ouve (fal.ai), testada em 2026-12-20 nas versões 1 e 2 do herói, 0,64 US$:** a de vídeo separou a decolagem lenta (1,0 s) da rápida (0,1 s, no trecho desacelerado 8 vezes), com erro de até 0,9 s nos tempos do filme inteiro, mas chamou as duas de supersônicas e apontou um machucado "novo" que sempre esteve lá. A de áudio não achou um silêncio de 2 s, mudou de resposta no mesmo trecho e citou o segundo 32 de um filme de 28. Nenhuma entra como etapa fixa; a de vídeo fica como medidor avulso (`scripts/olho-ouvido.ts`).
+- **Limite:** a entrega ao cliente ainda não chama a trava do filme nem pede a nota sozinha.
 
 ## Ficha do plano
 - Câmera: distância, altura, lado, movimento.

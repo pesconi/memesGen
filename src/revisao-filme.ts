@@ -11,7 +11,10 @@ export interface PlanoFilme {
   /** Declara que ninguém real aparece de rosto neste plano. */
   semRosto?: boolean;
 }
-export interface PedidoFilme { filme: string; arquivo: string; historia: string; largura: number; altura: number; fps: number; planos: PlanoFilme[] }
+export interface PedidoFilme { filme: string; arquivo: string; historia: string; largura: number; altura: number; fps: number; planos: PlanoFilme[];
+  /** Quem autorizou o revisor a ver os rostos, e quando. Ausente = rostos cobertos. */
+  rostoLiberado?: string;
+}
 export type AchadoFilme = Omit<Achado, 'porta'> & { porta: 'filme'; id: string; baixa?: Baixa };
 export interface LaudoFilme { versao: 1; filme: string; arquivoSha: string; licoesSha: string; auditadoEm: string; achados: AchadoFilme[]; liberado: boolean; motivo: string | null }
 
@@ -21,7 +24,7 @@ export function conferirFilme(p: PedidoFilme): void {
   if (!p.planos.length || new Set(p.planos.map((x) => x.id)).size !== p.planos.length) throw new Error('filme: sem planos ou com id repetido');
   p.planos.forEach((x, i) => {
     if (!(x.ate > x.de) || (i && Math.abs(x.de - p.planos[i - 1]!.ate) > 1 / p.fps)) throw new Error(`plano ${x.id}: os tempos não fecham`);
-    if (!x.semRosto && !x.cabecas?.length) throw new Error(`plano ${x.id}: diga onde estão as cabeças ou marque semRosto`);
+    if (!p.rostoLiberado && !x.semRosto && !x.cabecas?.length) throw new Error(`plano ${x.id}: diga onde estão as cabeças ou marque semRosto`);
   });
 }
 /** Caixas a cobrir num instante, com folga. Fora do intervalo marcado a cabeça não está na tela. */
@@ -40,10 +43,21 @@ export function instantes(x: PlanoFilme, fps: number, n = 12): number[] {
   return [...new Set(Array.from({ length: m }, (_, i) => Math.round(a + ((b - a) * i) / Math.max(1, m - 1))))];
 }
 
-export function instrucoesFilme(p: PedidoFilme, licoes: Licao[]): string {
-  return `Você é o revisor de um vídeo pronto. Você não o fez. A meta é parecer filmado de verdade, com qualidade de cinema: aqui param os erros que denunciam vídeo feito por IA. As manchas cinzas cobrem rostos por privacidade; não são defeito, e rosto e expressão são conferidos por uma pessoa.
+const ROSTO_COBERTO = 'As manchas cinzas cobrem rostos por privacidade; não são defeito, e rosto e expressão são conferidos por uma pessoa: responda nao_se_aplica ao que depender deles.';
+const ROSTO_ABERTO = 'Os rostos estão à vista, com autorização. Julgue defeito, expressão e se o rosto se mantém de um plano ao outro. Não diga quem é a pessoa nem opine se ela parece com alguém: isso é com ela.';
+/** Volume em dB por quarto de segundo, com os cortes marcados. */
+export function textoSom(niveis: number[], p: PedidoFilme, passo = 0.25): string {
+  const cortes = p.planos.slice(1);
+  return ['# Som medido', '', 'Em dB: perto de -10 é forte; abaixo de -35, quase silêncio. Salto de mais de 15 dB num corte pode soar picado.', '', ...niveis.map((n, i) => {
+    const c = cortes.find((x) => x.de >= i * passo && x.de < (i + 1) * passo);
+    return `${(i * passo).toFixed(2)} s: ${Math.round(n)}${c ? ` (corte para ${c.id})` : ''}`;
+  }), ''].join('\n');
+}
 
-Em planos/, cada folha é um plano, com o segundo do filme escrito em cada quadro. Em bruscos/, o trecho de mudança mais rápida de cada plano, quadro a quadro (24 por segundo). Em cortes/, o último quadro de um plano e o primeiro do seguinte.
+export function instrucoesFilme(p: PedidoFilme, licoes: Licao[]): string {
+  return `Você é o revisor de um vídeo pronto. Você não o fez. A meta é parecer filmado de verdade, com qualidade de cinema: aqui param os erros que denunciam vídeo feito por IA. ${p.rostoLiberado ? ROSTO_ABERTO : ROSTO_COBERTO}
+
+Em planos/, cada folha é um plano, com o segundo do filme escrito em cada quadro. Em bruscos/, o trecho de mudança mais rápida de cada plano, quadro a quadro (24 por segundo). Em cortes/, o último quadro de um plano e o primeiro do seguinte.${p.rostoLiberado ? ' Em rostos.jpg, o rosto de cada plano, ampliado e lado a lado.' : ''} Em som.md, o volume medido a cada quarto de segundo: você não ouve, mas confira se silêncio e pancada caem onde a imagem pede.
 
 Primeiro olhe todas as folhas e escreva em "descricoes" o que se vê em cada alvo, antes de ler a história: nos planos, como cada coisa anda de um quadro ao outro e em quanto tempo; nos cortes, cada diferença. Alvos: ${alvosFilme(p).join(', ')}.
 

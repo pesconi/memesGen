@@ -11,7 +11,7 @@ import { execFileSync } from 'node:child_process';
 import { copyFileSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { alvos, AuditoriaPendente, conferirPedido, deQuadrosJson, emendas, exigirAuditoria, fazerLaudo, lerResposta, PARTES, pares, sha, textoLaudo, type Baixa, type Medida, type Par, type PedidoAuditoria, type Resposta } from '../src/auditor.ts';
-import { AUDITAR_ROTEIRO, COMPARAR_MOVIMENTO, COMPARAR_QUADROS, textoPedido, VER_MOVIMENTO, VER_QUADROS } from '../src/auditor-perguntas.ts';
+import { AUDITAR_ROTEIRO, avisoRosto, COMPARAR_MOVIMENTO, COMPARAR_QUADROS, textoPedido, VER_MOVIMENTO, VER_QUADROS } from '../src/auditor-perguntas.ts';
 import { exigirSemRevisao, lerAvaliacoes, lerLicoes, perguntasLicoes } from '../src/licoes.ts';
 
 const ler = <T>(arq: string) => JSON.parse(readFileSync(arq, 'utf8').replace(/^\uFEFF/, '')) as T;
@@ -44,15 +44,17 @@ function preparar(arq: string, dir: string) {
   const imagens = Object.fromEntries(p.quadros.map((q) => [q.id, sha(readFileSync(q.arquivo))])), a = alvos(p), ps = pares(p), es = emendas(p);
   gravar(join(dir, 'medidas.json'), cobrir(p, dir));
   gravar(join(dir, 'imagens.json'), imagens);
+  // Com autorização, as cópias cobertas (que servem para medir) dão lugar às originais
+  if (p.rostoLiberado) for (const q of p.quadros) execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', q.arquivo, '-frames:v', '1', '-q:v', '2', join(dir, 'cobertos', `${q.id}.jpg`)]);
   for (const q of p.quadros) copyFileSync(join(dir, 'cobertos', `${q.id}.jpg`), join(rev, 'quadros/imagens', `${q.id}.jpg`));
   for (const [pasta, lista] of [['pares', ps], ['emendas', es]] as const) for (const x of lista) ladoALado(dir, x, join(rev, 'movimento', pasta, nomeDe(x)));
   for (const parte of PARTES) gravar(join(rev, parte, 'pedido.md'), textoPedido(p));
   gravar(join(rev, 'roteiro/1-auditar.md'), `${AUDITAR_ROTEIRO}\n\n${perguntasLicoes(licoes, 'roteiro')}\n\nAlvos a descrever: ${a.roteiro.join(', ')}\n`);
-  gravar(join(rev, 'quadros/1-ver.md'), `${VER_QUADROS}\n\nImagens, em imagens/: ${a.quadros.map((x) => `${x}.jpg`).join(', ')}. Alvo = nome sem .jpg.\n`);
+  gravar(join(rev, 'quadros/1-ver.md'), `${avisoRosto(VER_QUADROS, p)}\n\nImagens, em imagens/: ${a.quadros.map((x) => `${x}.jpg`).join(', ')}. Alvo = nome sem .jpg.\n`);
   gravar(join(rev, 'quadros/2-comparar.md'), `${COMPARAR_QUADROS}\n\n${perguntasLicoes(licoes, 'quadros')}\n`);
-  gravar(join(rev, 'movimento/1-ver.md'), `${VER_MOVIMENTO}\n\nImagens e o alvo de cada uma:\n${[...ps.map((x) => `- pares/${nomeDe(x)} = "${x.alvo}"`), ...es.map((x) => `- emendas/${nomeDe(x)} = "${x.alvo}"`)].join('\n')}\n`);
+  gravar(join(rev, 'movimento/1-ver.md'), `${avisoRosto(VER_MOVIMENTO, p)}\n\nImagens e o alvo de cada uma:\n${[...ps.map((x) => `- pares/${nomeDe(x)} = "${x.alvo}"`), ...es.map((x) => `- emendas/${nomeDe(x)} = "${x.alvo}"`)].join('\n')}\n`);
   gravar(join(rev, 'movimento/2-comparar.md'), `${COMPARAR_MOVIMENTO}\n\n${perguntasLicoes(licoes, 'movimento')}\n`);
-  console.log(`${p.quadros.length} quadros cobertos, ${ps.length} pares e ${es.length} emendas em ${rev}.\nAntes de enviar, uma pessoa olha ${join(dir, 'cobertos')}: nenhum rosto à mostra.`);
+  console.log(`${p.quadros.length} quadros cobertos, ${ps.length} pares e ${es.length} emendas em ${rev}.\n${p.rostoLiberado ? `Rostos à vista, autorizados: ${p.rostoLiberado}.` : `Antes de enviar, uma pessoa olha ${join(dir, 'cobertos')}: nenhum rosto à mostra.`}`);
 }
 
 function laudo(arq: string, dir: string, arqBaixas?: string) {
