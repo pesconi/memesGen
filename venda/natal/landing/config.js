@@ -7,7 +7,7 @@
    Preços, vagas e dias de exclusão têm de ser iguais aos de ../parametros.json:
    "node venda/natal/gerar.ts --verificar" confere.
    Não há botão de compra: todos os botões abrem uma conversa, e o
-   pagamento é pedido pelo dono depois da prévia aprovada.
+   pagamento é feito ao confirmar o pedido, antes das fotos (decisão REV3).
    A versão de Portugal está em ../guardado-pt-PT/landing/ e não se publica.
    ============================================================ */
 const CONFIG = {

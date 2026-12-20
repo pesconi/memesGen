@@ -30,7 +30,7 @@ As tabelas completas, com as opções de preço, estão na ficha BR1. Base: cust
 - **Supervisão direta do dono:** nenhum vídeo sai sem ele ver e aprovar.
 - **Um aceite só:** o do cliente nas condições, antes de enviar as fotos e de pagar. Cobre as pessoas, o rosto e os serviços externos de IA (decisão REV2).
 - **Só adultos. A pessoa da foto não fala.**
-- **Prévia antes de pagar, sem sinal.**
+- **Paga ao confirmar o pedido, antes de enviar as fotos, o valor inteiro** (decisão REV3). Prévia para aprovar antes do final; no fim, nota de 1 a 5.
 - **Surpresa:** quem aparece já deu o ok ao cliente. Quem vai ser surpreendido fica fora do vídeo.
 - **7 dias para desistir depois de receber, com devolução total**, nos dois mercados. No Brasil é o que a lei dá (art. 49 do Código de Defesa do Consumidor), e não vale a pena discutir a exceção do "sob medida"; nos Estados Unidos é política nossa, para ter um texto só. Risco: quem desiste fica com o arquivo. Perda por caso: o custo de IA, a taxa e as horas.
 - **Prazo:** até 72 horas depois da aprovação total. **Vagas:** 5 (ficha M1).

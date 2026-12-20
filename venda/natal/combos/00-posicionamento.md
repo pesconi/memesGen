@@ -17,7 +17,7 @@ Na época do Natal, "vídeo" vira "vídeo de Natal" nas duas línguas.
 ## 2. Os três argumentos de valor
 
 1. **É único e é seu.** Os rostos da família, a sua casa e, no Freedom, a sua história.
-2. **É simples para você.** Uma conversa, as fotos e poucas aprovações. Você vê a prévia e só paga se gostar.
+2. **É simples para você.** Uma conversa, as fotos e poucas aprovações. Você aprova a prévia e tem 7 dias para pedir o dinheiro de volta.
 3. **Tem uma pessoa responsável.** Cada parte é feita com a ferramenta de IA mais indicada, e uma pessoa dirige e confere cada vídeo antes de sair.
 
 ## 3. A regra da voz (decisão do dono, 2026-12-18)
@@ -34,15 +34,15 @@ Na época do Natal, "vídeo" vira "vídeo de Natal" nas duas línguas.
 | Concorrente | Preço | O que responder |
 |---|---|---|
 | Vídeo do Papai Noel com nome ou foto (Brasil) | R$ 50 a 68 | é o mesmo vídeo para todo mundo; o nosso tem a sua família dentro da história |
-| Filme de família automático, com IA (Estados Unidos) | US$ 14 a 70 | sai em minutos, sem ninguém conferir; o nosso é dirigido, e você vê a **sua** família na prévia antes de pagar |
+| Filme de família automático, com IA (Estados Unidos) | US$ 14 a 70 | sai em minutos, sem ninguém conferir; o nosso é dirigido, e você vê a **sua** família na prévia antes do vídeo final |
 | Ensaio de Natal em estúdio (Brasil) | R$ 497 a 2.200 | entrega fotos, exige reunir todo mundo no mesmo lugar; a gente trabalha com as fotos que você já tem |
 | O próprio cliente, num aplicativo | centavos a R$ 12 por clipe | um clipe solto; história, tentativas, montagem e conferência ficam por conta dele |
 
-**Atenção:** nos Estados Unidos já há concorrente direto, barato e automático. "Feito com IA" e "prévia antes de pagar" não nos diferenciam lá; o que diferencia é a família reconhecível, a história própria e a pessoa que confere. Isso só se prova com um vídeo-modelo muito bom.
+**Atenção:** nos Estados Unidos já há concorrente direto, barato e automático. "Feito com IA" e "prévia" não nos diferenciam lá; o que diferencia é a família reconhecível, a história própria e a pessoa que confere. Isso só se prova com um vídeo-modelo muito bom.
 
 ## 5. Regras de linguagem
 
-- **Dizer:** "estúdio", "sob medida", "um a um", "várias ferramentas profissionais de inteligência artificial", "uma pessoa acompanha e confere", "prévia antes de pagar", "feito com IA".
+- **Dizer:** "estúdio", "sob medida", "um a um", "várias ferramentas profissionais de inteligência artificial", "uma pessoa acompanha e confere", "prévia para aprovar", "7 dias para pedir o dinheiro de volta", "feito com IA".
 - **Não dizer:** nomes de fornecedores ou modelos de IA (só na lista de privacidade); "qualidade de cinema"; "parecença garantida"; "equipe" (é uma pessoa e um sistema); entrega antes de uma data sem conferir; Pix ou parcelado antes de estar ativo e testado.
 - **Dizer sempre:** que é feito com IA; que só aparecem adultos; que o cliente confirma, no aceite, que cada pessoa autorizou; que as fotos vão a serviços externos de IA e, do nosso lado, são apagadas depois; que a empresa é portuguesa.
 - **pt-BR:** "você", "a gente", "celular", "Papai Noel", "ceia", "presente". **en-US:** "Santa", "gift", "family group chat"; nada de "bespoke" nem grafia britânica.

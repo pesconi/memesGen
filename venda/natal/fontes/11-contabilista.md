@@ -6,7 +6,7 @@
 
 > Olá [NOME DO CONTABILISTA],
 >
-> A {{EMPRESA}} quer vender **vídeos personalizados a particulares que vivem no Brasil** e, em segundo lugar, **nos Estados Unidos** (em Portugal não, por agora). Cada vídeo é feito por medida a partir de fotografias da família, com ferramentas de inteligência artificial; uma pessoa dirige o trabalho, fala com o cliente e confere o resultado. O cliente aprova uma prévia, paga em reais ou em dólares pela Stripe (Pix ou cartão) e recebe um ficheiro por e-mail. Ainda não houve nenhuma venda deste tipo.
+> A {{EMPRESA}} quer vender **vídeos personalizados a particulares que vivem no Brasil** e, em segundo lugar, **nos Estados Unidos** (em Portugal não, por agora). Cada vídeo é feito por medida a partir de fotografias da família, com ferramentas de inteligência artificial; uma pessoa dirige o trabalho, fala com o cliente e confere o resultado. O cliente paga em reais ou em dólares pela Stripe (Pix ou cartão) ao confirmar o pedido, aprova depois uma prévia e recebe um ficheiro por e-mail. Ainda não houve nenhuma venda deste tipo.
 >
 > Preciso de resposta a estas perguntas:
 > 1. **IVA: é 23 % ou não é tributado em Portugal?** O cliente é um particular fora da União Europeia. Encontrei duas informações vinculativas que apontam em sentidos diferentes: a 29063 (dezembro de 2025; vídeos de catálogo descarregados de forma automática: não tributados, artigo 6.º, n.º 9, alínea h) e a 26014 (julho de 2024; havendo intervenção humana, não é serviço eletrónico). O nosso caso parece o segundo, que cai na regra geral dos 23 %. Concorda? Ou dá para enquadrar como cedência de direitos de autor (artigo 6.º, n.º 11, alínea a)?

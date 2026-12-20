@@ -13,7 +13,7 @@
 > - **Plus, [PRICE IN US DOLLARS: BR1]:** Simple plus 2 scenes changed to feel like yours.
 > - **Freedom, [PRICE IN US DOLLARS: BR1]:** a brand-new video written for you, with your approval at every step.
 >
-> **You pay only after you see the preview and approve it.** Payment: [PAYMENT METHODS].
+> **You pay when you confirm the order** ([PAYMENT METHODS]). You see and approve a preview before the final video, and you have 7 days after delivery to get all your money back.
 >
 > **Good to know:** your family appears, reacts and dances, but doesn't speak; any dialogue comes from an invented character. The music is original. Adults only. The video is made with AI and says so.
 >

@@ -7,11 +7,11 @@
 ```
 Reel ou anúncio (um vídeo-modelo, ou os bastidores)
    → página em pt-BR ou en-US (modelo, nível, prazo, condições; avisa que a família não fala)
-      → conversa no WhatsApp ou e-mail: para que data é, declaração do cliente, fotos
-         → envio das fotos
+      → conversa no WhatsApp ou e-mail: para que data é, aceite das condições
+         → paga pelo link e envia as fotos
             → prévia com marca d'água
-               → aprova e paga pelo link
-                  → vídeo final e fatura por e-mail, até 72 h depois da aprovação total
+               → aprova
+                  → vídeo final e pedido de nota de 1 a 5, até 72 h depois da aprovação total
                      → 7 dias para desistir → a família compartilha → outras famílias veem o perfil
 ```
 
@@ -25,14 +25,14 @@ No Brasil a conversa é quase sempre no WhatsApp: ter um número da empresa com 
 
   > ❤️ O vídeo em que a família é a sua
   > Feito sob medida: você escolhe e aprova, a gente cuida de tudo
-  > Feito com IA, conferido por uma pessoa · prévia antes de pagar
+  > Feito com IA, conferido por uma pessoa · 7 dias para pedir o dinheiro de volta
   > 👇 Poucos pedidos por vez
 
 - **Bio (en-US):**
 
   > ❤️ The video starring your own family
   > Custom-made: you choose and approve, we handle everything
-  > Made with AI, checked by a person · preview before you pay
+  > Made with AI, checked by a person · 7-day money-back
   > 👇 Just a few orders at a time
 
 - **Em toda publicação:** ligar a etiqueta de conteúdo de IA e escrever "Feito com IA" ou "Made with AI".
@@ -42,13 +42,13 @@ No Brasil a conversa é quase sempre no WhatsApp: ter um número da empresa com 
 **1. O vídeo-modelo da época.**
 
 > *Dia das Mães (pt-BR):* Ela guarda todas as fotos. Este ano, as fotos se mexem. ❤️
-> Um vídeo curto com os filhos e os netos dela dentro da história. Você manda as fotos, a gente cuida de tudo, e você vê a prévia antes de pagar.
+> Um vídeo curto com os filhos e os netos dela dentro da história. Você manda as fotos, a gente cuida de tudo, e você aprova a prévia antes do vídeo final.
 > Poucos pedidos por vez · link na bio
 > Feito com inteligência artificial. As pessoas deste exemplo não existem.
 > #diadasmaes #presentecriativo #familia
 
 > *Mother's Day (en-US):* She keeps every photo. This year, the photos come to life. ❤️
-> A short video starring her kids and grandkids. Send us the photos, we handle the rest, and you see a preview before you pay.
+> A short video starring her kids and grandkids. Send us the photos, we handle the rest, and you approve a preview before the final video.
 > Just a few orders at a time · link in bio
 > Made with AI. The people in this sample aren't real.
 > #mothersday #mothersdaygift #family
@@ -103,15 +103,15 @@ A C4 aprovou 60 € em 3 dias **para Portugal, no Natal**. **Para o Brasil não 
 
 **Texto A (pt-BR):**
 > Ela já ganhou perfume, flor e panela. ❤️
-> Este ano, dê um vídeo feito com os filhos e os netos, só para ela. Você manda as fotos, a gente cuida de tudo. Você vê a prévia e só paga se gostar.
+> Este ano, dê um vídeo feito com os filhos e os netos, só para ela. Você manda as fotos, a gente cuida de tudo. Você aprova a prévia e tem 7 dias para pedir o dinheiro de volta.
 > Feito com IA.
 
 **Texto B (pt-BR, bastidores):**
-> Isso não sai de um botão. Um vídeo com a sua família, feito cena a cena por um estúdio. Você vê a prévia e só paga se gostar. Feito com IA.
+> Isso não sai de um botão. Um vídeo com a sua família, feito cena a cena por um estúdio. Você aprova a prévia e tem 7 dias para pedir o dinheiro de volta. Feito com IA.
 
 **Text C (en-US):**
 > She has enough mugs. ❤️
-> This Mother's Day, give her a video starring her kids and grandkids. Send us the photos, we handle the rest. See a preview first and pay only if you love it.
+> This Mother's Day, give her a video starring her kids and grandkids. Send us the photos, we handle the rest. You approve a preview, with 7 days to get your money back.
 > Made with AI.
 
 **A mãe não aparece no modelo de Dia das Mães:** quem aparece tem de autorizar antes, e acabaria a surpresa. Filhos e netos, só adultos. Nenhum texto fala com crianças. Nenhum promete entrega numa data. Nenhum mostra nem sugere que a família fala.

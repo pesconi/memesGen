@@ -9,7 +9,7 @@ Adapte o tom. Os números vêm dos parâmetros. Em pt-BR primeiro; no fim, as ma
 > Quem aparece precisa ter dado o ok a você antes. Se é surpresa, o melhor é fazer com os filhos e os netos adultos, dedicado a ela: ela só descobre quando assistir.
 
 ## "Quanto custa?"
-> Simples [PREÇO EM REAIS: FICHA BR1], Moderado [PREÇO EM REAIS: FICHA BR1], Freedom [PREÇO EM REAIS: FICHA BR1]. Você só paga depois de ver a prévia e aprovar.
+> Simples [PREÇO EM REAIS: FICHA BR1], Moderado [PREÇO EM REAIS: FICHA BR1], Freedom [PREÇO EM REAIS: FICHA BR1]. O pagamento é ao confirmar o pedido. Você aprova uma prévia antes do final e tem 7 dias depois de receber para pedir tudo de volta.
 
 ## "Dá para pagar no Pix? Dá para parcelar?"
 > Formas de pagamento hoje: [FORMAS DE PAGAMENTO]. Parcelado, por enquanto, a gente não tem.
@@ -20,7 +20,7 @@ Adapte o tom. Os números vêm dos parâmetros. Em pt-BR primeiro; no fim, as ma
 > Porque a empresa que vende fica em Portugal, e o banco cobra o imposto de compra internacional. Esse valor é do governo, não nosso.
 
 ## "Achei vídeo do Papai Noel por bem menos"
-> Esses são ótimos para o que fazem: o mesmo vídeo para todo mundo, com o nome ou a foto trocados. O nosso põe os rostos da sua família dentro da história, é feito um a um e conferido por uma pessoa. Você vê a prévia e só paga se achar que vale.
+> Esses são ótimos para o que fazem: o mesmo vídeo para todo mundo, com o nome ou a foto trocados. O nosso põe os rostos da sua família dentro da história, é feito um a um e conferido por uma pessoa. Você aprova a prévia antes do vídeo final.
 
 ## "Tem criança na foto" / "E os meus filhos?"
 > Por enquanto só consigo fazer vídeos com adultos. Uma foto só dos adultos serve. O primeiro nome das crianças pode ir escrito no cartão final.
@@ -32,7 +32,7 @@ Adapte o tom. Os números vêm dos parâmetros. Em pt-BR primeiro; no fim, as ma
 > A música é sempre original, por causa dos direitos autorais. Quando você postar, pode escolher o áudio que quiser na própria rede.
 
 ## "Isso não se faz num aplicativo de IA?"
-> Um clipe solto, sim. Um vídeo com várias cenas, uma história, música e acabamento pede várias ferramentas, muitas tentativas e alguém que confira tudo. É esse trabalho que eu faço: você manda as fotos e só paga se gostar da prévia.
+> Um clipe solto, sim. Um vídeo com várias cenas, uma história, música e acabamento pede várias ferramentas, muitas tentativas e alguém que confira tudo. É esse trabalho que eu faço: você manda as fotos e aprova.
 
 ## "As minhas fotos ficam guardadas?"
 > Uso só para fazer o seu vídeo. Para isso, envio a serviços externos de inteligência artificial (a lista vai no aviso de privacidade); cada um tem as suas regras, que eu não controlo. Do meu lado, apago em até 30 dias depois da entrega.
@@ -49,10 +49,10 @@ Adapte o tom. Os números vêm dos parâmetros. Em pt-BR primeiro; no fim, as ma
 > Anyone made from a photo appears, reacts and dances, but doesn't speak. We don't have their voice, and a made-up one would break the spell. If the story needs a line, an invented character says it, or it appears on screen.
 
 **"How much is it?"**
-> Simple [PRICE IN US DOLLARS: BR1], Plus [PRICE IN US DOLLARS: BR1], Freedom [PRICE IN US DOLLARS: BR1]. You pay only after you've seen the preview and approved it.
+> Simple [PRICE IN US DOLLARS: BR1], Plus [PRICE IN US DOLLARS: BR1], Freedom [PRICE IN US DOLLARS: BR1]. You pay when you confirm the order. You approve a preview before the final video, and you have 7 days after delivery to get all your money back.
 
 **"I've seen AI family videos for a lot less."**
-> Those are made automatically in a few minutes. Ours is made one at a time, with a person directing and checking every scene, and you see your own family in the preview before you pay anything.
+> Those are made automatically in a few minutes. Ours is made one at a time, with a person directing and checking every scene, and you see your own family in a preview before the final video.
 
 **"What happens to my photos?"**
 > I use them only for your video. To make it, they go to outside AI services (listed in the privacy notice), each with its own rules that I don't control. On my side, I delete them within 30 days of delivery.

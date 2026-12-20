@@ -149,7 +149,9 @@ Os **5 primeiros pedidos, de conhecidos**, passam pela fase 2. É neles que se m
 
 ### 3.7 Decisão que é do dono: quando o cliente paga
 
-A regra de hoje é "paga depois da prévia, sem sinal". A palavra "prévia" agora pode ser duas coisas com custos bem diferentes:
+**Decidida em 2026-12-20 (REV3): o cliente paga tudo ao confirmar o pedido, antes de enviar as fotos.** As opções abaixo ficam como histórico.
+
+A regra era "paga depois da prévia, sem sinal". A palavra "prévia" agora pode ser duas coisas com custos bem diferentes:
 
 | Opção | O que o estúdio arrisca por desistência | Para o cliente |
 |---|---|---|
@@ -157,7 +159,6 @@ A regra de hoje é "paga depois da prévia, sem sinal". A palavra "prévia" agor
 | B. Paga depois do filme pronto | cerca de 9 a 13 US$ (cálculo) | risco zero, mas cada desistência leva o lucro de outra venda |
 | C. Paga um sinal antes de começar | quase nada | mais difícil de convencer, porque a marca é nova |
 
-Não bloqueia as fases 1 e 2. Precisa estar decidida antes da fase 4 e, se for a A, a página de venda muda o texto de "prévia".
 
 ---
 

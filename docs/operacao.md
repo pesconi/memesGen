@@ -19,7 +19,7 @@ Versão 1, 2026-12-18. Complementa o [plano comercial](comercial.md) (oferta, me
 5. **Com os preços atuais, um PC rende pouco:** cerca de 11 € por hora de placa no pacote Surpresa em Portugal e cerca de 6 € no Brasil. O anúncio pago só se paga em Portugal e nos pacotes de maior valor.
 6. **A primeira venda sugere um produto novo, "Dança":** grupo de até 6 pessoas dançando a partir de uma foto, sem fala. É mais rápido de fazer (sem fala, sem autorização de voz) e mais fácil de compartilhar. Só entra em venda depois de o dono aprovar um vídeo de dança pronto.
 7. **Agenda:** o cliente escolhe a semana de entrega; cada semana tem um limite de pontos. A data prometida é calculada pela fila e pelo tipo de vídeo, com folga. O relógio para enquanto se espera o cliente.
-8. **Pagamento:** sinal de 50 % para reservar a vaga, restante depois da prévia aprovada. Se o estúdio perder a data, o cliente escolhe entre esperar com 20 % de desconto ou receber tudo de volta.
+8. **Pagamento:** tudo ao confirmar o pedido, antes das fotos (decisão REV3). Se o estúdio perder a data, o cliente escolhe entre esperar com 20 % devolvidos ou receber tudo de volta.
 9. **Página do pedido:** um link privado mostra a etapa, a data prometida e o que está à espera do cliente, com botão de aprovar e um campo único de ajustes.
 10. **Fotos:** vale um só aceite, o do cliente nas condições (decisão REV2). As fotos vão a serviços externos de IA. Passam por um armazenamento de envio por até 24 h, e as prévias e o vídeo final ficam num link privado por até 7 dias. Tudo é apagado 30 dias depois da entrega.
 11. **Surpresa é para quem assiste, nunca para quem aparece.** Quem aparece já deu o ok ao cliente, que o confirma no aceite.
@@ -73,7 +73,7 @@ Outros fatos medidos que limitam o ritmo:
 - **Prioridade do PC:** desde 2026-12-18 este projeto tem prioridade total; o youtubeGen não bloqueia mais as gerações (decisão do dono, em `decisoes.md`). O que limita agora é a RAM (32 GB; nas tomadas da primeira encomenda a RAM livre chegou a 2,9 GB), o uso normal do PC e o tempo de pessoa.
 - A conferência automática não vê rosto trocado nem boca deformada. Esse olhar exige uma sessão do Claude aberta ou uma pessoa (D9). **Sem isso, não há produção com fala.** A sessão do Claude é um serviço externo: recortes de rosto saem do PC, e a assinatura é para uso individual, não para serviço a clientes (`viabilidade.md`, parte sobre pessoas, leis e plataformas). Desde 2026-12-20 o revisor de IA confere os rostos também nos pedidos de clientes (decisão REV1, em `decisoes.md`). O limite semanal da assinatura já chegou a 96 % uma vez e também é um teto.
 - A geração noturna com pessoas reais exige o ok do dono a cada vez (decisão D1). À noite, sem ninguém conferindo, cada fala gasta as 3 tentativas, não a média de 1,4.
-- A ampliação pode mudar o rosto (na A7a a pele ficou exagerada num close). Por isso a prévia inclui 2 a 3 segundos já ampliados, para o cliente ver a cara final antes de pagar.
+- A ampliação pode mudar o rosto (na A7a a pele ficou exagerada num close). Por isso a prévia inclui 2 a 3 segundos já ampliados, para o cliente ver a cara final antes de aprovar.
 
 ### 2.2 Quanto custa cada tipo de vídeo (conta nossa, a partir da tabela acima)
 
@@ -152,7 +152,7 @@ Em ordem, da primeira medida à última:
 ### 3.1 Como o cliente vê
 
 - Na landing page: "Próxima entrega disponível: **sexta, 15 de janeiro**" e as semanas seguintes com "vagas: 2 de 3".
-- Ele escolhe o pacote e a **semana de entrega**, paga o sinal e a vaga fica reservada.
+- Ele escolhe o pacote e a **semana de entrega**, paga e a vaga fica reservada.
 - A **data exata** é confirmada quando aceite e fotos estiverem completos, porque o relógio só começa aí.
 
 Vende-se a **semana de entrega**, não dia e hora. O trabalho de um pedido espalha-se por vários dias e depende das respostas do cliente; uma promessa por hora seria quebrada. A agenda reserva os pontos na semana da entrega e guarda folga para os pedidos que deslizam de uma semana para a outra.
@@ -170,7 +170,7 @@ data prometida = dia em que aceite e fotos ficaram completos
 - **Pontos por dia de trabalho:** 25 por semana para começar, cerca de 4 por dia (segunda a sábado). O valor é um ajuste, não código: sobe com a medição (E1).
 - **Fila à frente:** soma dos pontos dos pedidos já reservados com data anterior. A fila do projeto (`src/fila.ts`, `docs/fila.md`) já guarda pedidos e cenas e garante uma geração por vez; a agenda é uma camada acima dela.
 - **O relógio para** em toda etapa que espera o cliente (seção 5.2) e volta quando ele responde. A página do pedido mostra isso ("à sua espera desde terça").
-- **Reserva vence:** sem fotos em 72 h depois do sinal, a vaga volta para a agenda; o pedido continua válido e pega a próxima semana livre.
+- **Reserva vence:** sem fotos em 72 h depois do pagamento, a vaga volta para a agenda; o pedido continua válido e pega a próxima semana livre.
 
 Exemplo: Surpresa (5 pontos) com 6 pontos na fila. (6 + 5) / 4 = 2,8 dias de trabalho; com folga de 50 %, 4,1; promete-se o fim do 5.º dia de trabalho. Com a semana cheia (25 pontos à frente), são 11 a 12 dias. **A data que vale é sempre a que a agenda mostra na hora da compra**, não um prazo fixo de tabela.
 
@@ -210,43 +210,36 @@ Os prazos contam a partir de aceite e fotos completos e não incluem o tempo em 
 
 ## 4. Pagamento e confiança enquanto o cliente espera
 
-O plano comercial já define: sinal de 50 %, prévia com marca d'água, restante na aprovação, meios sem estorno primeiro (seções 2 e 3 de lá). Esta seção fecha o que faltava.
+**Regra em vigor (decisão REV3, 2026-12-20):** valor inteiro ao confirmar o pedido, antes de o cliente enviar as fotos. Sem sinal e sem reserva no cartão. Substitui a ficha F14 e a regra "paga depois da prévia".
 
-### 4.1 O dinheiro em cada etapa (recomendação; ficha F14)
+### 4.1 O dinheiro em cada etapa
 
 | Momento | O que o cliente paga | Se desistir aqui |
 |---|---|---|
-| Reserva da vaga | **Sinal de 50 %** (Postal: 100 %) | — |
-| Até aprovar o roteiro | — | **Devolve tudo** |
-| Roteiro aprovado, antes da prévia | — | Sinal fica com o estúdio (o trabalho começou). Regra a confirmar com o advogado; a alternativa mais segura é reter só a parte do trabalho já feito |
-| Rostos não ficaram parecidos nos quadros parados, depois de 1 ajuste | — | **Devolve tudo** (falha do estúdio, descoberta cedo e barata) |
-| Prévia aprovada | **Restante 50 %** | — |
-| Pagamento final feito | — | Recebe o arquivo final na data prometida (a ampliação leva 2 a 6 h de placa e entra na fila) |
-| Sem resposta do cliente por 14 dias | — | Pedido encerra, sinal fica, fotos apagadas |
+| Confirma o pedido e aceita as condições | **Tudo** | — |
+| Antes de receber o vídeo | — | **Devolve tudo** |
+| Rostos não ficaram parecidos depois de 1 ajuste | — | **Devolve tudo** (falha do estúdio) |
+| Até 7 dias depois de receber | — | **Devolve tudo** |
+| Depois da entrega | — | Dá nota de 1 a 5; nota até 3 vira lição (`docs/metodo-estudio.md`) |
+
+Cada devolução custa ao estúdio a IA já usada e a taxa do pagamento, que não volta. Rever a regra com 20 pedidos.
 
 ### 4.2 Se o estúdio atrasar
 
 - **Aviso antes, não depois:** o sistema acusa data em risco com 1 dia de antecedência e o cliente é avisado com a nova data.
-- **O cliente escolhe:** esperar, com **20 % de desconto no restante**, ou **receber tudo de volta**.
+- **O cliente escolhe:** esperar, com **20 % devolvidos**, ou **receber tudo de volta**.
 - **Expresso** (quando existir): dinheiro de volta se passar de 48 h, sem discussão. Quem faz o reembolso é o dono; o sistema só avisa.
 - **Presente com data** (aniversário, Natal): se o vídeo não chegar até a data do evento informada no pedido, devolução total, desde que a agenda tenha aceitado essa data na compra e o cliente tenha respondido a cada aprovação em 48 h.
 
 A devolução total em caso de atraso já estava no plano comercial; fica mantida porque é a âncora de confiança. O que protege o estúdio é prometer datas folgadas (seção 3.2), não uma garantia fraca.
 
-### 4.3 Por que 50 % + 50 % e não tudo adiantado
+### 4.3 Por que tudo adiantado
 
-| | Sinal + restante | Tudo adiantado, com garantia |
-|---|---|---|
-| Confiança de quem nunca ouviu falar do estúdio | **Alta** | Média |
-| Risco de o cliente sumir depois da prévia | Existe (fica com a prévia com marca d'água; o estúdio fica com o sinal) | Não existe |
-| Taxas | Duas cobranças (a parte fixa da taxa conta duas vezes) | Uma |
-| Reembolso | Menor valor a devolver | Devolve mais, e **a taxa do pagamento não volta** (Stripe, 2026-12-18) |
-
-**Recomendação:** sinal + restante no lançamento, quando ninguém conhece a marca. Tudo adiantado só no Postal e no Expresso. Rever com 20 pedidos: se quase ninguém sumir e houver depoimentos, oferecer "pague tudo agora e ganhe 5 %".
+O cliente que some não leva o custo da IA com ele, e há uma cobrança só. O preço disso é pedir confiança a quem não conhece a marca: a prévia, a devolução e as notas de outros clientes respondem a isso.
 
 ### 4.4 Como cobrar na prática
 
-- **Dois links de pagamento por pedido** (sinal e restante). É o que funciona em todos os meios.
+- **Um link de pagamento por pedido.** Funciona em todos os meios.
 - **Não usar "reservar no cartão e capturar depois":** a reserva vale cerca de 7 dias e só existe para cartão; MB WAY, Multibanco e Pix não permitem (documentação do Stripe, 2026-12-18).
 - **Aceitação dos termos por clique** no checkout, como no plano comercial (seção 10.4 de lá). O checkout do Stripe tem a caixa de termos e até 3 campos personalizados.
 - **Confirmação de pagamento:** o PC consulta o Stripe de tempos em tempos e marca o pedido como pago. Uma página estática sozinha não confirma pagamento com segurança.
@@ -255,7 +248,7 @@ A devolução total em caso de atraso já estava no plano comercial; fica mantid
 
 ### 4.5 O que mostrar para dar confiança antes de pagar
 
-- A promessa em uma linha, na landing page e no checkout: **"Você vê o vídeo antes de pagar a segunda metade. Se não entregarmos na data, devolvemos tudo."**
+- A promessa em uma linha, na landing page e no checkout: **"Você aprova a prévia e tem 7 dias para pedir o dinheiro de volta. Se não entregarmos na data, devolvemos tudo."**
 - As regras de reembolso da tabela 4.1, inteiras, a um toque de distância.
 - Quem faz: nome, cidade, contato, livro de reclamações (obrigatório em site de venda em Portugal).
 - A página do pedido (seção 5): quem espera vendo o andamento reclama menos do que quem espera no escuro.
@@ -270,7 +263,7 @@ Um link privado por pedido (endereço longo e impossível de adivinhar, fora de 
 
 - **A etapa atual** numa linha do tempo de 7 passos.
 - **A data prometida** e se o relógio está correndo ou parado à espera do cliente.
-- **O que falta do cliente agora**, com um botão: mandar fotos, aprovar o roteiro, aprovar os quadros, aprovar a prévia, pagar o restante.
+- **O que falta do cliente agora**, com um botão: mandar fotos, aprovar o roteiro, aprovar os quadros, aprovar a prévia, dar a nota.
 - **O material da etapa:** o texto do roteiro, as imagens paradas, a prévia com marca d'água.
 - **Um campo único de ajustes** por etapa (seção 5.3).
 - **Depois da entrega:** o link de download com validade e a data em que as fotos serão apagadas.
@@ -281,13 +274,13 @@ Não mostra: dados de outras pessoas além do primeiro nome, fotos originais, ne
 
 | # | Etapa | Quem age | Custo de placa | Relógio |
 |---|---|---|---|---|
-| 1 | Reserva e sinal | Cliente | 0 | parado |
-| 2 | Aceite das condições e fotos | Cliente | 0 | parado |
+| 1 | Aceite das condições e pagamento | Cliente | 0 | parado |
+| 2 | Fotos | Cliente | 0 | parado |
 | 3 | **Roteiro** (texto: cenas, falas, roupa, trilha) | Estúdio escreve em 1 dia; cliente aprova | 0 | corre; para na aprovação |
 | 4 | **Quadros parados** (uma imagem por cena, já com os rostos) | Estúdio gera; cliente aprova | ~10 min | corre; para na aprovação |
 | 5 | **Prévia em movimento** (baixa resolução, marca d'água, com 2 a 3 s já ampliados para mostrar a cara final) | Estúdio gera e confere; cliente aprova | 1 a 3 h | corre; para na aprovação |
-| 6 | Pagamento do restante | Cliente | 0 | parado |
-| 7 | Ampliação, acabamento e entrega | Estúdio | 2 a 6 h | corre |
+| 6 | Ampliação, acabamento e entrega | Estúdio | 2 a 6 h | corre |
+| 7 | Nota de 1 a 5 | Cliente | 0 | parado |
 
 **Cada aprovação tem prazo de 48 h.** Sem resposta, o sistema lembra uma vez; a data prometida desliza o mesmo número de dias, e a página avisa. Cliente apressado pode aprovar na hora.
 
@@ -364,7 +357,7 @@ A base já existe: o registro de consentimento (`src/consentimento.ts`, `docs/co
 
 - **Por que não o WhatsApp como canal definitivo:** comprime as fotos (pior semelhança), deixa cópias nas conversas e nos backups dos dois lados, e não dá para provar o apagamento. Serve para conversar; as fotos entram pela página do pedido.
 - **Hospedagem do link e do recebimento:** candidato técnico é um armazenamento com região na UE e links assinados de validade curta (Cloudflare R2: jurisdição UE, 10 GB grátis, link válido por no máximo 7 dias; fonte: documentação, 2026-12-18). O arquivo fica lá só o tempo de baixar. Isso muda a frase de venda para "**as fotos são processadas só no nosso computador**"; não prometer "nunca tocam a nuvem" se o envio passar por um serviço de armazenamento. Criar a conta é ação do dono (ficha F17).
-- **Revogação:** qualquer pessoa pode retirar a autorização a qualquer momento. O sistema já apaga fotos e cenas derivadas e lista os vídeos a remover (`revogar`). Antes da entrega, o pedido para e o comprador é avisado; o sinal é devolvido se o vídeo ficar inviável.
+- **Revogação:** qualquer pessoa pode retirar a autorização a qualquer momento. O sistema já apaga fotos e cenas derivadas e lista os vídeos a remover (`revogar`). Antes da entrega, o pedido para e o comprador é avisado; o valor é devolvido se o vídeo ficar inviável.
 - **Papéis que faltam antes de receber fotos de clientes:** política de privacidade, o aviso que cada pessoa retratada recebe, e o contrato de tratamento de dados com o fornecedor do armazenamento (entrega E2b). A frase única de venda passa a ser: "As fotos são processadas no nosso computador. Passam por um envio protegido e são apagadas de lá em 24 horas."
 - **Cópia de segurança:** as fotos não têm. O registro das autorizações precisa de uma cópia cifrada, senão um disco avariado apaga a prova.
 
@@ -444,7 +437,7 @@ Todas exigem conta criada pelo dono. Nenhuma sessão cria conta, assina ou paga.
 | Semelhança do rosto de pessoa real ainda não foi aprovada (entrega B2) | O produto central pode não convencer | Etapa dos quadros com devolução total; não anunciar antes da B2 |
 | Dono doente, em viagem ou PC quebrado | Todos os prazos caem | Agenda com botão "pausar vendas"; devolução total; não aceitar mais de 2 semanas de fila |
 | Semana de pico (Natal, Dia das Mães) | Pedidos de sobra e atraso em cadeia | Encerrar a agenda da data com antecedência (2.5) |
-| Uma pessoa retira a autorização no meio | Vídeo refeito ou cancelado | A pessoa sai do vídeo; sinal devolvido se ele ficar inviável |
+| Uma pessoa retira a autorização no meio | Vídeo refeito ou cancelado | A pessoa sai do vídeo; valor devolvido se ele ficar inviável |
 | Cliente publica sem o aviso de IA | Perda de alcance, queixa | Selo dentro do vídeo; termo de serviço |
 | Conta de anúncios bloqueada por conteúdo de IA com pessoas | Sem tráfego pago | Demonstrações só com personagens inventados ou clientes com autorização de divulgação; rótulo de IA sempre |
 | A conferência de rostos por sessão do Claude manda recortes de rosto para fora do PC e depende do limite da assinatura | Contradiz a promessa de privacidade; pode parar a produção | Olho do dono como padrão; ficha F19 |

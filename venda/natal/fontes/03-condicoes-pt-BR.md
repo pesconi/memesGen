@@ -21,24 +21,26 @@
 - **Moderado, {{MODERADO_BR}}:** o Simples mais 2 cenas mudadas.
 - **Freedom, {{FREEDOM_BR}}:** um vídeo novo de até {{SEGUNDOS}} segundos, com 2 rodadas de mudanças no roteiro, 1 nos quadros e 1 nas cenas.
 - Os preços são em reais e são o que nós cobramos. **Com cartão emitido no Brasil, o seu banco pode somar o IOF de compra internacional** (hoje 3,5 %), porque a empresa fica em Portugal. No extrato pode aparecer o nome da empresa de pagamentos, e não o nosso. Você recebe uma fatura portuguesa, que não é nota fiscal brasileira.
-- Pagamento: {{PAGAMENTO_BR}}, **só depois de você aprovar a prévia**. Antes de pagar, você recebe um resumo do pedido para conferir e corrigir. Mudanças além das incluídas são orçadas antes.
+- Pagamento: {{PAGAMENTO_BR}}, **ao confirmar o pedido, antes de enviar as fotos**. Antes de pagar, você recebe um resumo do pedido para conferir e corrigir. Mudanças além das incluídas são orçadas antes.
 
 ## 4. Prazo
 
-1. **Pedido completo:** o aceite destas condições (seção 8) e as fotos.
+1. **Pedido completo:** o aceite destas condições (seção 8), o pagamento e as fotos.
 2. **Prévia** com marca d'água, para você aprovar ou pedir as mudanças incluídas no nível.
 3. **Entrega** do vídeo final em até {{HORAS_ENTREGA}} horas depois da sua aprovação total. O tempo que você demorar para responder não conta. A data prevista é dita antes de começar.
-4. **Se não cumprirmos o prazo combinado:** você desiste sem pagar ou, se já pagou, recebe tudo de volta.
-5. **O resultado exato não pode ser prometido**, porque o vídeo é gerado por IA. Se a prévia não te agradar, você não paga.
+4. **Se não cumprirmos o prazo combinado:** você pode desistir e recebe tudo de volta.
+5. **O resultado exato não pode ser prometido**, porque o vídeo é gerado por IA. Se um rosto não ficar parecido nem depois de um ajuste, devolvemos todo o valor.
 6. Podemos recusar um pedido se houver menores ou se o uso for ilegal ou ofensivo.
 
 ## 5. Direito de desistir
 
-- Até pagar, você pode desistir a qualquer momento, sem custo.
+- Antes de receber o vídeo, você pode desistir a qualquer momento e recebe tudo de volta.
 - **Depois de receber o vídeo, você tem {{DIAS_ARREPENDIMENTO}} dias para se arrepender** e receber de volta todo o valor que nos pagou, sem explicar. Basta escrever para {{EMAIL}} ou para a mesma conversa do pedido. Se desistir, pedimos que apague o vídeo.
 - Depois disso, se o vídeo tiver defeito (não abre, é diferente da prévia aprovada), corrigimos ou devolvemos o valor.
 
-Ao aprovar a prévia, pedimos que você confirme por escrito: *"Aprovo a prévia e peço que o vídeo final seja entregue logo depois do pagamento."* Essa frase não tira o seu direito aos {{DIAS_ARREPENDIMENTO}} dias.
+Ao aprovar a prévia, pedimos que você confirme por escrito: *"Aprovo a prévia e peço que o vídeo final seja entregue logo."* Essa frase não tira o seu direito aos {{DIAS_ARREPENDIMENTO}} dias.
+
+**A sua avaliação:** depois da entrega, pedimos uma nota de 1 a 5 e, se quiser, o que incomodou. É opcional, serve para melhorar o nosso trabalho e não muda os seus direitos. Só publicamos o que você escrever se você autorizar.
 
 ## 6. As pessoas que aparecem
 

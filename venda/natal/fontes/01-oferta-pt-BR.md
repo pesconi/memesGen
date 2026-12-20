@@ -13,7 +13,7 @@
 > - **Moderado, {{MODERADO_BR}}:** o Simples mais 2 cenas mudadas para ficar com a sua cara.
 > - **Freedom, {{FREEDOM_BR}}:** um vídeo novo, escrito para vocês, com a sua aprovação em cada etapa.
 >
-> **Você só paga depois de ver a prévia e aprovar.** Pagamento: {{PAGAMENTO_BR}}.
+> **O pagamento é feito ao confirmar o pedido** ({{PAGAMENTO_BR}}). Você vê e aprova uma prévia antes do vídeo final, e tem {{DIAS_ARREPENDIMENTO}} dias depois de receber para pedir tudo de volta.
 >
 > **Para você saber antes:** a sua família aparece, reage e dança, mas não fala; quando tem fala, é de um personagem inventado. A música é original. Só aparecem adultos. O vídeo é feito com IA e leva um aviso dizendo isso.
 >
