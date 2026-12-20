@@ -93,8 +93,9 @@
   "erro": "A luz, a sombra e o paredão mudavam de um plano para o outro sem explicação.",
   "causa": "Cada imagem foi feita sozinha, e a comparação olhou só o par vizinho.",
   "regra": "Luz, sombra, machucado, sujeira, roupa, pose, mãos, objetos soltos e estado do chão passam de um plano ao outro.",
-  "pergunta": "Em cada corte, e também entre planos distantes do mesmo lugar, compare um por um: direção e cor da luz, sombra, machucados, sujeira e rasgos, pose e mãos, capa, pedras e objetos no chão, fumaça ao fundo. O que mudou sem que nada tenha causado?",
+  "pergunta": "Em cada corte, e também entre planos distantes do mesmo lugar, compare um por um: direção e cor da luz, sombra, machucados, sujeira e rasgos, pose e mãos, capa, pedras e objetos no chão, fumaça ao fundo. O que mudou sem que nada tenha causado? Meça a pose em cada corte: ângulo da cabeça, do tronco e para onde o corpo aponta, e a expressão do rosto. Se mudou mais do que um movimento natural faria naquele instante, é defeito, mesmo com enquadramento diferente.",
   "onde": [
+   "quadros",
    "movimento",
    "filme"
   ],
@@ -138,6 +139,36 @@
   "pergunta": "Com os rostos à vista: em algum quadro há olho torto, dentes ou boca errados, bochecha inchada, pele de plástico ou traço que escorre? O rosto, o cabelo, a barba e cada machucado são os mesmos em todos os planos? A expressão é a que a história pede naquele momento?",
   "onde": [
    "quadros",
+   "filme"
+  ],
+  "ativa": true
+ },
+ {
+  "id": "sombra-tem-dono",
+  "revisada": "2026-12-20",
+  "origem": "dono",
+  "erro": "Uma sombra cobria a pessoa e ia embora sozinha, com a coisa que a fazia parada à vista.",
+  "causa": "A sombra foi pedida como efeito de luz, sem ligar a posição do sol, o tamanho da coisa e o movimento dela.",
+  "regra": "Sombra só chega, muda ou sai quando a luz ou a coisa que a faz se move à vista, no mesmo ritmo.",
+  "pergunta": "Para cada sombra ou mudança de luz: o que a faz, onde está o sol, e o tamanho e a posição da coisa permitem essa sombra ali? Se a sombra se moveu ou sumiu, o que se moveu junto? Se o sol aparece no quadro, ele alcança a pessoa?",
+  "onde": [
+   "roteiro",
+   "quadros",
+   "movimento",
+   "filme"
+  ],
+  "ativa": true
+ },
+ {
+  "id": "liquido-tem-peso",
+  "revisada": "2026-12-20",
+  "origem": "dono",
+  "erro": "A gota de suor pedida virou um fio comprido saindo do nariz.",
+  "causa": "A IA estica gotas pequenas em fios, e as folhas da revisão mostravam a pessoa pequena demais para notar.",
+  "regra": "Não se pede gota, lágrima, baba ou sangue caindo; suor fica parado na pele.",
+  "pergunta": "O texto pede líquido caindo do rosto ou do corpo? No vídeo, há algum fio, risco ou gota ligado ao nariz, à boca, aos olhos ou à pele, mesmo por poucos quadros?",
+  "onde": [
+   "movimento",
    "filme"
   ],
   "ativa": true
