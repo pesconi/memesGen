@@ -9,10 +9,10 @@ import { IMAGENS, gastoTotal, gerar, lote } from './video-pago.ts';
 
 const BASE = 'cenas/heroi-estudio';
 /** Aprovado pelo dono em 2026-12-19: "Pode, até US$ 2,80"; mais 0,24 para os punhos, dentro de "Pode, até US$ 1,40"; mais até 0,40 de "Pode, até US$ 4,50"; mais até 0,96 da versão 3 (total de 3,70 aprovado em 2026-12-20). Só imagens. */
-export const PROD = { livro: `${BASE}/gastos-imagens.jsonl`, teto: 4.16, video: [] as string[], modelosVideo: [] as string[] };
+export const PROD = { livro: `${BASE}/gastos-imagens.jsonl`, teto: 4.48, video: [] as string[], modelosVideo: [] as string[] };
 /** Teste de vídeo: "Pode, até US$ 1,40" (2026-12-19), menos 0,24 das imagens dos punhos; mais 0,94 para o plano 6 com 6 s, que ele pediu mais lento e com a capa viva; mais 4,08 de "Pode, até US$ 4,50" (7 planos e uma repetição); mais até 2,74 da versão 3, a última, só depois de o dono ver as imagens. */
 export const TESTE = {
-  livro: `${BASE}/gastos-video.jsonl`, teto: 8.39, video: /^p[1-9]$/, modelosVideo: ['kling4'],
+  livro: `${BASE}/gastos-video.jsonl`, teto: 8.07, video: /^p[1-9]$/, modelosVideo: ['kling4'],
   auditoria: { pedido: 'projetos/heroi-estudio/pedido.json', laudo: `${BASE}/auditoria/laudo.json` },
 };
 interface Quadro { id: string; refs: string[]; texto: string }

@@ -1,7 +1,7 @@
 {
- "pedido": "O ponto sem volta: filme inteiro, 9 planos",
- "historia": "Um herói exausto e machucado está caído. A sombra de uma coluna de fumaça o cobre por um momento. Ele se levanta e vemos a ameaça ao longe: a coluna de fumaça com brilho vermelho e algo gigantesco dentro. Ele bufa e decide. Ele se concentra, e a força dele distorce a gravidade em volta: por causa disso as pedras sobem. Os olhos se abrem, sem volta. Ele dispara, o chão cede com a pressão, e ele voa para a ameaça.",
- "comum": "Vertical, filmado de verdade, tempo real, corte seco entre planos, câmera parada em todos. Uma geração por plano, com os quadros dados como começo, meio e fim. Sol baixo da esquerda da tela. Traje carvão e bronze com rasgos, luvas sem dedos, capa ocre presa aos dois ombros. Corte na sobrancelha e arranhão na maçã do rosto, do lado perto da câmera. Ninguém fala. A câmera virada para ele (1, 2, 4 a 8) mostra o paredão claro; a virada para a ameaça (3 e 9) é o lado oposto da pedreira, contra o sol nascente. A sombra do plano 2 passa: no 4 ele está de novo no sol. Os planos 4 e 6 já foram gerados e aprovados; estão aqui para conferir a continuidade.",
+ "pedido": "O ponto sem volta: versão 3, 8 planos",
+ "historia": "Um herói exausto e machucado está caído. A fumaça de uma ameaça gigantesca passa na frente do sol e a sombra dela o cobre. Ele se levanta e vemos a ameaça ao longe: uma massa enorme de fumaça com brilho vermelho. Quando a fumaça se desloca, o sol volta. Ele bufa e decide. Ele se concentra, e a força dele distorce a gravidade em volta: por causa disso as pedras sobem. Os olhos se abrem, com fúria controlada: agora a ameaça não tem mais chance. O chão estoura e ele dispara. Preto, com a pancada.",
+ "comum": "Vertical, filmado de verdade, tempo real, corte seco entre planos, câmera parada em todos. Uma geração por plano, com os quadros dados como começo, meio e fim. Sol baixo da esquerda da tela. Traje carvão e bronze com rasgos, luvas sem dedos, capa ocre presa aos dois ombros. Corte na sobrancelha e arranhão na maçã do rosto, do lado perto da câmera. Ninguém fala. A câmera virada para ele (1, 2, 4 a 8) mostra o paredão claro; a virada para a ameaça (3) é o lado oposto da pedreira, contra o sol nascente. A sombra do plano 2 vem da fumaça, que tapa o sol; no plano 3 a fumaça se desloca e o sol volta; no 4 ele está no sol. Os planos 1, 4, 6 e 8 já foram gerados; estão aqui para conferir a continuidade. Só 2, 3, 5 e 7 serão gerados.",
  "pessoas": {
   "heroi": "O herói, homem adulto de cabelo escuro curto e barba curta"
  },
@@ -26,9 +26,17 @@
   {
    "id": "2i",
    "arquivo": "cenas/heroi-estudio/quadros/2i.png",
-   "pedido": "Rosto de perto, de lado, cabeça baixa, sol no rosto",
+   "pedido": "Rosto de perto, de lado, na mesma pose do 1i: cabeça baixa, sol no rosto",
    "pessoas": [
     "heroi"
+   ],
+   "caixas": [
+    [
+     181,
+     490,
+     374,
+     225
+    ]
    ]
   },
   {
@@ -42,25 +50,33 @@
   {
    "id": "3i",
    "arquivo": "cenas/heroi-estudio/quadros/3i.png",
-   "pedido": "De costas, aberto, um joelho no chão, diante da coluna de fumaça com brilho vermelho e algo enorme dentro",
+   "pedido": "De costas, aberto, um joelho no chão, na sombra, diante de uma massa enorme de fumaça com brilho vermelho que esconde o sol",
    "pessoas": [
     "heroi"
    ],
-   "costas": true
+   "costas": true,
+   "caixas": [
+    [
+     361,
+     653,
+     65,
+     77
+    ]
+   ]
   },
   {
    "id": "3f",
    "arquivo": "cenas/heroi-estudio/quadros/3f.png",
-   "pedido": "O mesmo enquadramento: de pé, curvado, capa até o tornozelo",
+   "pedido": "O mesmo enquadramento: de pé, cabeça erguida para a fumaça, capa até o tornozelo; a fumaça se deslocou e o sol voltou",
    "pessoas": [
     "heroi"
    ],
    "caixas": [
     [
-     340,
-     573,
-     85,
-     72
+     346,
+     576,
+     65,
+     69
     ]
    ],
    "costas": true
@@ -76,7 +92,7 @@
   {
    "id": "4f",
    "arquivo": "cenas/heroi-estudio/quadros/4f.png",
-   "pedido": "O mesmo enquadramento: boca fechada, maxilar travado, decidido; leve vapor da respiração",
+   "pedido": "O mesmo enquadramento: boca fechada, maxilar travado, decidido",
    "pessoas": [
     "heroi"
    ]
@@ -84,7 +100,7 @@
   {
    "id": "5i",
    "arquivo": "cenas/heroi-estudio/quadros/5i.png",
-   "pedido": "Da cabeça ao quadril, mãos soltas, boca fechada, olhos abertos",
+   "pedido": "Da cabeça ao quadril, queixo erguido e olhar no alto à esquerda como no 4f, mãos soltas, boca fechada",
    "pessoas": [
     "heroi"
    ]
@@ -92,7 +108,7 @@
   {
    "id": "5f",
    "arquivo": "cenas/heroi-estudio/quadros/5f.png",
-   "pedido": "O mesmo enquadramento: olhos e punhos fechados, peito cheio, nada flutua",
+   "pedido": "O mesmo enquadramento: olhos e punhos fechados, rosto calmo, peito cheio, nada flutua",
    "pessoas": [
     "heroi"
    ]
@@ -132,7 +148,7 @@
   {
    "id": "7i",
    "arquivo": "cenas/heroi-estudio/quadros/7i.png",
-   "pedido": "Rosto de perto, olhos fechados, pedrinhas, pó e brasas suspensos em volta",
+   "pedido": "Rosto de perto, calmo, olhos fechados, três pedrinhas suspensas ao fundo",
    "pessoas": [
     "heroi"
    ]
@@ -140,7 +156,7 @@
   {
    "id": "7f",
    "arquivo": "cenas/heroi-estudio/quadros/7f.png",
-   "pedido": "O mesmo enquadramento: olhos abertos, duros, no alto à esquerda",
+   "pedido": "A mesma câmera: cabeça baixa e projetada para a frente, olhar por baixo da sobrancelha, fúria controlada, fixo à esquerda; as mesmas pedrinhas",
    "pessoas": [
     "heroi"
    ]
@@ -174,40 +190,6 @@
    "arquivo": "cenas/heroi-estudio/quadros/8f.png",
    "pedido": "A mesma câmera: ninguém, cratera de lajes inclinadas meio coberta de poeira, rastro se desfazendo no céu",
    "pessoas": []
-  },
-  {
-   "id": "9m",
-   "arquivo": "cenas/heroi-estudio/quadros/9m.png",
-   "pedido": "De trás e do alto: cratera embaixo, ele voando para longe, rumo à fumaça vermelha, com rastro fino de pó",
-   "pessoas": [
-    "heroi"
-   ],
-   "caixas": [
-    [
-     363,
-     470,
-     40,
-     32
-    ]
-   ],
-   "costas": true
-  },
-  {
-   "id": "9f",
-   "arquivo": "cenas/heroi-estudio/quadros/9f.png",
-   "pedido": "A mesma câmera: ele é um ponto junto ao brilho vermelho, rastro reto até a cratera",
-   "pessoas": [
-    "heroi"
-   ],
-   "caixas": [
-    [
-     378,
-     480,
-     18,
-     14
-    ]
-   ],
-   "costas": true
   }
  ],
  "planos": [
@@ -216,7 +198,7 @@
    "segundos": 3,
    "noFilme": 2,
    "acao": "Caído, ele tenta puxar o ar; o braço que o sustenta treme.",
-   "movimento": "Locked-off camera, real time, live action. He is down on one knee, worn out, his weight on the hand pressed to the stone. His back rises and falls with heavy breaths, the supporting arm trembles, his head hangs and sinks a little lower. One drop of sweat falls from his forehead. The heavy torn cape, fastened to both shoulders, moves with his breathing and stirs slightly along its edge in the low wind. Nothing else changes; he does not get up. Sound: ragged tired breathing, low wind, no voice, no music.",
+   "movimento": "Locked-off camera, real time, live action. He is down on one knee, worn out, his weight on the hand pressed to the stone. His back rises and falls with heavy breaths, the supporting arm trembles, his head hangs and sinks a little lower. The heavy torn cape, fastened to both shoulders, moves with his breathing and stirs slightly along its edge in the low wind. Nothing else changes; he does not get up. Sound: ragged tired breathing, low wind, no voice, no music.",
    "saida": "Ainda caído.",
    "quadros": [
     "1i"
@@ -228,8 +210,8 @@
    "id": "2",
    "segundos": 3,
    "noFilme": 2,
-   "acao": "A sombra da coluna de fumaça passa por cima dele e apaga o sol. Ele prende o ar, os olhos sobem, depois a cabeça.",
-   "movimento": "Locked-off camera, real time, live action. His head hangs, he is breathing hard. A huge shadow slides over him from the left and the warm sunlight leaves his face, shoulder and cape; the cliff far behind stays sunlit. He closes his mouth and holds his breath. First his eyes turn up, then his head slowly rises, until he is looking up and far to the left. Small controlled movement, no smile, he does not speak. Sound: breathing that stops, then a very deep distant groan, no music.",
+   "acao": "A fumaça tapa o sol e a sombra cobre o herói. Ele prende o ar, os olhos sobem, depois a cabeça.",
+   "movimento": "Locked-off camera, real time, live action. His head hangs, he is breathing hard. Far away, off screen, a huge bank of smoke drifts in front of the low sun: the warm sunlight fades off his face, shoulder and cape from left to right within one second and he stays in cool soft shade, while the cliff far behind stays sunlit. During that first second only the light changes. Then he closes his mouth, his eyes turn up and his head rises with them, until he is looking up and far to the left. Small controlled movement, skin dry, no smile, he does not speak. Sound: breathing that stops, then a very deep distant groan, no music.",
    "saida": "Cabeça erguida, na sombra, olhar no alto à esquerda.",
    "quadros": [
     "2i",
@@ -241,9 +223,9 @@
    "id": "3",
    "segundos": 4,
    "noFilme": 3,
-   "acao": "A sombra da fumaça sai de cima dele. Ele se levanta com esforço diante da ameaça.",
-   "movimento": "Locked-off camera, real time, live action. Seen from behind. The shadow of the drifting smoke is just sliding off him and the sunlight returns to the stone around him. He pushes on his knee and slowly gets to his feet with great effort, sways once, finds his balance and stands hunched, arms hanging. The heavy cape, fastened to both shoulders, unfolds from the ground as he rises, swings and settles, its torn hem still stirring. Ahead, the column of black smoke keeps rolling slowly upward, its red glow pulsing from inside, and the gigantic dim shape within shifts slightly. He does not turn around. Sound: armour creaking, a deep distant rumble, low wind, no voice, no music.",
-   "saida": "De pé, curvado.",
+   "acao": "Ele se levanta com esforço diante da ameaça. A fumaça se desloca, descobre o sol e a luz volta.",
+   "movimento": "Locked-off camera, real time, live action. Seen from behind, in the shade of the smoke. He pushes on his knee and gets to his feet with great effort, then lifts his head toward the smoke and stands still, arms hanging. The heavy cape, fastened to both shoulders, unfolds from the ground as he rises, swings and settles. Ahead, the gigantic mass of black smoke rolls and drifts sideways the whole time, its red glow pulsing from inside; as it drifts it uncovers the low sun, and only in the last second the warm light spreads over the ground and over him. The light changes only because the smoke moves. The smoke never stands still and never forms a body. He does not turn around. Sound: armour creaking, a deep distant rumble, low wind, no voice, no music.",
+   "saida": "De pé, cabeça erguida para a fumaça, sol de volta.",
    "quadros": [
     "3i",
     "3f"
@@ -268,8 +250,8 @@
    "segundos": 3,
    "noFilme": 3,
    "acao": "Ele fecha os olhos, inspira fundo e fecha os punhos. Nada flutua ainda.",
-   "movimento": "Locked-off camera, real time, live action. He slowly closes his eyes, draws one deep breath in through his nose so his chest rises, and closes both hands into tight fists beside his body. His brow relaxes. The heavy cape, fastened to both shoulders, stirs faintly along its edge. The air is clear and nothing floats. Sound: the wind fades to silence, one slow breath in, no voice, no music.",
-   "saida": "Olhos e punhos fechados.",
+   "movimento": "Locked-off camera, real time, live action. He slowly closes his eyes and his frown melts away until his whole face is calm. He draws one deep breath in through his nose so his chest rises, his chin lifts slightly, and he closes both hands into tight fists beside his body. The heavy cape, fastened to both shoulders, stirs faintly along its edge. The air is clear and nothing floats. Sound: the wind fades to silence, one slow breath in, no voice, no music.",
+   "saida": "Rosto calmo, olhos e punhos fechados.",
    "quadros": [
     "5i",
     "5f"
@@ -296,41 +278,28 @@
    "id": "7",
    "segundos": 3,
    "noFilme": 2,
-   "acao": "Com tudo suspenso em volta, os olhos se abrem. Não tem volta.",
-   "movimento": "Locked-off camera, real time, live action. Eyes closed, completely calm. Around his head small stones, dust and ember sparks hang almost motionless, drifting and turning very slowly. He holds still for a moment, then his eyes open, firmly, in one movement, and stay open, fierce and steady, fixed up and far to the left, without blinking. Only the eyelids and brow move; lips stay closed. The stones never touch his face. Sound: near silence, a faint low hum that stops when his eyes open, no voice, no music.",
-   "saida": "Olhos abertos.",
+   "acao": "Calmo, de olhos fechados. A cabeça baixa, a sobrancelha pesa e os olhos se abrem com fúria controlada: agora acabou para a ameaça.",
+   "movimento": "Locked-off camera, real time, live action. Eyes closed, completely calm, for half a second. Then his jaw clenches and his head slowly lowers and pushes forward toward the left, like a fighter about to charge; his brows come down hard; and only then his eyes open, narrowed, from under the brows, already locked on one point to the left, and stay there without blinking. Cold controlled fury, never surprise: the eyes never open wide, the eyebrows never rise, the mouth stays shut. Three small stones hang in the background, turning very slowly, and never pass in front of him. Sound: near silence, a faint low hum that stops when his eyes open, no voice, no music.",
+   "saida": "Cabeça baixa, olhar fixo por baixo da sobrancelha.",
    "quadros": [
     "7i",
     "7f"
    ],
-   "corte": "corte seco para o 8, aberto"
+   "corte": "corte seco para o 8, já no instante do disparo"
   },
   {
    "id": "8",
    "segundos": 4,
-   "noFilme": 3,
+   "noFilme": 1,
    "acao": "O chão afunda e ele dispara para o alto.",
-   "movimento": "Locked-off camera, real time, live action. He stands among the floating stones, cape billowing, for one second. Then he shoots up from the ground like a projectile toward the upper left and out of the frame, cape streaming, a thin straight trail of dust following his boots. The ground where he stood caves in under the pressure: slabs tilt inward, dust bursts outward, the floating stones drop. Dust drifts over the new crater and half covers it. The stones closest to the camera do not move. Sound: a sudden crack, one deep heavy blast, falling stones, no voice, no music.",
+   "movimento": "Locked-off camera, real time, live action. He stands among the floating stones, cape billowing, for one second. Then he shoots up from the ground like a projectile toward the upper left and out of the frame, cape streaming, loose dust torn off the ground behind his boots. The ground where he stood caves in under the pressure: slabs tilt inward, dust bursts outward, the floating stones drop. Dust drifts over the new crater and half covers it. The stones closest to the camera do not move. Sound: a sudden crack, one deep heavy blast, falling stones, no voice, no music.",
    "saida": "Cratera meio coberta de poeira, rastro se desfazendo no céu.",
    "quadros": [
     "8i",
     "8m",
     "8f"
    ],
-   "corte": "corte seco assim que ele saiu do quadro e a cratera apareceu; o 9 é um instante depois, do lado oposto e do alto, com ele já longe"
-  },
-  {
-   "id": "9",
-   "segundos": 3,
-   "noFilme": 2.5,
-   "acao": "Do alto: ele voa para a ameaça e vira um ponto.",
-   "movimento": "Locked-off camera, real time, live action. High view over the crater. He is already flying away from the camera at great speed, straight toward the base of the burning smoke, and quickly gets smaller, until he is a tiny dark point at the edge of the red glow. The cape streams behind him. A long thin straight trail of dust stays in the air behind him. Dust drifts over the crater, the black smoke rolls slowly upward, the red glow pulses. Sound: a rushing roar that fades into the distance, then a deep rumble, no voice, no music.",
-   "saida": "Um ponto junto ao brilho vermelho.",
-   "quadros": [
-    "9m",
-    "9f"
-   ],
-   "corte": "fim do filme"
+   "corte": "no filme, acelerado e cortado para o preto com ele ainda saindo, junto com a pancada: fim do filme"
   }
  ]
 }

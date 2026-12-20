@@ -43,12 +43,19 @@
    "texto": "Image 1 is a soft, blown-up crop of the previous shot. Remake it as a sharp photograph and keep its pose exactly: same camera side, same collapsed body, back bent forward, head hanging so far down that the top of the head points to screen left and the face looks at the ground, same arm, same shoulder, cape, collar, rock and light. Image 2 is the same man, only for the exact details of his face, hair, stubble and cuts. Lips parted, eyes down, skin damp with fine sweat that stays on the skin; nothing hangs or drips from his face."
   },
   {
-   "id": "2f",
+   "id": "2f-sem-sombra",
    "refs": [
     "2i",
-    "2f-filme2"
+    "4i"
    ],
-   "texto": "Edit image 1, two seconds later, same camera, same collapsed body, same shoulder, cape and collar. Two changes. First: his head has come up; his face and eyes now look up and far to the left, mouth closed, alert, not scared, brows level; image 2 shows this head angle and this light on the same man. Second: something enormous outside the frame has covered the sun, so he is completely in cool shade, about two stops darker, with no warm light on him; the cliff far behind stays warm and sunlit."
+   "texto": "Edit image 1, two seconds later. Same camera, same framing, same background cliff with the same focus and colours, same body, armour, cape, arm and hand in exactly the same place. Image 2 is the same man: keep his exact face, age and his wavy dark brown hair with loose curls at the front. Two changes only. First: he has raised his head and now looks up and far to screen left, mouth closed, holding his breath, alert and tense but not frightened: eyes normally open, not wide, brows low and level. Second: smoke far away has covered the sun for him: he and all the ground are in soft cool shade with no sun on his skin, while the cliff far behind him is still in warm sunlight. The light fades softly from shade to sun, there is no hard shadow line on the ground. Skin dry. No new objects."
+  },
+  {
+   "id": "2f",
+   "refs": [
+    "2f-sem-sombra"
+   ],
+   "texto": "Relight this photograph and change nothing else. Same man, same face and expression, same head position, same hair, body, armour, cape, hand, framing and background. The sun has just been covered for him by distant smoke: no direct sun on him any more. His face, hair, neck, armour, cape, arm and all the ground near him are in cool, soft, dim open shade, about one and a half stops darker and slightly blue, with no warm rim light on his forehead, nose or hair. The tall cliff far behind him is still lit by the warm sun, bright and golden. The ground goes gradually from sunlit at the foot of the cliff to shaded near him, with a wide soft blurred transition and no visible edge. Natural clean outline around his head, no glow, no halo."
   },
   {
    "id": "3i",
@@ -60,10 +67,10 @@
   {
    "id": "3f",
    "refs": [
-    "3f-filme2",
+    "3f-aprovada",
     "3i"
    ],
-   "texto": "Edit image 1 and keep the man, his pose, his cape, his boots, the camera, the slab and the cliffs identical. Image 2 is the same place a few seconds earlier: take the smoke from it, the same wide black wall with the deep red glow and the same immense shapeless mass inside. The whole smoke has now drifted to the right, so the low sun has just come out at its left edge, and warm sunlight reaches the man and the stone around him from the left and ahead. No legs, no arms, no straight edges in the smoke, nothing like a robot or a building."
+   "texto": "Edit image 1. Keep the same camera, the man standing seen from behind in the same place and size, armour, the smoke, the red glow, the sun, the cliffs and the ground exactly as they are. Two changes only. First: the cape is the full cape of image 2: wide, heavy, whole ochre cloth falling from both shoulders down to his ankles, covering the backs of his legs, with only a few small burnt tears along the hem; not cut at the knee, no long strips. Second: his head is raised, looking up at the smoke, the back of his head upright. Sunlight slightly paler and less orange."
   },
   {
    "id": "4i",
@@ -84,10 +91,10 @@
   {
    "id": "5i",
    "refs": [
-    "5base",
+    "5i-aprovada",
     "4f"
    ],
-   "texto": "Edit image 1 and keep its framing, body, costume, belt, fingerless gloves, bare fingers, cape, light and background exactly, only sharper and more detailed. Image 2 is the same man a moment earlier. Change only his face, to match image 2: lips firmly closed, jaw clenched, brows low, eyes hard, looking up and to the left. Same cuts."
+   "texto": "Edit image 1. Keep the same camera, framing, body, armour, cape, open relaxed hands, light and cliff exactly as they are. Change only his head to continue from image 2, the same man a moment later: same head angle as image 2, chin raised, gaze up and far to screen left, same wavy dark brown hair with loose curls at the front, mouth closed, jaw set, determined and steady, brows low, no sneer and no grimace. Same cuts on eyebrow and cheek."
   },
   {
    "id": "5f",
@@ -124,18 +131,25 @@
   {
    "id": "7i",
    "refs": [
-    "4f",
-    "6f"
+    "4f"
    ],
-   "texto": "Edit image 1: same man, same framing, same clothes, same light, same cliff behind. Image 2 shows what is happening around him. Two changes only. First: his eyes are closed, brow relaxed, lips closed, completely calm. Second: small pale stones, fine dust and a few tiny ember-orange sparks hang motionless in the air around his head, some blurred close to the lens, some far behind, none touching his face."
+   "texto": "Edit this photograph. Change only his face muscles: both eyes are now gently closed, the brow is smooth and relaxed, lips softly closed, calm. Remove the faint breath vapour by his nose. The head stays at exactly the same angle and place. Everything else is identical: camera, framing, hair, skin, stubble, the two cuts and no others, collar, cape, cliff, sky, light."
+  },
+  {
+   "id": "7fx",
+   "refs": [
+    "rosto",
+    "4f"
+   ],
+   "texto": "Image 1 is the man: keep his exact face, bone structure, age, stubble, the small dark dry cut at the outer end of his left eyebrow and the thin dark red scrape on his left cheekbone. Image 2 is the same man in this film: copy his short wavy dark brown hair with loose curls at the front, his brown eyes, collar, shoulder armour, ochre cape, the pale blurred cliff and the low warm sun from screen left. New photograph, not an edit: tight close-up, camera slightly below eye level, three-quarter view facing screen left. His head is tilted DOWN and pushed forward like a bull about to charge: forehead closest to the lens, chin tucked toward the collar, so he stares out from under his brows. Controlled, murderous calm, a fighter who has decided this ends now. Brows pulled hard down and together, casting a shadow over the eyes; eyes narrowed to slits of hard focus, the upper lids cutting the top of the dark brown irises, locked on an enemy just past the left edge of the frame at eye level. Jaw clenched with the muscle bulging, lips pressed shut, nostrils flared, tendons tight in the neck, shoulders raised and leaning in. Not surprised, not worried, not sad. A few small pale stones hang blurred in the far background only; nothing in front of his face or hair."
   },
   {
    "id": "7f",
    "refs": [
-    "7i",
-    "rosto"
+    "7f-montada",
+    "7i"
    ],
-   "texto": "Image 1 is the frame to edit; image 2 is the same man, for his exact face. Keep everything exactly: camera, framing, every stone in the same position, light, clothes. Change only his eyes: they are now wide open, steady, fierce and final, looking up and far to the left. Lips closed, jaw firm."
+   "texto": "Clean retouch of image 1. Keep the man exactly as he is: same size and place, head tilted down, same eyes, heavy brows, expression, cuts, collar, armour, cape. Three corrections only. Behind him, show the same clean softly blurred cliff, sky and light as in image 2, continuous and natural all around his head and neck, with no dark patch behind his neck, no smudge, no loose hair threads, no halo and no outline. His hair as in image 2: same dark brown, loose waves instead of small curls, same volume. His lips closed in a straight firm line, not pushed out. Keep the same three small stones in the background at the same places as in image 2, sharp clean edges."
   },
   {
    "id": "8i",
