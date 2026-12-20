@@ -148,7 +148,7 @@
   {
    "id": "7i",
    "arquivo": "cenas/heroi-estudio/quadros/7i.png",
-   "pedido": "Rosto de perto, calmo, olhos fechados, três pedrinhas suspensas ao fundo",
+   "pedido": "Rosto de perto, calmo, olhos fechados, três pedrinhas suspensas ao fundo, pó fino e poucas brasas",
    "pessoas": [
     "heroi"
    ]
@@ -156,7 +156,7 @@
   {
    "id": "7f",
    "arquivo": "cenas/heroi-estudio/quadros/7f.png",
-   "pedido": "A mesma câmera: cabeça baixa e projetada para a frente, olhar por baixo da sobrancelha, fúria controlada, fixo à esquerda; as mesmas pedrinhas",
+   "pedido": "A mesma câmera: cabeça baixa e projetada para a frente, olhar por baixo da sobrancelha, fúria controlada, fixo à esquerda; as mesmas pedrinhas, pó fino e poucas brasas",
    "pessoas": [
     "heroi"
    ]
@@ -211,7 +211,7 @@
    "segundos": 3,
    "noFilme": 2,
    "acao": "A fumaça tapa o sol e a sombra cobre o herói. Ele prende o ar, os olhos sobem, depois a cabeça.",
-   "movimento": "Locked-off camera, real time, live action. His head hangs, he is breathing hard. Far away, off screen, a huge bank of smoke drifts in front of the low sun: the warm sunlight fades off his face, shoulder and cape from left to right within one second and he stays in cool soft shade, while the cliff far behind stays sunlit. During that first second only the light changes. Then he closes his mouth, his eyes turn up and his head rises with them, until he is looking up and far to the left. Small controlled movement, skin dry, no smile, he does not speak. Sound: breathing that stops, then a very deep distant groan, no music.",
+   "movimento": "Locked-off camera, real time, live action. His head hangs, he is breathing hard. Far away, off screen, a huge bank of smoke drifts in front of the low sun and the warm light fades off him into cool soft shade, while the cliff far behind stays sunlit and does not change. As the light goes, in one slow continuous movement, he closes his mouth and lifts his head and eyes until he is looking up and far to the left, and holds. Small controlled movement, skin dry, no smile, he does not speak. Sound: breathing that stops, then a very deep distant groan, no music.",
    "saida": "Cabeça erguida, na sombra, olhar no alto à esquerda.",
    "quadros": [
     "2i",
@@ -224,7 +224,7 @@
    "segundos": 4,
    "noFilme": 3,
    "acao": "Ele se levanta com esforço diante da ameaça. A fumaça se desloca, descobre o sol e a luz volta.",
-   "movimento": "Locked-off camera, real time, live action. Seen from behind, in the shade of the smoke. He pushes on his knee and gets to his feet with great effort, then lifts his head toward the smoke and stands still, arms hanging. The heavy cape, fastened to both shoulders, unfolds from the ground as he rises, swings and settles. Ahead, the gigantic mass of black smoke rolls and drifts sideways the whole time, its red glow pulsing from inside; as it drifts it uncovers the low sun, and only in the last second the warm light spreads over the ground and over him. The light changes only because the smoke moves. The smoke never stands still and never forms a body. He does not turn around. Sound: armour creaking, a deep distant rumble, low wind, no voice, no music.",
+   "movimento": "Locked-off camera, real time, live action. Seen from behind, in the shade of the smoke. He pushes on his knee and gets to his feet with great effort, and stands still facing the smoke, arms hanging. The heavy cape, fastened to both shoulders, unfolds from the ground as he rises, swings and settles. Ahead, the gigantic mass of black smoke rolls and drifts sideways the whole time, its red glow pulsing from inside; it stays dark and cold while he rises; in the last second the left side of the smoke breaks apart and uncovers the low sun, and then the warm light spreads over the ground and over him. The light changes only because the smoke moves. The smoke never stands still and never forms a body. He does not turn around. Sound: armour creaking, a deep distant rumble, low wind, no voice, no music.",
    "saida": "De pé, cabeça erguida para a fumaça, sol de volta.",
    "quadros": [
     "3i",
@@ -250,7 +250,7 @@
    "segundos": 3,
    "noFilme": 3,
    "acao": "Ele fecha os olhos, inspira fundo e fecha os punhos. Nada flutua ainda.",
-   "movimento": "Locked-off camera, real time, live action. He slowly closes his eyes and his frown melts away until his whole face is calm. He draws one deep breath in through his nose so his chest rises, his chin lifts slightly, and he closes both hands into tight fists beside his body. The heavy cape, fastened to both shoulders, stirs faintly along its edge. The air is clear and nothing floats. Sound: the wind fades to silence, one slow breath in, no voice, no music.",
+   "movimento": "Locked-off camera, real time, live action. He slowly closes his eyes and his frown melts away until his whole face is calm. He draws one deep breath in through his nose so his chest rises, his chin stays raised, and he closes both hands into tight fists beside his body. The heavy cape, fastened to both shoulders, stirs faintly along its edge. The air is clear and nothing floats. Sound: the wind fades to silence, one slow breath in, no voice, no music.",
    "saida": "Rosto calmo, olhos e punhos fechados.",
    "quadros": [
     "5i",
@@ -279,7 +279,7 @@
    "segundos": 3,
    "noFilme": 2,
    "acao": "Calmo, de olhos fechados. A cabeça baixa, a sobrancelha pesa e os olhos se abrem com fúria controlada: agora acabou para a ameaça.",
-   "movimento": "Locked-off camera, real time, live action. Eyes closed, completely calm, for half a second. Then his jaw clenches and his head slowly lowers and pushes forward toward the left, like a fighter about to charge; his brows come down hard; and only then his eyes open, narrowed, from under the brows, already locked on one point to the left, and stay there without blinking. Cold controlled fury, never surprise: the eyes never open wide, the eyebrows never rise, the mouth stays shut. Three small stones hang in the background, turning very slowly, and never pass in front of him. Sound: near silence, a faint low hum that stops when his eyes open, no voice, no music.",
+   "movimento": "Locked-off camera, real time, live action. A man in costume stands with his eyes closed, completely calm, for half a second. Then he slowly lowers his head and leans it a little forward toward the left; his brows come down and draw together; and only then his eyes open, narrowed, looking out from under his brows at one point to the left, and stay there without blinking. Serious, focused, fully determined, never surprised: the eyes never open wide, the eyebrows never rise, the mouth stays closed. Three small stones, fine dust and a few glowing specks hang behind him, drifting very slowly, and never pass in front of him. Sound: near silence, a faint low hum that stops when his eyes open, no voice, no music.",
    "saida": "Cabeça baixa, olhar fixo por baixo da sobrancelha.",
    "quadros": [
     "7i",

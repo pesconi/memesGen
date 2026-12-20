@@ -89,3 +89,7 @@ Planos 4 (expressão, começo e fim) e 6 (efeito, começo, meio e fim) do herói
 
 O dono pediu o plano 6 mais lento e a capa viva. Com 6 s e quatro quadros, a subida passou de cerca de 1 s para cerca de 2 s. A capa abriu em etapas, mas parou entre um quadro e outro: **pedir movimento contínuo no texto não basta, porque o modelo leva o tecido até o quadro e congela.** As ondas foram postas no PC, só no tecido. Regra: roupa solta, cabelo e fumaça entram na ficha do plano como algo que reage o tempo todo, e a conferência do vídeo olha se eles param.
 - **Depois, pelo dono, no filme inteiro:** na decolagem, o chão estourava rápido e o herói subia devagar, com um rastro de poeira sem razão. A imagem dele no alto, dada como meio do caminho, foi a causa. O revisor também não viu, porque olha quadros e não tempo. Nasceu a pergunta 18.
+
+## O serviço de vídeo pode recusar um plano
+
+No filme do herói (2026-12-20), o plano do olhar foi recusado duas vezes pelo filtro de conteúdo do serviço, sem cobrança e sem motivo. Regra: uma nova tentativa com texto que descreve só o que se vê; recusou de novo, para, e o dono decide. Saída sem custo que funcionou: cortar do plano aberto direto para a foto aprovada, com a câmera avançando, brasas passando e uma batida de som.
