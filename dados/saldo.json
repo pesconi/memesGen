@@ -1,5 +1,5 @@
 {
- "_ajuda": "Preços em centavos de euro, com IVA dentro. Total = Freedom de Portugal, aprovado pelo dono (149 €). A divisão por etapa e o preço das mudanças são proposta, à espera dele. Brasil e Estados Unidos: preço por aprovar.",
+ "_ajuda": "Preços em centavos de euro, com IVA dentro. Total = Freedom de Portugal, aprovado pelo dono (149 €). A divisão por etapa e o preço das mudanças foram aprovados por ele em 2026-12-20. Brasil e Estados Unidos: preço por aprovar.",
  "plano": { "moeda": "EUR", "etapas": [
   { "id": "roteiro", "nome": "Roteiro", "preco": 1900, "mudancas": 2, "precoMudanca": 500 },
   { "id": "cenas", "nome": "Rostos e cenas", "preco": 3900, "mudancas": 1, "precoMudanca": 300 },

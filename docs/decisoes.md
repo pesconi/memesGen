@@ -1028,7 +1028,7 @@ Em 2026-12-18 você decidiu que os vídeos personalizados são o produto princip
 
 **Decidida pelo dono em 2026-12-20:** "ficamos com o valor reservado e o custo na tela [...] a qualquer momento ela pode finalizar o processo [...] nesse momento temos que entrar em contato, oferecer algo diferente". À recomendação de usar só nos filmes criados do zero: "Pode adotar". Como se aplica: só no Freedom; nos modelos prontos segue o preço fechado da REV3. Preço fixo por etapa, mostrado antes, sem separar custo e lucro; defeito nosso não desconta; mudança além das incluídas é paga à parte, para não faltar saldo para acabar o filme; quem encerra recebe o que não usou.
 
-**Divisão proposta, à espera do dono** (149 €, com IVA): roteiro 19, rostos e cenas 39, vídeo 69, som e acabamento 22. Mudança a mais: 5, 3 e 9 €. Custo medido no filme do herói (28 s, sem fala): 8,85 US$ em serviços de IA, já com o que foi refeito; roteiro suposto em 0,20 US$. Filme com fala custa mais e ainda não foi medido por etapa. **Risco:** no Brasil o cliente pode exigir tudo de volta em 7 dias (pergunta 20 ao advogado); não abrir ao público antes da resposta.
+**Divisão aprovada pelo dono em 2026-12-20 ("Aprovo")** (149 €, com IVA; vale para Portugal): roteiro 19, rostos e cenas 39, vídeo 69, som e acabamento 22. Mudança a mais: 5, 3 e 9 €. Custo medido no filme do herói (28 s, sem fala): 8,85 US$ em serviços de IA, já com o que foi refeito; roteiro suposto em 0,20 US$. Filme com fala custa mais e ainda não foi medido por etapa. **Risco:** no Brasil o cliente pode exigir tudo de volta em 7 dias (pergunta 20 ao advogado); não abrir ao público antes da resposta.
 
 ### DECISÃO N4 — Regras para fotos de pessoas reais neste Natal
 
