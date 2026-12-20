@@ -6,10 +6,7 @@ Adapte o tom. Os números vêm dos parâmetros. Em pt-BR primeiro; no fim, as ma
 > No vídeo, quem foi feito a partir de uma foto aparece, reage, dança e se emociona, mas não fala. A gente não tem a voz da pessoa, e uma voz inventada quebraria o encanto. Se a história pede uma fala, ela é de um personagem inventado, ou a frase vai escrita na tela.
 
 ## "É surpresa para a minha mãe, ela pode aparecer?"
-> Quem aparece precisa autorizar antes, do próprio celular. Se é surpresa, o melhor é fazer com os filhos e os netos adultos, dedicado a ela: ela só descobre quando assistir.
-
-## "Vocês usam o áudio que eu mandei?"
-> Só como prova de que você autorizou. Ele não entra no vídeo nem vai para nenhum serviço de inteligência artificial.
+> Quem aparece precisa ter dado o ok a você antes. Se é surpresa, o melhor é fazer com os filhos e os netos adultos, dedicado a ela: ela só descobre quando assistir.
 
 ## "Quanto custa?"
 > Simples {{SIMPLES_BR}}, Moderado {{MODERADO_BR}}, Freedom {{FREEDOM_BR}}. Você só paga depois de ver a prévia e aprovar.
@@ -29,7 +26,7 @@ Adapte o tom. Os números vêm dos parâmetros. Em pt-BR primeiro; no fim, as ma
 > Por enquanto só consigo fazer vídeos com adultos. Uma foto só dos adultos serve. O primeiro nome das crianças pode ir escrito no cartão final.
 
 ## "Preciso para amanhã"
-> Entrego em até {{HORAS_ENTREGA}} horas depois de você aprovar tudo, e antes disso preciso das fotos e da autorização de cada pessoa. Para amanhã não consigo prometer. Para que data é? Te digo já se dá.
+> Entrego em até {{HORAS_ENTREGA}} horas depois de você aprovar tudo, e antes disso preciso das fotos e do seu aceite das condições. Para amanhã não consigo prometer. Para que data é? Te digo já se dá.
 
 ## "Quero a música X"
 > A música é sempre original, por causa dos direitos autorais. Quando você postar, pode escolher o áudio que quiser na própria rede.

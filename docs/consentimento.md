@@ -2,6 +2,8 @@
 
 Código: `src/consentimento.ts` (banco próprio `data/consentimento.db`, fora do Git; fotos e vozes em pastas sob uma raiz de dados). Testes: `test/consentimento.test.ts`.
 
+**Desde 2026-12-20 (decisão REV2) a prova é o aceite do cliente nas condições, e não um termo assinado por cada pessoa.** O rascunho de termo no fim deste arquivo fica só como histórico; a voz de pessoa real continua fora.
+
 ## O que o registro guarda
 - **Pessoa:** apelido, adulto ou menor; menor exige responsável e a concordância do próprio menor.
 - **Consentimento (imagem e voz são registros separados):** finalidade, usos (privado, publicar, comercial), se pode ir a IA externa, versão do termo, prova (arquivo assinado ou mensagem), data, validade (padrão 365 dias, teto 730) e data da revogação.

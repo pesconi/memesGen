@@ -27,7 +27,7 @@ Na época do Natal, "vídeo" vira "vídeo de Natal" nas duas línguas.
 - **Dizer antes de vender**, não na prévia: está na página (modelos, perguntas, condições), nas mensagens e na declaração do cliente.
 - **Dizer como escolha, não como defeito:** "Uma voz que não é a da pessoa quebra o encanto." / "A voice that isn't theirs would break the spell."
 - **Nunca escrever** "a sua família conversa", "a avó diz", "in your voice", nem mostrar num anúncio de rosto de cliente uma boca que fala.
-- O áudio que cada pessoa envia é só prova de autorização. O gerador recusa frases que prometam o contrário.
+- O gerador recusa frases que prometam que a pessoa da foto vai falar.
 
 ## 4. Contra quem competimos (pesquisa de 18/12/2026, seção 4 de `06-vender-brasil-eua.md`)
 
@@ -44,7 +44,7 @@ Na época do Natal, "vídeo" vira "vídeo de Natal" nas duas línguas.
 
 - **Dizer:** "estúdio", "sob medida", "um a um", "várias ferramentas profissionais de inteligência artificial", "uma pessoa acompanha e confere", "prévia antes de pagar", "feito com IA".
 - **Não dizer:** nomes de fornecedores ou modelos de IA (só na lista de privacidade); "qualidade de cinema"; "parecença garantida"; "equipe" (é uma pessoa e um sistema); entrega antes de uma data sem conferir; Pix ou parcelado antes de estar ativo e testado.
-- **Dizer sempre:** que é feito com IA; que só aparecem adultos; que cada pessoa autoriza; que as fotos vão a serviços externos de IA e, do nosso lado, são apagadas depois; que a empresa é portuguesa.
+- **Dizer sempre:** que é feito com IA; que só aparecem adultos; que o cliente confirma, no aceite, que cada pessoa autorizou; que as fotos vão a serviços externos de IA e, do nosso lado, são apagadas depois; que a empresa é portuguesa.
 - **pt-BR:** "você", "a gente", "celular", "Papai Noel", "ceia", "presente". **en-US:** "Santa", "gift", "family group chat"; nada de "bespoke" nem grafia britânica.
 
 ## 6. O que ainda não está provado (não esconder do dono)

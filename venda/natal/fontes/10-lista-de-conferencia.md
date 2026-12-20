@@ -4,13 +4,13 @@
 |---|---|---|
 | 1 | Cliente disse que quer; há vaga; só aparecem adultos; para que data é; em que país (e estado) ele mora | na hora |
 | 2 | Dizer que **a pessoa da foto não fala** no vídeo. Se o cliente queria isso, resolver agora, não na prévia | na hora |
-| 2b | É surpresa? **Quem aparece autoriza antes.** Se a homenageada não pode saber, ela fica fora do vídeo | na hora |
-| 3 | Enviar a página de condições (`03`) e receber a aceitação **com a confirmação sobre os serviços externos de IA** | mesmo dia |
+| 2b | É surpresa? Quem aparece tem de ter dado o ok ao cliente. Se a homenageada não pode saber, ela fica fora do vídeo | na hora |
+| 3 | Enviar a página de condições (`03`) e receber **o aceite do cliente**, que já cobre as pessoas, o rosto e os serviços de IA | mesmo dia |
 | 4 | Cliente envia as fotos **como documento**; copiar para o PC e **apagar do celular** | 24 horas depois de chegarem |
-| 5 | Enviar o aviso (`04`) e o texto de autorização (`05`) a cada pessoa, na língua dela | mesmo dia |
-| 6 | Receber de **cada** pessoa o texto preenchido **e** o áudio; guardar a conversa exportada | antes de gerar |
-| 7 | Registrar cada pessoa no sistema de consentimento | antes de gerar |
-| 8 | **Pedido completo** = fotos + aceitação + todas as autorizações. Dizer ao cliente a data prevista | antes de gerar |
+| 5 | Dar ao cliente o aviso (`04`), para ele encaminhar a quem aparece. Não se espera resposta | mesmo dia |
+| 6 | Guardar o aceite (versão das condições, data e hora) | antes de gerar |
+| 7 | Registrar cada pessoa no sistema, com o aceite do cliente como prova | antes de gerar |
+| 8 | **Pedido completo** = aceite + fotos. Dizer ao cliente a data prevista | antes de gerar |
 | 9 | Gerar pelos serviços da lista; anotar o que foi enviado a cada um e o custo | conforme a fila |
 | 10 | **1.ª conferência:** rostos, mãos, texto, e que **nenhuma pessoa da família mexe a boca como se falasse** | antes de mostrar |
 | 11 | Mostrar a prévia com marca d'água | — |

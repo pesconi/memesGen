@@ -66,7 +66,7 @@ Câmbio usado (Banco Central Europeu, 17/12/2026): 1 € = R$ 6,1274 = US$ 1,071
 - A lei brasileira de IA (PL 2338) **ainda não é lei**; urgência aprovada em 16/12/2026 ([notícia](https://antihype.com.br/c/ia/marco-legal-ia-camara-aprova-urgencia-pl-2338/)).
 - O aviso de conteúdo feito com IA é obrigatório na União Europeia desde 02/08/2026 ([resumo](https://www.cuatrecasas.com/pt/portugal/propriedade-intelectual/art/orientacoes-obrigacoes-transparencia-regulamento-ia)).
 
-**Inferência nossa:** tratar a foto de rosto como dado sensível. Por isso a autorização de cada pessoa passou a ter uma resposta em separado para o envio a serviços de IA.
+**Inferência nossa:** tratar a foto de rosto como dado sensível. A resposta em separado de cada pessoa foi retirada pelo dono em 2026-12-20 (decisão REV2).
 
 **O advogado confirma:** encarregado, representante no Brasil, garantia para o envio aos serviços de IA.
 
@@ -78,7 +78,7 @@ Câmbio usado (Banco Central Europeu, 17/12/2026): 1 € = R$ 6,1274 = US$ 1,071
 - O imposto estadual sobre vendas só costuma ser exigido acima de US$ 100 mil por estado; alguns ainda contam 200 vendas ([resumo](https://www.avalara.com/us/en/blog/states-eliminating-economic-nexus-transaction-thresholds.html)).
 - Nova York exige mostrar a política de devolução antes do pagamento ([lei](https://www.nysenate.gov/legislation/laws/GBS/218-A)).
 
-**Inferência nossa:** com poucas vendas, o imposto estadual não é problema; a biometria é. Não fazer reconhecimento facial; autorização escrita que fala da geometria do rosto; ponderar não vender a quem mora em Illinois e no Texas até o advogado responder.
+**Inferência nossa:** com poucas vendas, o imposto estadual não é problema; a biometria é. Não fazer reconhecimento facial; as condições falam da análise do rosto pelos serviços; ponderar não vender a quem mora em Illinois e no Texas até o advogado responder.
 
 ## 7. Preços reais de mercado
 

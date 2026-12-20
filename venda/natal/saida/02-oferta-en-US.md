@@ -17,7 +17,7 @@
 >
 > **Good to know:** your family appears, reacts and dances, but doesn't speak; any dialogue comes from an invented character. The music is original. Adults only. The video is made with AI and says so.
 >
-> **Your photos:** to make the video, they are sent to outside AI services; on my side, I delete them within 30 days of delivery. I'll ask you to confirm that you have permission from each person, and each person sends me their own permission (I'll send the text, it's quick).
+> **Your photos:** to make the video, they are sent to outside AI services; on my side, I delete them within 30 days of delivery. By accepting the terms, you confirm that you have permission from each person.
 >
 > **Timing:** within 72 hours after you approve everything. I only take a few at a time: 5 spots right now.
 >

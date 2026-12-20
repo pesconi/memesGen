@@ -25,12 +25,12 @@
 
 ## 4. Prazo
 
-1. **Pedido completo:** as fotos, a sua declaração (seção 8) e a autorização de **cada** pessoa que aparece.
+1. **Pedido completo:** o aceite destas condições (seção 8) e as fotos.
 2. **Prévia** com marca d'água, para você aprovar ou pedir as mudanças incluídas no nível.
 3. **Entrega** do vídeo final em até 72 horas depois da sua aprovação total. O tempo que você demorar para responder não conta. A data prevista é dita antes de começar.
 4. **Se não cumprirmos o prazo combinado:** você desiste sem pagar ou, se já pagou, recebe tudo de volta.
 5. **O resultado exato não pode ser prometido**, porque o vídeo é gerado por IA. Se a prévia não te agradar, você não paga.
-6. Podemos recusar um pedido se faltar uma autorização, se houver menores ou se o uso for ilegal ou ofensivo.
+6. Podemos recusar um pedido se houver menores ou se o uso for ilegal ou ofensivo.
 
 ## 5. Direito de desistir
 
@@ -42,20 +42,20 @@ Ao aprovar a prévia, pedimos que você confirme por escrito: *"Aprovo a prévia
 
 ## 6. As pessoas que aparecem
 
-- **Só adultos.** Cada pessoa autoriza por si, do próprio celular: um texto fixo, por escrito, e um áudio curto. O áudio é só prova; não entra no vídeo nem vai para serviços de IA.
-- Se uma pessoa retirar a autorização depois da entrega, apagamos as nossas cópias, mas **não conseguimos recolher o vídeo já entregue** a quem encomendou.
+- **Só adultos.** Ao aceitar estas condições, você confirma que cada pessoa que aparece autorizou. Não pedimos mais nada a ninguém.
+- Se uma pessoa nos pedir para sair antes da entrega, ela sai do vídeo. Se retirar a autorização depois da entrega, apagamos as nossas cópias, mas **não conseguimos recolher o vídeo já entregue** a quem encomendou.
 
 ## 7. Privacidade
 
 - **Responsável (controlador):** [NOME DA EMPRESA], contato [E-MAIL DE CONTATO]. Estamos sujeitos à LGPD, no Brasil, e à lei europeia (GDPR).
-- **Para quê:** só para fazer o seu vídeo e guardar a prova das autorizações e do pedido.
+- **Para quê:** só para fazer o seu vídeo e guardar a prova do pedido e do seu aceite.
 - **Para onde vão as fotos:** para a nossa empresa, em Portugal, e, para fazer o vídeo, **para serviços externos de inteligência artificial** em outros países (por exemplo, nos Estados Unidos e na Ásia). Cada serviço trata as imagens segundo as suas próprias regras, que não controlamos: pode guardá-las por algum tempo e usá-las para melhorar os seus sistemas. Serviços usados e países: [LISTA DOS SERVIÇOS EXTERNOS DE IA E PAÍSES].
-- **Por quanto tempo:** fotos, recortes e vídeos intermediários são apagados dos nossos sistemas **em até 30 dias depois da entrega**. O que cada serviço externo guarda segue as regras dele. Guardamos o registro do pedido, as autorizações e os dados da fatura pelo prazo que a lei exige.
+- **Por quanto tempo:** fotos, recortes e vídeos intermediários são apagados dos nossos sistemas **em até 30 dias depois da entrega**. O que cada serviço externo guarda segue as regras dele. Guardamos o registro do pedido, o seu aceite e os dados da fatura pelo prazo que a lei exige.
 - **Direitos:** acesso, correção, exclusão e retirada da autorização, por mensagem para [E-MAIL DE CONTATO]. Você pode reclamar à ANPD (gov.br/anpd) ou à autoridade portuguesa, a CNPD (cnpd.pt).
 
-## 8. A sua declaração
+## 8. O seu aceite
 
-Para o pedido começar, responda por mensagem:
+É um só, ao fazer o pedido, antes de enviar as fotos e de pagar:
 
 > *"Li as condições e aceito. Sou maior de idade. Peço expressamente este vídeo com as fotos, os nomes e as indicações que envio, e tenho o direito de usar esse material. Todas as pessoas que aparecem são adultas, sabem do vídeo e o autorizaram. Confirmo que tenho autorização de cada uma para as imagens que envio serem passadas a serviços externos de inteligência artificial para fazer o vídeo. Sei que as pessoas das fotos aparecem sem falar. Assumo a responsabilidade pelo pedido, pelo que enviei e pelo uso que der ao vídeo."*
 

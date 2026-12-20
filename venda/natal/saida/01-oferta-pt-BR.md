@@ -17,7 +17,7 @@
 >
 > **Para você saber antes:** a sua família aparece, reage e dança, mas não fala; quando tem fala, é de um personagem inventado. A música é original. Só aparecem adultos. O vídeo é feito com IA e leva um aviso dizendo isso.
 >
-> **As fotos:** para fazer o vídeo, elas são enviadas a serviços externos de inteligência artificial, fora do Brasil; do meu lado, apago em até 30 dias depois da entrega. Peço que você confirme que tem autorização de cada pessoa para isso, e cada uma me manda a própria autorização (o texto eu envio, é rápido).
+> **As fotos:** para fazer o vídeo, elas são enviadas a serviços externos de inteligência artificial, fora do Brasil; do meu lado, apago em até 30 dias depois da entrega. Ao aceitar as condições, você confirma que tem autorização de cada pessoa para isso.
 >
 > **Prazo:** até 72 horas depois de você aprovar tudo. Faço poucos por vez: agora são 5 vagas.
 >

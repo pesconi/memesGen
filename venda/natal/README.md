@@ -5,7 +5,7 @@
 | Pasta ou arquivo | Para quê |
 |---|---|
 | `landing/` | as páginas de venda: `index.html` (pt-BR, a principal) e `en.html` (en-US). É a única pasta que se publica |
-| `fontes/` → `saida/` | mensagens, condições, autorizações e listas. `fontes/` tem campos entre chaves duplas; `saida/` é gerada |
+| `fontes/` → `saida/` | mensagens, condições e listas. `fontes/` tem campos entre chaves duplas; `saida/` é gerada |
 | `combos/` | posicionamento, oferta, funil, privacidade e a pesquisa de impostos, leis e preços |
 | `parametros.json` | **todos os números**: preços, vagas, prazos |
 | `guardado-pt-PT/` | tudo o que foi escrito para Portugal, fora do caminho de publicação |
@@ -17,7 +17,7 @@
 | `00-decisoes-aprovadas` | as decisões que os textos seguem |
 | `01-oferta-pt-BR`, `02-oferta-en-US` | mensagem de oferta |
 | `03-condicoes-pt-BR`, `03-terms-en-US` (`.md` e `.html`) | condições, com a declaração do cliente e a privacidade; valem para os 3 níveis e dizem o mesmo que a página |
-| `04-aviso-pessoa-retratada`, `05-autorizacao-pessoa` | o que cada pessoa da foto lê e assina, nas duas línguas |
+| `04-aviso-pessoa-retratada` | informação para quem aparece, que o cliente encaminha; não pede resposta |
 | `06-prova-e-fotos`, `10-lista-de-conferencia` | uso interno, em cada pedido |
 | `07-respostas-prontas`, `08-lista-de-espera` | mensagens comuns, nas duas línguas |
 | `11-contabilista`, `12-perguntas-advogado` | o que perguntar antes de cobrar |

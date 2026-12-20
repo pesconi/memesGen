@@ -10,9 +10,9 @@ Como se aplica:
 - **O cliente confirma, no pedido, que tem autorização de cada pessoa** para as imagens serem enviadas a serviços externos de IA. A confirmação é simples e obrigatória: sem ela, não se gera.
 - **A escolha do serviço é pela qualidade.**
 - **Os textos dizem claramente que as fotos vão para serviços externos de IA** e deixam de prometer o que esses serviços não garantem (em especial "sem uso para treinar modelos", "obrigados por contrato" e "apagado nos fornecedores").
-- **Mantém-se:** só adultos; apagamento do nosso lado em 30 dias; aviso de IA; o texto de autorização que cada pessoa envia (decisão N4), agora sem promessas sobre os serviços.
+- **Mantém-se:** só adultos; apagamento do nosso lado em 30 dias; aviso de IA. O texto que cada pessoa enviava saiu em 2026-12-20 (decisão REV2).
 - **Escolha técnica do maestro:** entre serviços com o mesmo modelo e a mesma qualidade, as fotos de clientes vão pela fal.ai e não pela conta comum da Runway, porque a fal já inclui o acordo de tratamento de dados nos termos.
-- **Risco que fica, dito às claras:** a confirmação do cliente não substitui a autorização de cada pessoa nem as obrigações da empresa perante a lei de proteção de dados; quem faz o vídeo responde mesmo que o cliente tenha confirmado. Fica para o advogado em janeiro (`../saida/12-perguntas-advogado.md`).
+- **Risco que fica, dito às claras:** a confirmação do cliente não afasta as obrigações da empresa perante a lei de proteção de dados; quem faz o vídeo responde mesmo que o cliente tenha confirmado. Fica para o advogado em janeiro (`../saida/12-perguntas-advogado.md`).
 
 As secções 3 e 4 abaixo (o que as políticas dizem e o que conferir) ficam como informação: ajudam a escolher entre serviços equivalentes e a responder ao advogado; **já não são condição para aceitar pedidos**.
 
@@ -22,8 +22,7 @@ Os textos completos, em pt-BR e en-US, estão em `../fontes/03-*`, `04` e `05` e
 
 1. **Para onde vão as fotos:** para a empresa, em Portugal, e para serviços externos de IA em outros países (por exemplo, Estados Unidos e Ásia). Cada serviço segue as suas próprias regras, que não controlamos: pode guardar as imagens por algum tempo e usá-las para melhorar os seus sistemas.
 2. **A confirmação obrigatória do cliente (ficha M2):** "Confirmo que tenho autorização de cada uma para as imagens que envio serem passadas a serviços externos de inteligência artificial para fazer o vídeo."
-3. **A resposta em separado de cada pessoa** ("AUTORIZO" / "I AGREE") só para esse envio. É nova: a lei brasileira pede consentimento destacado quando o dado é sensível, e tratamos o rosto como sensível por prudência (`06-vender-brasil-eua.md`, seção 5).
-4. **Só imagem:** a voz de ninguém é usada nem imitada. O áudio é só prova.
+3. **Só imagem:** a voz de ninguém é usada nem imitada.
 5. **Apagamento:** do nosso lado, em até 30 dias depois da entrega. O que cada serviço guarda segue as regras dele.
 6. **A quem reclamar:** ANPD (Brasil) ou CNPD (Portugal).
 
@@ -104,7 +103,7 @@ Para **cada** fornecedor que vá receber fotos (e para cada modelo de terceiros 
 9. **Marca de IA:** o fornecedor põe marca invisível ou metadados de origem? Não a retirar na montagem.
 10. **Conta e chave próprias deste projeto**, em nome da empresa, separadas das de outros projetos (a chave de testes é partilhada e será trocada antes de vender, como já ficou decidido).
 
-**Em qualquer caso, o dono:** escreve a lista de serviços e países que acompanha os textos (campo `fornecedores` de `landing/config.js` e `FORNECEDORES` do kit); regista no sistema de consentimento que cada pessoa autorizou o envio a fornecedores (o registo já tem esse campo); leva ao advogado, em janeiro, as perguntas novas (`../saida/12-perguntas-advogado.md`).
+**Em qualquer caso, o dono:** escreve a lista de serviços e países que acompanha os textos (campo `fornecedores` de `landing/config.js` e `FORNECEDORES` do kit); regista cada pessoa no sistema, com o aceite do cliente como prova, (o registo já tem esse campo); leva ao advogado, em janeiro, as perguntas novas (`../saida/12-perguntas-advogado.md`).
 
 ## 5. O que fica para o advogado
 

@@ -21,10 +21,10 @@ Versão 1, 2026-12-18. Complementa o [plano comercial](comercial.md) (oferta, me
 7. **Agenda:** o cliente escolhe a semana de entrega; cada semana tem um limite de pontos. A data prometida é calculada pela fila e pelo tipo de vídeo, com folga. O relógio para enquanto se espera o cliente.
 8. **Pagamento:** sinal de 50 % para reservar a vaga, restante depois da prévia aprovada. Se o estúdio perder a data, o cliente escolhe entre esperar com 20 % de desconto ou receber tudo de volta.
 9. **Página do pedido:** um link privado mostra a etapa, a data prometida e o que está à espera do cliente, com botão de aprovar e um campo único de ajustes.
-10. **Fotos:** cada pessoa que aparece autoriza por conta própria. As fotos são processadas só no PC. Passam por um armazenamento de envio por até 24 h, e as prévias e o vídeo final ficam num link privado por até 7 dias. Tudo é apagado 30 dias depois da entrega.
-11. **Surpresa é para quem assiste, nunca para quem aparece.** Ninguém entra num vídeo sem ter autorizado antes.
+10. **Fotos:** vale um só aceite, o do cliente nas condições (decisão REV2). As fotos vão a serviços externos de IA. Passam por um armazenamento de envio por até 24 h, e as prévias e o vídeo final ficam num link privado por até 7 dias. Tudo é apagado 30 dias depois da entrega.
+11. **Surpresa é para quem assiste, nunca para quem aparece.** Quem aparece já deu o ok ao cliente, que o confirma no aceite.
 12. **Marcas:** fantasias, emblemas, camisas de time e músicas conhecidas são trocados por desenhos e trilhas originais do estúdio, e isso é dito ao cliente antes da compra.
-13. **Quem confere os rostos:** hoje é uma sessão do Claude, que é um serviço externo. Nos pedidos de clientes, o padrão passa a ser o olho do dono, salvo se cada pessoa autorizar IA externa (ficha F19).
+13. **Quem confere os rostos:** o revisor de IA, sempre, e o dono (decisão REV1).
 14. **Conta honesta:** com um PC e estes preços, 5 vídeos por semana dão 1 300 a 1 800 € brutos por mês, com 15 a 18 horas semanais do dono; o teto da máquina é o dobro. Os custos fixos (advogado, seguro, contabilista) ainda não foram orçados. A recomendação é lançar só em Portugal e medir (seção 2.4).
 
 ---
@@ -46,11 +46,10 @@ A primeira encomenda (2026-12-18, um amigo do dono) foi um vídeo de 6 adultos d
 | Roupa | A da foto, ou fantasias originais do estúdio (heróis inventados, anos 80, Carnaval, festa junina) |
 | O que não tem | Fala, voz clonada, marcas, personagens conhecidos |
 | Preço sugerido | **69 €** em Portugal; **R$ 199** no Brasil |
-| Prazo | 7 dias depois de fotos e autorizações completas |
+| Prazo | 7 dias depois de aceite e fotos completos |
 
 **Ressalvas honestas:**
 - O caminho de dança ainda não foi aceito como entrega (B4 do plano). A venda 1 usa o LTX-2.5 por pessoa; os tempos de geração estão medidos; os de ampliação e o resultado, ainda não. O preço de 69 € é provisório até a venda 1 ser cronometrada inteira. **Não anunciar "Dança" antes de a B4 ou a venda 1 serem aprovadas pelo dono.**
-- 6 pessoas são 6 autorizações. O trabalho humano de recolhê-las é maior do que num vídeo de 1 ou 2 pessoas.
 - O cliente vai querer o funk ou o hit do momento. A resposta é: "a trilha é original; no Instagram você pode pôr o áudio que quiser por cima". A escolha e a responsabilidade ficam com ele.
 
 ---
@@ -154,14 +153,14 @@ Em ordem, da primeira medida à última:
 
 - Na landing page: "Próxima entrega disponível: **sexta, 15 de janeiro**" e as semanas seguintes com "vagas: 2 de 3".
 - Ele escolhe o pacote e a **semana de entrega**, paga o sinal e a vaga fica reservada.
-- A **data exata** é confirmada quando fotos e autorizações estiverem completas, porque o relógio só começa aí.
+- A **data exata** é confirmada quando aceite e fotos estiverem completos, porque o relógio só começa aí.
 
 Vende-se a **semana de entrega**, não dia e hora. O trabalho de um pedido espalha-se por vários dias e depende das respostas do cliente; uma promessa por hora seria quebrada. A agenda reserva os pontos na semana da entrega e guarda folga para os pedidos que deslizam de uma semana para a outra.
 
 ### 3.2 Como o sistema calcula
 
 ```text
-data prometida = dia em que fotos e autorizações ficaram completas
+data prometida = dia em que aceite e fotos ficaram completos
                + tempo das etapas do cliente (aprovações), fora do relógio
                + (pontos na fila à frente + pontos deste pedido) / pontos por dia útil
                + folga de 50 %, com mínimo de 1 dia
@@ -171,7 +170,7 @@ data prometida = dia em que fotos e autorizações ficaram completas
 - **Pontos por dia de trabalho:** 25 por semana para começar, cerca de 4 por dia (segunda a sábado). O valor é um ajuste, não código: sobe com a medição (E1).
 - **Fila à frente:** soma dos pontos dos pedidos já reservados com data anterior. A fila do projeto (`src/fila.ts`, `docs/fila.md`) já guarda pedidos e cenas e garante uma geração por vez; a agenda é uma camada acima dela.
 - **O relógio para** em toda etapa que espera o cliente (seção 5.2) e volta quando ele responde. A página do pedido mostra isso ("à sua espera desde terça").
-- **Reserva vence:** sem fotos e autorizações em 72 h depois do sinal, a vaga volta para a agenda; o pedido continua válido e pega a próxima semana livre.
+- **Reserva vence:** sem fotos em 72 h depois do sinal, a vaga volta para a agenda; o pedido continua válido e pega a próxima semana livre.
 
 Exemplo: Surpresa (5 pontos) com 6 pontos na fila. (6 + 5) / 4 = 2,8 dias de trabalho; com folga de 50 %, 4,1; promete-se o fim do 5.º dia de trabalho. Com a semana cheia (25 pontos à frente), são 11 a 12 dias. **A data que vale é sempre a que a agenda mostra na hora da compra**, não um prazo fixo de tabela.
 
@@ -179,7 +178,7 @@ Exemplo: Surpresa (5 pontos) com 6 pontos na fila. (6 + 5) / 4 = 2,8 dias de tra
 
 | Automático (sistema) | Precisa de pessoa |
 |---|---|
-| Contar pontos por semana e fechar a semana cheia | Conferir se cada pessoa da foto autorizou e se é adulta (ou menor com responsável) |
+| Contar pontos por semana e fechar a semana cheia | Conferir se só aparecem adultos |
 | Calcular e recalcular a data prometida | Recusar pedido suspeito ou fora das regras (marca, celebridade, humilhação) |
 | Parar e retomar o relógio nas esperas do cliente | Escrever e ajustar o roteiro com o cliente |
 | Vencer reserva sem fotos em 72 h | Olhar rosto e boca de cada tomada (hoje: sessão do Claude; D9) |
@@ -199,7 +198,7 @@ Exemplo: Surpresa (5 pontos) com 6 pontos na fila. (6 + 5) / 4 = 2,8 dias de tra
 | Empresa | 7 a 10 dias | **14 dias** |
 | Urgência | 24 h, +50 % | **Desligada no lançamento**; depois, Expresso 48 h, +50 %, 1 por semana |
 
-Os prazos contam a partir de fotos e autorizações completas e não incluem o tempo em que o pedido espera o cliente. São dias de trabalho (segunda a sábado). Com fila, a data é maior: promete-se ao cliente a data calculada pela agenda, e a devolução por atraso vale sobre essa data.
+Os prazos contam a partir de aceite e fotos completos e não incluem o tempo em que o pedido espera o cliente. São dias de trabalho (segunda a sábado). Com fila, a data é maior: promete-se ao cliente a data calculada pela agenda, e a devolução por atraso vale sobre essa data.
 
 ### 3.5 Como construir (decisão técnica)
 
@@ -271,7 +270,7 @@ Um link privado por pedido (endereço longo e impossível de adivinhar, fora de 
 
 - **A etapa atual** numa linha do tempo de 7 passos.
 - **A data prometida** e se o relógio está correndo ou parado à espera do cliente.
-- **O que falta do cliente agora**, com um botão: mandar fotos, pedir a autorização de alguém, aprovar o roteiro, aprovar os quadros, aprovar a prévia, pagar o restante.
+- **O que falta do cliente agora**, com um botão: mandar fotos, aprovar o roteiro, aprovar os quadros, aprovar a prévia, pagar o restante.
 - **O material da etapa:** o texto do roteiro, as imagens paradas, a prévia com marca d'água.
 - **Um campo único de ajustes** por etapa (seção 5.3).
 - **Depois da entrega:** o link de download com validade e a data em que as fotos serão apagadas.
@@ -283,7 +282,7 @@ Não mostra: dados de outras pessoas além do primeiro nome, fotos originais, ne
 | # | Etapa | Quem age | Custo de placa | Relógio |
 |---|---|---|---|---|
 | 1 | Reserva e sinal | Cliente | 0 | parado |
-| 2 | Fotos e autorização de cada pessoa | Cliente e cada pessoa | 0 | parado |
+| 2 | Aceite das condições e fotos | Cliente | 0 | parado |
 | 3 | **Roteiro** (texto: cenas, falas, roupa, trilha) | Estúdio escreve em 1 dia; cliente aprova | 0 | corre; para na aprovação |
 | 4 | **Quadros parados** (uma imagem por cena, já com os rostos) | Estúdio gera; cliente aprova | ~10 min | corre; para na aprovação |
 | 5 | **Prévia em movimento** (baixa resolução, marca d'água, com 2 a 3 s já ampliados para mostrar a cara final) | Estúdio gera e confere; cliente aprova | 1 a 3 h | corre; para na aprovação |
@@ -345,19 +344,19 @@ A estratégia de divulgação (canal, linha editorial, apelos, funil, métricas)
 
 A base já existe: o registro de consentimento (`src/consentimento.ts`, `docs/consentimento.md`) e a regra do projeto (só adultos, ou menores com autorização do responsável, e que aceitaram participar). O que a operação acrescenta:
 
-- **Cada pessoa autoriza por conta própria.** A declaração do comprador ("todos concordam") não basta: cada adulto confirma **a partir do próprio número de telefone**, com imagem e voz em separado; um link que o comprador pode reencaminhar não prova quem clicou. Num grupo de 6, são 6 confirmações. Na dúvida sobre a idade ou sobre quem respondeu, o dono liga ou pede um áudio.
+- **Vale um só aceite, o do cliente** (decisão REV2, 2026-12-20): nas condições, antes de enviar as fotos e de pagar, ele confirma que cada pessoa é adulta e autorizou. Não se pede texto, "AUTORIZO" nem áudio a ninguém. Quem escrever a pedir para sair, sai.
 - **Surpresa é para quem assiste, nunca para quem aparece.** O tio que tira a máscara autorizou. A avó que só assiste não precisa. **A mãe que apareceria no vídeo do Dia das Mães precisa autorizar antes**, e aí deixa de ser surpresa para ela. Solução: o vídeo mostra os filhos, e ela é a plateia. Isso corrige um anúncio do plano comercial (B2).
 - **Menores:** autorização do responsável legal, concordância do próprio menor, nada que exponha ou ridicularize. Proposta (ficha F16): **só adultos até os termos serem revistos por advogado**; depois, caso a caso, sempre conferido pelo dono, e nunca em demonstrações ou anúncios.
 - **Pessoa que não autorizou sai do vídeo.** Recorta-se da foto antes de qualquer geração; não se "troca o rosto".
 - **Divulgação é uma autorização à parte.** Usar o vídeo de um cliente no Instagram do estúdio exige o uso "publicar" marcado por **todas** as pessoas que aparecem. Pede-se depois da entrega, a cada pessoa, sem desconto: um desconto dado ao comprador pressionaria os outros (F16).
-- **Sem autorização completa não há produção.** A etapa 2 só fecha quando o sistema confirma `podeUsar` para cada foto.
+- **Sem o aceite não há produção.** O sistema registra cada pessoa com o aceite do cliente como prova (versão das condições, data e hora), e a etapa 2 fecha quando `podeUsar` confirma cada foto.
 
 ### 7.2 O caminho das fotos
 
 | Momento | Onde a foto está | Regra |
 |---|---|---|
 | Recebimento | Canal de entrada (envio pela página do pedido; WhatsApp só nos pilotos) | Baixar para o PC e **apagar do canal em 24 h** |
-| Produção | Só no PC do estúdio, pasta do pedido, fora do Git | Sem IA externa, salvo autorização de cada pessoa (ficha F19): a conferência de rostos por uma sessão do Claude **é** IA externa |
+| Produção | Serviços externos de IA e o PC do estúdio, pasta do pedido, fora do Git | Coberto pelo aceite do cliente (decisões REV1 e REV2) |
 | Quadros e prévias com os rostos | No PC e, enquanto o cliente aprova, no link privado da página do pedido | Saem do link quando a etapa fecha; apagados do PC junto com as fotos |
 | Vídeo final | Link privado por 7 dias, renovável a pedido | Depois sai do servidor; fica só a impressão digital do arquivo |
 | 30 dias depois da entrega | Apagadas | Automático, com registro da data; antes, se alguém pedir |
@@ -445,7 +444,7 @@ Todas exigem conta criada pelo dono. Nenhuma sessão cria conta, assina ou paga.
 | Semelhança do rosto de pessoa real ainda não foi aprovada (entrega B2) | O produto central pode não convencer | Etapa dos quadros com devolução total; não anunciar antes da B2 |
 | Dono doente, em viagem ou PC quebrado | Todos os prazos caem | Agenda com botão "pausar vendas"; devolução total; não aceitar mais de 2 semanas de fila |
 | Semana de pico (Natal, Dia das Mães) | Pedidos de sobra e atraso em cadeia | Encerrar a agenda da data com antecedência (2.5) |
-| Uma pessoa retira a autorização no meio | Vídeo refeito ou cancelado | Autorização individual antes de gerar; sinal devolvido |
+| Uma pessoa retira a autorização no meio | Vídeo refeito ou cancelado | A pessoa sai do vídeo; sinal devolvido se ele ficar inviável |
 | Cliente publica sem o aviso de IA | Perda de alcance, queixa | Selo dentro do vídeo; termo de serviço |
 | Conta de anúncios bloqueada por conteúdo de IA com pessoas | Sem tráfego pago | Demonstrações só com personagens inventados ou clientes com autorização de divulgação; rótulo de IA sempre |
 | A conferência de rostos por sessão do Claude manda recortes de rosto para fora do PC e depende do limite da assinatura | Contradiz a promessa de privacidade; pode parar a produção | Olho do dono como padrão; ficha F19 |

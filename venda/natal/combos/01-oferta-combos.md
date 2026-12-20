@@ -17,7 +17,7 @@
 | **Moderado** | O Simples mais 2 cenas alteradas |
 | **Freedom** | Vídeo novo de até 30 s; 2 rodadas de mudanças no roteiro, 1 nos quadros, 1 nas cenas |
 
-**Para o Dia das Mães falta um vídeo-modelo próprio.** O Papai Noel não serve; a dança serve. O modelo que faz mais sentido é sem fala e **sem a mãe em cena**: os filhos e os netos adultos aparecem, e o vídeo é dedicado a ela. Se ela aparecesse, teria de autorizar antes, por escrito e em áudio, e deixava de ser surpresa. É decisão de produto do dono depois da BR1.
+**Para o Dia das Mães falta um vídeo-modelo próprio.** O Papai Noel não serve; a dança serve. O modelo que faz mais sentido é sem fala e **sem a mãe em cena**: os filhos e os netos adultos aparecem, e o vídeo é dedicado a ela. Se ela aparecesse, teria de dar o ok antes, e deixava de ser surpresa. É decisão de produto do dono depois da BR1.
 
 ## 2. Custo e sobra por venda
 
@@ -28,10 +28,10 @@ As tabelas completas, com as opções de preço, estão na ficha BR1. Base: cust
 ## 3. O que vale em todos os níveis
 
 - **Supervisão direta do dono:** nenhum vídeo sai sem ele ver e aprovar.
-- **Declaração do cliente** e confirmação sobre os serviços externos de IA: obrigatórias. **Autorização de cada pessoa** (escrita e áudio): não é substituída pela declaração.
+- **Um aceite só:** o do cliente nas condições, antes de enviar as fotos e de pagar. Cobre as pessoas, o rosto e os serviços externos de IA (decisão REV2).
 - **Só adultos. A pessoa da foto não fala.**
 - **Prévia antes de pagar, sem sinal.**
-- **Surpresa:** quem aparece autoriza antes. Quem vai ser surpreendido fica fora do vídeo.
+- **Surpresa:** quem aparece já deu o ok ao cliente. Quem vai ser surpreendido fica fora do vídeo.
 - **7 dias para desistir depois de receber, com devolução total**, nos dois mercados. No Brasil é o que a lei dá (art. 49 do Código de Defesa do Consumidor), e não vale a pena discutir a exceção do "sob medida"; nos Estados Unidos é política nossa, para ter um texto só. Risco: quem desiste fica com o arquivo. Perda por caso: o custo de IA, a taxa e as horas.
 - **Prazo:** até 72 horas depois da aprovação total. **Vagas:** 5 (ficha M1).
 - **Aviso de IA** em cada vídeo, na página e no anúncio.

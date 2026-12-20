@@ -8,7 +8,7 @@
 Reel ou anúncio (um vídeo-modelo, ou os bastidores)
    → página em pt-BR ou en-US (modelo, nível, prazo, condições; avisa que a família não fala)
       → conversa no WhatsApp ou e-mail: para que data é, declaração do cliente, fotos
-         → autorização de cada pessoa (escrita + áudio de prova)
+         → envio das fotos
             → prévia com marca d'água
                → aprova e paga pelo link
                   → vídeo final e fatura por e-mail, até 72 h depois da aprovação total

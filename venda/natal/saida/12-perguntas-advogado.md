@@ -7,15 +7,15 @@ Os textos foram escritos sem revisão jurídica. O que está marcado **[pesquisa
 1. **Arrependimento de 7 dias.** Os textos dão os 7 dias com devolução total, mesmo num vídeo sob medida já entregue. **[pesquisa]** O artigo 49 do Código de Defesa do Consumidor não traz exceção, e os tribunais estaduais divergem sobre produto personalizado. Vale a pena invocar a exceção, ou fica como está?
 2. **Lei e foro.** **[pesquisa]** Um site em português do Brasil, com preço em reais, fica provavelmente sujeito à Justiça brasileira. Os textos não impõem lei nem foro português. Está certo assim?
 3. **Decreto 7.962/2013.** Falta alguma informação obrigatória na página? Basta o número fiscal português no lugar do CNPJ?
-4. **LGPD.** O rosto numa foto usada para gerar vídeo é dado sensível? A autorização em separado (texto `05`) chega? A empresa precisa de encarregado ou de representante no Brasil? Que garantia é preciso para os serviços de IA nos Estados Unidos e na Ásia?
+4. **LGPD.** O rosto numa foto usada para gerar vídeo é dado sensível? O aceite do cliente, sem resposta de cada pessoa, chega? A empresa precisa de encarregado ou de representante no Brasil? Que garantia é preciso para os serviços de IA nos Estados Unidos e na Ásia?
 5. **Lei de IA (PL 2338).** **[pesquisa]** A Câmara aprovou urgência em 16/12/2026 e a votação pode sair ainda este mês. Muda alguma coisa para vídeo sintético de adultos que autorizaram?
 6. **CBS e IBS em 2027.** Cadastro do fornecedor estrangeiro, retenção e valor mínimo (com um contador no Brasil).
 7. **Vender por uma empresa no Brasil** em vez da portuguesa resolveria o imposto em dobro, o parcelamento e o CNPJ? Que custo tem?
 
 ## Estados Unidos
 
-8. **Biometria.** Illinois (BIPA) e Texas: a autorização escrita cobre o envio da foto a serviços que analisam o rosto? É mais seguro não vender a quem mora nesses estados no começo?
-9. **Direito de imagem** (Califórnia, Nova York e outros): a autorização `05` serve? O que muda se o NO FAKES Act for aprovado?
+8. **Biometria.** Illinois (BIPA) e Texas: o aceite do cliente cobre o envio da foto a serviços que analisam o rosto? É mais seguro não vender a quem mora nesses estados no começo?
+9. **Direito de imagem** (Califórnia, Nova York e outros): o aceite do cliente serve? O que muda se o NO FAKES Act for aprovado?
 10. **Imposto estadual sobre vendas:** a partir de que volume é preciso agir?
 11. **Devolução:** 7 dias, à vista antes do pagamento. É suficiente em todos os estados?
 
