@@ -93,3 +93,28 @@ O dono pediu o plano 6 mais lento e a capa viva. Com 6 s e quatro quadros, a sub
 ## O serviço de vídeo pode recusar um plano
 
 No filme do herói (2026-12-20), o plano do olhar foi recusado duas vezes pelo filtro de conteúdo do serviço, sem cobrança e sem motivo. Regra: uma nova tentativa com texto que descreve só o que se vê; recusou de novo, para, e o dono decide. Foto animada no clímax **não serve** (o dono: o clímax parado derruba o vídeo inteiro). O que resolveu: as mesmas imagens no MiniMax H3 turbo a 768P pela fal (US$ 0,15 por 3 s), aceitas na primeira. Regra: o plano do clímax é gerado e aprovado primeiro, antes de pagar os outros; e todo plano de rosto tem um segundo serviço pronto.
+
+## Movimento de câmera vivo (aprovado pelo dono em 2026-12-20)
+
+O dono aprovou este jeito ("agora parece natural o movimento") depois de três tentativas reprovadas. Vale para todo arco, recuo, grua ou aproximação dos próximos vídeos.
+
+**O que não funciona**
+- **Ligação entre duas imagens fixas** (quadro de início e quadro de fim forçado, do mesmo instante): o serviço entende que o tempo parou. O personagem e a cena ficam em câmera lenta enquanto a câmera anda, e a velocidade só volta quando o movimento acaba. Trocar o texto não resolve.
+- **Acelerar a ligação na montagem:** derrubar quadros dá tranco ("baixo FPS"); misturar quadros só disfarça.
+- **Só a imagem de partida, sem referência:** o movimento fica vivo, mas quando a câmera chega à frente o rosto e o traje são inventados (teste a4: outro homem, armadura prateada).
+
+**O que funciona**
+1. **O movimento é o próprio plano da ação,** não uma ponte entre planos. A câmera anda ao mesmo tempo que a ação acontece, com o ambiente vivo (vento, poeira, fumaça) em velocidade normal.
+2. **Começa no último quadro real do plano anterior e não tem imagem de fim.** O plano seguinte começa no último quadro real deste (corrente), e a emenda cai no meio de um movimento natural, nunca num clímax.
+3. **O personagem vai como referência** (Kling 4, modo de referência, `kling4arco` em `scripts/video-pago.ts`: `start_image_url` + `elements`):
+   - foto principal: **só o rosto**, recortada sem ombros, para a cor do traje não vazar;
+   - traje escuro de frente, da cintura para cima;
+   - uma segunda foto do rosto, com a expressão que o plano pede;
+   - corpo inteiro, para pernas e botas;
+   - nenhuma referência com olhos fechados ou gesto que contradiga o texto.
+4. **O texto:** chama o personagem de `@Element1`, pede o rosto, os machucados, o cabelo e o traje das referências e diz onde a câmera para. Em vez de "distância constante", "se aproxima aos poucos". Não cita câmera lenta nem pausa, nem para negar: pede "velocidade normal, tempo real, do primeiro ao último quadro". O vento é moderado se a capa começa parada. É uma batida de atuação por plano.
+5. **Custo de referência:** cerca de US$ 0,157 por segundo em 720p (5 s ≈ US$ 0,79).
+
+**Cuidado conhecido:** "bufar" saiu como bochechas infladas, o que fica cômico. Peça "boca fechada, ar forte saindo pelo nariz, maxilar travado".
+
+**Auditor:** o plano lista as fotos em `rosto` (o auditor confere que elas existem e as mostra ao revisor).

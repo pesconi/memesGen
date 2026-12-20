@@ -165,6 +165,13 @@ export const MODELOS: Record<string, Modelo> = {
     usdPorSeg: { audio: 0.025, mudo: 0.025 }, sobraSeg: 0.7, duracoes: { min: 1, max: 15 }, aceitaFim: true,
     corpo: (p) => ({ image_url: p.img, ...(p.fim && { end_image_url: p.fim }), prompt: p.prompt, duration: p.seg, resolution: '480P' }),
   },
+  kling4arco: {
+    // Plano que começa num quadro real (sem imagem de fim) e mantém o personagem pelas fotos de referência: rosto = foto de
+    // frente e 1 a 3 outras. Feito para o arco de câmera do herói (2026-12-20): a imagem de partida mostra só as costas
+    servico: 'fal', endpoint: 'kling/v4/reference-to-video',
+    usdPorSeg: { audio: 0.157, mudo: 0.157 }, duracoes: Array.from({ length: 28 }, (_, i) => i + 3), maxRosto: 4,
+    corpo: (p) => ({ start_image_url: p.img, elements: [{ frontal_image_url: p.rosto![0], reference_image_urls: p.rosto!.slice(1) }], prompt: p.prompt, duration: p.seg, resolution: '720p', aspect_ratio: '9:16' }),
+  },
   h3turbo768: {
     // Mesmo modelo a 768P (0,04 US$/s): close de rosto do herói, plano 7, depois de o Kling recusar as imagens (2026-12-20)
     servico: 'fal', endpoint: 'minimax/h3-max-turbo/image-to-video',

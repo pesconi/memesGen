@@ -1,5 +1,5 @@
 {
- "pedido": "O ponto sem volta: versão 4b, movimentos de cinema entre os planos",
+ "pedido": "O ponto sem volta: versão 5, teste do arco com a ação junto e o herói como referência",
  "historia": "Um herói exausto e machucado está caído. A fumaça de uma ameaça gigantesca passa na frente do sol e a sombra dela o cobre. Ele se levanta e vemos a ameaça ao longe: uma massa enorme de fumaça com brilho vermelho. Quando a fumaça se desloca, o sol volta. Ele bufa e decide. Ele se concentra, e a força dele distorce a gravidade em volta: por causa disso as pedras sobem. Os olhos se abrem, com fúria controlada: agora a ameaça não tem mais chance. O chão estoura e ele dispara. Preto, com a pancada.",
  "comum": "Vertical, filmado de verdade, tempo real. Os planos 1 a 8 já existem; esta versão só gera quatro ligações. Cada ligação começa no último quadro real de um plano e termina no primeiro quadro real do seguinte, com um movimento de câmera de cinema, curto e na velocidade real (sem acelerar na montagem), e o herói vivo, respirando, com capa e cabelo ao vento, para que a emenda não apareça. Nenhum momento forte acontece dentro das ligações: elas são só o caminho da câmera. Sol baixo, paredão claro atrás dele, pedreira. Traje carvão e bronze com rasgos, luvas sem dedos, capa ocre. Corte na sobrancelha e arranhão na maçã do rosto. Ninguém fala.",
  "pessoas": {
@@ -79,6 +79,22 @@
    "pessoas": [
     "heroi"
    ]
+  },
+  {
+   "id": "r1",
+   "arquivo": "cenas/heroi-estudio/quadros/r1.png",
+   "pedido": "Referência do rosto, recortada de e1f: só o rosto de frente, sem fôlego, boca entreaberta, sem ombros",
+   "pessoas": [
+    "heroi"
+   ]
+  },
+  {
+   "id": "r2",
+   "arquivo": "cenas/heroi-estudio/quadros/r2.png",
+   "pedido": "Referência do rosto, recortada de e2i: só o rosto, maxilar travado, olhar firme",
+   "pessoas": [
+    "heroi"
+   ]
   }
  ],
  "planos": [
@@ -135,6 +151,36 @@
    ],
    "corte": "continua no plano 7, onde os olhos abrem",
    "parado": true
+  },
+  {
+   "id": "a4",
+   "segundos": 5,
+   "noFilme": 5,
+   "acao": "Teste de movimento da versão 5 (não entra no filme sem nova conferência do rosto e do traje): a câmera gira em volta dele e se aproxima aos poucos, enquanto ele respira pesado; a bufada vem quando a câmera chega à frente; vento moderado, fumaça e poeira em movimento. Sem imagem de fim.",
+   "movimento": "Cinematic arc shot, live action, real-time speed. The camera arcs around the standing man from behind him, around his left side, toward his front, and steadily moves closer as it goes. The smoke and the low sun slide out of frame to the left and the pale cliff wall comes into view behind him. During the whole move he keeps breathing hard, his shoulders rising and falling; a steady moderate wind keeps moving his cape and hair, the smoke column keeps rolling in the distance, and dust keeps blowing across the ground, all at normal real-time speed from the first frame to the last. When the camera reaches his front, he closes his mouth and forces one hard breath out through his nose, his jaw clenching, eyes on the distant smoke. Costume: matte dark charcoal segmented armor with torn slashes and thin dull bronze trim lines, a small pale emblem on the collar only, plain dark chest. The camera ends on a medium close-up of his face and shoulders from the front-left. No cuts, no dissolves. Sound: wind, his heavy breathing, one hard breath out through the nose, no voice, no music.",
+   "saida": "Meio close de frente-esquerda, maxilar travado, olhar firme.",
+   "quadros": [
+    "e1i"
+   ],
+   "corte": "seguirá em corrente: o plano seguinte começa do último quadro real deste"
+  },
+  {
+   "id": "a5",
+   "segundos": 5,
+   "noFilme": 5,
+   "acao": "Teste do arco com o herói como referência (Kling, modo de referência): começa no último quadro real do plano 3 (e1i, de costas), sem imagem de fim; o rosto e o traje vêm de quatro fotos do próprio herói: r1 (rosto de frente recortado de e1f, foto principal), e2f (traje escuro de frente, da cintura para cima), r2 (rosto recortado de e2i, maxilar travado) e e3f (corpo inteiro, para pernas e botas). A câmera gira em volta dele e se aproxima aos poucos; ele respira pesado; a bufada vem quando a câmera chega à frente. Não entra no filme sem nova conferência e novo ok do dono.",
+   "movimento": "Cinematic arc shot, live action, real-time speed. The camera arcs around @Element1, the standing man, from behind him, around his left side, toward his front, and steadily moves closer as it goes. The smoke and the low sun slide out of frame to the left and the pale cliff wall comes into view behind him. During the whole move he keeps breathing hard, his shoulders rising and falling; a steady moderate wind keeps moving his cape and hair, the smoke column keeps rolling in the distance, and dust keeps blowing across the ground, all at normal real-time speed from the first frame to the last. When the camera reaches his front, he closes his mouth and forces one hard breath out through his nose, his jaw clenching, eyes on the distant smoke. He is @Element1 from the first frame to the last: keep his exact face, his short dark hair, the cut on his eyebrow and the scratch on his cheekbone, and his exact costume from the reference images (dark charcoal segmented armor with torn slashes and thin bronze trim, small pale emblem on the collar, ochre cape on both shoulders). The camera ends on a medium close-up of his face and shoulders from the front-left. No cuts, no dissolves. Sound: wind, his heavy breathing, one hard breath out through the nose, no voice, no music.",
+   "saida": "Meio close de frente-esquerda, maxilar travado, olhar firme.",
+   "quadros": [
+    "e1i"
+   ],
+   "corte": "seguirá em corrente: o plano seguinte começa do último quadro real deste",
+   "rosto": [
+    "r1",
+    "e2f",
+    "r2",
+    "e3f"
+   ]
   }
  ]
 }

@@ -29,6 +29,8 @@ export interface Plano {
   id: string; segundos: number; acao: string; movimento: string; saida: string;
   /** Quadros na ordem em que o modelo os recebe; vazio = plano feito no PC. */
   quadros: string[];
+  /** Fotos de referência do personagem (rosto de frente primeiro), enviadas junto com o quadro inicial e auditadas como os quadros. */
+  rosto?: string[];
   /** Segundos que ficam no filme, quando o clipe é gerado mais longo e aparado na montagem. */
   noFilme?: number;
   /** Pessoas quase imóveis: rosto pequeno pesa menos. */
@@ -69,10 +71,10 @@ const quadrosDe = (x: Plano) => (x.ultimo ? [...x.quadros, x.ultimo] : x.quadros
 
 /** Acha erros de digitação no pedido antes de gastar revisão. */
 export function conferirPedido(p: PedidoAuditoria): void {
-  const ids = new Set(p.quadros.map((q) => q.id)), usados = new Set(p.planos.flatMap(quadrosDe));
+  const ids = new Set(p.quadros.map((q) => q.id)), usados = new Set(p.planos.flatMap((x) => [...quadrosDe(x), ...(x.rosto ?? [])]));
   if (ids.size !== p.quadros.length || new Set(p.planos.map((x) => x.id)).size !== p.planos.length) throw new Error('pedido: id repetido');
   if (!p.planos.length) throw new Error('pedido: sem planos');
-  for (const x of p.planos) for (const q of quadrosDe(x)) if (!ids.has(q)) throw new Error(`plano ${x.id}: quadro ${q} não existe`);
+  for (const x of p.planos) for (const q of [...quadrosDe(x), ...(x.rosto ?? [])]) if (!ids.has(q)) throw new Error(`plano ${x.id}: quadro ${q} não existe`);
   for (const q of p.quadros) for (const n of q.pessoas) if (!p.pessoas[n]) throw new Error(`quadro ${q.id}: pessoa ${n} não existe`);
   for (const id of ids) if (!usados.has(id)) throw new Error(`quadro ${id}: nenhum plano usa`);
 }

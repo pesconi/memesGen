@@ -10,9 +10,9 @@ import { IMAGENS, gastoTotal, gerar, lote } from './video-pago.ts';
 const BASE = 'cenas/heroi-estudio';
 /** Aprovado pelo dono em 2026-12-19: "Pode, até US$ 2,80"; mais 0,24 para os punhos, dentro de "Pode, até US$ 1,40"; mais até 0,40 de "Pode, até US$ 4,50"; mais até 1,28 da versão 3 (total de 3,70 aprovado em 2026-12-20); mais até 0,32 da versão 4 ("Pode refazer", 2026-12-20, até US$ 1,50 novos). Só imagens. */
 export const PROD = { livro: `${BASE}/gastos-imagens.jsonl`, teto: 4.80, video: [] as string[], modelosVideo: [] as string[] };
-/** Teste de vídeo: "Pode, até US$ 1,40" (2026-12-19), menos 0,24 das imagens dos punhos; mais 0,94 para o plano 6 com 6 s, que ele pediu mais lento e com a capa viva; mais 4,08 de "Pode, até US$ 4,50" (7 planos e uma repetição); mais até 2,42 da versão 3, a última, só depois de o dono ver as imagens. O plano 7 recusado no Kling vai ao MiniMax: "Pode tentar" (2026-12-20), até 2 tentativas dentro do que sobrou. Versão 4, as ligações de câmera entre os planos: "Pode refazer" (2026-12-20), até 1,18 dos US$ 1,50 novos. */
+/** Teste de vídeo: "Pode, até US$ 1,40" (2026-12-19), menos 0,24 das imagens dos punhos; mais 0,94 para o plano 6 com 6 s, que ele pediu mais lento e com a capa viva; mais 4,08 de "Pode, até US$ 4,50" (7 planos e uma repetição); mais até 2,42 da versão 3, a última, só depois de o dono ver as imagens. O plano 7 recusado no Kling vai ao MiniMax: "Pode tentar" (2026-12-20), até 2 tentativas dentro do que sobrou. Versão 4, as ligações de câmera entre os planos: "Pode refazer" (2026-12-20), até 1,18 dos US$ 1,50 novos. Teste do arco com o rosto e o traje como referência: "Aprovo até US$ 1,00" (2026-12-20). */
 export const TESTE = {
-  livro: `${BASE}/gastos-video.jsonl`, teto: 9.25, video: /^p([1-9]|e[1-4])$/, modelosVideo: ['kling4', 'h3turbo768'],
+  livro: `${BASE}/gastos-video.jsonl`, teto: 10.25, video: /^p([1-9]|e[1-4]|a[1-9])$/, modelosVideo: ['kling4', 'h3turbo768', 'kling4arco'],
   auditoria: { pedido: 'projetos/heroi-estudio/pedido-v4.json', laudo: `${BASE}/auditoria-v4/laudo.json` },
 };
 interface Quadro { id: string; refs: string[]; texto: string }
@@ -40,7 +40,9 @@ export function pedidoVideo(p: PedidoAuditoria, id: string) {
 if (import.meta.main && process.argv[2] === 'video') {
   mkdirSync(`${BASE}/clipes`, { recursive: true });
   const v = pedidoVideo(JSON.parse(readFileSync(TESTE.auditoria.pedido, 'utf8')), process.argv[3] ?? '');
-  await gerar(TESTE, process.argv[4] ?? 'kling4', v.inicio, v.saida, v.seg, v.prompt, true, undefined, v.fim, undefined, v.meio);
+  const pl = JSON.parse(readFileSync(TESTE.auditoria.pedido, 'utf8')) as { planos: { id: string; rosto?: string[] }[]; quadros: { id: string; arquivo: string }[] }, ped = pl.planos.find((x) => x.id === process.argv[3]);
+  const rosto = (ped?.rosto ?? []).map((q) => pl.quadros.find((y) => y.id === q)!.arquivo);
+  await gerar(TESTE, process.argv[4] ?? 'kling4', v.inicio, v.saida, v.seg, v.prompt, true, undefined, v.fim, undefined, v.meio, rosto);
 } else if (import.meta.main) {
   const h: Historia = JSON.parse(readFileSync('projetos/heroi-estudio/storyboard.json', 'utf8')), ids = process.argv.slice(2);
   if (ids.length) {
