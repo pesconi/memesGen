@@ -1,0 +1,268 @@
+{
+ "pedido": "Compra simulada (2026-12-21): o filme do herói da versão 5 (nota 9 do dono) refeito com o rosto de um cliente adulto, com autorização informada pelo dono. Primeira etapa: os planos 1, 2, 3 e 7, com os mesmos textos do modelo e os quadros-chave com o rosto trocado; depois vêm o arco (modo de referência com as fotos do cliente) e os planos em corrente.",
+ "historia": "Um herói exausto e machucado está caído. A fumaça de uma ameaça gigantesca passa na frente do sol e a sombra dela o cobre. Ele se levanta e vemos a ameaça ao longe: uma massa enorme de fumaça com brilho vermelho. Quando a fumaça se desloca, o sol volta. Ele bufa e decide. Ele se concentra, e a força dele distorce a gravidade em volta: por causa disso as pedras sobem. Os olhos se abrem, com fúria controlada: agora a ameaça não tem mais chance. O chão estoura e ele dispara. Preto, com a pancada. (Versão do cliente: os planos 1, 2, 3 e 7 são refeitos aqui; o arco e os planos em corrente vêm depois, partindo do último quadro real do 3, e passam por revisão antes da montagem. O plano 8 do modelo, um disparo aberto de 5 quadros, fica como está.)",
+ "comum": "Vertical, filmado de verdade, tempo real, corte seco entre planos, câmera parada em todos. Uma geração por plano, com os quadros dados como começo, meio e fim. Sol baixo da esquerda da tela. Traje carvão e bronze com rasgos, luvas sem dedos, capa ocre presa aos dois ombros. Corte na sobrancelha e arranhão na maçã do rosto, do lado perto da câmera. Ninguém fala. A câmera virada para ele (1, 2, 4 a 8) mostra o paredão claro; a virada para a ameaça (3) é o lado oposto da pedreira, contra o sol nascente. A sombra do plano 2 vem da fumaça, que tapa o sol; no plano 3 a fumaça se desloca e o sol volta; no 4 ele está no sol. Nesta versão do cliente, os planos 1, 2, 3 e 7 são gerados agora; o arco e os planos em corrente vêm depois, com revisão própria; o plano 8 do modelo fica.",
+ "pessoas": {
+  "heroi": "O herói, o cliente: homem jovem adulto, cabelo escuro ondulado e cheio repartido ao meio, barba e bigode ralos, pintas pequenas no rosto (fotos de referência: frente, perfil e frente)"
+ },
+ "alturaVideo": 1280,
+ "quadros": [
+  {
+   "id": "1i",
+   "arquivo": "cenas/heroi-cliente-teste/quadros/1i.png",
+   "pedido": "Corpo inteiro de lado, um joelho no chão, palma na pedra, cabeça baixa, capa nos ombros — com o rosto e o cabelo do cliente",
+   "pessoas": [
+    "heroi"
+   ],
+   "caixas": [
+    [
+     85,
+     430,
+     215,
+     165
+    ]
+   ]
+  },
+  {
+   "id": "2i",
+   "arquivo": "cenas/heroi-cliente-teste/quadros/2i.png",
+   "pedido": "Rosto de perto, de lado, na mesma pose do 1i: cabeça baixa, sol no rosto — com o rosto e o cabelo do cliente",
+   "pessoas": [
+    "heroi"
+   ],
+   "caixas": [
+    [
+     181,
+     490,
+     374,
+     225
+    ]
+   ]
+  },
+  {
+   "id": "2f",
+   "arquivo": "cenas/heroi-cliente-teste/quadros/2f.png",
+   "pedido": "O mesmo enquadramento: cabeça erguida, olhar no alto à esquerda, ele na sombra, o paredão ao fundo ainda no sol — com o rosto e o cabelo do cliente",
+   "pessoas": [
+    "heroi"
+   ]
+  },
+  {
+   "id": "3i",
+   "arquivo": "cenas/heroi-cliente-teste/quadros/3i.png",
+   "pedido": "De costas, aberto, um joelho no chão, na sombra, diante de uma massa enorme de fumaça com brilho vermelho que esconde o sol — com o rosto e o cabelo do cliente",
+   "pessoas": [
+    "heroi"
+   ],
+   "costas": true,
+   "caixas": [
+    [
+     361,
+     653,
+     65,
+     77
+    ]
+   ]
+  },
+  {
+   "id": "3f",
+   "arquivo": "cenas/heroi-cliente-teste/quadros/3f.png",
+   "pedido": "O mesmo enquadramento: de pé, cabeça erguida para a fumaça, capa até o tornozelo; a fumaça se deslocou e o sol voltou — com o rosto e o cabelo do cliente",
+   "pessoas": [
+    "heroi"
+   ],
+   "caixas": [
+    [
+     346,
+     576,
+     65,
+     69
+    ]
+   ],
+   "costas": true
+  },
+  {
+   "id": "7i",
+   "arquivo": "cenas/heroi-cliente-teste/quadros/7i.png",
+   "pedido": "Rosto de perto, calmo, olhos fechados, três pedrinhas suspensas ao fundo, pó fino e poucas brasas — com o rosto e o cabelo do cliente",
+   "pessoas": [
+    "heroi"
+   ]
+  },
+  {
+   "id": "7f",
+   "arquivo": "cenas/heroi-cliente-teste/quadros/7f.png",
+   "pedido": "A mesma câmera: cabeça baixa e projetada para a frente, olhar por baixo da sobrancelha, fúria controlada, fixo à esquerda; as mesmas pedrinhas, pó fino e poucas brasas — com o rosto e o cabelo do cliente",
+   "pessoas": [
+    "heroi"
+   ]
+  },
+  {
+   "id": "e1i",
+   "arquivo": "cenas/heroi-cliente-teste/quadros/e1i.png",
+   "pedido": "Quadro 96 do plano 3 do cliente: de costas, de pé, olhando a fumaça com o sol voltando",
+   "pessoas": [
+    "heroi"
+   ],
+   "costas": true,
+   "caixas": [
+    [
+     332,
+     512,
+     68,
+     78
+    ]
+   ]
+  },
+  {
+   "id": "rf",
+   "arquivo": "cenas/heroi-cliente-teste/fotos/rosto-frente.png",
+   "pedido": "Foto do cliente, recorte do rosto de frente (referência principal)",
+   "pessoas": [
+    "heroi"
+   ]
+  },
+  {
+   "id": "rp",
+   "arquivo": "cenas/heroi-cliente-teste/fotos/rosto-perfil.png",
+   "pedido": "Foto do cliente, recorte do perfil",
+   "pessoas": [
+    "heroi"
+   ],
+   "caixas": [
+    [
+     200,
+     80,
+     230,
+     620
+    ]
+   ]
+  },
+  {
+   "id": "tr",
+   "arquivo": "cenas/heroi-cliente-teste/fotos/traje.png",
+   "pedido": "Traje do modelo do pescoço para baixo (recorte do e3f, sem rosto), referência de roupa",
+   "pessoas": []
+  },
+  {
+   "id": "rfi",
+   "arquivo": "cenas/heroi-cliente-teste/fotos/rosto-filme.png",
+   "pedido": "Rosto do cliente recortado do plano 2 gerado (quadro 70): três quartos, com corte, arranhão e a luz do filme",
+   "pessoas": [
+    "heroi"
+   ]
+  },
+  {
+   "id": "a5f",
+   "arquivo": "cenas/heroi-cliente-teste/quadros/a5f.png",
+   "pedido": "Último quadro real do arco do cliente: rosto de perto, de frente-esquerda, boca entreaberta, ofegante, paredão claro atrás",
+   "pessoas": [
+    "heroi"
+   ]
+  },
+  {
+   "id": "c2f",
+   "arquivo": "cenas/heroi-cliente-teste/quadros/c2f.png",
+   "pedido": "Último quadro real do c2 do cliente: de frente, do meio da coxa para cima, olhos fechados, braços abertos ao lado do corpo, capa atrás, paredão claro",
+   "pessoas": [
+    "heroi"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "1",
+   "segundos": 3,
+   "noFilme": 2,
+   "acao": "Caído, ele tenta puxar o ar; o braço que o sustenta treme.",
+   "movimento": "Locked-off camera, real time, live action. He is down on one knee, worn out, his weight on the hand pressed to the stone. His back rises and falls with heavy breaths, the supporting arm trembles, his head hangs and sinks a little lower. The heavy torn cape, fastened to both shoulders, moves with his breathing and stirs slightly along its edge in the low wind. Nothing else changes; he does not get up. Sound: ragged tired breathing, low wind, no voice, no music.",
+   "saida": "Ainda caído.",
+   "quadros": [
+    "1i"
+   ],
+   "corte": "corte seco para o 2, rosto de perto, mesmo lado",
+   "parado": true
+  },
+  {
+   "id": "2",
+   "segundos": 3,
+   "noFilme": 2,
+   "acao": "A fumaça tapa o sol e a sombra cobre o herói. Ele prende o ar, os olhos sobem, depois a cabeça.",
+   "movimento": "Locked-off camera, real time, live action. His head hangs, he is breathing hard. Far away, off screen, a huge bank of smoke drifts in front of the low sun and the warm light fades off him into cool soft shade, while the cliff far behind stays sunlit and does not change. As the light goes, in one slow continuous movement, he closes his mouth and lifts his head and eyes until he is looking up and far to the left, and holds. Small controlled movement, skin dry, no smile, he does not speak. Sound: breathing that stops, then a very deep distant groan, no music.",
+   "saida": "Cabeça erguida, na sombra, olhar no alto à esquerda.",
+   "quadros": [
+    "2i",
+    "2f"
+   ],
+   "corte": "corte seco para o 3, de costas: vemos o que ele vê"
+  },
+  {
+   "id": "3",
+   "segundos": 4,
+   "noFilme": 3,
+   "acao": "Ele se levanta com esforço diante da ameaça. A fumaça se desloca, descobre o sol e a luz volta.",
+   "movimento": "Locked-off camera, real time, live action. Seen from behind, in the shade of the smoke. He pushes on his knee and gets to his feet with great effort, and stands still facing the smoke, arms hanging. The heavy cape, fastened to both shoulders, unfolds from the ground as he rises, swings and settles. Ahead, the gigantic mass of black smoke rolls and drifts sideways the whole time, its red glow pulsing from inside; it stays dark and cold while he rises; in the last second the left side of the smoke breaks apart and uncovers the low sun, and then the warm light spreads over the ground and over him. The light changes only because the smoke moves. The smoke never stands still and never forms a body. He does not turn around. Sound: armour creaking, a deep distant rumble, low wind, no voice, no music.",
+   "saida": "De pé, cabeça erguida para a fumaça, sol de volta.",
+   "quadros": [
+    "3i",
+    "3f"
+   ],
+   "corte": "corte seco para o 4, rosto de perto"
+  },
+  {
+   "id": "7",
+   "segundos": 3,
+   "noFilme": 2,
+   "acao": "Calmo, de olhos fechados. A cabeça baixa, a sobrancelha pesa e os olhos se abrem com fúria controlada: agora acabou para a ameaça.",
+   "movimento": "Locked-off camera, real time, live action. A man in costume stands with his eyes closed, completely calm, for half a second. Then he slowly lowers his head and leans it a little forward toward the left; his brows come down and draw together; and only then his eyes open, narrowed, looking out from under his brows at one point to the left, and stay there without blinking. Serious, focused, fully determined, never surprised: the eyes never open wide, the eyebrows never rise, the mouth stays closed. Three small stones, fine dust and a few glowing specks hang behind him, drifting very slowly, and never pass in front of him. Sound: near silence, a faint low hum that stops when his eyes open, no voice, no music.",
+   "saida": "Cabeça baixa, olhar fixo por baixo da sobrancelha.",
+   "quadros": [
+    "7i",
+    "7f"
+   ],
+   "corte": "corte seco para o 8, já no instante do disparo"
+  },
+  {
+   "id": "a5",
+   "segundos": 5,
+   "noFilme": 4,
+   "quadros": [
+    "e1i"
+   ],
+   "rosto": [
+    "rf",
+    "rp",
+    "rfi",
+    "tr"
+   ],
+   "acao": "Arco do modelo (teste a5 aprovado pelo dono, nota 9 no filme) com o cliente: começa no quadro 96 do plano 3 dele, sem imagem de fim, modo de referência com as fotos do cliente (rosto de frente, perfil e rosto tirado do plano 2 do filme) e o traje sem rosto. A câmera contorna e se aproxima; ele respira pesado. Sem bufada neste plano: ele segue ofegante até o fim (a bufada fica no começo do c2, como no filme nota 9).",
+   "movimento": "The video begins exactly on the provided first frame and continues from it. Cinematic arc shot, live action, real-time speed. The camera arcs around @Element1, the standing man, from behind him, around his left side, toward his front, and steadily moves closer as it goes. The smoke and the low sun slide out of frame to the left and the pale cliff wall comes into view behind him. During the whole move he keeps breathing hard, his shoulders rising and falling; a steady moderate wind keeps moving his cape and hair, the smoke column keeps rolling in the distance, and dust keeps blowing across the ground, all at normal real-time speed from the first frame to the last. He keeps breathing hard through his slightly open mouth until the last frame, eyes on the distant smoke. He is @Element1 from the first frame to the last: keep his exact face, his thick wavy dark hair parted in the middle, the small moles on his face, his thin dark beard and moustache, the cut on his eyebrow and the scratch on his cheekbone, and his exact costume from the reference images (dark charcoal segmented armor with torn slashes and thin bronze trim, small pale emblem on the collar, ochre cape on both shoulders). The camera ends on a medium close-up of his face and shoulders from the front-left. No cuts, no dissolves. Sound: wind, his heavy breathing, no voice, no music.",
+   "saida": "Rosto de perto, frente-esquerda, ofegante.",
+   "corte": "corrente"
+  },
+  {
+   "id": "c2",
+   "segundos": 5,
+   "noFilme": 5,
+   "quadros": [
+    "a5f"
+   ],
+   "acao": "Plano em corrente do modelo nota 9 (c2), com o cliente: começa no último quadro real do arco dele, no Kling comum, sem imagem de fim. Bufada no primeiro segundo (sem bochecha), câmera recua até o meio da coxa, olhos fecham, punhos fecham no quarto segundo, parado no último meio segundo.",
+   "movimento": "The video begins exactly on the provided first frame and continues from it. Cinematic shot, live action, real-time speed. It starts on a close shot of the man from the front-left, out of breath, mouth slightly open. For the first half second the camera keeps drifting slowly around him toward his front while he keeps breathing hard, mouth open; then the camera settles and he closes his mouth and exhales once, hard, through his nose; the breath itself is invisible, seen only in his nostrils and his chest; his face sets: mouth closed, jaw set, brow low. Then the camera pulls back steadily until he is framed from mid-thigh up, arms hanging at his sides, both hands visible at the bottom of the frame. In the second second he closes his eyes. His hands come into view open, and in the fourth second they close into tight fists at his sides; he holds still, eyes closed, fists clenched, for the last half second. A steady moderate wind moves his cape and hair and dust drifts behind him, at normal real-time speed from the first frame to the last. He keeps his exact face, thick wavy dark hair parted in the middle, the small moles on his face, his thin dark beard and moustache, the cut on his eyebrow and the scratch on his cheekbone from the first frame, and his costume: dark charcoal segmented armor with torn slashes and thin bronze trim, a small pale emblem on the collar, ochre cape on both shoulders; below the chest, a long diagonal torn gash across the abdomen, a belt with a bronze buckle, bronze forearm bracers with a strap, dark fingerless gloves with bare fingers, and the ochre cape hanging down his back past his hands. The camera stops on him from mid-thigh up, eyes closed, fists clenched at his sides, pale cliff wall behind him. No cuts, no dissolves. Sound: wind, one hard breath out through the nose, no voice, no music.",
+   "saida": "Do meio da coxa para cima, olhos fechados, punhos fechados ao lado do corpo.",
+   "corte": "corrente"
+  },
+  {
+   "id": "c3",
+   "segundos": 5,
+   "noFilme": 5,
+   "quadros": [
+    "c2f"
+   ],
+   "acao": "Plano 6 do modelo nota 9, com o cliente, em corrente, no Kling comum: começa no último quadro real do c2, sem imagem de fim. A câmera baixa e recua até vê-lo de baixo, da canela para cima; vento constante; no primeiro segundo a capa abre para os lados; no segundo e terceiro as pedrinhas sobem; no quarto o chão racha e os pedaços sobem rápido e vão girando cada um no seu ritmo; parado firme no último meio segundo. Olhos fechados o tempo todo. No último segundo ele ergue a cabeça até o rosto ficar reto (o plano 7 abre de cabeça erguida).",
+   "movimento": "The video begins exactly on the provided first frame and continues from it. Cinematic shot, live action, real-time speed. The camera starts on the man from the front, framed from the thighs up, and moves down and back steadily until it looks up at him from a low angle, framed from the shins up. He stands firm with his eyes closed and his fists clenched, in deep concentration, breathing steadily, the whole time; his arms ease down closer to his sides in the first second. A steady moderate wind keeps whipping his cape and hair and blows the dust sideways at full speed, from the first frame to the last. His concentration bends gravity around him: in the first second his ochre cape lifts and spreads out wide on both sides of him; in the second and third seconds small pebbles rise off the ground around his boots; in the fourth second the hard dry ground around his boots splits in jagged cracks that spread outward, and broken chunks of it and loose stones break loose and rise fast, then drift upward, each tumbling at its own speed; in the last second he slowly raises his head until his face is level, eyes still closed; for the last half second he holds firm among the rising rocks. He keeps his exact face, thick wavy dark hair parted in the middle, the small moles on his face, his thin dark beard and moustache, the cut on his eyebrow and the scratch on his cheekbone from the first frame, and his costume: dark charcoal segmented armor with torn slashes and thin bronze trim, a long diagonal torn gash across the abdomen, a belt with a bronze buckle, bronze forearm bracers with a strap, dark fingerless gloves, bronze knee guards, dark armored boots with bronze trim, ochre cape. The camera ends looking up at him from a low angle, framed from the shins up, rocks rising around him, the cape spread wide, pale cliff wall and sky behind him. No cuts, no dissolves. Sound: low rumble, cracking ground, wind, no voice, no music.",
+   "saida": "De baixo, da canela para cima, olhos fechados, pedras subindo, capa aberta.",
+   "corte": "corrente"
+  }
+ ]
+}
