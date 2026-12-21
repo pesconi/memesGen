@@ -3,8 +3,8 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { IMG, pedidoVideo, QUADROS, textoQuadro, VID } from '../scripts/heroi-cliente.ts';
 
-test('a compra simulada cabe nos US$ 7,00 aprovados pelo dono', () => {
-  assert.ok(IMG.teto + VID.teto <= 7.0 + 1e-9);
+test('a compra simulada cabe nos US$ 7,00 aprovados mais US$ 1,00 para refazer o arco', () => {
+  assert.ok(IMG.teto + VID.teto <= 7.0 + 1.0 + 1e-9);
 });
 
 test('o arco do cliente leva o rosto dele como referência e a corrente não tem imagem de fim', () => {

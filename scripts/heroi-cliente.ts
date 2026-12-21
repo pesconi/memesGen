@@ -13,10 +13,11 @@ const MODELO = 'cenas/heroi-estudio/quadros';
 export const FOTOS = ['frente-1.jpg', 'perfil.jpg', 'frente-2.jpg'].map((f) => `${BASE}/fotos/${f}`);
 /** Recortes do rosto para o modo de referência do vídeo (foto principal primeiro). */
 export const ROSTOS = ['rosto-frente.png', 'rosto-perfil.png', 'rosto-frente2.png'].map((f) => `${BASE}/fotos/${f}`);
-/** Aprovado pelo dono em 2026-12-21: "Aprovo até US$ 7,00" (compra simulada do filme do herói). Imagens 1,00 e vídeo 6,00. */
+/** Aprovado pelo dono em 2026-12-21: "Aprovo até US$ 7,00" (compra simulada do filme do herói). Imagens 1,00 e vídeo 6,00.
+ * Mais US$ 1,00 aprovado pelo dono em 2026-12-21 ("Aprovo refazer") para refazer o arco e os dois planos em corrente: vídeo 7,00. */
 export const IMG = { livro: `${BASE}/gastos-imagens.jsonl`, teto: 1.0, video: [] as string[], modelosVideo: [] as string[] };
 export const VID = {
-  livro: `${BASE}/gastos-video.jsonl`, teto: 6.0, video: /^p(1|2|3|7|a5|c2|c3)$/, modelosVideo: ['kling4', 'h3turbo768', 'kling4arco'],
+  livro: `${BASE}/gastos-video.jsonl`, teto: 7.0, video: /^p(1|2|3|7|a5|c2|c3)$/, modelosVideo: ['kling4', 'h3turbo768', 'kling4arco'],
   auditoria: { pedido: 'projetos/heroi-cliente-teste/pedido.json', laudo: `${BASE}/auditoria/laudo.json` },
 };
 
