@@ -46,7 +46,9 @@ export function medirRitmo(passos: number[], corte: number): Ritmo {
   const a = passos.slice(Math.max(0, corte - 1 - JANELA), corte - 1), d = passos.slice(corte, corte + JANELA);
   if (a.length < 6 || d.length < 6) throw new Error(`emenda ${corte}: menos de 6 quadros de um dos lados`);
   const antes = media(a), depois = media(d), menor = Math.min(antes, depois), maior = Math.max(antes, depois), problemas: string[] = [];
-  if (maior > 1 && maior > 2 * menor) problemas.push(depois > antes ? 'o movimento nasce na emenda' : 'o movimento morre na emenda');
+  // Um segundo mais rápido que o outro pode ser aceleração suave, que é o que se quer; defeito é a mudança acontecer na própria emenda
+  const pa = media(a.slice(-5)), pd = media(d.slice(0, 5)), degrau = Math.max(pa, pd) > 1.6 * Math.min(pa, pd);
+  if (degrau && maior > 1 && maior > 2 * menor) problemas.push(depois > antes ? 'o movimento nasce na emenda' : 'o movimento morre na emenda');
   if (depois < 1.5 && antes > 3) problemas.push('o plano novo parece foto');
   const perto = passos.slice(Math.max(0, corte - 13), corte + 12).filter((_, i, l) => i !== Math.min(12, corte - 1) && l.length > 0);
   const vale = Math.min(...perto.slice(4).map((_, i) => media(perto.slice(i, i + 5))));

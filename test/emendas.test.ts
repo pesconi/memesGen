@@ -19,6 +19,8 @@ test('no filme montado: aponta movimento que nasce, close que parece foto e paus
   const n = (v: number, k: number) => Array<number>(k).fill(v);
   // passo 29 é o da própria emenda (quadro 30) e não conta
   assert.deepEqual(medirRitmo([...n(4, 29), 30, ...n(5, 30)], 30).problemas, []);
+  const suave = Array.from({ length: 60 }, (_, k) => 2 + 12 / (1 + Math.exp(-(k - 26) / 5)));
+  assert.deepEqual(medirRitmo(suave, 30).problemas, [], 'aceleração progressiva através da emenda é o certo');
   assert.deepEqual(medirRitmo([...n(3, 29), 10, ...n(8, 30)], 30).problemas, ['o movimento nasce na emenda']);
   assert.deepEqual(medirRitmo([...n(5, 29), 59, ...n(1, 30)], 30).problemas, ['o movimento morre na emenda', 'o plano novo parece foto']);
   assert.deepEqual(medirRitmo([...n(4, 24), ...n(0.5, 5), 4, ...n(4, 30)], 30).problemas, ['pausa de poucos quadros']);
