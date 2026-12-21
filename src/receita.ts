@@ -35,6 +35,7 @@ export function conferirFicha(f: Ficha, lado: (arq: string) => number): void {
     ...(f.fotos ?? []).filter((x) => lado(x) < 300).map((x) => `${x}: menos de 300 px`),
   ];
   for (const k of ['cabelo', 'barba', 'olhos', 'sinais'] as const) if (/\b(no|not|without)\b/i.test(f[k] ?? '')) falta.push(`${k} sem negação (descreva o que ele tem, não o que não tem)`);
+  if (/\bblack\b/i.test(f.olhos ?? '')) falta.push('olhos com a cor da íris, sem "black" (o serviço pinta o olho inteiro de preto)');
   if (falta.length) throw new Error(`ficha do cliente: falta ${falta.join('; ')}`);
 }
 export const textoTroca = (r: Receita, f: Ficha, t: Trecho) => r.prompt.replace(/\{(\w+)\}/g, (_, k: string) => {

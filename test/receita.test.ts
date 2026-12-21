@@ -20,6 +20,7 @@ test('ficha incompleta não chega ao serviço, e o texto leva os traços da pess
   conferirFicha(f, () => 800);
   assert.throws(() => conferirFicha({ ...f, adulto: false }, () => 800), /adulto/);
   assert.throws(() => conferirFicha({ ...f, olhos: '' }, () => 800), /olhos/);
+  assert.throws(() => conferirFicha({ ...f, olhos: 'very dark brown, almost black' }, () => 800), /íris/);
   assert.throws(() => conferirFicha({ ...f, fotos: ['f'] }, () => 800), /fotos/);
   assert.throws(() => conferirFicha({ ...f, sinais: 'no glasses' }, () => 800), /negação/);
   assert.throws(() => conferirFicha(f, () => 200), /300 px/);

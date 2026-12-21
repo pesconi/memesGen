@@ -261,5 +261,33 @@
    "filme"
   ],
   "ativa": true
+ },
+ {
+  "id": "olho-com-branco",
+  "revisada": "2026-12-21",
+  "origem": "maestro",
+  "erro": "No close, os olhos saíram inteiros pretos, sem íris nem branco.",
+  "causa": "A ficha pedia olhos \"castanho muito escuro, quase preto\".",
+  "regra": "A cor é da íris, nunca \"preto\"; o branco do olho aparece em todo plano de perto.",
+  "pergunta": "Em cada plano com o rosto de perto e os olhos abertos, amplie os dois olhos: dá para ver íris, pupila e branco, ou o olho virou uma mancha de uma cor só?",
+  "onde": [
+   "quadros",
+   "filme"
+  ],
+  "ativa": true
+ },
+ {
+  "id": "ferimento-atravessa-o-filme",
+  "revisada": "2026-12-21",
+  "origem": "maestro",
+  "erro": "Os cortes no rosto mudavam de lugar entre os trechos e sumiam no close final.",
+  "causa": "Cada trecho foi gerado sozinho e inventou os próprios ferimentos.",
+  "regra": "Corte, sangue e sujeira ficam no mesmo lugar do rosto do começo ao fim.",
+  "pergunta": "Compare as marcas do rosto em todos os planos: lado, posição e tamanho são os mesmos, ou somem, trocam de lado ou nascem de um plano para o outro?",
+  "onde": [
+   "quadros",
+   "filme"
+  ],
+  "ativa": true
  }
 ]

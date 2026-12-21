@@ -131,7 +131,7 @@ O dono aprovou este jeito ("agora parece natural o movimento") depois de três t
 
 O dono quer que o próximo cliente saia certo na primeira versão, sem pedir opinião nem mudança. Refazer o filme inteiro a cada venda traz de volta os mesmos riscos; por isso o filme aprovado vira o **mestre**, e cada cliente troca só a pessoa. Receita em `projetos/heroi-modelo/receita.json`, regras em `src/receita.ts`, comandos em `scripts/receita.ts`.
 
-**Estado: ainda não provada.** Falta gerar um filme inteiro por ela. Enquanto `provada` for falso, não vender.
+**Estado: ainda não provada.** O primeiro filme inteiro com outra pessoa saiu (2026-12-21), mas precisou de conserto à mão e o cenário de costas saiu diferente do mestre. Enquanto `provada` for falso, não vender.
 
 1. **Ficha do cliente completa antes de gastar:** adulto, autorização, 2 a 4 fotos (a primeira de frente, ao menos uma de perfil, 300 px ou mais), cabelo, barba, cor dos olhos e marcas por escrito.
 2. **O que não mostra rosto não é gerado de novo:** 9,7 dos 33,7 s (pedras e voo) e toda a trilha vêm do mestre.
@@ -158,6 +158,13 @@ O dono quer que o próximo cliente saia certo na primeira versão, sem pedir opi
 - **A trava contra o mestre mede o fundo e os ombros, não a cabeça:** no close a cabeça trocada ocupa mais de meia imagem, e média ou mediana acusavam cena errada. Conta o terço das regiões que mais se parece: pessoa nova até 14, versões reprovadas de 17 a 60, limite 16.
 - **Arranque rápido se casa na montagem** (`acerto`, `usa`): o clipe do disparo veio 2 quadros atrasado e sem o mesmo borrão; escolher o quadro que mais casa com o mestre, sempre para a frente, e voltar ao mestre assim que o rosto sai.
 
+**Primeiro filme inteiro com outra pessoa (2026-12-21, 9,37 US$ com 3,57 perdidos num trecho reprovado; consertos em `cenas/heroi-cliente-2/ferramentas/`):**
+- **Dividir nos cortes e descrever gola, capa e peças resolveu a armadura.** Gerar primeiro o trecho curto e conferir antes de pagar o longo.
+- **Olhos todos pretos no close:** causados pela ficha ("almost black"). A ficha agora recusa "black" nos olhos e o texto pede íris, pupila e branco. A trava contra o mestre não vê isso; o revisor precisa ampliar os olhos.
+- **O cenário das cenas de costas mudou** (paredões altos e perto, céu claro): o texto só dizia "the cliffs". O `mantem` agora descreve o cenário. Ainda não testado.
+- **Ferimentos diferentes entre trechos:** os cortes do meio foram levados para o close final no PC.
+- **Pausa antes do disparo quase parada** (cabelo curto não balança ao vento e tira o movimento que o mestre tinha): aproximação lenta de 7,5% nesse trecho, até o ritmo ficar igual ao do mestre.
+
 **Entrega ao cliente** (`receita.ts entregar`, que só roda com a receita provada, a revisão liberada e o filme igual ao mestre): `filme-full-hd.mp4` (1080 x 1920, para guardar e publicar) e `filme-para-mensagem.mp4` (720 x 1280, leve). Os trechos do cliente nascem em 720p e são ampliados, como na versão aprovada; em 1080p de origem custariam 7,05 US$ em vez de 4,70.
 
 Prova das travas (2026-12-21): passam o mestre remontado e a cópia de celular; são barrados as versões 1, 7, 8, 9 e 10, um giro com quadros repetidos e um rosto que muda de repente. A média da imagem inteira deixava passar os dois últimos: a medida é por região e por quadro. Os limites da troca de pessoa ainda são estimativa, porque nenhum filme com outra pessoa foi feito pela receita.
@@ -172,7 +179,7 @@ Lições (valem para toda venda com rosto de cliente):
 - **Plano com rosto editado não leva imagem de fim** se começo e fim não forem o mesmo rosto: o vídeo transforma um no outro à vista (o dono viu no plano 2; refeito só com o começo). Qualquer diferença de rosto ou cabelo entre os quadros de um mesmo plano é grave.
 - **Todo quadro editado é comparado lado a lado com as fotos do cliente** antes de seguir. A edição às vezes mantém o rosto do modelo (aconteceu duas vezes no close do plano 7).
 - **Quando a edição insiste no rosto antigo, edite a partir de um quadro em que o cliente já esteja certo**, mudando só a expressão (o 7i saiu do 7f corrigido). Os quadros de um mesmo plano ficam com o mesmo rosto.
-- **Olhos e pintas são pedidos como nas fotos**: cor exata dos olhos ("very dark brown, almost black") e só as pintas que as fotos mostram; sem isso a edição clareia os olhos e espalha pintas.
+- **Olhos e pintas são pedidos como nas fotos**: cor exata da íris ("dark brown"; nunca "almost black", que pinta o olho inteiro de preto) e só as pintas que as fotos mostram; sem isso a edição clareia os olhos e espalha pintas.
 - **Quadro com o rosto pequeno ou de costas: troca-se só a cabeça.** A edição do quadro inteiro reprocessa tudo (nitidez forçada, chão pintado); cole só a cabeça editada sobre o quadro original, com máscara suave.
 - **No modo de referência, uma das referências do rosto é o próprio cliente tirado de um plano já gerado** (com os machucados e a luz do filme). Selfies cruas sozinhas dão rosto limpo e luz de quarto; o lado do rosto sem foto é inventado.
 - **Texto de cliente descreve o cabelo dele** (os textos do modelo diziam "short dark hair").
