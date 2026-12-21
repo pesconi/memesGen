@@ -127,11 +127,12 @@ O dono aprovou este jeito ("agora parece natural o movimento") depois de três t
 
 **Auditor:** o plano lista as fotos em `rosto` (o auditor confere que elas existem e as mostra ao revisor).
 
-## Modelo pronto com o rosto do cliente (compra simulada, 2026-12-21, US$ 5,03 de 7,00)
+## Modelo pronto com o rosto do cliente (compra simulada, 2026-12-21, US$ 5,50 de 7,00)
 
 O filme da versão 5 (nota 9) refeito com as fotos de um cliente (frente, perfil, frente). Script `scripts/heroi-cliente.ts`, pedido `projetos/heroi-cliente-teste/pedido.json`, montagem `cenas/heroi-cliente-teste/montar.py` (a da versão 5 com os clipes dele). Ordem: trocar o rosto nos quadros-chave do modelo (nano2), revisor, gerar os planos do modelo com os mesmos textos, depois o arco e a corrente um por um, cada um partindo do último quadro real do anterior.
 
 Lições (valem para toda venda com rosto de cliente):
+- **Plano com rosto editado não leva imagem de fim** se começo e fim não forem o mesmo rosto: o vídeo transforma um no outro à vista (o dono viu no plano 2; refeito só com o começo). Qualquer diferença de rosto ou cabelo entre os quadros de um mesmo plano é grave.
 - **Todo quadro editado é comparado lado a lado com as fotos do cliente** antes de seguir. A edição às vezes mantém o rosto do modelo (aconteceu duas vezes no close do plano 7).
 - **Quando a edição insiste no rosto antigo, edite a partir de um quadro em que o cliente já esteja certo**, mudando só a expressão (o 7i saiu do 7f corrigido). Os quadros de um mesmo plano ficam com o mesmo rosto.
 - **Olhos e pintas são pedidos como nas fotos**: cor exata dos olhos ("very dark brown, almost black") e só as pintas que as fotos mostram; sem isso a edição clareia os olhos e espalha pintas.
@@ -140,4 +141,4 @@ Lições (valem para toda venda com rosto de cliente):
 - **Texto de cliente descreve o cabelo dele** (os textos do modelo diziam "short dark hair").
 - **O plano que termina antes de um corte seco já deixa a pose do plano seguinte** (no c3 ele ergue a cabeça no último segundo porque o plano 7 abre de cabeça erguida).
 - **Planos aproveitados do modelo só se não mostrarem o rosto** (o disparo de 5 quadros ficou).
-- Custo real: 12 imagens (0,96; 5 refeitas) e 7 vídeos (4,07), nenhum vídeo refeito.
+- Custo real: 12 imagens (0,96; 5 refeitas) e 8 vídeos (4,54), o plano 2 refeito.

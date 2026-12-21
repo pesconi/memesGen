@@ -40,14 +40,6 @@
    ]
   },
   {
-   "id": "2f",
-   "arquivo": "cenas/heroi-cliente-teste/quadros/2f.png",
-   "pedido": "O mesmo enquadramento: cabeça erguida, olhar no alto à esquerda, ele na sombra, o paredão ao fundo ainda no sol — com o rosto e o cabelo do cliente",
-   "pessoas": [
-    "heroi"
-   ]
-  },
-  {
    "id": "3i",
    "arquivo": "cenas/heroi-cliente-teste/quadros/3i.png",
    "pedido": "De costas, aberto, um joelho no chão, na sombra, diante de uma massa enorme de fumaça com brilho vermelho que esconde o sol — com o rosto e o cabelo do cliente",
@@ -187,12 +179,11 @@
    "id": "2",
    "segundos": 3,
    "noFilme": 2,
-   "acao": "A fumaça tapa o sol e a sombra cobre o herói. Ele prende o ar, os olhos sobem, depois a cabeça.",
-   "movimento": "Locked-off camera, real time, live action. His head hangs, he is breathing hard. Far away, off screen, a huge bank of smoke drifts in front of the low sun and the warm light fades off him into cool soft shade, while the cliff far behind stays sunlit and does not change. As the light goes, in one slow continuous movement, he closes his mouth and lifts his head and eyes until he is looking up and far to the left, and holds. Small controlled movement, skin dry, no smile, he does not speak. Sound: breathing that stops, then a very deep distant groan, no music.",
+   "acao": "A fumaça tapa o sol e a sombra cobre o herói. Ele prende o ar, os olhos sobem, depois a cabeça. Refeito sem imagem de fim: o 2f tinha outro rosto e o vídeo trocava um pelo outro (dono, nota do filme do cliente).",
+   "movimento": "The video begins exactly on the provided first frame and continues from it. Locked-off camera, real time, live action. His head hangs, he is breathing hard. Far away, off screen, a huge bank of smoke drifts in front of the low sun and the warm light fades off him into cool soft shade, while the cliff far behind stays sunlit and does not change. As the light goes, in one slow continuous movement, he lifts his head and eyes until he is looking up and far to the left, and holds. Small controlled movement, skin dry, no smile, he does not speak. He keeps his exact face, his thick wavy dark hair, the small moles, his thin beard, his very dark brown eyes, the cut on his eyebrow and the scratch on his cheekbone from the first frame, the same person in every frame. Sound: breathing that stops, then a very deep distant groan, no music.",
    "saida": "Cabeça erguida, na sombra, olhar no alto à esquerda.",
    "quadros": [
-    "2i",
-    "2f"
+    "2i"
    ],
    "corte": "corte seco para o 3, de costas: vemos o que ele vê"
   },
