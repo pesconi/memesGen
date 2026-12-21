@@ -2,6 +2,7 @@
 // Aponta o que denuncia o corte: salto de imagem, de luz, de cor e de velocidade do movimento.
 //
 //   node scripts/emendas.ts clipe1.mp4 clipe2.mp4 [clipe3.mp4 ...]
+//   node scripts/emendas.ts filme <filme.mp4> <quadro,quadro,...>   o filme montado, em cada emenda da mesma cena; sai com 2 se houver o que ver
 import { execFileSync } from 'node:child_process';
 
 const L = 90, A = 160, N = L * A, VIZINHOS = 6;
@@ -35,7 +36,34 @@ export function medir(fim: Quadro[], comeco: Quadro[]): Emenda {
   return { salto, luz, cor, velAntes, velDepois, problemas };
 }
 
-if (import.meta.main) {
+const JANELA = 24;
+export interface Ritmo { antes: number; depois: number; problemas: string[] }
+/**
+ * Um segundo de cada lado da emenda, no filme montado. `passos[k]` = mudança do quadro k para o k+1; `corte` = primeiro quadro do plano novo.
+ * Nasceu da versão 7 do herói (dono, 2026-12-21): vento, poeira e respiração nasciam na emenda, e no close as pedras pareciam foto.
+ */
+export function medirRitmo(passos: number[], corte: number): Ritmo {
+  const a = passos.slice(Math.max(0, corte - 1 - JANELA), corte - 1), d = passos.slice(corte, corte + JANELA);
+  if (a.length < 6 || d.length < 6) throw new Error(`emenda ${corte}: menos de 6 quadros de um dos lados`);
+  const antes = media(a), depois = media(d), menor = Math.min(antes, depois), maior = Math.max(antes, depois), problemas: string[] = [];
+  if (maior > 1 && maior > 2 * menor) problemas.push(depois > antes ? 'o movimento nasce na emenda' : 'o movimento morre na emenda');
+  if (depois < 1.5 && antes > 3) problemas.push('o plano novo parece foto');
+  const perto = passos.slice(Math.max(0, corte - 13), corte + 12).filter((_, i, l) => i !== Math.min(12, corte - 1) && l.length > 0);
+  const vale = Math.min(...perto.slice(4).map((_, i) => media(perto.slice(i, i + 5))));
+  if (menor > 1 && vale < 0.5 * menor) problemas.push('pausa de poucos quadros');
+  return { antes, depois, problemas };
+}
+
+if (import.meta.main && process.argv[2] === 'filme') {
+  const [arq, lista] = process.argv.slice(3);
+  if (!arq || !lista) throw new Error('uso: node scripts/emendas.ts filme <filme.mp4> <quadro,quadro,...>');
+  const q = ler(arq), passos = q.slice(1).map((x, i) => distancia(q[i]!, x));
+  for (const c of lista.split(',').map(Number)) {
+    const m = medirRitmo(passos, c);
+    if (m.problemas.length) process.exitCode = 2;
+    console.log(`emenda no quadro ${c} (${(c / 24).toFixed(2)} s): movimento ${m.antes.toFixed(1)} -> ${m.depois.toFixed(1)}: ${m.problemas.length ? `VER (${m.problemas.join(', ')})` : 'lisa'}`);
+  }
+} else if (import.meta.main) {
   const clipes = process.argv.slice(2);
   if (clipes.length < 2) throw new Error('uso: node scripts/emendas.ts clipe1.mp4 clipe2.mp4 [...]');
   const q = clipes.map(ler);

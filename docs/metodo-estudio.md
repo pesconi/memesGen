@@ -153,4 +153,9 @@ Lições (valem para toda venda com rosto de cliente):
   3. Meio: suavizar a trajetória inteira (aproximação e posição) através da emenda, com um zoom pequeno que cobre a borda (máximo usado: 15%).
   4. Chegada: redesenhar o tempo dos quadros para o giro só cair, sem parar e andar de novo.
   5. Conferir no filme montado, quadro a quadro, a aceleração e não só a velocidade.
+- **Movimento atravessa a emenda (regra com trava, dono, sobre a versão 7):** cada clipe nasce de uma imagem parada, que não diz a velocidade de nada; por isso vento, poeira, respiração e câmera nasciam na emenda, e no close final as pedras pareciam foto. O auditor só comparava imagens paradas e não via. Agora há três travas:
+  1. **Antes de pagar:** todo plano em corrente declara em `sai` (no anterior) e `entra` (no seguinte) o mesmo estado de câmera, ar, corpo e coisas soltas. Diferente ou em branco, o laudo trava (`lerRitmo` em `src/auditor.ts`).
+  2. **Na revisão:** as lições `movimento-atravessa-a-emenda` e `camera-leva-ao-detalhe` são perguntas obrigatórias.
+  3. **Depois de montar, antes de mostrar a alguém:** `node scripts/emendas.ts filme <filme.mp4> <quadros das emendas>` mede um segundo de cada lado. Na versão 7 ele aponta sozinho os dois defeitos que o dono viu e deixa passar as emendas boas.
+- **Escolher a emenda onde tudo já se move:** terminar o clipe novo num quadro do clipe seguinte que já tem vento e poeira, e não no primeiro quadro dele. E cortar o plano anterior no instante em que a câmera assenta, não depois de ela ficar parada.
 - **Olhar cabelo e roupa quadro a quadro nos últimos 25% do clipe de giro:** no arco do cliente a franja some em cerca de 4 quadros, já no clipe original. Tempo e câmera não consertam isso; só gerando de novo. Conferir antes de aceitar o clipe.

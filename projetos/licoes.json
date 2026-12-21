@@ -172,5 +172,35 @@
    "filme"
   ],
   "ativa": true
+ },
+ {
+  "id": "movimento-atravessa-a-emenda",
+  "revisada": "2026-12-21",
+  "origem": "dono",
+  "erro": "O herói respirava de um jeito, houve uma pausa de poucos quadros, e no clipe seguinte a respiração, o vento, a poeira e a câmera começaram do nada.",
+  "causa": "Cada clipe é gerado sozinho a partir de uma imagem parada, que não diz a velocidade de nada. A conferência comparava só as imagens dos dois lados.",
+  "regra": "O que se mexe no começo de um plano em corrente já se mexe no fim do anterior, no mesmo ritmo: câmera, vento e poeira, respiração, coisas soltas. Os dois textos dizem isso, e a emenda fica num instante em que tudo já está em movimento.",
+  "pergunta": "Em cada emenda da mesma cena, compare um por um o que está em MOVIMENTO no fim de um plano e no começo do seguinte: velocidade e direção da câmera, vento, poeira, capa e cabelo, ritmo da respiração, pedras e outras coisas soltas. Algo para, nasce, some ou muda de ritmo na emenda? No texto, os dois planos pedem a mesma coisa? No filme, há alguns quadros parados antes de o movimento começar?",
+  "onde": [
+   "roteiro",
+   "movimento",
+   "filme"
+  ],
+  "ativa": true
+ },
+ {
+  "id": "camera-leva-ao-detalhe",
+  "revisada": "2026-12-21",
+  "origem": "dono",
+  "erro": "Depois de as pedras subirem, o filme pulou para o rosto de perto com outro paredão e com as pedras quase paradas no ar, como uma foto.",
+  "causa": "O close era um clipe antigo, feito de outra imagem e com o texto pedindo pedras que se movem muito devagar.",
+  "regra": "No clímax a câmera viaja até o detalhe dentro do mesmo plano, ou o plano de perto nasce do último quadro real do anterior. Coisa solta no ar gira e anda em todos os quadros, no ritmo do plano anterior.",
+  "pergunta": "Quando o filme vai de um plano aberto para um de perto na mesma ação, a câmera leva até lá ou a imagem pula? O fundo, a cor e a nitidez são do mesmo lugar? Cada pedra, brasa ou coisa solta no ar continua andando e girando no ritmo do plano anterior, ou parece uma foto?",
+  "onde": [
+   "roteiro",
+   "movimento",
+   "filme"
+  ],
+  "ativa": true
  }
 ]

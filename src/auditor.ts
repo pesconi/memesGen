@@ -25,6 +25,9 @@ export interface Quadro {
   /** Todos de costas: a cabeça é coberta, mas não há rosto a reconhecer nem a medir. */
   costas?: boolean;
 }
+export const RITMOS = ['camera', 'ar', 'corpo', 'soltos'] as const;
+/** Velocidade e direção da câmera; vento, poeira, capa e cabelo; respiração e gesto; pedras, brasas e outras coisas soltas. */
+export type Ritmo = Record<(typeof RITMOS)[number], string>;
 export interface Plano {
   id: string; segundos: number; acao: string; movimento: string; saida: string;
   /** Quadros na ordem em que o modelo os recebe; vazio = plano feito no PC. */
@@ -41,6 +44,8 @@ export interface Plano {
   continuidade?: Record<string, string>;
   /** O que liga o plano ao seguinte e se o seguinte nasce do último quadro real dele. */
   corte?: string;
+  /** O que se mexe no primeiro e no último quadro usados. Obrigatório nos dois lados de uma emenda em corrente: a imagem parada não mostra isso. */
+  entra?: Ritmo; sai?: Ritmo;
   /** Quadro real em que o trecho usado termina, quando o clipe já existe; é ele que se compara com o plano seguinte. */
   ultimo?: string;
 }
@@ -158,6 +163,16 @@ export function lerTexto(p: PedidoAuditoria): Achado[] {
   });
 }
 
+/** Plano que nasce do último quadro do anterior: o movimento tem de atravessar a emenda, e os dois lados declaram o mesmo (lição movimento-atravessa-a-emenda). */
+export function lerRitmo(p: PedidoAuditoria): Achado[] {
+  return p.planos.slice(1).flatMap((b, i): Achado[] => {
+    const a = p.planos[i]!;
+    if (!/^corrente\b/i.test(a.corte ?? '')) return [];
+    const difere = RITMOS.filter((r) => !a.sai?.[r]?.trim() || a.sai[r] !== b.entra?.[r]);
+    return difere.length ? [{ alvo: `${a.id}|${b.id}`, porta: 'roteiro', categoria: 'continuidade', gravidade: 'grave', vejo: `Não declarado, ou diferente dos dois lados da emenda: ${difere.join(', ')}.`, problema: 'A IA começa cada clipe do zero: o que não foi pedido igual nos dois lados para, nasce ou muda de ritmo na emenda.', conserto: { tipo: 'roteiro', como: `preencher "sai" em ${a.id} e "entra" em ${b.id} com o mesmo estado, e pedir esse estado nos dois textos` }, licao: 'movimento-atravessa-a-emenda' }] : [];
+  });
+}
+
 // ---------- O laudo e a trava ----------
 
 /** Quem conduz pode aceitar um defeito médio, por escrito; um grave, não. */
@@ -202,7 +217,7 @@ export function juntar(achados: Achado[]): AchadoNumerado[] {
 
 export interface DadosLaudo { pedido: PedidoAuditoria; imagens: Record<string, string>; respostas: Resposta[]; medidas: Medida[]; baixas?: Baixa[]; licoes?: Licao[]; agora: string }
 export function fazerLaudo({ pedido, imagens, respostas, medidas, baixas = [], licoes = [], agora }: DadosLaudo): Laudo {
-  const achados = juntar([...respostas.flatMap((r) => r.achados), ...medir(pedido, medidas), ...lerTexto(pedido)]), partes = PARTES.filter((x) => respostas.some((r) => r.parte === x));
+  const achados = juntar([...respostas.flatMap((r) => r.achados), ...medir(pedido, medidas), ...lerTexto(pedido), ...lerRitmo(pedido)]), partes = PARTES.filter((x) => respostas.some((r) => r.parte === x));
   darBaixas(achados, baixas);
   const semMedida = pedido.quadros.some((q) => !medidas.some((m) => m.quadro === q.id));
   const portas = Object.fromEntries(PORTAS.map((porta): [Porta, EstadoPorta] => {

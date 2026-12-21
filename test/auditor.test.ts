@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { lerTexto } from '../src/auditor.ts';
-import { alvos, AuditoriaPendente, conferirPedido, deQuadrosJson, emendas, exigirAuditoria, fazerLaudo, juntar, lerResposta, medir, pares, sha, textoLaudo, type Achado, type DadosLaudo, type Medida, type Parte, type PedidoAuditoria, type Resposta } from '../src/auditor.ts';
+import { alvos, AuditoriaPendente, conferirPedido, deQuadrosJson, emendas, exigirAuditoria, fazerLaudo, juntar, lerResposta, lerRitmo, medir, pares, sha, textoLaudo, type Achado, type DadosLaudo, type Medida, type Parte, type PedidoAuditoria, type Resposta } from '../src/auditor.ts';
 import { lerLicoes } from '../src/licoes.ts';
 import { textoPedido } from '../src/auditor-perguntas.ts';
 
@@ -118,4 +118,13 @@ test('texto que pede gota caindo trava antes do vídeo; pedra caindo e suor para
   const com = (movimento: string) => { const p = pedido(); p.planos[0]!.movimento = movimento; return lerTexto(p).map((a) => a.gravidade); };
   assert.deepEqual(com('One drop of sweat falls from his forehead.'), ['grave']);
   assert.deepEqual(com('Sweat stays on his brow. The floating stones drop.'), []);
+});
+
+test('plano em corrente: o movimento declarado tem de ser o mesmo dos dois lados da emenda', () => {
+  const r = { camera: 'avança', ar: 'vento médio', corpo: 'ofegante', soltos: 'pedras subindo' }, base = pedido().planos[0]!;
+  const com = (corte: string, sai?: typeof r, entra?: typeof r) => lerRitmo({ ...pedido(), planos: [{ ...base, id: 'a', corte, sai }, { ...base, id: 'b', entra }] });
+  assert.deepEqual(com('corte seco'), [], 'corte seco não exige');
+  assert.deepEqual(com('corrente', r, { ...r }), []);
+  assert.equal(com('corrente')[0]!.gravidade, 'grave');
+  assert.match(com('corrente', r, { ...r, ar: 'parado' })[0]!.vejo, /: ar\.$/);
 });

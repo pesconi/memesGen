@@ -21,6 +21,12 @@ export const VID = {
   auditoria: { pedido: 'projetos/heroi-cliente-teste/pedido.json', laudo: `${BASE}/auditoria/laudo.json` },
 };
 
+/** Versão 8: refazer o plano 3 (entra no arco já em movimento) e o final (a câmera viaja até o rosto). Dono, 2026-12-21: "Pode refazer", à pergunta de até US$ 3,00. */
+export const VID8 = {
+  livro: `${BASE}/gastos-video-v8.jsonl`, teto: 3.0, video: /^p(3b|fim)$/, modelosVideo: ['kling4', 'kling4arco'],
+  auditoria: { pedido: 'projetos/heroi-cliente-teste/pedido-v8.json', laudo: `${BASE}/auditoria-v8/laudo.json` },
+};
+
 /** Quadros-chave do modelo que mostram o herói, e o que muda em cada um. */
 export const QUADROS: Record<string, string> = {
   '1i': 'face', '2i': 'face', '2f': 'face', '3i': 'costas', '3f': 'costas', '7i': 'face', '7f': 'face',
@@ -52,13 +58,14 @@ export function pedidoVideo(p: PedidoAuditoria, id: string) {
 
 if (import.meta.main && process.argv[2] === 'video') {
   mkdirSync(`${BASE}/clipes`, { recursive: true });
-  const v = pedidoVideo(JSON.parse(readFileSync(VID.auditoria.pedido, 'utf8')), process.argv[3] ?? '');
-  await gerar(VID, process.argv[4] ?? 'kling4', v.inicio, v.saida, v.seg, v.prompt, true, undefined, v.fim, undefined, v.meio, v.rosto);
+  const id = process.argv[3] ?? '', prod = VID8.video.test('p' + id) ? VID8 : VID;
+  const v = pedidoVideo(JSON.parse(readFileSync(prod.auditoria.pedido, 'utf8')), id);
+  await gerar(prod, process.argv[4] ?? 'kling4', v.inicio, v.saida, v.seg, v.prompt, true, undefined, v.fim, undefined, v.meio, v.rosto);
 } else if (import.meta.main && process.argv[2] === 'quadros') {
   mkdirSync(`${BASE}/quadros`, { recursive: true });
   const ids = process.argv.slice(3);
   await lote(IMG, pedidosQuadros(ids.length ? ids : undefined).filter((x) => !existsSync(x.saida)));
 } else if (import.meta.main) {
   for (const id of Object.keys(QUADROS)) console.log(id, existsSync(`${BASE}/quadros/${id}.png`) ? 'pronto' : 'falta');
-  console.log(`imagens ${gastoTotal(IMG.livro).toFixed(2)} de ${IMG.teto.toFixed(2)}; vídeo ${gastoTotal(VID.livro).toFixed(2)} de ${VID.teto.toFixed(2)} US$`);
+  console.log(`imagens ${gastoTotal(IMG.livro).toFixed(2)} de ${IMG.teto.toFixed(2)}; vídeo ${gastoTotal(VID.livro).toFixed(2)} de ${VID.teto.toFixed(2)} US$; versão 8 ${gastoTotal(VID8.livro).toFixed(2)} de ${VID8.teto.toFixed(2)} US$`);
 }

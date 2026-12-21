@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { IMG, pedidoVideo, QUADROS, textoQuadro, VID } from '../scripts/heroi-cliente.ts';
+import { lerRitmo } from '../src/auditor.ts';
+import { IMG, pedidoVideo, QUADROS, textoQuadro, VID, VID8 } from '../scripts/heroi-cliente.ts';
 
 test('a compra simulada cabe nos US$ 7,00 aprovados mais US$ 1,00 para refazer o arco', () => {
   assert.ok(IMG.teto + VID.teto <= 7.0 + 1.0 + 1e-9);
@@ -20,4 +21,14 @@ test('quadro de costas troca só o cabelo; de frente troca rosto e cabelo', () =
   assert.equal(QUADROS['3f'], 'costas');
   assert.match(textoQuadro('costas'), /only the hair/);
   assert.match(textoQuadro('face'), /replace the man's face and hair/);
+});
+
+test('versão 8: cabe nos US$ 3,00, só gera os dois planos novos, e o movimento atravessa as emendas', () => {
+  assert.ok(VID8.teto <= 3.0);
+  assert.ok(!VID8.video.test('pa5') && !VID8.video.test('parco'));
+  const p = JSON.parse(readFileSync(VID8.auditoria.pedido, 'utf8'));
+  assert.deepEqual(lerRitmo(p), []);
+  assert.equal(pedidoVideo(p, '3b').fim, 'cenas/heroi-cliente-teste/quadros/a5p.png');
+  assert.equal(pedidoVideo(p, 'fim').fim, undefined);
+  assert.equal(pedidoVideo(p, 'fim').rosto.length, 4);
 });

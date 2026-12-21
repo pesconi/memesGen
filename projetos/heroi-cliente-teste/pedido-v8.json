@@ -1,0 +1,174 @@
+{
+ "pedido": "Versão 8 do filme do herói com o cliente: dois planos novos, aprovados pelo dono em 2026-12-21, para tirar a emenda antes do arco e o pulo para o rosto no final. O arco e os planos em corrente ficam como estão.",
+ "historia": "Um herói exausto e machucado está caído. A fumaça de uma ameaça gigantesca passa na frente do sol e a sombra dela o cobre. Ele se levanta e vemos a ameaça ao longe: uma massa enorme de fumaça com brilho vermelho. Quando a fumaça se desloca, o sol volta. Ele bufa e decide. Ele se concentra, e a força dele distorce a gravidade em volta: por causa disso as pedras sobem. Os olhos se abrem, com fúria controlada: agora a ameaça não tem mais chance. O chão estoura e ele dispara. Preto, com a pancada. (Versão do cliente: os planos 1, 2, 3 e 7 são refeitos aqui; o arco e os planos em corrente vêm depois, partindo do último quadro real do 3, e passam por revisão antes da montagem. O plano 8 do modelo, um disparo aberto de 5 quadros, fica como está.)",
+ "comum": "Vertical, filmado de verdade, tempo real. Sol baixo da esquerda da tela. Traje carvão e bronze com rasgos, luvas sem dedos, capa ocre presa aos dois ombros. Corte na sobrancelha e arranhão na maçã do rosto. Ninguém fala. A câmera virada para a ameaça (3b) mostra a pedreira contra o sol nascente; virada para ele (arco em diante) mostra o paredão claro. O traje muda um pouco entre o começo e os planos em corrente (cinto, saiote): já aceito.",
+ "pessoas": {
+  "heroi": "O herói, o cliente: homem jovem adulto, cabelo escuro ondulado e cheio repartido ao meio, barba e bigode ralos, pintas pequenas no rosto (fotos de referência: frente, perfil e frente)"
+ },
+ "alturaVideo": 1280,
+ "cortes": true,
+ "quadros": [
+  {
+   "id": "3i",
+   "arquivo": "cenas/heroi-cliente-teste/quadros/3i.png",
+   "pedido": "De costas, aberto, um joelho no chão, na sombra, diante de uma massa enorme de fumaça com brilho vermelho que esconde o sol — com o rosto e o cabelo do cliente",
+   "pessoas": [
+    "heroi"
+   ],
+   "costas": true,
+   "caixas": [
+    [
+     361,
+     653,
+     65,
+     77
+    ]
+   ]
+  },
+  {
+   "id": "a5p",
+   "arquivo": "cenas/heroi-cliente-teste/quadros/a5p.png",
+   "pedido": "Quadro 19 do arco já aprovado: de costas, de pé, sol de volta, vento já levantando a capa e a poeira no chão",
+   "pessoas": [
+    "heroi"
+   ],
+   "costas": true,
+   "caixas": [
+    [
+     308,
+     476,
+     106,
+     106
+    ]
+   ]
+  },
+  {
+   "id": "c3f",
+   "arquivo": "cenas/heroi-cliente-teste/quadros/c3f.png",
+   "pedido": "Quadro 104, último usado, do plano das pedras: de baixo, corpo inteiro, olhos fechados, pedras no ar, chão rachado, capa aberta, paredão claro",
+   "pessoas": [
+    "heroi"
+   ],
+   "caixas": [
+    [
+     315,
+     185,
+     120,
+     120
+    ]
+   ]
+  },
+  {
+   "id": "rf",
+   "arquivo": "cenas/heroi-cliente-teste/fotos/rosto-frente.png",
+   "pedido": "Foto do cliente, recorte do rosto de frente (referência principal)",
+   "pessoas": [
+    "heroi"
+   ]
+  },
+  {
+   "id": "rp",
+   "arquivo": "cenas/heroi-cliente-teste/fotos/rosto-perfil.png",
+   "pedido": "Foto do cliente, recorte do perfil",
+   "pessoas": [
+    "heroi"
+   ],
+   "caixas": [
+    [
+     200,
+     80,
+     230,
+     620
+    ]
+   ]
+  },
+  {
+   "id": "rfi",
+   "arquivo": "cenas/heroi-cliente-teste/fotos/rosto-filme.png",
+   "pedido": "Rosto do cliente recortado do plano 2 gerado (quadro 70): três quartos, com corte, arranhão e a luz do filme",
+   "pessoas": [
+    "heroi"
+   ]
+  },
+  {
+   "id": "rof",
+   "arquivo": "cenas/heroi-cliente-teste/fotos/rosto-olhos-fechados.png",
+   "pedido": "Rosto do cliente recortado do plano em que ele fecha os olhos: de frente, olhos e boca fechados, mesma luz, cabelo e machucados do trecho final",
+   "pessoas": [
+    "heroi"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "3b",
+   "segundos": 4,
+   "noFilme": 3.2,
+   "acao": "Ele se levanta com esforço diante da ameaça. A fumaça se desloca e o sol volta. O vento, a poeira e a respiração forte já estão ali desde o começo, e no último segundo a câmera começa a avançar de leve, para entrar no arco já em movimento.",
+   "movimento": "Cinematic shot, live action, real-time speed, seen from behind. From the first frame to the last a steady moderate wind blows from left to right: it keeps thin dust running low across the ground and keeps his cape and hair moving. He starts on one knee in the shade of the smoke; in the first two seconds he pushes on his knee and gets to his feet with great effort, the heavy cape, fastened to both shoulders, unfolding from the ground as he rises. Then he stands firm facing the smoke, feet apart, arms hanging, breathing hard: his shoulders and back rise and fall in a fast, heavy rhythm that keeps going until the last frame. Ahead, the gigantic mass of black smoke rolls and drifts sideways the whole time, its red glow pulsing from inside; during the third second its left side breaks apart and uncovers the low sun, and the warm light spreads over the ground and over him. The camera holds still while he rises and while the sun returns; in the last second and a quarter it travels straight toward him, starting smoothly and speeding up steadily, and it is still speeding up on the last frame. He keeps facing the smoke. No cuts, no dissolves. Sound: armour creaking, a deep distant rumble, wind, his heavy breathing, no voice, no music.",
+   "saida": "De pé, de costas, sol de volta, capa e poeira ao vento, câmera já avançando.",
+   "quadros": [
+    "3i",
+    "a5p"
+   ],
+   "corte": "corrente",
+   "sai": {
+    "camera": "avançando reto em direção a ele e acelerando (medido no arco: de 0,8% para 1,8% por quadro; o giro só cresce depois)",
+    "ar": "vento médio constante da esquerda para a direita, capa e cabelo batendo, poeira baixa correndo no chão",
+    "corpo": "de pé, firme, ofegante: ombros sobem e descem num ritmo rápido e pesado",
+    "soltos": "fumaça rolando ao longe"
+   }
+  },
+  {
+   "id": "arco",
+   "segundos": 14,
+   "noFilme": 14,
+   "parado": true,
+   "acao": "JÁ GERADO E APROVADO PELO DONO, não será refeito: o arco, usado a partir do quadro a5p, seguido dos dois planos em corrente (ele fecha os olhos e se concentra; as pedras sobem). Está aqui só para comparar as emendas.",
+   "movimento": "",
+   "saida": "Último quadro real: c3f.",
+   "quadros": [
+    "a5p"
+   ],
+   "ultimo": "c3f",
+   "corte": "corrente",
+   "entra": {
+    "camera": "avançando reto em direção a ele e acelerando (medido no arco: de 0,8% para 1,8% por quadro; o giro só cresce depois)",
+    "ar": "vento médio constante da esquerda para a direita, capa e cabelo batendo, poeira baixa correndo no chão",
+    "corpo": "de pé, firme, ofegante: ombros sobem e descem num ritmo rápido e pesado",
+    "soltos": "fumaça rolando ao longe"
+   },
+   "sai": {
+    "camera": "acabou de assentar embaixo (medido: menos de 0,1% por quadro) e parte logo, acelerando aos poucos",
+    "ar": "vento médio constante da esquerda para a direita, capa e cabelo batendo, poeira correndo de lado",
+    "corpo": "parado firme, olhos fechados, respiração firme",
+    "soltos": "pedras subindo devagar, cada uma girando no seu ritmo"
+   }
+  },
+  {
+   "id": "fim",
+   "segundos": 5,
+   "noFilme": 4.6,
+   "parado": true,
+   "rosto": [
+    "rf",
+    "rp",
+    "rfi",
+    "rof"
+   ],
+   "acao": "Continuação direta das pedras subindo, sem corte: a câmera sai de baixo e viaja até o rosto dele, passando entre as pedras que giram no ar. Olhos fechados durante a viagem; quando a câmera chega perto, a sobrancelha pesa e os olhos se abrem, com fúria controlada. Dali corta para o disparo. Na montagem o começo nunca é aparado; sai só a sobra do quinto segundo, com pelo menos meio segundo de olhos abertos.",
+   "movimento": "The video begins exactly on the provided first frame and continues from it. Cinematic crane shot, live action, real-time speed, one continuous take. The camera starts looking up at @Element1, the standing man, from a low angle, and travels forward and upward to his face in one smooth move: it is already leaving on the first frames, speeds up smoothly, and reaches a tight close-up of his face, seen from the front at eye level, by the end of the third second, then keeps pushing in a little until the last frame. The whole way, dozens of rocks and pebbles float up around him at real-time speed, every one of them travelling upward and tumbling at its own pace from the first frame to the last; some pass close to the camera at the edges of the frame, and in the close-up several keep rising and turning behind his head and shoulders. A steady moderate wind keeps blowing dust sideways and keeps whipping his cape and hair until the last frame. He stands firm, his face calm, his eyes and his mouth closed while the camera travels. During the fourth second his brows come down and draw together and his eyes open, narrowed, looking straight ahead just above the camera, and they stay open and fixed until the last frame, fierce and fully determined, mouth closed. He is @Element1 from the first frame to the last: keep his exact face, his thick wavy dark hair parted in the middle, the small moles on his face, his thin dark beard and moustache, the cut on his eyebrow and the scratch on his cheekbone, his armor and his ochre cape from the first frame. Behind him stays the same sunlit pale yellow cliff wall and blue sky, in the same warm light. No cuts, no dissolves. Sound: low rumble, wind, stones knocking, no voice, no music.",
+   "saida": "Rosto de perto, de frente, olhos abertos e firmes, pedras subindo atrás.",
+   "quadros": [
+    "c3f"
+   ],
+   "entra": {
+    "camera": "acabou de assentar embaixo (medido: menos de 0,1% por quadro) e parte logo, acelerando aos poucos",
+    "ar": "vento médio constante da esquerda para a direita, capa e cabelo batendo, poeira correndo de lado",
+    "corpo": "parado firme, olhos fechados, respiração firme",
+    "soltos": "pedras subindo devagar, cada uma girando no seu ritmo"
+   },
+   "corte": "corte seco para o disparo (plano 8 do modelo, aberto e sem rosto)"
+  }
+ ]
+}
