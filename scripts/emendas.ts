@@ -2,6 +2,7 @@
 // Aponta o que denuncia o corte: salto de imagem, de luz, de cor e de velocidade do movimento.
 //
 //   node scripts/emendas.ts clipe1.mp4 clipe2.mp4 [clipe3.mp4 ...]
+//   node scripts/emendas.ts pontas <clipe.mp4> <inicio.png> [fim.png]   o clipe recém-gerado contra os quadros pedidos; sai com 2 se não casar
 //   node scripts/emendas.ts filme <filme.mp4> <quadro,quadro,...>   o filme montado, em cada emenda da mesma cena; sai com 2 se houver o que ver
 import { execFileSync } from 'node:child_process';
 
@@ -36,6 +37,20 @@ export function medir(fim: Quadro[], comeco: Quadro[]): Emenda {
   return { salto, luz, cor, velAntes, velDepois, problemas };
 }
 
+/** Diferença média (0 a 255) aceita entre o quadro pedido e o que o serviço entregou: os clipes bons deram 2 a 4; os que começaram fora do lugar, mais de 20. */
+export const PONTA = 8;
+export function medirPontas(clipe: Quadro[], inicio: Quadro, fim?: Quadro) {
+  const comeco = distancia(clipe[0]!, inicio), final = fim ? distancia(clipe.at(-1)!, fim) : 0;
+  const problemas = [...(comeco > PONTA ? ['não começa no quadro pedido'] : []), ...(final > PONTA ? ['não termina no quadro pedido'] : [])];
+  return { comeco, final, problemas };
+}
+/** Conferência do clipe assim que chega, antes de encadear o próximo. Versão 9 do herói: o modo de referência ignorou o quadro inicial em 2 clipes (e respeitou em outro). */
+export function conferirPontas(clipe: string, inicio: string, fim?: string) {
+  const m = medirPontas(ler(clipe), ler(inicio)[0]!, fim ? ler(fim)[0] : undefined);
+  console.log(`pontas de ${clipe}: começo ${m.comeco.toFixed(1)}${fim ? `, fim ${m.final.toFixed(1)}` : ''}: ${m.problemas.length ? `VER (${m.problemas.join(', ')})` : 'casam'}`);
+  return m;
+}
+
 const JANELA = 24;
 export interface Ritmo { antes: number; depois: number; problemas: string[] }
 /**
@@ -56,7 +71,11 @@ export function medirRitmo(passos: number[], corte: number): Ritmo {
   return { antes, depois, problemas };
 }
 
-if (import.meta.main && process.argv[2] === 'filme') {
+if (import.meta.main && process.argv[2] === 'pontas') {
+  const [clipe, inicio, fim] = process.argv.slice(3);
+  if (!clipe || !inicio) throw new Error('uso: node scripts/emendas.ts pontas <clipe.mp4> <inicio.png> [fim.png]');
+  if (conferirPontas(clipe, inicio, fim).problemas.length) process.exitCode = 2;
+} else if (import.meta.main && process.argv[2] === 'filme') {
   const [arq, lista] = process.argv.slice(3);
   if (!arq || !lista) throw new Error('uso: node scripts/emendas.ts filme <filme.mp4> <quadro,quadro,...>');
   const q = ler(arq), passos = q.slice(1).map((x, i) => distancia(q[i]!, x));

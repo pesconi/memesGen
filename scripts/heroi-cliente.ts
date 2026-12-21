@@ -5,6 +5,7 @@
 //   node scripts/heroi-cliente.ts video <plano> [modelo]   gera o vídeo do plano (pago; exige o laudo do auditor)
 import { existsSync, mkdirSync, readFileSync } from 'node:fs';
 import type { PedidoAuditoria } from '../src/auditor.ts';
+import { conferirPontas } from './emendas.ts';
 import { gastoTotal, gerar, lote } from './video-pago.ts';
 
 export const BASE = 'cenas/heroi-cliente-teste';
@@ -25,6 +26,12 @@ export const VID = {
 export const VID8 = {
   livro: `${BASE}/gastos-video-v8.jsonl`, teto: 3.0, video: /^p(3b|fim)$/, modelosVideo: ['kling4', 'kling4arco'],
   auditoria: { pedido: 'projetos/heroi-cliente-teste/pedido-v8.json', laudo: `${BASE}/auditoria-v8/laudo.json` },
+};
+
+/** Versão 9: do quadro 94 do arco em diante, trechos em corrente (olhos fecham, o poder carrega em etapas, a câmera vai ao rosto); c3e e fime são ligações com quadro real nas duas pontas. Dono, 2026-12-21: "Aprovo até US$ 4,00". */
+export const VID9 = {
+  livro: `${BASE}/gastos-video-v9.jsonl`, teto: 4.0, video: /^p(c2n|c3n|c3e|fime)$/, modelosVideo: ['kling4', 'kling4arco'],
+  auditoria: { pedido: 'projetos/heroi-cliente-teste/pedido-v9.json', laudo: `${BASE}/auditoria-v9/laudo.json` },
 };
 
 /** Quadros-chave do modelo que mostram o herói, e o que muda em cada um. */
@@ -58,14 +65,15 @@ export function pedidoVideo(p: PedidoAuditoria, id: string) {
 
 if (import.meta.main && process.argv[2] === 'video') {
   mkdirSync(`${BASE}/clipes`, { recursive: true });
-  const id = process.argv[3] ?? '', prod = VID8.video.test('p' + id) ? VID8 : VID;
+  const id = process.argv[3] ?? '', prod = [VID9, VID8].find((x) => x.video.test('p' + id)) ?? VID;
   const v = pedidoVideo(JSON.parse(readFileSync(prod.auditoria.pedido, 'utf8')), id);
   await gerar(prod, process.argv[4] ?? 'kling4', v.inicio, v.saida, v.seg, v.prompt, true, undefined, v.fim, undefined, v.meio, v.rosto);
+  if (conferirPontas(v.saida, v.inicio, v.fim).problemas.length) process.exitCode = 2;
 } else if (import.meta.main && process.argv[2] === 'quadros') {
   mkdirSync(`${BASE}/quadros`, { recursive: true });
   const ids = process.argv.slice(3);
   await lote(IMG, pedidosQuadros(ids.length ? ids : undefined).filter((x) => !existsSync(x.saida)));
 } else if (import.meta.main) {
   for (const id of Object.keys(QUADROS)) console.log(id, existsSync(`${BASE}/quadros/${id}.png`) ? 'pronto' : 'falta');
-  console.log(`imagens ${gastoTotal(IMG.livro).toFixed(2)} de ${IMG.teto.toFixed(2)}; vídeo ${gastoTotal(VID.livro).toFixed(2)} de ${VID.teto.toFixed(2)} US$; versão 8 ${gastoTotal(VID8.livro).toFixed(2)} de ${VID8.teto.toFixed(2)} US$`);
+  console.log(`imagens ${gastoTotal(IMG.livro).toFixed(2)} de ${IMG.teto.toFixed(2)}; vídeo ${gastoTotal(VID.livro).toFixed(2)} de ${VID.teto.toFixed(2)} US$; versão 8 ${gastoTotal(VID8.livro).toFixed(2)} de ${VID8.teto.toFixed(2)} US$; versão 9 ${gastoTotal(VID9.livro).toFixed(2)} de ${VID9.teto.toFixed(2)} US$`);
 }

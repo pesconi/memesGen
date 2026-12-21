@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { medir, medirRitmo } from '../scripts/emendas.ts';
+import { medir, medirPontas, medirRitmo } from '../scripts/emendas.ts';
 
 const quadro = (f: (i: number) => number, u = 128, v = 128) => ({ y: Float64Array.from({ length: 400 }, (_, i) => f(i)), u, v });
 /** Faixa clara que anda `passo` pontos por quadro. */
@@ -24,4 +24,11 @@ test('no filme montado: aponta movimento que nasce, close que parece foto e paus
   assert.deepEqual(medirRitmo([...n(3, 29), 10, ...n(8, 30)], 30).problemas, ['o movimento nasce na emenda']);
   assert.deepEqual(medirRitmo([...n(5, 29), 59, ...n(1, 30)], 30).problemas, ['o movimento morre na emenda', 'o plano novo parece foto']);
   assert.deepEqual(medirRitmo([...n(4, 24), ...n(0.5, 5), 4, ...n(4, 30)], 30).problemas, ['pausa de poucos quadros']);
+});
+
+test('clipe novo: aponta quando não começa ou não termina no quadro pedido', () => {
+  const c = andando(60, 4);
+  assert.deepEqual(medirPontas(c, c[0]!, c.at(-1)!).problemas, []);
+  assert.deepEqual(medirPontas(c, andando(300, 4)[0]!).problemas, ['não começa no quadro pedido']);
+  assert.deepEqual(medirPontas(c, c[0]!, andando(300, 4)[0]!).problemas, ['não termina no quadro pedido']);
 });
