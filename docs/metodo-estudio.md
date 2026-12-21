@@ -127,6 +127,35 @@ O dono aprovou este jeito ("agora parece natural o movimento") depois de três t
 
 **Auditor:** o plano lista as fotos em `rosto` (o auditor confere que elas existem e as mostra ao revisor).
 
+## Modelo aprovado: receita fixa, cliente não opina (dono, 2026-12-21, versão 12, nota 9,5)
+
+O dono quer que o próximo cliente saia certo na primeira versão, sem pedir opinião nem mudança. Refazer o filme inteiro a cada venda traz de volta os mesmos riscos; por isso o filme aprovado vira o **mestre**, e cada cliente troca só a pessoa. Receita em `projetos/heroi-modelo/receita.json`, regras em `src/receita.ts`, comandos em `scripts/receita.ts`.
+
+**Estado: ainda não provada.** Falta gerar um filme inteiro por ela. Enquanto `provada` for falso, não vender.
+
+1. **Ficha do cliente completa antes de gastar:** adulto, autorização, 2 a 4 fotos (a primeira de frente, ao menos uma de perfil, 300 px ou mais), cabelo, barba, cor dos olhos e marcas por escrito.
+2. **O que não mostra rosto não é gerado de novo:** 9,7 dos 33,7 s (pedras e voo) e toda a trilha vêm do mestre.
+3. **Os outros 24 s passam pela troca de pessoa em vídeo pronto** (`kling4troca`): 4,51 US$ por cliente em 720p. As junções com o mestre ficam onde a cabeça está fora do quadro.
+4. **Três travas antes de entregar, todas obrigatórias:** `receita.ts conferir` (o filme contra o mestre, segundo a segundo), `emendas.ts filme` e a revisão do filme (`revisao-filme.ts`). Rosto lado a lado com as fotos em todos os planos.
+5. **Reprovou: refaz só o trecho, uma vez.** Reprovou de novo: para e chama o dono; o cliente não recebe filme com defeito.
+6. **O mestre de venda não pode ter o rosto de um cliente.** O da versão 12 tem; o primeiro teste troca esse rosto pelo do herói inventado, e o resultado aprovado vira o mestre.
+
+| O que o dono apontou | O que barra hoje |
+|---|---|
+| Rosto muda de repente (v1) | `receita.ts conferir` aponta o salto; lição `rosto-igual-no-plano` |
+| Arco travado, menos quadros, arranque brusco (v3 a v7) | ritmo contra o mestre; lição `camera-acelera-aos-poucos` |
+| Vento e poeira nascem na emenda, pedras como foto (v7) | `emendas.ts filme`; lição `movimento-atravessa-a-emenda` |
+| Corte para outro lugar e outra luz (v9) | cena diferente do mestre; lição `camera-leva-ao-detalhe` |
+| Boneco levitando (v10 e v11) | voo vem pronto do mestre; lição `voo-pelo-estrago` |
+| Chão intacto depois das rachaduras (v11) | vem pronto do mestre; lição `estrago-continua-la` |
+| Música baixa ou sem força | o som é o do mestre, copiado sem mexer |
+
+**Entrega ao cliente** (`receita.ts entregar`, que só roda com a receita provada, a revisão liberada e o filme igual ao mestre): `filme-full-hd.mp4` (1080 x 1920, para guardar e publicar) e `filme-para-mensagem.mp4` (720 x 1280, leve). Os trechos do cliente nascem em 720p e são ampliados, como na versão aprovada; em 1080p de origem custariam 6,77 US$ em vez de 4,51.
+
+Prova das travas (2026-12-21): passam o mestre remontado e a cópia de celular; são barrados as versões 1, 7, 8, 9 e 10, um giro com quadros repetidos e um rosto que muda de repente. A média da imagem inteira deixava passar os dois últimos: a medida é por região e por quadro. Os limites da troca de pessoa ainda são estimativa, porque nenhum filme com outra pessoa foi feito pela receita.
+
+Limite conhecido: a trava mede imagem e ritmo, não semelhança. Se a pessoa se parece com as fotos, quem julga é a comparação lado a lado. O corpo e a armadura são os do mestre; cliente com porte muito diferente ainda não foi testado.
+
 ## Modelo pronto com o rosto do cliente (compra simulada, 2026-12-21, US$ 5,50 de 7,00)
 
 O filme da versão 5 (nota 9) refeito com as fotos de um cliente (frente, perfil, frente). Script `scripts/heroi-cliente.ts`, pedido `projetos/heroi-cliente-teste/pedido.json`, montagem `cenas/heroi-cliente-teste/montar.py` (a da versão 5 com os clipes dele). Ordem: trocar o rosto nos quadros-chave do modelo (nano2), revisor, gerar os planos do modelo com os mesmos textos, depois o arco e a corrente um por um, cada um partindo do último quadro real do anterior.

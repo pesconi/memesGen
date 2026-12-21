@@ -1,0 +1,88 @@
+// Receita de um modelo aprovado: o filme do dono é o mestre, e cada cliente troca só a pessoa. O que não mostra rosto não é gerado de novo.
+// O cliente não opina nem pede mudança: por isso nada sai sem passar por exigirIgualAoMestre, além da revisão do filme.
+export interface Trecho { id: string; /** Quadros do mestre, `ate` fora. */ de: number; ate: number; /** Quadros de fusão com o mestre nas pontas, onde não há rosto. */ entra: number; sai: number; oQue: string }
+export interface Receita {
+  modelo: string; aprovado: string; mestre: string; sha: string; fps: number; quadros: number; largura: number; altura: number; servico: string;
+  /** Só vira true depois de um filme inteiro feito por ela passar nas travas e o dono aprovar. */
+  provada: boolean;
+  trechos: Trecho[]; emendas: number[]; limites: Limites; prompt: string;
+}
+export interface Limites { /** Diferença média (0 a 255) por segundo onde nada foi trocado. */ fixo: number; /** O mesmo onde a pessoa foi trocada. */ troca: number; ritmoMin: number; ritmoMax: number }
+export interface Ficha { adulto: boolean; autorizacao: string; fotos: string[]; cabelo: string; barba: string; olhos: string; sinais: string }
+
+export function conferirReceita(r: Receita): Receita {
+  let fim = 0;
+  for (const t of r.trechos) {
+    const n = t.ate - t.de, s = n / r.fps;
+    if (t.de < fim || t.ate > r.quadros) throw new Error(`trecho ${t.id}: fora do filme ou por cima de outro`);
+    if (!Number.isInteger(s) || s < 3 || s > 30) throw new Error(`trecho ${t.id}: ${s} s; o serviço pede segundos inteiros, de 3 a 30`);
+    if (t.entra + t.sai >= n) throw new Error(`trecho ${t.id}: fusão maior que o trecho`);
+    fim = t.ate;
+  }
+  if (!r.trechos.length) throw new Error('receita sem trechos');
+  return r;
+}
+/** Barra o pedido incompleto antes de gastar. */
+export function conferirFicha(f: Ficha, lado: (arq: string) => number): void {
+  const falta = [
+    ...(f.adulto === true ? [] : ['confirmação de que é adulto']), ...(f.autorizacao?.trim() ? [] : ['autorização da pessoa']),
+    ...((['cabelo', 'barba', 'olhos', 'sinais'] as const).filter((k) => !f[k]?.trim())),
+    ...(f.fotos?.length >= 2 && f.fotos.length <= 4 ? [] : ['de 2 a 4 fotos: a primeira de frente e ao menos uma de perfil']),
+    ...(f.fotos ?? []).filter((x) => lado(x) < 300).map((x) => `${x}: menos de 300 px`),
+  ];
+  if (falta.length) throw new Error(`ficha do cliente: falta ${falta.join('; ')}`);
+}
+export const textoTroca = (r: Receita, f: Ficha) => r.prompt.replace(/\{(\w+)\}/g, (_, k: string) => (f as unknown as Record<string, string>)[k]!);
+export const segundosTrocados = (r: Receita) => r.trechos.reduce((s, t) => s + (t.ate - t.de) / r.fps, 0);
+
+export type Quadro = ArrayLike<number>;
+const dist = (a: Quadro, b: Quadro) => { let s = 0; for (let i = 0; i < a.length; i++) s += Math.abs(a[i]! - b[i]!); return s / a.length; };
+const media = (x: number[]) => x.reduce((s, v) => s + v, 0) / x.length;
+export interface Janela { de: number; trocado: boolean; diferenca: number; ritmo: number; problemas: string[] }
+/**
+ * O filme do cliente contra o mestre, segundo a segundo: mesma imagem onde nada mudou, mesma cena e mesmo ritmo onde a pessoa mudou.
+ * Provada nas versões reprovadas do herói (7, 8, 9 e 10): a cópia de celular do mestre dá 0,6; os trechos de que o dono reclamou, de 23 a 118.
+ */
+export function comparar(mestre: Quadro[], filme: Quadro[], r: Receita): Janela[] {
+  if (filme.length !== mestre.length) throw new Error(`o filme tem ${filme.length} quadros; o mestre tem ${mestre.length}`);
+  const n = mestre.length, trocado = (k: number) => r.trechos.some((t) => k >= t.de && k < t.ate);
+  // Onde a pessoa foi trocada, até 2 quadros de atraso contam como a mesma imagem; no resto, o quadro tem de ser aquele
+  const d = mestre.map((m, k) => Math.min(...(trocado(k) ? [-2, -1, 0, 1, 2] : [0]).filter((o) => k + o >= 0 && k + o < n).map((o) => dist(m, filme[k + o]!))));
+  const passo = (q: Quadro[], k: number) => (k + 1 < n ? dist(q[k]!, q[k + 1]!) : 0);
+  const saida: Janela[] = [];
+  for (let de = 0; de < n;) {
+    const lado = trocado(de); let ate = de;
+    while (ate < n && ate < de + r.fps && trocado(ate) === lado) ate++;
+    const ks = Array.from({ length: ate - de }, (_, i) => de + i), diferenca = media(ks.map((k) => d[k]!));
+    const pm = media(ks.map((k) => passo(mestre, k))), pf = media(ks.map((k) => passo(filme, k))), ritmo = Math.max(pf, 0.3) / Math.max(pm, 0.3), problemas: string[] = [];
+    if (diferenca > (lado ? r.limites.troca : r.limites.fixo)) problemas.push(lado ? 'a cena não é a do modelo' : 'mudou onde nada devia mudar');
+    if (lado && ks.length >= r.fps / 2 && ritmo < r.limites.ritmoMin) problemas.push('movimento mais lento ou travado que o do modelo');
+    if (lado && ks.length >= r.fps / 2 && ritmo > r.limites.ritmoMax) problemas.push('movimento mais brusco que o do modelo');
+    saida.push({ de, trocado: lado, diferenca, ritmo, problemas }); de = ate;
+  }
+  return saida;
+}
+/** Mudança de cada região da imagem (6 por 10) de um quadro para o seguinte. A média da imagem inteira esconde o que muda só no rosto. */
+function regioes(q: Quadro[], larg: number): number[][] {
+  const alt = q[0]!.length / larg, tw = Math.ceil(larg / 6), th = Math.max(1, Math.ceil(alt / 10));
+  return q.slice(1).map((b, k) => {
+    const a = q[k]!, soma: number[] = [], conta: number[] = [];
+    for (let i = 0; i < b.length; i++) { const r = Math.floor(i / larg / th) * 6 + Math.floor((i % larg) / tw); soma[r] = (soma[r] ?? 0) + Math.abs(a[i]! - b[i]!); conta[r] = (conta[r] ?? 0) + 1; }
+    return soma.map((v, r) => v / conta[r]!);
+  });
+}
+/** Quanto a região que mais pulou pulou acima do próprio ritmo dela, em cada passagem de quadro. */
+const pulos = (p: number[][]) => p.map((x, k) => Math.max(...x.map((v, r) => {
+  const viz = [...p.slice(Math.max(0, k - 4), k), ...p.slice(k + 1, k + 5)].map((y) => y[r]!);
+  return v > 8 ? v / (media(viz) + 1.5) : 0;
+})));
+/** Pulo de uma região que o mestre não tem ali: rosto que muda de repente, corte que não existe. Na versão 1 do herói acha o quadro 58, onde o dono viu o rosto mudar. */
+export function saltosNovos(mestre: Quadro[], filme: Quadro[], larg: number): number[] {
+  const a = pulos(regioes(mestre, larg)), b = pulos(regioes(filme, larg));
+  return b.flatMap((v, k) => (v > 2.8 && v > 1.4 * Math.max(...a.slice(Math.max(0, k - 3), k + 4)) ? [k + 1] : []));
+}
+/** Quadro quase repetido no meio de um movimento: a sensação de "25% menos quadros" do giro. O mestre não tem nenhum. */
+export function engasgos(filme: Quadro[]): number[] {
+  const p = filme.slice(1).map((x, i) => dist(filme[i]!, x));
+  return p.flatMap((v, k) => (k > 0 && k + 1 < p.length && Math.min(p[k - 1]!, p[k + 1]!) > 1.2 && v < 0.55 * Math.min(p[k - 1]!, p[k + 1]!) ? [k + 1] : []));
+}

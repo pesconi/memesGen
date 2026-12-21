@@ -202,5 +202,64 @@
    "filme"
   ],
   "ativa": true
+ },
+ {
+  "id": "camera-acelera-aos-poucos",
+  "revisada": "2026-12-21",
+  "origem": "dono",
+  "erro": "A câmera arrancava de repente e dava uma travada no meio do giro.",
+  "causa": "Cada clipe nasce parado ou já em velocidade, e o serviço pula 1 quadro a cada 4 no giro.",
+  "regra": "A câmera ganha e perde velocidade aos poucos, como na mão de um operador, e não pausa no meio.",
+  "pergunta": "Em cada movimento de câmera: ela ganha e perde velocidade aos poucos, ou arranca, para, engasga ou parece ter menos quadros em algum segundo?",
+  "onde": [
+   "roteiro",
+   "movimento",
+   "filme"
+  ],
+  "ativa": true
+ },
+ {
+  "id": "voo-pelo-estrago",
+  "revisada": "2026-12-21",
+  "origem": "dono",
+  "erro": "O voo parecia um boneco parado sendo levantado, como filme dos anos 80.",
+  "causa": "O corpo inteiro, nítido e no centro do céu liso, não tem peso nem velocidade.",
+  "regra": "Voo e arranque se mostram pelo estrago no lugar: ele sai do quadro, o chão explode, a poeira se rompe. O corpo nunca fica inteiro e nítido no céu.",
+  "pergunta": "Há voo ou arranque muito rápido? O corpo aparece inteiro, nítido ou de pé no ar em algum quadro, ou só como borrão, com o chão, a poeira e a câmera reagindo a ele?",
+  "onde": [
+   "roteiro",
+   "quadros",
+   "movimento",
+   "filme"
+  ],
+  "ativa": true
+ },
+ {
+  "id": "estrago-continua-la",
+  "revisada": "2026-12-21",
+  "origem": "dono",
+  "erro": "O chão tinha rachado, a poeira baixou e ele apareceu intacto.",
+  "causa": "O serviço não lembra do estrago que a poeira escondeu.",
+  "regra": "O que quebrou continua quebrado. Se não der, a câmera sai dali antes de a poeira baixar.",
+  "pergunta": "Depois de cada rachadura, quebra ou marca: quando a poeira ou o corte passa e o lugar volta a aparecer, o estrago ainda está lá?",
+  "onde": [
+   "roteiro",
+   "filme"
+  ],
+  "ativa": true
+ },
+ {
+  "id": "rosto-igual-no-plano",
+  "revisada": "2026-12-21",
+  "origem": "dono",
+  "erro": "Entre 2 e 3 segundos o rosto mudou de repente dentro do mesmo plano.",
+  "causa": "A imagem do começo e a do fim tinham rostos um pouco diferentes, e o vídeo transformou um no outro.",
+  "regra": "Dentro de um plano o rosto é um só. Imagem de fim só entra se for exatamente o mesmo rosto da do começo.",
+  "pergunta": "Dentro de cada plano com rosto, compare o primeiro, o do meio e o último quadro: formato, nariz, barba, cabelo, cor dos olhos e marcas são os mesmos, ou o rosto vira outro no caminho?",
+  "onde": [
+   "quadros",
+   "filme"
+  ],
+  "ativa": true
  }
 ]

@@ -1,0 +1,55 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { comparar, conferirFicha, conferirReceita, engasgos, saltosNovos, textoTroca, type Ficha, type Receita } from '../src/receita.ts';
+import { custoPessoa, entregar, lerReceita } from '../scripts/receita.ts';
+import { MODELOS } from '../scripts/video-pago.ts';
+
+const r = lerReceita('projetos/heroi-modelo/receita.json');
+const mini: Receita = { ...r, quadros: 240, trechos: [{ id: 'a', de: 0, ate: 120, entra: 0, sai: 6, oQue: '' }] };
+// Um ponto claro que anda: cada quadro difere do vizinho, como numa cena com movimento
+const cena = (n: number, em = (k: number) => k, base = 0) => Array.from({ length: n }, (_, k) => Array.from({ length: 60 }, (_, i) => base + 120 * Math.exp(-(((i - (em(k) % 60)) / 6) ** 2))));
+
+test('a receita do herói fecha com o filme aprovado e com o preço do serviço', () => {
+  assert.equal(r.quadros, 809);
+  assert.equal(custoPessoa(r).toFixed(2), '4.51');
+  assert.throws(() => conferirReceita({ ...r, trechos: [{ ...r.trechos[0]!, ate: 460 }] }), /segundos inteiros/);
+  assert.throws(() => conferirReceita({ ...r, trechos: [r.trechos[0]!, { ...r.trechos[1]!, de: 400, ate: 520 }] }), /por cima/);
+});
+test('ficha incompleta não chega ao serviço, e o texto leva os traços da pessoa', () => {
+  const f: Ficha = { adulto: true, autorizacao: 'a1', fotos: ['f', 'p'], cabelo: 'short red hair', barba: 'none, clean-shaven', olhos: 'light green', sinais: 'none' };
+  conferirFicha(f, () => 800);
+  assert.throws(() => conferirFicha({ ...f, adulto: false }, () => 800), /adulto/);
+  assert.throws(() => conferirFicha({ ...f, olhos: '' }, () => 800), /olhos/);
+  assert.throws(() => conferirFicha({ ...f, fotos: ['f'] }, () => 800), /fotos/);
+  assert.throws(() => conferirFicha(f, () => 200), /300 px/);
+  const t = textoTroca(r, f);
+  assert.ok(t.includes('light green') && !/[{}]/.test(t));
+});
+test('igual ao mestre passa; cena trocada, fixo mexido, ritmo e tamanho errados são barrados', () => {
+  const m = cena(240);
+  assert.deepEqual(comparar(m, m, mini).flatMap((j) => j.problemas), []);
+  const outro = m.map((q, k) => (k >= 150 ? q.map((v) => v + 10) : q));
+  assert.ok(comparar(m, outro, mini).some((j) => !j.trocado && j.problemas.length));
+  const estranho = m.map((q, k) => (k < 120 ? q.map((v) => 200 - v) : q));
+  assert.ok(comparar(m, estranho, mini).some((j) => j.trocado && j.problemas.includes('a cena não é a do modelo')));
+  const parado = m.map((q, k) => (k >= 48 && k < 72 ? m[48]! : q));
+  assert.ok(comparar(m, parado, mini).some((j) => j.de === 48 && j.problemas.some((p) => p.includes('travado'))));
+  assert.throws(() => comparar(m, m.slice(1), mini), /quadros/);
+});
+test('mudança brusca que o mestre não tem é apontada no quadro certo', () => {
+  const m = cena(240);
+  assert.deepEqual(saltosNovos(m, m, 60), []);
+  assert.deepEqual(saltosNovos(m, m.map((q, k) => (k >= 60 ? q.map((v, i) => (i < 10 ? v + 60 : v)) : q)), 60), [60]);
+});
+test('troca de pessoa: cobra entrada e saída, e manda o vídeo, o rosto e a duração', () => {
+  const c = MODELOS.kling4troca!.corpo({ img: 'i', prompt: 't', seg: 5, audio: false, guia: 'v', rosto: ['f', 'p'] }) as Record<string, any>;
+  assert.equal(c.video_url, 'v'); assert.equal(c.duration, 5); assert.equal(c.keep_audio, false); assert.equal(c.elements[0].frontal_image_url, 'f');
+});
+test('quadro repetido no giro é apontado; movimento contínuo não', () => {
+  const m = cena(80);
+  assert.deepEqual(engasgos(m), []);
+  assert.equal(engasgos(m.map((_, k) => m[k % 4 === 3 ? k - 1 : k]!)).length, 19); // o último quadro não tem vizinho dos dois lados
+});
+test('receita não provada não entrega nada a cliente', () => {
+  assert.throws(() => entregar({ ...r, provada: false }, 'x.mp4', 'l.json', 'p'), /não provada/);
+});

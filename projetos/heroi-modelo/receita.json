@@ -1,0 +1,16 @@
+{
+  "modelo": "heroi",
+  "aprovado": "Versão 12, nota 9,5 do dono em 2026-12-21: \"ta excelente, esse é o video que queremos\"",
+  "mestre": "cenas/heroi-cliente-teste/para-ver/heroi-cliente-v12.mp4",
+  "sha": "94715f49b20ff580e02fec07dcdf5b2891e15996889c72eb06fedf2219c83b54",
+  "fps": 24, "quadros": 809, "largura": 1080, "altura": 1920,
+  "servico": "kling4troca",
+  "provada": false,
+  "trechos": [
+    { "id": "a", "de": 0, "ate": 456, "entra": 0, "sai": 18, "oQue": "derrota, levantar, arco, concentração; o rosto sai do quadro perto do 435" },
+    { "id": "b", "de": 566, "ate": 686, "entra": 5, "sai": 3, "oQue": "a câmera volta ao rosto, os olhos abrem, ele dispara; o rosto volta perto do 572" }
+  ],
+  "emendas": [177, 263, 381, 453, 523, 619],
+  "limites": { "fixo": 2, "troca": 16, "ritmoMin": 0.65, "ritmoMax": 1.5 },
+  "prompt": "Edit @Video1. Replace only the man with @Element1: his exact face shape, eyes, nose, eyebrows, lips, ears and skin tone. His hair: {cabelo}. His beard: {barba}. His eyes are {olhos}. His marks: {sinais}. The same face, hair and beard in every frame of the video. Everything else stays exactly as in @Video1: every camera move and its speed, every cut at the same frame, his poses, expressions and the moment his eyes open, the armour, the cape, the wounds on his face, the dust, the stones, the light and the background."
+}

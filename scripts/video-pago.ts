@@ -145,6 +145,16 @@ export const MODELOS: Record<string, Modelo> = {
       ...(p.rosto?.length && { elements: [{ frontal_image_url: p.rosto[0], reference_image_urls: p.rosto.slice(1) }] }),
     }),
   },
+  kling4troca: {
+    // Troca a pessoa num vídeo pronto (fal, página lida em 2026-12-21): 0,094 US$/s a 720p sobre entrada + saída, ou seja 0,188 por
+    // segundo de filme. Aceita de 3 a 30 s. A página não promete manter a câmera: conferir sempre com scripts/receita.ts
+    servico: 'fal', endpoint: 'kling/v4/video-to-video/edit',
+    usdPorSeg: { audio: 0.188, mudo: 0.188 }, duracoes: { min: 3, max: 30 }, precisaGuia: true, guiaPorEndereco: true, maxRosto: 4,
+    corpo: (p) => ({
+      video_url: p.guia, prompt: p.prompt, duration: p.seg, resolution: '720p', keep_audio: false,
+      elements: [{ frontal_image_url: p.rosto![0], reference_image_urls: p.rosto!.slice(1) }],
+    }),
+  },
   kling4voz: {
     // Mesmo preço do kling4 quando não há vídeo de referência; mantém a voz do personagem de um clipe para o outro.
     // Voz junto com quadros intermediários: o esquema publicado aceita, ainda não foi testado
