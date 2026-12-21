@@ -37,6 +37,9 @@ export const VID9 = {
 /** Novo final da versão 9: ele dispara na frente da câmera, sem corte. Mesmo livro e mesmo teto da versão 9. Dono, 2026-12-21: "Pode usar" (o que sobrou dos US$ 4,00). */
 export const VID9V = { ...VID9, video: /^pvoo$/, auditoria: { pedido: 'projetos/heroi-cliente-teste/pedido-v9-voo.json', laudo: `${BASE}/auditoria-v9-voo/laudo.json` } };
 
+/** Versão 11: só o céu, do quadro 694 em diante, com ele voando de verdade. Mesmo livro e mesmo teto. Dono, 2026-12-21: "Ajustar o voo" (com os US$ 0,70 que sobraram). */
+export const VID11 = { ...VID9, video: /^pceu$/, auditoria: { pedido: 'projetos/heroi-cliente-teste/pedido-v11-ceu.json', laudo: `${BASE}/auditoria-v11-ceu/laudo.json` } };
+
 /** Quadros-chave do modelo que mostram o herói, e o que muda em cada um. */
 export const QUADROS: Record<string, string> = {
   '1i': 'face', '2i': 'face', '2f': 'face', '3i': 'costas', '3f': 'costas', '7i': 'face', '7f': 'face',
@@ -68,7 +71,7 @@ export function pedidoVideo(p: PedidoAuditoria, id: string) {
 
 if (import.meta.main && process.argv[2] === 'video') {
   mkdirSync(`${BASE}/clipes`, { recursive: true });
-  const id = process.argv[3] ?? '', prod = [VID9, VID9V, VID8].find((x) => x.video.test('p' + id)) ?? VID;
+  const id = process.argv[3] ?? '', prod = [VID9, VID9V, VID11, VID8].find((x) => x.video.test('p' + id)) ?? VID;
   const v = pedidoVideo(JSON.parse(readFileSync(prod.auditoria.pedido, 'utf8')), id);
   await gerar(prod, process.argv[4] ?? 'kling4', v.inicio, v.saida, v.seg, v.prompt, true, undefined, v.fim, undefined, v.meio, v.rosto);
   if (conferirPontas(v.saida, v.inicio, v.fim).problemas.length) process.exitCode = 2;

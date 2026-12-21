@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { lerRitmo } from '../src/auditor.ts';
-import { IMG, pedidoVideo, QUADROS, textoQuadro, VID, VID8, VID9, VID9V } from '../scripts/heroi-cliente.ts';
+import { IMG, pedidoVideo, QUADROS, textoQuadro, VID, VID8, VID9, VID9V, VID11 } from '../scripts/heroi-cliente.ts';
 
 test('a compra simulada cabe nos US$ 7,00 aprovados mais US$ 1,00 para refazer o arco', () => {
   assert.ok(IMG.teto + VID.teto <= 7.0 + 1.0 + 1e-9);
@@ -52,4 +52,12 @@ test('final da versão 9: usa o mesmo livro e o mesmo teto, e emenda sem corte',
   const p = JSON.parse(readFileSync(VID9V.auditoria.pedido, 'utf8'));
   assert.deepEqual(lerRitmo(p), []);
   assert.equal(pedidoVideo(p, 'voo').fim, undefined);
+});
+
+test('versão 11: só o céu, no mesmo livro e teto, continuando o giro da câmera', () => {
+  assert.deepEqual([VID11.livro, VID11.teto], [VID9.livro, VID9.teto]);
+  assert.ok(VID11.video.test('pceu') && !VID11.video.test('pvoo'));
+  const p = JSON.parse(readFileSync(VID11.auditoria.pedido, 'utf8'));
+  assert.deepEqual(lerRitmo(p), []);
+  assert.match(pedidoVideo(p, 'ceu').inicio, /ce\.png$/);
 });

@@ -1,0 +1,73 @@
+{
+ "pedido": "Trecho do céu refeito para a versão 11 do filme do herói, a pedido do dono em 2026-12-21 (\"Ajustar o voo, até o frame 694 está correto, porém depois parece uma imagem estática sem vida sendo levitada\").",
+ "historia": "Um herói exausto e machucado está caído. A fumaça de uma ameaça gigantesca passa na frente do sol e a sombra dela o cobre. Ele se levanta e vemos a ameaça ao longe: uma massa enorme de fumaça com brilho vermelho. Quando a fumaça se desloca, o sol volta. Ele bufa e decide. Ele se concentra, e a força dele distorce a gravidade em volta: por causa disso as pedras sobem. Os olhos se abrem, com fúria controlada: agora a ameaça não tem mais chance. O chão estoura e ele dispara. Preto, com a pancada. (Versão do cliente: os planos 1, 2, 3 e 7 são refeitos aqui; o arco e os planos em corrente vêm depois, partindo do último quadro real do 3, e passam por revisão antes da montagem. O plano 8 do modelo, um disparo aberto de 5 quadros, fica como está.)",
+ "comum": "Vertical, filmado de verdade, tempo real. Sol baixo da esquerda da tela. Traje carvão e bronze com rasgos, luvas sem dedos, capa ocre presa aos dois ombros. Corte na sobrancelha e arranhão na maçã do rosto. Ninguém fala. A câmera virada para a ameaça (3b) mostra a pedreira contra o sol nascente; virada para ele (arco em diante) mostra o paredão claro. O traje muda um pouco entre o começo e os planos em corrente (cinto, saiote): já aceito.",
+ "pessoas": {
+  "heroi": "O herói, o cliente: homem jovem adulto, cabelo escuro ondulado e cheio repartido ao meio, barba e bigode ralos, pintas pequenas no rosto (fotos de referência: frente, perfil e frente)"
+ },
+ "alturaVideo": 1280,
+ "cortes": true,
+ "quadros": [
+  {
+   "id": "vi",
+   "arquivo": "cenas/heroi-cliente-teste/quadros/vi.png",
+   "pedido": "Último quadro do filme antes do disparo (665): rosto de perto, olhos abertos e firmes",
+   "pessoas": [
+    "heroi"
+   ]
+  },
+  {
+   "id": "ce",
+   "arquivo": "cenas/heroi-cliente-teste/quadros/ce.png",
+   "pedido": "Quadro 694 do filme: a câmera girando para cima, borda do paredão embaixo e céu com poeira rala; ele ainda fora do quadro",
+   "pessoas": []
+  }
+ ],
+ "planos": [
+  {
+   "id": "voo",
+   "segundos": 4,
+   "noFilme": 2.2,
+   "parado": true,
+   "quadros": [
+    "vi"
+   ],
+   "entra": {
+    "camera": "parada de frente para o rosto (o avanço já terminou de assentar)",
+    "ar": "vento médio constante mexendo o cabelo",
+    "corpo": "parado firme, olhos abertos e fixos, boca fechada",
+    "soltos": "nada no ar além de poeira fina"
+   },
+   "corte": "corrente",
+   "acao": "Final novo, sem corte: a câmera continua no rosto dele. Um instante parado, e ele dispara reto para cima e sai do quadro; a capa passa como um chicote e a poeira explode de baixo. A câmera se ergue atrás dele, atrasada, e o vê já pequeno, subindo no céu. Gerado em velocidade normal; o disparo é acelerado na montagem.",
+   "movimento": "The video begins exactly on the provided first frame and continues from it. Cinematic shot, live action, real time, one continuous take with no cuts. For a brief beat the camera holds on the man's face: eyes locked open, jaw tight, his hair lifting as the air around him starts to rise. Then he launches straight up with explosive force. His head leaves through the top edge of the frame first, and within a few frames he is gone: his body is only a dark vertical blur with a flash of ochre cape. He does not move toward the camera. A burst of tan dust and small loose stones blasts up from the ground below and rushes past the lens. The frame he left is empty: only dust and the blurred pale cliff. The camera stays on the ground, shakes once from the blast, then whip-tilts straight up after him, the image smearing into vertical motion blur, past the ragged top of the pale ochre cliff into the open pale blue sky. There he is already tiny and far above, a small dark silhouette with an ochre cape seen from below, still climbing fast, shrinking until the last frame. Same warm low sunlight and same place as the first frame. Sound: a deep blast, rushing wind, no voice, no music.",
+   "saida": "Céu aberto, ele já pequeno e longe, subindo; embaixo, a borda do paredão e poeira.",
+   "sai": {
+    "camera": "no chão, girando rápido para cima atrás dele",
+    "ar": "vento forte, poeira rala subindo",
+    "corpo": "fora do quadro, acima da borda",
+    "soltos": "só a coluna rala de poeira"
+   },
+   "ultimo": "ce"
+  },
+  {
+   "id": "ceu",
+   "segundos": 4,
+   "noFilme": 2,
+   "parado": true,
+   "quadros": [
+    "ce"
+   ],
+   "entra": {
+    "camera": "no chão, girando rápido para cima atrás dele",
+    "ar": "vento forte, poeira rala subindo",
+    "corpo": "fora do quadro, acima da borda",
+    "soltos": "só a coluna rala de poeira"
+   },
+   "corte": "corta para o preto, com a pancada",
+   "acao": "Continua o giro da câmera sem corte. Ele entra voando de verdade: corpo esticado, capa chicoteando, curva fechada pelo céu, com a câmera na mão atrás dele e o topo do paredão correndo embaixo; endireita e dispara para longe. Acelerado na montagem.",
+   "movimento": "The video begins exactly on the provided first frame, in the middle of a fast upward camera tilt, and continues that movement with no cut. Cinematic shot, live action, real time, one continuous take, handheld long-lens footage shot from the ground. The camera keeps tilting up fast; the thin column of dust is left behind, torn sideways by the wind and fading. As the tilt slows, the image snaps into sharp focus and a man in dark armor with a long ochre cape sweeps into the frame from the upper left corner, already flying at tremendous speed, seen from below and behind, his face never visible. He flies head first with his body stretched out almost horizontal, arms swept back along his sides, legs together and trailing, the cape snapping and rippling violently behind him. He drops one shoulder and leans his whole body into a hard banking turn, carving a rising curve across the sky from left to right; at his closest he is about a quarter of the frame tall. The camera pans hard to follow him with a slight handheld shake, always a little behind him, and the ragged top of the pale ochre cliff streaks sideways along the bottom of the frame. Coming out of the turn he straightens, accelerates and shoots away into the distance, shrinking fast until he is a tiny dark dot in the pale blue sky on the last frame. Same warm low sunlight and same place as the first frame. Sound: rushing wind, no voice, no music.",
+   "saida": "Ele como um ponto no céu, com o topo do paredão na base do quadro."
+  }
+ ]
+}
