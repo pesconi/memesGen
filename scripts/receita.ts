@@ -11,7 +11,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { conferirPedido, sha, type PedidoAuditoria } from '../src/auditor.ts';
 import { exigirRevisao } from '../src/revisao-filme.ts';
-import { comparar, conferirFicha, conferirReceita, engasgos, saltosNovos, segundosTrocados, textoTroca, type Ficha, type Receita } from '../src/receita.ts';
+import { comparar, conferirFicha, conferirReceita, engasgos, escolherQuadros, saltosNovos, segundosTrocados, textoTroca, type Ficha, type Receita } from '../src/receita.ts';
 import { MODELOS, custoEstimado, gerar, ladoMenorPng } from './video-pago.ts';
 
 const L = 90, A = 160;
@@ -52,7 +52,7 @@ export function pedidoTroca(r: Receita, f: Ficha, pasta: string, shaDe: (arq: st
     pessoas: { cliente: `Adulto que autorizou o uso. Cabelo: ${f.cabelo}. Barba: ${f.barba}. Olhos: ${f.olhos}. Marcas: ${f.sinais}` },
     alturaVideo: 1280,
     quadros: [...fotos, ...r.trechos.map((t) => ({ id: `mestre-${t.id}`, arquivo: `${pasta}/mestre-${t.id}.png`, pedido: `Primeiro quadro do trecho ${t.id} do filme aprovado, com o herói que sai: ${t.oQue}`, pessoas: [] }))],
-    planos: r.trechos.map((t) => ({ id: t.id, segundos: (t.ate - t.de) / r.fps, acao: t.oQue, movimento: textoTroca(r, f, t), saida: 'Igual ao fim do trecho do mestre, com a pessoa nova', quadros: [`mestre-${t.id}`], rosto: fotos.map((x) => x.id) })),
+    planos: r.trechos.map((t) => ({ id: t.id, segundos: (t.ate - t.de) / r.fps, acao: t.oQue, movimento: textoTroca(r, f, t), saida: 'Igual ao fim do trecho do mestre, com a pessoa nova', quadros: [`mestre-${t.id}`], rosto: fotos.map((x) => x.id), corte: 'os trechos não são vizinhos: entre um e outro o filme aprovado segue como está, sem rosto à vista' })),
     anexos: r.trechos.map((t) => ({ arquivo: `${pasta}/mestre-${t.id}.mp4`, sha: shaDe(`${pasta}/mestre-${t.id}.mp4`), conferido: 'trecho do filme aprovado pelo dono, cortado pelo programa' })),
   };
 }
@@ -64,10 +64,14 @@ export async function trocar(r: Receita, pasta: string, id: string): Promise<voi
 }
 export function montar(r: Receita, pasta: string, saida: string): void {
   exigirMestre(r);
+  const mestre = r.trechos.some((t) => t.acerto !== undefined) ? lerQuadros(r.mestre, r.fps) : [];
   const filtros = r.trechos.map((t, i) => {
-    const n = t.ate - t.de, f = r.fps;
+    const n = t.usa ?? t.ate - t.de, f = r.fps;
+    const q = t.acerto === undefined ? [] : escolherQuadros(t, mestre, lerQuadros(`${pasta}/cliente-${t.id}.mp4`, f)).slice(t.acerto);
+    if (q.length) console.log(`trecho ${t.id}: do quadro ${t.acerto} em diante entram ${q.join(', ')}`);
+    const escolha = q.length ? `,select='lt(n\,${t.acerto})${q.map((k) => `+eq(n\,${k})`).join('')}',setpts=N/${f}/TB` : '';
     const fusao = `${t.entra ? `,fade=t=in:s=0:n=${t.entra}:alpha=1` : ''}${t.sai ? `,fade=t=out:s=${n - t.sai}:n=${t.sai}:alpha=1` : ''}`;
-    return `[${i + 1}:v]fps=${f},trim=end_frame=${n},scale=${r.largura}:${r.altura}:flags=lanczos,format=yuva420p${fusao},setpts=PTS-STARTPTS+${t.de}/${f}/TB[t${i}];[m${i}][t${i}]overlay=eof_action=pass:format=yuv420[m${i + 1}]`;
+    return `[${i + 1}:v]fps=${f}${escolha},trim=end_frame=${n},scale=${r.largura}:${r.altura}:flags=lanczos,format=yuva420p${fusao},setpts=PTS-STARTPTS+${t.de}/${f}/TB[t${i}];[m${i}][t${i}]overlay=eof_action=pass:format=yuv420[m${i + 1}]`;
   });
   ff(['-i', r.mestre, ...r.trechos.flatMap((t) => ['-i', `${pasta}/cliente-${t.id}.mp4`]), '-filter_complex', `[0:v]null[m0];${filtros.join(';')}`, '-map', `[m${r.trechos.length}]`, '-map', '0:a', '-c:v', 'libx264', '-crf', '14', '-pix_fmt', 'yuv420p', '-c:a', 'copy', '-movflags', '+faststart', saida]);
 }
@@ -76,7 +80,7 @@ export function conferirContraMestre(r: Receita, arq: string): string[] {
   exigirMestre(r);
   const m = lerQuadros(r.mestre, r.fps), f = lerQuadros(arq, r.fps), t = (k: number) => `${(k / r.fps).toFixed(1)} s (quadro ${k})`;
   if (f.length !== r.quadros) return [`o filme tem ${f.length} quadros; o modelo tem ${r.quadros}`];
-  return [...comparar(m, f, r).flatMap((j) => j.problemas.map((p) => `${t(j.de)}: ${p} (diferença ${j.diferenca.toFixed(1)}, ritmo ${j.ritmo.toFixed(2)})`)), ...saltosNovos(m, f, L).map((k) => `${t(k)}: algo muda de repente, e no modelo não`), ...engasgos(f).map((k) => `${t(k)}: quadro repetido no meio do movimento`)];
+  return [...comparar(m, f, r, L).flatMap((j) => j.problemas.map((p) => `${t(j.de)}: ${p} (diferença ${j.diferenca.toFixed(1)}, ritmo ${j.ritmo.toFixed(2)})`)), ...saltosNovos(m, f, L).map((k) => `${t(k)}: algo muda de repente, e no modelo não`), ...engasgos(f).map((k) => `${t(k)}: quadro repetido no meio do movimento`)];
 }
 
 /** O que o cliente recebe: Full HD para guardar e publicar, e uma cópia leve para mandar por mensagem. */

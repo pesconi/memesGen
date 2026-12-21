@@ -135,7 +135,7 @@ O dono quer que o próximo cliente saia certo na primeira versão, sem pedir opi
 
 1. **Ficha do cliente completa antes de gastar:** adulto, autorização, 2 a 4 fotos (a primeira de frente, ao menos uma de perfil, 300 px ou mais), cabelo, barba, cor dos olhos e marcas por escrito.
 2. **O que não mostra rosto não é gerado de novo:** 9,7 dos 33,7 s (pedras e voo) e toda a trilha vêm do mestre.
-3. **Os outros 24 s passam pela troca de pessoa em vídeo pronto** (`kling4troca`): 4,51 US$ por cliente em 720p. As junções com o mestre ficam onde a cabeça está fora do quadro.
+3. **Os outros 24 s com rosto passam pela troca de pessoa em vídeo pronto** (`kling4troca`): 4,70 US$ por cliente em 720p, em três trechos. As junções com o mestre ficam onde a cabeça está fora do quadro.
 4. **Três travas antes de entregar, todas obrigatórias:** `receita.ts conferir` (o filme contra o mestre, segundo a segundo), `emendas.ts filme` e a revisão do filme (`revisao-filme.ts`). Rosto lado a lado com as fotos em todos os planos.
 5. **Reprovou: refaz só o trecho, uma vez.** Reprovou de novo: para e chama o dono; o cliente não recebe filme com defeito.
 6. **O mestre de venda não pode ter o rosto de um cliente.** O da versão 12 tem; o primeiro teste troca esse rosto pelo do herói inventado, e o resultado aprovado vira o mestre.
@@ -153,10 +153,12 @@ O dono quer que o próximo cliente saia certo na primeira versão, sem pedir opi
 **Primeiro teste da troca (2026-12-21, só o giro, 5 s, 0,94 US$):** com outra pessoa, de cabelo curto e barba cheia, a câmera, a capa, a luz e o traje ficaram como no mestre (até 2 quadros de atraso), e a pessoa já é outra desde as costas. Lições:
 - **O texto troca só a cabeça e a pele do pescoço**, cita só o que existe naquele trecho (`mantem`) e não tem negação; a ficha recusa "no", "not" e "without".
 - **Barba e cabelo com comprimento e forma, não só cor:** "dense, with a few white hairs" virou barba comprida, pontuda e grisalha. Dizer o comprimento, o contorno no queixo e a cor, e deixar os fios brancos para as fotos.
+- **Trecho longo com vários planos perde a roupa** (19 s, 3,57 US$ perdidos): num primeiro plano em que a capa cobre os ombros, o serviço trocou a armadura por xale e túnica e levou isso até o fim; os trechos de 5 s mantiveram tudo. Dividir nos cortes, descrever a roupa peça por peça e começar pelo trecho mais curto. A trava contra o mestre barrou sozinha.
 - **Óculos se tiram nas fotos antes** (nano2, 0,08 por foto), nunca no texto do vídeo.
-- **A trava contra o mestre acusou o close do giro**, porque a cabeça trocada ocupa boa parte do quadro: antes de um filme inteiro, medir pela mediana das regiões, com pequeno alinhamento. Neste teste deu de 7 a 19; as versões reprovadas, de 22 a 62 onde a cena é outra.
+- **A trava contra o mestre mede o fundo e os ombros, não a cabeça:** no close a cabeça trocada ocupa mais de meia imagem, e média ou mediana acusavam cena errada. Conta o terço das regiões que mais se parece: pessoa nova até 14, versões reprovadas de 17 a 60, limite 16.
+- **Arranque rápido se casa na montagem** (`acerto`, `usa`): o clipe do disparo veio 2 quadros atrasado e sem o mesmo borrão; escolher o quadro que mais casa com o mestre, sempre para a frente, e voltar ao mestre assim que o rosto sai.
 
-**Entrega ao cliente** (`receita.ts entregar`, que só roda com a receita provada, a revisão liberada e o filme igual ao mestre): `filme-full-hd.mp4` (1080 x 1920, para guardar e publicar) e `filme-para-mensagem.mp4` (720 x 1280, leve). Os trechos do cliente nascem em 720p e são ampliados, como na versão aprovada; em 1080p de origem custariam 6,77 US$ em vez de 4,51.
+**Entrega ao cliente** (`receita.ts entregar`, que só roda com a receita provada, a revisão liberada e o filme igual ao mestre): `filme-full-hd.mp4` (1080 x 1920, para guardar e publicar) e `filme-para-mensagem.mp4` (720 x 1280, leve). Os trechos do cliente nascem em 720p e são ampliados, como na versão aprovada; em 1080p de origem custariam 7,05 US$ em vez de 4,70.
 
 Prova das travas (2026-12-21): passam o mestre remontado e a cópia de celular; são barrados as versões 1, 7, 8, 9 e 10, um giro com quadros repetidos e um rosto que muda de repente. A média da imagem inteira deixava passar os dois últimos: a medida é por região e por quadro. Os limites da troca de pessoa ainda são estimativa, porque nenhum filme com outra pessoa foi feito pela receita.
 
