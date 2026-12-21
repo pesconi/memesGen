@@ -73,7 +73,7 @@ export function exigirClipeAuditado(p: Producao, imagens: (string | undefined)[]
   exigirAuditoria(p.auditoria.pedido, p.auditoria.laudo, { imagens: imagens.filter((x) => x !== undefined), prompt });
 }
 
-interface Pedido { img: string; prompt: string; seg: number; audio: boolean; guia?: string; fim?: string; voz?: string; meio?: string[]; rosto?: string[]; cena?: Cena }
+interface Pedido { img: string; prompt: string; seg: number; audio: boolean; guia?: string; fim?: string; voz?: string; meio?: string[]; rosto?: string[]; cena?: Cena; quadroChave?: number }
 /** Cena por referências, sem quadro inicial: a imagem do pedido é a @Image1, `refs` segue dali e o rosto é o @Element1. */
 export interface Cena { refs: string[]; planos: { prompt: string; segundos: number }[] }
 /** Letras por plano: limite do esquema oficial do modo de referência (2026-12-19); cada plano tem de 1 a 30 s, sem máximo de planos publicado. */
@@ -154,6 +154,22 @@ export const MODELOS: Record<string, Modelo> = {
       video_url: p.guia, prompt: p.prompt, duration: p.seg, resolution: '720p', keep_audio: false,
       elements: [{ frontal_image_url: p.rosto![0], reference_image_urls: p.rosto!.slice(1) }],
     }),
+  },
+  kling4trocaRef: {
+    // Igual ao kling4troca, mais um quadro do próprio vídeo já com a pessoa certa (@Image1). A página não promete como ele pesa
+    servico: 'fal', endpoint: 'kling/v4/video-to-video/edit',
+    usdPorSeg: { audio: 0.188, mudo: 0.188 }, duracoes: { min: 3, max: 30 }, precisaGuia: true, guiaPorEndereco: true, maxRosto: 4,
+    corpo: (p) => ({
+      video_url: p.guia, prompt: p.prompt, duration: p.seg, resolution: '720p', keep_audio: false, image_urls: [p.img],
+      elements: [{ frontal_image_url: p.rosto![0], reference_image_urls: p.rosto!.slice(1) }],
+    }),
+  },
+  pixtroca: {
+    // Troca a pessoa sem texto (fal, página lida em 2026-12-21): 0,20 US$ até 5 s a 720p, o dobro acima disso; por isso o limite de 5 s.
+    // A imagem deve ser o quadro `quadroChave` (de 1 em diante, a 24 fps) já com a pessoa nova
+    servico: 'fal', endpoint: 'fal-ai/pixverse/swap',
+    usdPorSeg: { audio: 0, mudo: 0 }, usdPorVideo: 0.20, duracoes: { min: 1, max: 5 }, precisaGuia: true, guiaPorEndereco: true,
+    corpo: (p) => ({ video_url: p.guia, image_url: p.img, mode: 'person', keyframe_id: p.quadroChave ?? 1, resolution: '720p', original_sound_switch: false }),
   },
   kling4voz: {
     // Mesmo preço do kling4 quando não há vídeo de referência; mantém a voz do personagem de um clipe para o outro.
@@ -386,7 +402,7 @@ export function ladoMenorPng(arq: string): number {
   return Math.min(b.readUInt32BE(16), b.readUInt32BE(20));
 }
 
-export async function gerar(prod: Producao, nome: string, imagem: string, saida: string, seg: number, prompt: string, audio: boolean, guia?: string, fim?: string, voz?: string, meio: string[] = [], rosto: string[] = [], cena?: Cena) {
+export async function gerar(prod: Producao, nome: string, imagem: string, saida: string, seg: number, prompt: string, audio: boolean, guia?: string, fim?: string, voz?: string, meio: string[] = [], rosto: string[] = [], cena?: Cena, quadroChave?: number) {
   exigirVideoLiberado(prod, saida);
   // Na cena por referências, cada plano tem de ser um texto auditado
   for (const texto of cena ? cena.planos.map((x) => x.prompt) : [prompt]) exigirClipeAuditado(prod, [imagem, ...meio, fim, guia, ...rosto, ...(cena?.refs ?? [])], texto); // guia e rosto constam do pedido como anexos
@@ -416,10 +432,10 @@ export async function gerar(prod: Producao, nome: string, imagem: string, saida:
   const antes = exigirVerba(prod, usd);
   chave(CHAVE[m.servico]); // falha cedo, sem registrar gasto
   const inicio = Date.now();
-  const registro = { quando: new Date().toISOString(), modelo: nome, endpoint: m.endpoint, imagem, guia, meio: meio.length ? meio : undefined, rosto: rosto.length ? rosto : undefined, fim, voz, cena, saida, seg, audio, usd, prompt };
+  const registro = { quando: new Date().toISOString(), modelo: nome, endpoint: m.endpoint, imagem, guia, meio: meio.length ? meio : undefined, rosto: rosto.length ? rosto : undefined, fim, voz, cena, quadroChave, saida, seg, audio, usd, prompt };
   let enviado = false;
   try {
-    const id = await executar(m, { img: dataUri(imagem), prompt, seg, audio, guia: guia && (m.guiaPorEndereco ? await subirGuiaFal(guia) : dataUri(guia)), fim: fim && dataUri(fim), voz, meio: meio.map(dataUri), rosto: rosto.map(dataUri), cena: cena && { ...cena, refs: cena.refs.map(dataUri) } }, saida, () => {
+    const id = await executar(m, { img: dataUri(imagem), prompt, seg, audio, guia: guia && (m.guiaPorEndereco ? await subirGuiaFal(guia) : dataUri(guia)), fim: fim && dataUri(fim), voz, meio: meio.map(dataUri), rosto: rosto.map(dataUri), quadroChave, cena: cena && { ...cena, refs: cena.refs.map(dataUri) } }, saida, () => {
       enviado = true;
       console.log(`enviado ${nome} (${usd} US$ estimado)`);
     });
@@ -506,6 +522,16 @@ export const IMAGENS: Record<string, ModeloImagem> = {
   nanopro: {
     endpoint: 'fal-ai/nano-banana-pro/edit', endpointTexto: 'fal-ai/nano-banana-pro', usd: () => 0.15, maxRefs: 14,
     corpo: (prompt, refs) => ({ prompt, ...(refs.length && { image_urls: refs }), aspect_ratio: '9:16', resolution: '1K', num_images: 1, limit_generations: true }),
+  },
+  nano3: {
+    // Cobrado por uso (página de 2026-12-21: 0,041 US$ numa imagem 1K); aqui vai o teto estimado de uma 2K com 4 referências
+    endpoint: 'google/nano-banana-3/edit', usd: () => 0.09, maxRefs: 14,
+    corpo: (prompt, refs) => ({ prompt, image_urls: refs, aspect_ratio: '9:16', resolution: '2K', num_images: 1 }),
+  },
+  gpt26: {
+    // Cobrado por uso (30 US$ por milhão de tokens de imagem na saída, 8 na entrada); aqui vai o teto estimado
+    endpoint: 'openai/gpt-image-2.6/sunburst/edit', usd: () => 0.3, maxRefs: 16,
+    corpo: (prompt, refs) => ({ prompt, image_urls: refs, image_size: { width: 1152, height: 2048 }, quality: 'high', num_images: 1 }),
   },
   seedream45: {
     endpoint: 'fal-ai/bytedance/seedream/v4.5/edit', usd: () => 0.04, maxRefs: 10,
