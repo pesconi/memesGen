@@ -115,6 +115,14 @@ O dono aprovou este jeito ("agora parece natural o movimento") depois de três t
 4. **O texto:** chama o personagem de `@Element1`, pede o rosto, os machucados, o cabelo e o traje das referências e diz onde a câmera para. Em vez de "distância constante", "se aproxima aos poucos". Não cita câmera lenta nem pausa, nem para negar: pede "velocidade normal, tempo real, do primeiro ao último quadro". O vento é moderado se a capa começa parada. É uma batida de atuação por plano.
 5. **Custo de referência:** cerca de US$ 0,157 por segundo em 720p (5 s ≈ US$ 0,79).
 
+**Filme completo (versão 5, nota 9 do dono, 2026-12-21):**
+- **Modo de referência só quando o rosto não está no quadro de partida** (o arco que parte das costas). Ele às vezes ignora o quadro de partida: em 3 gerações, só 1 começou nele (c1 e c2 começaram em outro enquadramento). Confira o primeiro quadro contra a imagem de partida antes de encadear.
+- **Com o rosto já no quadro de partida, use o Kling comum** (imagem para vídeo, sem imagem de fim): respeita o quadro, mantém o rosto e o traje, mesmo preço. Escreva "The video begins exactly on the provided first frame" e descreva o traje inteiro, inclusive o que ainda vai entrar no quadro.
+- **Teste aprovado vale como plano:** o teste do arco entrou no filme cortado antes do defeito, e a ação que faltava passou para o começo do plano seguinte, sem custo.
+- **Corte o plano no melhor quadro:** se o fim tem uma expressão errada, encadeie a partir de um quadro anterior que esteja certo.
+- **Não amplie rosto pequeno:** partindo de um rosto de 60 px, o close sai com outro homem. Nesse caso, corte seco para um close real, com a mesma pose e os olhos fechados dos dois lados, antes do clímax.
+- **Peça segundos marcados** para cada ação ("no primeiro segundo… no quarto segundo…") e meio segundo parado no fim: o último quadro é o começo do próximo plano.
+
 **Cuidado conhecido:** "bufar" saiu como bochechas infladas, o que fica cômico. Peça "boca fechada, ar forte saindo pelo nariz, maxilar travado".
 
 **Auditor:** o plano lista as fotos em `rosto` (o auditor confere que elas existem e as mostra ao revisor).

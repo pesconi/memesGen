@@ -1,0 +1,73 @@
+{
+ "pedido": "O ponto sem volta: versão 5, movimentos de câmera vivos em corrente. Arco = teste a5 cortado no quadro 96 (dono: \"Usar o arco do teste\"); o c1 gerado ficou de fora porque não começou no quadro do plano 3.",
+ "historia": "Um herói exausto e machucado está caído. A fumaça de uma ameaça gigantesca passa na frente do sol e a sombra dela o cobre. Ele se levanta e vemos a ameaça ao longe: uma massa enorme de fumaça com brilho vermelho. Quando a fumaça se desloca, o sol volta. Ele bufa e decide. Ele se concentra, e a força dele distorce a gravidade em volta: por causa disso as pedras sobem. Os olhos se abrem, com fúria controlada: agora a ameaça não tem mais chance. O chão estoura e ele dispara. Preto, com a pancada.",
+ "comum": "Vertical, filmado de verdade, tempo real. Versão 5: os movimentos de câmera acontecem dentro dos planos, junto com a ação, em corrente: cada plano começa no último quadro real do anterior, sem imagem de fim, com tudo vivo e em velocidade normal. Sol baixo, paredão claro atrás dele, pedreira. Traje carvão e bronze com rasgos, luvas sem dedos, capa ocre. Corte na sobrancelha e arranhão na maçã do rosto. Ninguém fala.",
+ "pessoas": {
+  "heroi": "O herói, homem adulto de cabelo escuro curto e barba curta"
+ },
+ "alturaVideo": 1280,
+ "quadros": [
+  {
+   "id": "a5f",
+   "arquivo": "cenas/heroi-estudio/quadros/a5f.png",
+   "pedido": "Quadro 96 do teste a5 (o arco aprovado pelo dono, cortado antes da bochecha inflada): rosto de perto, de frente-esquerda, boca entreaberta, sem fôlego, paredão claro atrás",
+   "pessoas": [
+    "heroi"
+   ]
+  },
+  {
+   "id": "c2f",
+   "arquivo": "cenas/heroi-estudio/quadros/c2f.png",
+   "pedido": "Último quadro real do c2: de frente, do joelho para cima, olhos fechados olhando para baixo, punhos fechados, capa atrás, paredão claro",
+   "pessoas": [
+    "heroi"
+   ]
+  },
+  {
+   "id": "c3f",
+   "arquivo": "cenas/heroi-estudio/quadros/c3f.png",
+   "pedido": "Último quadro real do c3: corpo inteiro de frente, à altura dos olhos, olhos fechados, capa aberta para os lados, chão rachado e pedras subindo em volta das botas",
+   "pessoas": [
+    "heroi"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "c2",
+   "segundos": 5,
+   "noFilme": 5,
+   "quadros": [
+    "a5f"
+   ],
+   "acao": "Plano 5 da versão 5, em corrente, no Kling comum (imagem para vídeo, sem referências, sem imagem de fim): começa no quadro 96 do teste a5. No primeiro segundo ele fecha a boca, solta o ar uma vez pelo nariz e o rosto se fecha (a bufada que saiu cômica no a5); a câmera assenta e recua até o meio da coxa; ele fecha os olhos; as mãos entram abertas e se fecham em punhos no quarto segundo; parado no último meio segundo.",
+   "movimento": "The video begins exactly on the provided first frame and continues from it. Cinematic shot, live action, real-time speed. It starts on a close shot of the man from the front-left, out of breath, mouth slightly open. For the first half second the camera keeps drifting slowly around him toward his front while he keeps breathing hard, mouth open; then the camera settles and he closes his mouth and exhales once, hard, through his nose; the breath itself is invisible, seen only in his nostrils and his chest; his face sets: mouth closed, jaw set, brow low. Then the camera pulls back steadily until he is framed from mid-thigh up, arms hanging at his sides, both hands visible at the bottom of the frame. In the second second he closes his eyes. His hands come into view open, and in the fourth second they close into tight fists at his sides; he holds still, eyes closed, fists clenched, for the last half second. A steady moderate wind moves his cape and hair and dust drifts behind him, at normal real-time speed from the first frame to the last. He keeps his exact face, short dark hair, the cut on his eyebrow and the scratch on his cheekbone from the first frame, and his costume: dark charcoal segmented armor with torn slashes and thin bronze trim, a small pale emblem on the collar, ochre cape on both shoulders; below the chest, a long diagonal torn gash across the abdomen, a belt with a bronze buckle, bronze forearm bracers with a strap, dark fingerless gloves with bare fingers, and the ochre cape hanging down his back past his hands. The camera stops on him from mid-thigh up, eyes closed, fists clenched at his sides, pale cliff wall behind him. No cuts, no dissolves. Sound: wind, one hard breath out through the nose, no voice, no music.",
+   "saida": "Do meio da coxa para cima, olhos fechados, punhos fechados ao lado do corpo.",
+   "corte": "corrente"
+  },
+  {
+   "id": "c3",
+   "segundos": 5,
+   "noFilme": 5,
+   "quadros": [
+    "c2f"
+   ],
+   "acao": "Plano 6 da versão 5, em corrente, no Kling comum: começa no último quadro real do c2, sem imagem de fim. A câmera baixa e recua até vê-lo de baixo, da canela para cima; vento constante; no primeiro segundo a capa abre para os lados; no segundo e terceiro as pedrinhas sobem; no quarto o chão racha e os pedaços sobem rápido e vão girando cada um no seu ritmo; parado firme no último meio segundo. Olhos fechados o tempo todo.",
+   "movimento": "The video begins exactly on the provided first frame and continues from it. Cinematic shot, live action, real-time speed. The camera starts on the man from the front, framed from the knees up, and moves down and back steadily until it looks up at him from a low angle, framed from the shins up. He stands firm with his eyes closed and his fists clenched, in deep concentration, breathing steadily, the whole time. A steady moderate wind keeps whipping his cape and hair and blows the dust sideways at full speed, from the first frame to the last. His concentration bends gravity around him: in the first second his ochre cape lifts and spreads out wide on both sides of him; in the second and third seconds small pebbles rise off the ground around his boots; in the fourth second the hard dry ground around his boots splits in jagged cracks that spread outward, and broken chunks of it and loose stones break loose and rise fast, then drift upward, each tumbling at its own speed; for the last half second he holds firm among the rising rocks. He keeps his exact face, short dark hair, the cut on his eyebrow and the scratch on his cheekbone from the first frame, and his costume: dark charcoal segmented armor with torn slashes and thin bronze trim, a long diagonal torn gash across the abdomen, a belt with a bronze buckle, bronze forearm bracers with a strap, dark fingerless gloves, bronze knee guards, dark armored boots with bronze trim, ochre cape. The camera ends looking up at him from a low angle, framed from the shins up, rocks rising around him, the cape spread wide, pale cliff wall and sky behind him. No cuts, no dissolves. Sound: low rumble, cracking ground, wind, no voice, no music.",
+   "saida": "De baixo, da canela para cima, olhos fechados, pedras subindo, capa aberta.",
+   "corte": "corrente"
+  },
+  {
+   "id": "c4",
+   "segundos": 3,
+   "noFilme": 3,
+   "quadros": [
+    "c3f"
+   ],
+   "acao": "Plano 7 da versão 5 (clímax), em corrente, no Kling comum: começa no último quadro real do c3, sem imagem de fim. Nos dois primeiros segundos a câmera sobe e avança rápido do corpo inteiro até o rosto, com as pedras subindo e a capa aberta; no último segundo ele baixa um pouco a cabeça, a sobrancelha pesa e ele abre os olhos com fúria controlada, encarando a câmera. A emenda com o plano 8 (o disparo) segue como corte seco.",
+   "movimento": "The video begins exactly on the provided first frame and continues from it. Cinematic shot, live action, real-time speed. The camera starts on the man in a full-body shot and, in the first two seconds, rushes up and in toward him until it holds on a close-up of his face and shoulders. Around him broken rocks keep rising fast and tumbling upward, dust swirls, and a steady wind whips his spread ochre cape and his hair, all at normal real-time speed from the first frame to the last. His eyes stay closed during the push-in. In the last second he lowers his head slightly, his brow drops heavy, and he opens his eyes and stares straight into the camera with cold, controlled fury: it is over for whoever threatened him. He keeps his exact face, short dark hair, the cut on his eyebrow and the scratch on his cheekbone from the first frame, and his costume: dark charcoal segmented armor with torn slashes and thin bronze trim, a small pale emblem on the collar, ochre cape on both shoulders. No cuts, no dissolves. Sound: deep rumble, rocks grinding, wind, no voice, no music.",
+   "saida": "Rosto de perto, olhos abertos, fúria controlada, encarando a câmera.",
+   "corte": "seco para o plano 8"
+  }
+ ]
+}
