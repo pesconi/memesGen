@@ -142,3 +142,5 @@ Lições (valem para toda venda com rosto de cliente):
 - **O plano que termina antes de um corte seco já deixa a pose do plano seguinte** (no c3 ele ergue a cabeça no último segundo porque o plano 7 abre de cabeça erguida).
 - **Planos aproveitados do modelo só se não mostrarem o rosto** (o disparo de 5 quadros ficou).
 - Custo real: 12 imagens (0,96; 5 refeitas) e 8 vídeos (4,54), o plano 2 refeito.
+- **Som: o vídeo vai mudo para a montagem e o som inteiro é uma trilha contínua à parte** (vento, efeitos e música), pedido do dono em 2026-12-21. O som de cada clipe cortado nas emendas aparece como corte seco no ouvido.
+- **Medir a cadência de todo clipe de movimento** (diferença entre quadros pares e ímpares): o arco do cliente saiu com passos alternados (razão 1,17), o que dá a sensação de travado. Na montagem, um rastro de movimento leve (mistura com os vizinhos, sem tocar nas pontas) iguala a cadência sem custo.
