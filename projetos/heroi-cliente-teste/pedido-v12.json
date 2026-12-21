@@ -1,0 +1,115 @@
+{
+ "pedido": "Novo final da versão 12 do filme do herói, a pedido do dono em 2026-12-21: o voo se mostra pelo ESTRAGO que causa no lugar, não pelo corpo dele no céu (referência de ritmo do dono: um salto de cinema mostrado em 4 cortes curtos). Verba: \"Aprovo até US$ 4,25\". Tudo é acelerado na montagem: dos 4 s de cada clipe, só 0,3 a 1,2 s vão ao filme.",
+ "historia": "Um herói exausto e machucado está caído. A fumaça de uma ameaça gigantesca passa na frente do sol e a sombra dela o cobre. Ele se levanta e vemos a ameaça ao longe: uma massa enorme de fumaça com brilho vermelho. Quando a fumaça se desloca, o sol volta. Ele bufa e decide. Ele se concentra, e a força dele distorce a gravidade em volta: por causa disso as pedras sobem. Os olhos se abrem, com fúria controlada: agora a ameaça não tem mais chance. O chão estoura e ele dispara. Preto, com a pancada. (Versão do cliente: os planos 1, 2, 3 e 7 são refeitos aqui; o arco e os planos em corrente vêm depois, partindo do último quadro real do 3, e passam por revisão antes da montagem. O plano 8 do modelo, um disparo aberto de 5 quadros, fica como está.)",
+ "comum": "Vertical, filmado de verdade, tempo real. Sol baixo da esquerda da tela. Traje carvão e bronze com rasgos, luvas sem dedos, capa ocre presa aos dois ombros. Corte na sobrancelha e arranhão na maçã do rosto. Ninguém fala. A câmera virada para a ameaça (3b) mostra a pedreira contra o sol nascente; virada para ele (arco em diante) mostra o paredão claro. O traje muda um pouco entre o começo e os planos em corrente (cinto, saiote): já aceito.",
+ "pessoas": {
+  "heroi": "O herói, o cliente: homem jovem adulto, cabelo escuro ondulado e cheio repartido ao meio, barba e bigode ralos, pintas pequenas no rosto (fotos de referência: frente, perfil e frente)"
+ },
+ "alturaVideo": 1280,
+ "cortes": true,
+ "quadros": [
+  {
+   "id": "vi",
+   "arquivo": "cenas/heroi-cliente-teste/quadros/vi.png",
+   "pedido": "Último quadro do filme antes do disparo (665): rosto de perto, olhos abertos e firmes",
+   "pessoas": [
+    "heroi"
+   ]
+  },
+  {
+   "id": "xa",
+   "arquivo": "cenas/heroi-cliente-teste/quadros/xa.png",
+   "pedido": "O lugar de longe, sem ninguém: chão rachado, pedras pairando no centro, paredão ao fundo, pedra grande desfocada perto da câmera; sol baixo da esquerda",
+   "pessoas": []
+  },
+  {
+   "id": "xb",
+   "arquivo": "cenas/heroi-cliente-teste/quadros/xb.png",
+   "pedido": "Do alto, em ângulo bem inclinado para baixo: cratera aberta e uma coluna grossa de poeira subindo até perto da câmera; ele está escondido dentro dela, ninguém à vista",
+   "pessoas": []
+  },
+  {
+   "id": "xc",
+   "arquivo": "cenas/heroi-cliente-teste/quadros/xc.png",
+   "pedido": "Do chão, olhando para a ameaça: coluna de fumaça com brilho vermelho, sol baixo, borda escura de rocha perto da câmera; ninguém em cena",
+   "pessoas": []
+  }
+ ],
+ "planos": [
+  {
+   "id": "voo",
+   "segundos": 4,
+   "noFilme": 0.8,
+   "parado": true,
+   "quadros": [
+    "vi"
+   ],
+   "entra": {
+    "camera": "parada de frente para o rosto (o avanço já terminou de assentar)",
+    "ar": "vento médio constante mexendo o cabelo",
+    "corpo": "parado firme, olhos abertos e fixos, boca fechada",
+    "soltos": "nada no ar além de poeira fina"
+   },
+   "corte": "corte seco no instante em que ele some pela borda de cima; causa e efeito, mesmo lugar e mesma luz",
+   "acao": "Já gerado e aprovado pelo dono até sair do quadro: ele dispara reto para cima e some em borrão.",
+   "movimento": "The video begins exactly on the provided first frame and continues from it. Cinematic shot, live action, real time, one continuous take with no cuts. For a brief beat the camera holds on the man's face: eyes locked open, jaw tight, his hair lifting as the air around him starts to rise. Then he launches straight up with explosive force. His head leaves through the top edge of the frame first, and within a few frames he is gone: his body is only a dark vertical blur with a flash of ochre cape. He does not move toward the camera. A burst of tan dust and small loose stones blasts up from the ground below and rushes past the lens. The frame he left is empty: only dust and the blurred pale cliff. The camera stays on the ground, shakes once from the blast, then whip-tilts straight up after him, the image smearing into vertical motion blur, past the ragged top of the pale ochre cliff into the open pale blue sky. There he is already tiny and far above, a small dark silhouette with an ochre cape seen from below, still climbing fast, shrinking until the last frame. Same warm low sunlight and same place as the first frame. Sound: a deep blast, rushing wind, no voice, no music.",
+   "saida": "Quadro vazio, só poeira e o borrão da saída dele."
+  },
+  {
+   "id": "xa",
+   "segundos": 4,
+   "noFilme": 0.9,
+   "quadros": [
+    "xa"
+   ],
+   "parado": true,
+   "entra": {
+    "camera": "parada, rente ao chão, longe",
+    "ar": "poeira rala",
+    "corpo": "ele já saiu do chão; não aparece",
+    "soltos": "pedras pequenas pairando no centro"
+   },
+   "corte": "corte seco para o alto, no auge da explosão do chão",
+   "acao": "O centro do chão explode para cima desde o começo: placas voam, a poeira corre rente ao chão até o paredão e até a câmera, que treme.",
+   "movimento": "The video begins exactly on the provided first frame and continues from it. Cinematic live action, real time, one continuous take with no cuts. The camera is locked, very low, far from the centre. From the very first frame the ground at the centre is already heaving up and bursting: the cracked slabs lift and are thrown into the air, big broken plates of dry earth tumble end over end, stones shoot out in every direction, and a tall column of tan dust is blown straight up out of the top of the frame. A low wall of dust rolls outward along the ground in every direction, reaches the cliff behind and shakes loose rocks from it, and rushes at the camera; the cracks in the foreground split wider and the camera shakes hard. Heavy pieces of earth fall back with real weight. The dust swallows the frame at the end. Same place, same warm low sun from the left. Sound: a deep ground-shaking blast, falling rocks, no voice, no music.",
+   "saida": "Poeira engolindo o quadro."
+  },
+  {
+   "id": "xb",
+   "segundos": 4,
+   "noFilme": 0.6,
+   "quadros": [
+    "xb"
+   ],
+   "parado": true,
+   "entra": {
+    "camera": "no alto, olhando reto para baixo",
+    "ar": "coluna de poeira subindo",
+    "corpo": "dentro da coluna de poeira, subindo, ainda escondido",
+    "soltos": "placas e pedras no ar"
+   },
+   "corte": "corte seco para o chão, do outro lado, quando ele já passou e só a cratera ficou",
+   "acao": "A poeira é rasgada por dentro, ele sai dela de cabeça em altíssima velocidade, enche o quadro como um borrão e passa raspando pela câmera, que sacode; a cratera fica para trás.",
+   "movimento": "The video begins exactly on the provided first frame and continues from it. Cinematic live action, real time, one continuous take with no cuts. The camera is high above, looking down at a steep angle into a rising column of dust. Almost at once the dust nearest the lens bulges and is torn open from the inside, and a dark shape bursts out of it at tremendous speed, straight at the lens: a man seen only as a streak of charcoal motion blur with a flash of ochre cloth. In a few frames the blur fills the frame, passes the lens on the right and is gone, dragging a tail of dust behind it. The camera is knocked and shaken by the rush of air. Then only the crater below: the hole left in the dust closes, cracks run outward across the dry ground, slabs and stones fall back with real weight, dust spreads, the camera drifts higher. Same warm low sun, long shadows. Sound: a violent rush of air passing close, distant rubble, no voice, no music.",
+   "saida": "Só a cratera lá embaixo, com a poeira se abrindo."
+  },
+  {
+   "id": "xc",
+   "segundos": 4,
+   "noFilme": 1.3,
+   "quadros": [
+    "xc"
+   ],
+   "entra": {
+    "camera": "parada, baixa, olhando para a ameaça",
+    "ar": "vento leve, poeira rasteira",
+    "corpo": "fora do quadro",
+    "soltos": "poeira perto do chão"
+   },
+   "corte": "corta para o preto, com a pancada",
+   "acao": "A passagem dele empurra a fumaça: a coluna afunda à esquerda e se abre macia em duas massas; o vermelho apaga e aparece céu claro. Ele é só um ponto escuro e borrado que entra pela borda esquerda, acima do sol, quase nivelado, e some na fumaça em 4 ou 5 quadros, posto na montagem.",
+   "movimento": "The video begins exactly on the provided first frame and continues from it. Cinematic live action, real time, one continuous take with no cuts. Low angle from the ground, long lens, handheld with a slight shake. The enormous column of black smoke churns slowly. Within the first second a violent gust of wind slams into the left side of the column at mid height: the smoke caves in deeply there, and the column is pushed apart into two leaning masses, and the gap between them widens fast, its edges soft and trailing thin smoke, thick billows rolling and curling away on both sides. The red glow dims and goes out as the gap grows. Through the gap we see the same soft pale sky, slightly hazy with thin smoke. Same place, same sun and same colours. Sound: a deep rush of wind and a heavy thud, no voice, no music.",
+   "saida": "A coluna de fumaça aberta no meio, com céu claro."
+  }
+ ]
+}

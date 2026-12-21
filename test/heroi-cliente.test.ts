@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { lerRitmo } from '../src/auditor.ts';
-import { IMG, pedidoVideo, QUADROS, textoQuadro, VID, VID8, VID9, VID9V, VID11 } from '../scripts/heroi-cliente.ts';
+import { IMG, pedidoVideo, QUADROS, textoQuadro, VID, VID8, VID9, VID9V, VID11, IMG12, VID12, pedidosQuadros12 } from '../scripts/heroi-cliente.ts';
 
 test('a compra simulada cabe nos US$ 7,00 aprovados mais US$ 1,00 para refazer o arco', () => {
   assert.ok(IMG.teto + VID.teto <= 7.0 + 1.0 + 1e-9);
@@ -60,4 +60,16 @@ test('versão 11: só o céu, no mesmo livro e teto, continuando o giro da câme
   const p = JSON.parse(readFileSync(VID11.auditoria.pedido, 'utf8'));
   assert.deepEqual(lerRitmo(p), []);
   assert.match(pedidoVideo(p, 'ceu').inicio, /ce\.png$/);
+});
+
+test('versão 12: imagens e vídeo cabem nos US$ 4,25 aprovados, e nenhum plano novo termina em imagem fixa', () => {
+  assert.ok(IMG12.teto + VID12.teto <= 4.25 + 1e-9);
+  assert.equal(pedidosQuadros12().length, 3);
+  const p = JSON.parse(readFileSync(VID12.auditoria.pedido, 'utf8'));
+  assert.deepEqual(lerRitmo(p), []);
+  for (const id of ['xa', 'xb', 'xc']) {
+    assert.match('p' + id, VID12.video);
+    assert.equal(pedidoVideo(p, id).fim, undefined);
+  }
+  assert.ok(!VID12.video.test('pvoo'));
 });

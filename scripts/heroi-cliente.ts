@@ -40,6 +40,26 @@ export const VID9V = { ...VID9, video: /^pvoo$/, auditoria: { pedido: 'projetos/
 /** Versão 11: só o céu, do quadro 694 em diante, com ele voando de verdade. Mesmo livro e mesmo teto. Dono, 2026-12-21: "Ajustar o voo" (com os US$ 0,70 que sobraram). */
 export const VID11 = { ...VID9, video: /^pceu$/, auditoria: { pedido: 'projetos/heroi-cliente-teste/pedido-v11-ceu.json', laudo: `${BASE}/auditoria-v11-ceu/laudo.json` } };
 
+/** Versão 12: o voo mostrado pelo estrago (chão explode, ele rompe a poeira visto de cima, ponto atravessando a fumaça). Livros próprios. Dono, 2026-12-21: "Aprovo até US$ 4,25" (imagens 0,48 e vídeo 3,77). */
+export const IMG12 = { livro: `${BASE}/gastos-imagens-v12.jsonl`, teto: 0.48, video: [] as string[], modelosVideo: [] as string[] };
+export const VID12 = {
+  livro: `${BASE}/gastos-video-v12.jsonl`, teto: 3.77, video: /^px(a|b|c)$/, modelosVideo: ['kling4'],
+  auditoria: { pedido: 'projetos/heroi-cliente-teste/pedido-v12.json', laudo: `${BASE}/auditoria-v12/laudo.json` },
+};
+/** Imagens de partida da versão 12, feitas a partir de quadros reais do filme (ref170 = ameaça de costas; ref488 = chão rachado; ref602 = traje e paredão). */
+export const QUADROS12: Record<string, { refs: string[]; prompt: string }> = {
+  xa: { refs: ['ref488', 'ref602'], prompt: 'Using images 1 and 2 as the exact location, light and film look, create a new shot of the same place with no person in it: a wide view from far away, camera very low, almost on the ground, looking across the dry cracked quarry floor toward the same pale ochre cliff that fills the background from side to side. In the middle distance, at the centre, the cracked slabs of the ground seen in image 1 radiate outward, and small stones hang in the air above them with a little dust. A strip of pale blue sky above the cliff. A large out of focus rock very close to the camera in the lower left corner gives scale. Same warm low sun from the left with long shadows. Empty place: no people, no animals, no text. Photorealistic live action film frame, vertical.' },
+  xb: { refs: ['xb-v3-vulto', 'xa-original'], prompt: 'Edit image 1. Remove the dark blurred figure and the ochre streak completely; there is nobody in the image. In the middle of the crater a single thick, dense, turbulent column of tan dust rises straight up at the camera, wide and close at its top so that it hides the centre of the crater and fills about a third of the frame, with stones and clods of earth thrown up in it, some of them close to the lens and blurred. The dust around the crater spreads low and irregular along the ground, not in a star shape. The ground has the same colour and the same thick cracked slabs as image 2. No tyre marks. Same steep high camera, same warm low sun and long shadows. Raw documentary film frame, vertical, no people, no text.' },
+  xc: { refs: ['ref170'], prompt: 'Edit image 1 into a new shot of the same place with no person in it: remove the man completely. The camera is now low on the ground and tilted up, so the huge column of black smoke with the red glow inside fills the upper half and most of the frame, and the quarry floor is only a thin strip at the bottom. On the right side, very close to the camera, the dark out of focus edge of a rock wall rises from the bottom to the top of the frame and gives scale. Same low sun beside the smoke, same sky, same colours and same light as image 1, with a little tan dust drifting near the ground. No people, no text. Photorealistic live action film frame, vertical.' },
+};
+export function pedidosQuadros12(ids = Object.keys(QUADROS12)) {
+  return ids.map((id) => {
+    const q = QUADROS12[id];
+    if (!q) throw new Error(`imagem ${id} não existe`);
+    return { modelo: 'nano2', saida: `${BASE}/quadros/${id}.png`, refs: q.refs.map((r) => `${BASE}/quadros/${r}.png`), prompt: q.prompt };
+  });
+}
+
 /** Quadros-chave do modelo que mostram o herói, e o que muda em cada um. */
 export const QUADROS: Record<string, string> = {
   '1i': 'face', '2i': 'face', '2f': 'face', '3i': 'costas', '3f': 'costas', '7i': 'face', '7f': 'face',
@@ -71,7 +91,7 @@ export function pedidoVideo(p: PedidoAuditoria, id: string) {
 
 if (import.meta.main && process.argv[2] === 'video') {
   mkdirSync(`${BASE}/clipes`, { recursive: true });
-  const id = process.argv[3] ?? '', prod = [VID9, VID9V, VID11, VID8].find((x) => x.video.test('p' + id)) ?? VID;
+  const id = process.argv[3] ?? '', prod = [VID12, VID9, VID9V, VID11, VID8].find((x) => x.video.test('p' + id)) ?? VID;
   const v = pedidoVideo(JSON.parse(readFileSync(prod.auditoria.pedido, 'utf8')), id);
   await gerar(prod, process.argv[4] ?? 'kling4', v.inicio, v.saida, v.seg, v.prompt, true, undefined, v.fim, undefined, v.meio, v.rosto);
   if (conferirPontas(v.saida, v.inicio, v.fim).problemas.length) process.exitCode = 2;
@@ -79,7 +99,10 @@ if (import.meta.main && process.argv[2] === 'video') {
   mkdirSync(`${BASE}/quadros`, { recursive: true });
   const ids = process.argv.slice(3);
   await lote(IMG, pedidosQuadros(ids.length ? ids : undefined).filter((x) => !existsSync(x.saida)));
+} else if (import.meta.main && process.argv[2] === 'quadros12') {
+  const ids = process.argv.slice(3);
+  await lote(IMG12, pedidosQuadros12(ids.length ? ids : undefined).filter((x) => !existsSync(x.saida)));
 } else if (import.meta.main) {
   for (const id of Object.keys(QUADROS)) console.log(id, existsSync(`${BASE}/quadros/${id}.png`) ? 'pronto' : 'falta');
-  console.log(`imagens ${gastoTotal(IMG.livro).toFixed(2)} de ${IMG.teto.toFixed(2)}; vídeo ${gastoTotal(VID.livro).toFixed(2)} de ${VID.teto.toFixed(2)} US$; versão 8 ${gastoTotal(VID8.livro).toFixed(2)} de ${VID8.teto.toFixed(2)} US$; versão 9 ${gastoTotal(VID9.livro).toFixed(2)} de ${VID9.teto.toFixed(2)} US$`);
+  console.log(`imagens ${gastoTotal(IMG.livro).toFixed(2)} de ${IMG.teto.toFixed(2)}; vídeo ${gastoTotal(VID.livro).toFixed(2)} de ${VID.teto.toFixed(2)} US$; versão 8 ${gastoTotal(VID8.livro).toFixed(2)} de ${VID8.teto.toFixed(2)} US$; versão 9 ${gastoTotal(VID9.livro).toFixed(2)} de ${VID9.teto.toFixed(2)} US$; versão 12 ${(gastoTotal(IMG12.livro) + gastoTotal(VID12.livro)).toFixed(2)} de ${(IMG12.teto + VID12.teto).toFixed(2)} US$`);
 }
