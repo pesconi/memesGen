@@ -150,6 +150,12 @@ O dono quer que o próximo cliente saia certo na primeira versão, sem pedir opi
 | Chão intacto depois das rachaduras (v11) | vem pronto do mestre; lição `estrago-continua-la` |
 | Música baixa ou sem força | o som é o do mestre, copiado sem mexer |
 
+**Primeiro teste da troca (2026-12-21, só o giro, 5 s, 0,94 US$):** com outra pessoa, de cabelo curto e barba cheia, a câmera, a capa, a luz e o traje ficaram como no mestre (até 2 quadros de atraso), e a pessoa já é outra desde as costas. Lições:
+- **O texto troca só a cabeça e a pele do pescoço**, cita só o que existe naquele trecho (`mantem`) e não tem negação; a ficha recusa "no", "not" e "without".
+- **Barba e cabelo com comprimento e forma, não só cor:** "dense, with a few white hairs" virou barba comprida, pontuda e grisalha. Dizer o comprimento, o contorno no queixo e a cor, e deixar os fios brancos para as fotos.
+- **Óculos se tiram nas fotos antes** (nano2, 0,08 por foto), nunca no texto do vídeo.
+- **A trava contra o mestre acusou o close do giro**, porque a cabeça trocada ocupa boa parte do quadro: antes de um filme inteiro, medir pela mediana das regiões, com pequeno alinhamento. Neste teste deu de 7 a 19; as versões reprovadas, de 22 a 62 onde a cena é outra.
+
 **Entrega ao cliente** (`receita.ts entregar`, que só roda com a receita provada, a revisão liberada e o filme igual ao mestre): `filme-full-hd.mp4` (1080 x 1920, para guardar e publicar) e `filme-para-mensagem.mp4` (720 x 1280, leve). Os trechos do cliente nascem em 720p e são ampliados, como na versão aprovada; em 1080p de origem custariam 6,77 US$ em vez de 4,51.
 
 Prova das travas (2026-12-21): passam o mestre remontado e a cópia de celular; são barrados as versões 1, 7, 8, 9 e 10, um giro com quadros repetidos e um rosto que muda de repente. A média da imagem inteira deixava passar os dois últimos: a medida é por região e por quadro. Os limites da troca de pessoa ainda são estimativa, porque nenhum filme com outra pessoa foi feito pela receita.

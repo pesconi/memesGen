@@ -1,6 +1,6 @@
 // Receita de um modelo aprovado: o filme do dono é o mestre, e cada cliente troca só a pessoa. O que não mostra rosto não é gerado de novo.
 // O cliente não opina nem pede mudança: por isso nada sai sem passar por exigirIgualAoMestre, além da revisão do filme.
-export interface Trecho { id: string; /** Quadros do mestre, `ate` fora. */ de: number; ate: number; /** Quadros de fusão com o mestre nas pontas, onde não há rosto. */ entra: number; sai: number; oQue: string }
+export interface Trecho { id: string; /** Quadros do mestre, `ate` fora. */ de: number; ate: number; /** Quadros de fusão com o mestre nas pontas, onde não há rosto. */ entra: number; sai: number; oQue: string; /** O que existe neste trecho e não pode mudar, em inglês. Citar o que não está nele faz o serviço inventar. */ mantem: string }
 export interface Receita {
   modelo: string; aprovado: string; mestre: string; sha: string; fps: number; quadros: number; largura: number; altura: number; servico: string;
   /** Só vira true depois de um filme inteiro feito por ela passar nas travas e o dono aprovar. */
@@ -30,9 +30,14 @@ export function conferirFicha(f: Ficha, lado: (arq: string) => number): void {
     ...(f.fotos?.length >= 2 && f.fotos.length <= 4 ? [] : ['de 2 a 4 fotos: a primeira de frente e ao menos uma de perfil']),
     ...(f.fotos ?? []).filter((x) => lado(x) < 300).map((x) => `${x}: menos de 300 px`),
   ];
+  for (const k of ['cabelo', 'barba', 'olhos', 'sinais'] as const) if (/\b(no|not|without)\b/i.test(f[k] ?? '')) falta.push(`${k} sem negação (descreva o que ele tem, não o que não tem)`);
   if (falta.length) throw new Error(`ficha do cliente: falta ${falta.join('; ')}`);
 }
-export const textoTroca = (r: Receita, f: Ficha) => r.prompt.replace(/\{(\w+)\}/g, (_, k: string) => (f as unknown as Record<string, string>)[k]!);
+export const textoTroca = (r: Receita, f: Ficha, t: Trecho) => r.prompt.replace(/\{(\w+)\}/g, (_, k: string) => {
+  const v = ({ ...f, mantem: t.mantem } as unknown as Record<string, unknown>)[k];
+  if (typeof v !== 'string' || !v.trim()) throw new Error(`texto da troca: falta ${k}`);
+  return v;
+});
 export const segundosTrocados = (r: Receita) => r.trechos.reduce((s, t) => s + (t.ate - t.de) / r.fps, 0);
 
 export type Quadro = ArrayLike<number>;

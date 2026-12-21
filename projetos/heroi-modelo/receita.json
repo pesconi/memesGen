@@ -3,14 +3,45 @@
   "aprovado": "Versão 12, nota 9,5 do dono em 2026-12-21: \"ta excelente, esse é o video que queremos\"",
   "mestre": "cenas/heroi-cliente-teste/para-ver/heroi-cliente-v12.mp4",
   "sha": "94715f49b20ff580e02fec07dcdf5b2891e15996889c72eb06fedf2219c83b54",
-  "fps": 24, "quadros": 809, "largura": 1080, "altura": 1920,
+  "fps": 24,
+  "quadros": 809,
+  "largura": 1080,
+  "altura": 1920,
   "servico": "kling4troca",
   "provada": false,
   "trechos": [
-    { "id": "a", "de": 0, "ate": 456, "entra": 0, "sai": 18, "oQue": "derrota, levantar, arco, concentração; o rosto sai do quadro perto do 435" },
-    { "id": "b", "de": 566, "ate": 686, "entra": 5, "sai": 3, "oQue": "a câmera volta ao rosto, os olhos abrem, ele dispara; o rosto volta perto do 572" }
+    {
+      "id": "a",
+      "de": 0,
+      "ate": 456,
+      "entra": 0,
+      "sai": 18,
+      "oQue": "derrota, levantar, arco, concentração; o rosto sai do quadro perto do 435",
+      "mantem": "every camera move and its speed, every cut at the same frame, his poses and expressions, the moments his eyes open and close, the small cuts on his face, the wind in the cape, the drifting dust, the smoke with its red glow, the light, the cliffs and the ground"
+    },
+    {
+      "id": "b",
+      "de": 566,
+      "ate": 686,
+      "entra": 5,
+      "sai": 3,
+      "oQue": "a câmera volta ao rosto, os olhos abrem, ele dispara; o rosto volta perto do 572",
+      "mantem": "the camera move up to his face and its speed, the moment his eyes open, his firm stare, the launch at the end, the small cuts on his face, the wind in the cape, the floating stones, the dust, the light and the cliff"
+    }
   ],
-  "emendas": [177, 263, 381, 453, 523, 619],
-  "limites": { "fixo": 2, "troca": 16, "ritmoMin": 0.65, "ritmoMax": 1.5 },
-  "prompt": "Edit @Video1. Replace only the man with @Element1: his exact face shape, eyes, nose, eyebrows, lips, ears and skin tone. His hair: {cabelo}. His beard: {barba}. His eyes are {olhos}. His marks: {sinais}. The same face, hair and beard in every frame of the video. Everything else stays exactly as in @Video1: every camera move and its speed, every cut at the same frame, his poses, expressions and the moment his eyes open, the armour, the cape, the wounds on his face, the dust, the stones, the light and the background."
+  "emendas": [
+    177,
+    263,
+    381,
+    453,
+    523,
+    619
+  ],
+  "limites": {
+    "fixo": 2,
+    "troca": 16,
+    "ritmoMin": 0.65,
+    "ritmoMax": 1.5
+  },
+  "prompt": "Edit @Video1. Replace only the man's head with the head of @Element1: face, hair, beard, ears and neck skin. His exact face shape, eyes, nose, eyebrows, lips and ears, with the natural proportions of a portrait lens, the head the same size as the head in @Video1. Hair: {cabelo}. Beard: {barba}. Eyes: {olhos}. Marks: {sinais}. It is the same head from the very first frame to the last, also when seen from behind and from the side. His body, his armour with its collar, and his cape stay exactly as in @Video1. Everything else stays exactly as in @Video1, frame by frame: {mantem}."
 }

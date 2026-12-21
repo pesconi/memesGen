@@ -1,0 +1,38 @@
+{
+  "modelo": "heroi",
+  "aprovado": "Versão 12, nota 9,5 do dono em 2026-12-21: \"ta excelente, esse é o video que queremos\"",
+  "mestre": "cenas/heroi-cliente-teste/para-ver/heroi-cliente-v12.mp4",
+  "sha": "94715f49b20ff580e02fec07dcdf5b2891e15996889c72eb06fedf2219c83b54",
+  "fps": 24,
+  "quadros": 809,
+  "largura": 1080,
+  "altura": 1920,
+  "servico": "kling4troca",
+  "provada": false,
+  "trechos": [
+    {
+      "id": "giro",
+      "de": 180,
+      "ate": 300,
+      "entra": 0,
+      "sai": 0,
+      "oQue": "só o giro: das costas, com a ameaça ao fundo, até o rosto de frente",
+      "mantem": "the single continuous camera orbit from behind him to his face and its speed, his stance, the turn of his gaze, his open eyes and parted lips, the small cuts on his face, the wind in the cape, the drifting dust, the smoke with its red glow, the low sun, the cliffs and the cracked ground"
+    }
+  ],
+  "emendas": [
+    177,
+    263,
+    381,
+    453,
+    523,
+    619
+  ],
+  "limites": {
+    "fixo": 2,
+    "troca": 16,
+    "ritmoMin": 0.65,
+    "ritmoMax": 1.5
+  },
+  "prompt": "Edit @Video1. Replace only the man's head with the head of @Element1: face, hair, beard, ears and neck skin. His exact face shape, eyes, nose, eyebrows, lips and ears, with the natural proportions of a portrait lens, the head the same size as the head in @Video1. Hair: {cabelo}. Beard: {barba}. Eyes: {olhos}. Marks: {sinais}. It is the same head from the very first frame to the last, also when seen from behind and from the side. His body, his armour with its collar, and his cape stay exactly as in @Video1. Everything else stays exactly as in @Video1, frame by frame: {mantem}."
+}

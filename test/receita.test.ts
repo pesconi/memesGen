@@ -5,7 +5,7 @@ import { custoPessoa, entregar, lerReceita } from '../scripts/receita.ts';
 import { MODELOS } from '../scripts/video-pago.ts';
 
 const r = lerReceita('projetos/heroi-modelo/receita.json');
-const mini: Receita = { ...r, quadros: 240, trechos: [{ id: 'a', de: 0, ate: 120, entra: 0, sai: 6, oQue: '' }] };
+const mini: Receita = { ...r, quadros: 240, trechos: [{ id: 'a', de: 0, ate: 120, entra: 0, sai: 6, oQue: '', mantem: 'x' }] };
 // Um ponto claro que anda: cada quadro difere do vizinho, como numa cena com movimento
 const cena = (n: number, em = (k: number) => k, base = 0) => Array.from({ length: n }, (_, k) => Array.from({ length: 60 }, (_, i) => base + 120 * Math.exp(-(((i - (em(k) % 60)) / 6) ** 2))));
 
@@ -16,13 +16,14 @@ test('a receita do herói fecha com o filme aprovado e com o preço do serviço'
   assert.throws(() => conferirReceita({ ...r, trechos: [r.trechos[0]!, { ...r.trechos[1]!, de: 400, ate: 520 }] }), /por cima/);
 });
 test('ficha incompleta não chega ao serviço, e o texto leva os traços da pessoa', () => {
-  const f: Ficha = { adulto: true, autorizacao: 'a1', fotos: ['f', 'p'], cabelo: 'short red hair', barba: 'none, clean-shaven', olhos: 'light green', sinais: 'none' };
+  const f: Ficha = { adulto: true, autorizacao: 'a1', fotos: ['f', 'p'], cabelo: 'short red hair', barba: 'clean-shaven', olhos: 'light green', sinais: 'freckles on the nose' };
   conferirFicha(f, () => 800);
   assert.throws(() => conferirFicha({ ...f, adulto: false }, () => 800), /adulto/);
   assert.throws(() => conferirFicha({ ...f, olhos: '' }, () => 800), /olhos/);
   assert.throws(() => conferirFicha({ ...f, fotos: ['f'] }, () => 800), /fotos/);
+  assert.throws(() => conferirFicha({ ...f, sinais: 'no glasses' }, () => 800), /negação/);
   assert.throws(() => conferirFicha(f, () => 200), /300 px/);
-  const t = textoTroca(r, f);
+  const t = textoTroca(r, f, r.trechos[0]!);
   assert.ok(t.includes('light green') && !/[{}]/.test(t));
 });
 test('igual ao mestre passa; cena trocada, fixo mexido, ritmo e tamanho errados são barrados', () => {
