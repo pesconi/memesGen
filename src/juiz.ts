@@ -141,4 +141,10 @@ export function lerOpinioes(b: unknown, ids: string[]): Opiniao[] {
 /** Insistir muitas vezes na mesma peça só gasta: o defeito que volta é da receita ou da foto, e isso uma pessoa resolve. */
 export const podeTentar = (feitas: number, limite: number) => feitas < limite;
 /** O que o juiz viu de errado entra no texto da próxima tentativa, imagem-chave ou clipe. */
-export const correcaoChave = (motivos: string[]) => (motivos.length ? `\nThe previous attempt was rejected. Match the reference photos exactly on these points: ${motivos.join('; ').slice(0, 600)}.` : '');
+/** Começo do motivo que fala da cena, e não da pessoa: compara-se com o vídeo, não com as fotos. */
+export const CENA = 'scene: ';
+export const correcaoChave = (motivos: string[]) => {
+  if (!motivos.length) return '';
+  const cena = motivos.filter((m) => m.startsWith(CENA)).map((m) => m.slice(CENA.length)), pessoa = motivos.filter((m) => !m.startsWith(CENA));
+  return `\nThe previous attempt was rejected.${pessoa.length ? ` Match the reference photos exactly on these points: ${pessoa.join('; ').slice(0, 600)}.` : ''}${cena.length ? ` Scene: ${cena.join('; ').slice(0, 600)}.` : ''}`;
+};

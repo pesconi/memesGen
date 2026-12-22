@@ -10,6 +10,7 @@
 // Grave nunca é aceito aqui. Médio só cai com a segunda opinião de outro modelo, por escrito.
 import { execFileSync } from 'node:child_process';
 import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { AUTOMATICO, conferirResposta, lerResposta, PARTES, sha, type Achado, type Baixa, type Parte, type PedidoAuditoria } from '../src/auditor.ts';
 import { decidir, decidirRoupa, juntar, lerFichaVista, lerOpinioes, lerParecer, lerRoupa, maioria, perguntaFicha, perguntaSinais, lerSinais, perguntaOpiniao, perguntaRoupa, perguntaSemelhanca, NOTA_JUIZ, problemasFicha, SISTEMA_JUIZ, soLimite, type Decisao, type Parecer } from '../src/juiz.ts';
@@ -42,8 +43,10 @@ function quadros(video: string, ns: number[], dir: string, nome: string): string
 function registrar(r: Receita, pasta: string, peca: string, d: Decisao, ps: Parecer[]): void {
   const quando = new Date().toISOString();
   appendFileSync(`${pasta}/vereditos.jsonl`, JSON.stringify({ quando, peca, ...d, pareceres: ps }) + '\n');
-  mkdirSync('data', { recursive: true });
-  appendFileSync('data/auditor.jsonl', JSON.stringify({ quando, modelo: r.modelo, peca, aprovado: d.aprovado, nota: d.nota, graves: ps.flatMap((p) => p.defeitos.filter((x) => x.grave).map((x) => x.que)), feridas: ps.some((p) => p.feridas?.mudaDeLugar || p.feridas?.lugarErrado) }) + '\n');
+  // Os testes apontam para outro lugar: decisão de mentira não entra no histórico
+  const historico = process.env.AUDITOR_HISTORICO ?? 'data/auditor.jsonl';
+  mkdirSync(dirname(historico), { recursive: true });
+  appendFileSync(historico, JSON.stringify({ quando, modelo: r.modelo, peca, aprovado: d.aprovado, nota: d.nota, graves: ps.flatMap((p) => p.defeitos.filter((x) => x.grave).map((x) => x.que)), feridas: ps.some((p) => p.feridas?.mudaDeLugar || p.feridas?.lugarErrado) }) + '\n');
 }
 
 export async function julgar(o: { assunto: string; fotos: string[]; quadros: string[]; /** Imagem já aprovada, só para comparar o lugar das feridas. */ apoio?: string; feridas?: string; livro: string; modelos?: string[] }): Promise<Parecer[]> {
@@ -107,6 +110,13 @@ export function devolverChave(r: Receita, pasta: string, id: string, motivos: st
   const arquivo = `chave-${id}.png`;
   registrar(r, pasta, arquivo, { aprovado: false, nota: NOTA_JUIZ - 1, motivos }, []);
   darNota(r, pasta, arquivo, NOTA_JUIZ - 1, `${AUTOMATICO} (auditoria do pedido)`);
+}
+
+/** O clipe não encaixa no filme aprovado, medido de graça: volta como reprovado sem pagar o juiz, e gasta uma tentativa. */
+export function devolverClipe(r: Receita, pasta: string, id: string, motivos: string[]): void {
+  const arquivo = `cliente-${id}.mp4`;
+  registrar(r, pasta, arquivo, { aprovado: false, nota: NOTA_JUIZ - 1, motivos }, []);
+  darNota(r, pasta, arquivo, NOTA_JUIZ - 1, `${AUTOMATICO} (comparação com o modelo)`);
 }
 
 const jpgs = (dir: string) => (existsSync(dir) ? readdirSync(dir).filter((x) => x.endsWith('.jpg')).sort().map((x) => `${dir}/${x}`) : []);

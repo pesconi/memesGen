@@ -112,6 +112,8 @@ test('corte que veio atrasado no clipe volta ao quadro do mestre', () => {
   const t = { ...mini.trechos[0]!, de: 0, ate: 60, usa: 50, cortes: [20] };
   assert.deepEqual(acharCortes(t, clipe), [22]);
   assert.deepEqual(escolherQuadros(t, m, clipe), Array.from({ length: 50 }, (_, k) => (k < 20 ? k : k + 2)));
+  // Filme do dono: o corte veio 11 quadros depois e o plano seguinte começa nele
+  assert.deepEqual(acharCortes(t, [...cena(31), ...cena(40, (k) => k + 25, 80)]), [31]);
   assert.throws(() => acharCortes(t, cena(62)), /não tem o corte/);
 });
 test('disparo atrasado com pouca sobra usa a melhor sequência inteira', () => {

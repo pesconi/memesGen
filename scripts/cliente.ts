@@ -12,8 +12,8 @@ import { exigirAuditoria, sha } from '../src/auditor.ts';
 import { correcaoChave, podeTentar } from '../src/juiz.ts';
 import { problemasSemelhanca, provaValida, SemVerba, type Receita, type Semelhanca } from '../src/receita.ts';
 import { exigirRevisao } from '../src/revisao-filme.ts';
-import { auditarPedido, completarFicha, devolverChave, julgarFilme, julgarPeca, revisarFilme } from './auditor-auto.ts';
-import { aposentarChave, conferirContraMestre, entregar, fazerChave, lerReceita, lugarPedido, montar, trocar, verSituacao } from './receita.ts';
+import { auditarPedido, completarFicha, devolverChave, devolverClipe, julgarFilme, julgarPeca, revisarFilme } from './auditor-auto.ts';
+import { aposentarChave, conferirClipe, conferirContraMestre, entregar, fazerChave, lerReceita, lugarPedido, montar, trocar, verSituacao } from './receita.ts';
 import { gastoTotal } from './video-pago.ts';
 
 export const TENTATIVAS = { chave: 3, clipe: 2 };
@@ -22,9 +22,9 @@ class Pendencia extends Error { etapa: string; motivos: string[]; constructor(et
 /** O que cada passo faz, trocável no teste para percorrer o caminho sem pagar. */
 export interface Passos {
   completarFicha: typeof completarFicha; fazerChave: typeof fazerChave; trocar: typeof trocar; julgarPeca: typeof julgarPeca; auditarPedido: typeof auditarPedido;
-  montar: typeof montar; conferirContraMestre: typeof conferirContraMestre; julgarFilme: typeof julgarFilme; revisarFilme: typeof revisarFilme; entregar: typeof entregar;
+  conferirClipe: typeof conferirClipe; montar: typeof montar; conferirContraMestre: typeof conferirContraMestre; julgarFilme: typeof julgarFilme; revisarFilme: typeof revisarFilme; entregar: typeof entregar;
 }
-const REAIS: Passos = { completarFicha, fazerChave, trocar, julgarPeca, auditarPedido, montar, conferirContraMestre, julgarFilme: (r, pasta, filme) => julgarFilme(r, pasta, filme, true), revisarFilme, entregar };
+const REAIS: Passos = { completarFicha, fazerChave, trocar, julgarPeca, auditarPedido, conferirClipe, montar, conferirContraMestre, julgarFilme: (r, pasta, filme) => julgarFilme(r, pasta, filme, true), revisarFilme, entregar };
 
 const vereditos = (pasta: string) => (existsSync(`${pasta}/vereditos.jsonl`) ? readFileSync(`${pasta}/vereditos.jsonl`, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l) as { peca: string; motivos: string[] }) : []);
 const motivosDe = (pasta: string, arquivo: string): string[] => vereditos(pasta).findLast((v) => v.peca === arquivo)?.motivos ?? [];
@@ -32,10 +32,12 @@ const motivosDe = (pasta: string, arquivo: string): string[] => vereditos(pasta)
 const reprovacoes = (pasta: string, arquivo: string): number =>
   readdirSync(pasta).filter((x) => x.startsWith(`${arquivo.replace(/\.\w+$/, '')}-reprovado`)).length + (verSituacao(pasta)(arquivo) === 'reprovado' ? 1 : 0);
 
-async function peca(r: Receita, pasta: string, arquivo: string, limite: number, fazer: (correcao: string) => Promise<void>, passos: Passos, rever?: () => Promise<void>): Promise<void> {
+async function peca(r: Receita, pasta: string, arquivo: string, limite: number, fazer: (correcao: string) => Promise<void>, passos: Passos, rever?: () => Promise<void>, encaixa: () => boolean = () => true): Promise<void> {
   for (;;) {
     const s = verSituacao(pasta)(arquivo);
     if (s === 'aprovado') return;
+    // De graça e antes do juiz pago: clipe que não encaixa no modelo nem chega a ser julgado
+    if (s === 'sem nota' && !encaixa()) continue;
     if (s === 'sem nota') { const d = await passos.julgarPeca(r, pasta, arquivo); console.log(`${arquivo}: ${d.aprovado ? 'aprovado' : 'reprovado'}, nota ${d.nota}`); continue; }
     const feitas = reprovacoes(pasta, arquivo), motivos = motivosDe(pasta, arquivo);
     // Sem tentativa sobrando nada mais é pago, nem a revisão da imagem-chave
@@ -73,6 +75,18 @@ export async function fazerCliente(arq: string, pasta: string, passos: Passos = 
     console.log(`chave-${id}.png revista por causa do clipe: ${d.aprovado ? 'aprovada' : 'reprovada'}`);
     if (!d.aprovado) { await chave(id); await auditar(); }
   };
+  const encaixa = (id: string): boolean => {
+    const p = passos.conferirClipe(r, pasta, id);
+    if (p.length) devolverClipe(r, pasta, id, p);
+    return !p.length;
+  };
+  // Retomada: antes de pagar qualquer coisa, os clipes que já existem são conferidos, e o que esgotou as tentativas para o pedido aqui
+  for (const id of r.chaves.ordem) {
+    const arquivo = `cliente-${id}.mp4`;
+    if (existsSync(`${pasta}/${arquivo}`) && verSituacao(pasta)(arquivo) === 'aprovado') encaixa(id);
+    const feitas = reprovacoes(pasta, arquivo);
+    if (verSituacao(pasta)(arquivo) === 'reprovado' && !podeTentar(feitas, TENTATIVAS.clipe)) throw new Pendencia(arquivo, [`reprovado ${feitas} vezes`, ...motivosDe(pasta, arquivo)]);
+  }
   for (const id of r.chaves.ordem) {
     if (aposentarChave(r, pasta, id)) console.log(`chave-${id}.png era de um texto antigo: será refeita`);
     // Retomada: o clipe já reprovado pode ter a causa na imagem
@@ -80,7 +94,7 @@ export async function fazerCliente(arq: string, pasta: string, passos: Passos = 
     await chave(id);
   }
   await auditar();
-  for (const id of r.chaves.ordem) await peca(r, pasta, `cliente-${id}.mp4`, TENTATIVAS.clipe, (c) => passos.trocar(r, pasta, id, c), passos, () => reverChave(id));
+  for (const id of r.chaves.ordem) await peca(r, pasta, `cliente-${id}.mp4`, TENTATIVAS.clipe, (c) => passos.trocar(r, pasta, id, c), passos, () => reverChave(id), () => encaixa(id));
   // Clipe refeito depois da montagem: o filme velho não serve mais
   if (!existsSync(filme) || r.trechos.some((t) => statSync(`${pasta}/cliente-${t.id}.mp4`).mtimeMs > statSync(filme).mtimeMs)) passos.montar(r, pasta, filme);
   exigir('comparação com o modelo', passos.conferirContraMestre(r, filme));

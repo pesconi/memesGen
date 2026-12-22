@@ -124,13 +124,15 @@ export const segundosTrocados = (r: Receita) => r.trechos.reduce((s, t) => s + (
 export type Quadro = ArrayLike<number>;
 const dist = (a: Quadro, b: Quadro) => { let s = 0; for (let i = 0; i < a.length; i++) s += Math.abs(a[i]! - b[i]!); return s / a.length; };
 const media = (x: number[]) => x.reduce((s, v) => s + v, 0) / x.length;
-/** Onde o clipe pôs cada corte do mestre: a maior mudança de quadro perto do lugar certo, e só se for mesmo um corte. */
-export function acharCortes(t: Trecho, clipe: Quadro[], folga = 6): number[] {
+/** O clipe não casa com o modelo: é defeito do clipe, e não do programa, e pede outra tentativa. */
+export class ClipeSemEncaixe extends Error {}
+/** Onde o clipe pôs cada corte do mestre: a maior mudança de quadro perto do lugar certo, e só se for mesmo um corte. O serviço de vídeo já atrasou um corte em 11 quadros sem estragar os planos. */
+export function acharCortes(t: Trecho, clipe: Quadro[], folga = 14): number[] {
   const passo = clipe.slice(1).map((q, i) => dist(clipe[i]!, q));
   return (t.cortes ?? []).map((c) => {
     const ks = Array.from({ length: 2 * folga + 1 }, (_, i) => c - folga + i).filter((k) => k >= 1 && k <= passo.length);
     const k = ks.reduce((a, b) => (passo[b - 1]! > passo[a - 1]! ? b : a)), viz = [passo[k - 3], passo[k - 2], passo[k], passo[k + 1]].filter((v) => v !== undefined);
-    if (passo[k - 1]! < 3 * (media(viz) + 0.5)) throw new Error(`trecho ${t.id}: o clipe não tem o corte do quadro ${c}`);
+    if (passo[k - 1]! < 3 * (media(viz) + 0.5)) throw new ClipeSemEncaixe(`trecho ${t.id}: o clipe não tem o corte do quadro ${c}`);
     return k;
   });
 }
@@ -139,7 +141,7 @@ export function escolherQuadros(t: Trecho, mestre: Quadro[], clipe: Quadro[]): n
   const n = t.usa ?? t.ate - t.de, saida: number[] = [], achados = acharCortes(t, clipe);
   for (let k = 0; k < Math.min(n, t.acerto ?? n); k++) {
     const i = (t.cortes ?? []).findLastIndex((c) => k >= c), q = i < 0 ? k : k + achados[i]! - t.cortes![i]!, fim = achados[i + 1];
-    if (q >= (fim ?? clipe.length)) throw new Error(`trecho ${t.id}: no clipe o plano acaba antes do que no mestre (quadro ${k})`);
+    if (q >= (fim ?? clipe.length)) throw new ClipeSemEncaixe(`trecho ${t.id}: no clipe o plano acaba antes do que no mestre (quadro ${k})`);
     saida.push(q);
   }
   // A melhor sequência inteira, e não o melhor quadro de cada vez: quem escolhe um a um pula cedo demais e fica sem clipe no fim
@@ -150,7 +152,7 @@ export function escolherQuadros(t: Trecho, mestre: Quadro[], clipe: Quadro[]): n
       const custo = c.custo + dist(clipe[q]!, mestre[t.de + k]!);
       if (custo < (novos.get(q)?.custo ?? Infinity)) novos.set(q, { custo, qs: [...c.qs, q] });
     }
-    if (!novos.size) throw new Error(`trecho ${t.id}: faltam quadros no clipe para casar com o mestre`);
+    if (!novos.size) throw new ClipeSemEncaixe(`trecho ${t.id}: faltam quadros no clipe para casar com o mestre`);
     caminhos = novos;
   }
   saida.push(...[...caminhos.values()].reduce((a, b) => (b.custo < a.custo ? b : a)).qs);

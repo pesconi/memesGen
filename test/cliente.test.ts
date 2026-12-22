@@ -11,6 +11,7 @@ import { shaTexto, textoChave } from '../src/receita.ts';
 
 const RECEITA = 'projetos/heroi-modelo/receita.json';
 const base = lerReceita(RECEITA);
+process.env.AUDITOR_HISTORICO = join(mkdtempSync(join(tmpdir(), 'historico-')), 'auditor.jsonl');
 /** Passos de mentira: gravam arquivos como os de verdade e anotam a ordem. `ruim` diz quantas vezes cada peça é reprovada. */
 function mundo(ruim: Record<string, number> = {}, muda: Partial<Passos> = {}, motivo = 'nose too wide') {
   const pasta = mkdtempSync(join(tmpdir(), 'cliente-')).replaceAll('\\', '/'), ordem: string[] = [], correcoes: string[] = [], correcoesClipe: string[] = [];
@@ -29,7 +30,7 @@ function mundo(ruim: Record<string, number> = {}, muda: Partial<Passos> = {}, mo
       appendFileSync(`${p}/vereditos.jsonl`, `${JSON.stringify({ peca: a, sha: sha(readFileSync(`${p}/${a}`)), ...d })}\n`);
       return d;
     },
-    montar: (_r, _p, saida) => { ordem.push('montar'); writeFileSync(saida, 'filme'); }, conferirContraMestre: () => [],
+    conferirClipe: () => [], montar: (_r, _p, saida) => { ordem.push('montar'); writeFileSync(saida, 'filme'); }, conferirContraMestre: () => [],
     julgarFilme: async () => { ordem.push('semelhanca'); return { aprovado: true, nota: 8, motivos: [] }; }, revisarFilme: async () => { ordem.push('revisao'); return []; },
     entregar: () => { ordem.push('entregar'); return ['x.mp4']; }, ...muda,
   };
@@ -101,6 +102,23 @@ test('ficha, auditoria, comparação e revisão seguram o filme', async () => {
     assert.ok(!m.ordem.includes(proibido), proibido);
     m.fim();
   }
+});
+test('clipe que não encaixa no modelo volta sem pagar o juiz, antes do clipe seguinte', async () => {
+  let vez = 0; const julgadas: string[] = [], m = mundo({}, { conferirClipe: (_r, _p, id) => (id === 'b' && vez++ === 0 ? ['scene: keep the framing'] : []) }), julgar = m.passos.julgarPeca;
+  m.passos.julgarPeca = async (r, p, a) => { julgadas.push(a); return julgar(r, p, a); };
+  await fazerCliente(RECEITA, m.pasta, m.passos);
+  assert.deepEqual(m.ordem.filter((o) => o.startsWith('cliente-')), ['cliente-b.mp4', 'cliente-b.mp4', 'cliente-a1.mp4', 'cliente-a2.mp4']);
+  assert.equal(julgadas.filter((a) => a === 'cliente-b.mp4').length, 1);
+  assert.match(m.correcoesClipe[1]!, /Scene: keep the framing/); assert.doesNotMatch(m.correcoesClipe[1]!, /reference photos/);
+  m.fim();
+});
+test('retomada: clipe antigo que não encaixa e já esgotou as tentativas para o pedido antes de pagar os outros', async () => {
+  const m = mundo({ 'cliente-a2.mp4': 1 });
+  await fazerCliente(RECEITA, m.pasta, m.passos);
+  m.ordem.length = 0; m.passos.conferirClipe = () => ['scene: keep the framing'];
+  await assert.rejects(fazerCliente(RECEITA, m.pasta, m.passos), /cliente-a2\.mp4: reprovado 2 vezes/);
+  assert.deepEqual(m.ordem, []);
+  m.fim();
 });
 test('clipe reprovado é refeito com o motivo no texto', async () => {
   const m = mundo({ 'cliente-b.mp4': 1 }, {}, 'cape is missing');

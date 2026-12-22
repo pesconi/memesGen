@@ -298,3 +298,12 @@ Nenhum vídeo tinha sido pago. Duas causas:
 
 1. **Texto exigindo brilho nos olhos.** A troca pedia um brilho claro no olho sempre que ele estivesse aberto e, ao mesmo tempo, a luz do modelo. Regra: nos clipes, a luz dos olhos é a do modelo; brilho só se pede na imagem-chave. O pedido de trocar a cabeça "em todos os quadros" virou "onde ela aparece", para não adiantar a revelação do rosto.
 2. **Imagem-chave aprovada pelo juiz com uma ferida faltando.** A auditoria do pedido achou, mas só sabia parar. Agora defeito só de imagem devolve aquela imagem como reprovada, com o motivo, e ela é refeita dentro das 3 tentativas; depois a auditoria roda de novo. Defeito de texto continua parando, porque é da receita e vale para todos os clientes.
+
+## Terceira parada do sistema (filme do dono, 2026-12-22)
+
+Os três clipes passaram no juiz de semelhança, mas nenhum encaixa no filme aprovado. Duas causas:
+
+1. **Corte atrasado.** No trecho a1, o serviço pôs o corte 11 quadros depois do lugar, fora da procura de 6. O corte em si é limpo. A procura passou para 14 quadros.
+2. **A comparação de graça vinha por último.** O juiz pago olha a pessoa; enquadramento, fundo, capa e ritmo só eram medidos no filme montado, com tudo pago, e a falha só sabia parar. Agora `conferirClipe` monta cada clipe sozinho sobre o modelo assim que ele chega: se não encaixa, volta como reprovado, gasta uma tentativa, não paga o juiz e não paga o clipe seguinte. Numa retomada, os clipes que já existem são conferidos antes de qualquer gasto.
+
+Os limites não foram afrouxados: os três clipes do cliente anterior passam, e os três do dono são reprovados (a1 e b por enquadramento e cena; a2 só por um brilho que apaga de repente no quadro 196).

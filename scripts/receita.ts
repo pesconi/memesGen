@@ -13,7 +13,8 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { conferirPedido, sha, type PedidoAuditoria } from '../src/auditor.ts';
 import { exigirRevisao } from '../src/revisao-filme.ts';
-import { avisoMeta, comparar, conferirFicha, conferirReceita, corteSeparado, engasgos, escolherQuadros, exigirLimite, exigirVez, mesmoQuadro, NOTA_SEMELHANCA, problemasSemelhanca, provaValida, pedidosChave, rostoDoTrecho, saltosNovos, segundosTrocados, situacao, textoChave, textoTroca, type Ficha, type Nota, type Receita, type Semelhanca, type Trecho } from '../src/receita.ts';
+import { avisoMeta, ClipeSemEncaixe, comparar, conferirFicha, conferirReceita, corteSeparado, engasgos, escolherQuadros, exigirLimite, exigirVez, mesmoQuadro, NOTA_SEMELHANCA, problemasSemelhanca, provaValida, pedidosChave, rostoDoTrecho, saltosNovos, segundosTrocados, situacao, textoChave, textoTroca, type Ficha, type Nota, type Receita, type Semelhanca, type Trecho } from '../src/receita.ts';
+import { CENA } from '../src/juiz.ts';
 import { IMAGENS, MODELOS, custoEstimado, exigirClipeAuditado, gastoTotal, gerar, ladoMenorPng, lote } from './video-pago.ts';
 
 const LADO = 90, ALTO = 160;
@@ -174,6 +175,18 @@ export function conferirContraMestre(r: Receita, arq: string): string[] {
   const m = lerQuadros(r.mestre, r.fps), f = lerQuadros(arq, r.fps), t = (k: number) => `${(k / r.fps).toFixed(1)} s (quadro ${k})`;
   if (f.length !== r.quadros) return [`o filme tem ${f.length} quadros; o modelo tem ${r.quadros}`];
   return [...comparar(m, f, r, LADO).flatMap((j) => j.problemas.map((p) => `${t(j.de)}: ${p} (diferença ${j.diferenca.toFixed(1)}, ritmo ${j.ritmo.toFixed(2)})`)), ...saltosNovos(m, f, LADO).map((k) => `${t(k)}: algo muda de repente, e no modelo não`), ...engasgos(f).map((k) => `${t(k)}: quadro repetido no meio do movimento`)];
+}
+
+/** Confere um clipe sozinho sobre o filme aprovado, de graça, antes de pagar o juiz e o clipe seguinte. Os motivos vão em inglês: voltam no texto do gerador. */
+export function conferirClipe(r: Receita, pasta: string, id: string): string[] {
+  const so = { ...r, trechos: r.trechos.filter((t) => t.id === id) }, prova = `${pasta}/prova-${id}.mp4`;
+  let p: string[];
+  try { montar(so, pasta, prova); p = conferirContraMestre(so, prova); } catch (e) {
+    if (!(e instanceof ClipeSemEncaixe)) throw e;
+    p = [e.message];
+  }
+  if (p.length) console.log(`cliente-${id}.mp4 não encaixa no modelo:\n${p.map((x) => `- ${x}`).join('\n')}`);
+  return p.length ? [`${CENA}keep the framing, camera distance, background, cape and speed of movement identical to @Video1, frame by frame`] : [];
 }
 
 /** O que o cliente recebe: Full HD para guardar e publicar, e uma cópia leve para mandar por mensagem. */
