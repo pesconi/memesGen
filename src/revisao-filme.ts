@@ -14,12 +14,22 @@ export interface PlanoFilme {
 export interface PedidoFilme { filme: string; arquivo: string; historia: string; largura: number; altura: number; fps: number; planos: PlanoFilme[];
   /** Só quando alguém pede. O padrão é o revisor ver e conferir os rostos: a autorização da pessoa já cobre isso (dono, 2026-12-20). */
   cobrirRostos?: boolean;
+  /** Alvos medidos iguais aos do filme que o dono já aprovou: não se julgam de novo. Quem escreve é o programa, nunca à mão. */
+  herdados?: string[];
 }
 export type AchadoFilme = Omit<Achado, 'porta'> & { porta: 'filme'; id: string; baixa?: Baixa };
-export interface LaudoFilme { versao: 1; filme: string; arquivoSha: string; licoesSha: string; auditadoEm: string; achados: AchadoFilme[]; liberado: boolean; motivo: string | null }
+export interface LaudoFilme { versao: 1; filme: string; arquivoSha: string; licoesSha: string; auditadoEm: string; achados: AchadoFilme[]; liberado: boolean; motivo: string | null; /** Não julgados aqui: idênticos ao filme aprovado. */ herdados?: string[] }
 
 export const cortesFilme = (p: PedidoFilme) => p.planos.slice(1).map((b, i) => ({ alvo: `${p.planos[i]!.id}|${b.id}`, de: p.planos[i]!, ate: b }));
-export const alvosFilme = (p: PedidoFilme) => [...p.planos.map((x) => x.id), ...cortesFilme(p).map((x) => x.alvo)];
+export const alvosFilme = (p: PedidoFilme) => [...p.planos.map((x) => x.id), ...cortesFilme(p).map((x) => x.alvo)].filter((x) => !p.herdados?.includes(x));
+/** `iguais[k]` = o quadro k é o do filme aprovado. Um plano só é herdado se todos os quadros forem; um corte, se os dois lados dele forem. */
+export function alvosHerdados(p: PedidoFilme, iguais: boolean[]): string[] {
+  const q = (s: number) => Math.round(s * p.fps);
+  return [
+    ...p.planos.filter((x) => { const b = iguais.slice(q(x.de), q(x.ate)); return b.length === q(x.ate) - q(x.de) && b.every(Boolean); }).map((x) => x.id),
+    ...cortesFilme(p).filter((c) => iguais[q(c.ate.de) - 1] && iguais[q(c.ate.de)]).map((c) => c.alvo),
+  ];
+}
 export function conferirFilme(p: PedidoFilme): void {
   if (!p.planos.length || new Set(p.planos.map((x) => x.id)).size !== p.planos.length) throw new Error('filme: sem planos ou com id repetido');
   p.planos.forEach((x, i) => {
@@ -59,7 +69,7 @@ export function instrucoesFilme(p: PedidoFilme, licoes: Licao[]): string {
 
 Em planos/, cada folha é um plano, com o segundo do filme escrito em cada quadro. Em bruscos/, o trecho de mudança mais rápida de cada plano, quadro a quadro (24 por segundo). Em cortes/, o último quadro de um plano e o primeiro do seguinte.${!p.cobrirRostos && p.planos.some((x) => x.cabecas?.length) ? ' Em rostos.jpg, o rosto de cada plano, ampliado e lado a lado.' : ''} Em som.md, o volume medido a cada quarto de segundo: você não ouve, mas confira se silêncio e pancada caem onde a imagem pede.
 
-Primeiro olhe todas as folhas e escreva em "descricoes" o que se vê em cada alvo, antes de ler a história: nos planos, como cada coisa anda de um quadro ao outro e em quanto tempo; nos cortes, cada diferença. Alvos: ${alvosFilme(p).join(', ')}.
+Primeiro olhe todas as folhas e escreva em "descricoes" o que se vê em cada alvo, antes de ler a história: nos planos, como cada coisa anda de um quadro ao outro e em quanto tempo; nos cortes, cada diferença. Alvos: ${alvosFilme(p).join(', ')}.${p.herdados?.length ? ` Não julgue ${p.herdados.join(', ')}: são, quadro a quadro, os do filme já aprovado, e não entram na resposta.` : ''}
 
 Depois leia a história e os planos:
 ${p.historia}
@@ -88,7 +98,7 @@ export function laudoFilme({ pedido, arquivoSha, respostas, licoes, baixas = [],
   });
   darBaixas(achados, baixas);
   const n = abertos(achados), motivo = n ? `${n} defeito(s) grave(s) ou médio(s) sem conserto nem aceite escrito` : null;
-  return { versao: 1, filme: pedido.filme, arquivoSha, licoesSha: shaLicoes(licoes, ['filme']), auditadoEm: agora, achados, liberado: !motivo, motivo };
+  return { versao: 1, filme: pedido.filme, arquivoSha, licoesSha: shaLicoes(licoes, ['filme']), auditadoEm: agora, achados, liberado: !motivo, motivo, ...(pedido.herdados?.length ? { herdados: pedido.herdados } : {}) };
 }
 /** Trava da entrega: chamar antes de mostrar o filme a alguém. */
 export function exigirRevisao(arqFilme: string, arqLaudo: string, licoes: Licao[] = lerLicoes()): LaudoFilme {

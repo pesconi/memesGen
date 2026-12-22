@@ -1,0 +1,106 @@
+// O juiz automático: as perguntas que substituem o olho de quem desenvolve, e a conferência das respostas.
+// Aqui não há rede nem arquivo; quem pergunta é scripts/olhar.ts.
+
+export const NOTA_JUIZ = 7;
+export const TRACOS = ['face_shape', 'jaw_chin', 'nose', 'eyes_brows', 'mouth', 'hairline_hair', 'beard'] as const;
+export const VEREDITOS = ['same', 'close', 'different', 'hidden'] as const;
+
+export interface Parecer {
+  tracos: Record<(typeof TRACOS)[number], (typeof VEREDITOS)[number]>;
+  diferencas: string[]; defeitos: { onde: string; que: string; grave: boolean }[]; semelhanca: number;
+  /** Só quando a receita diz onde ficam os machucados. */ feridas?: { mudaDeLugar: boolean; lugarErrado: boolean; porque: string };
+}
+
+/** O modelo às vezes embrulha o JSON em texto ou em ```; vale do primeiro { ao último }. */
+export function extrairJson(texto: string): unknown {
+  const i = texto?.indexOf('{') ?? -1, f = texto?.lastIndexOf('}') ?? -1;
+  if (i < 0 || f < i) throw new Error('não veio JSON');
+  try { return JSON.parse(texto.slice(i, f + 1)); } catch (e) { throw new Error(`JSON quebrado: ${(e as Error).message}`); }
+}
+
+export const SISTEMA_JUIZ = 'You are a strict quality inspector for a studio that puts consenting adult customers in a short film. The customer pays only if they recognise themselves. Never name or guess who anyone is, and never comment on attractiveness, ethnicity or health. Be skeptical: generated images usually look plausible at first glance and still show a different face. Answer with JSON only.';
+
+export function perguntaSemelhanca(fotos: number, quadros: number, roupa = '', feridas = ''): string {
+  return `The first ${fotos} image(s) are real reference photos of the customer. The next ${quadros} image(s) are frames of the generated film, in order (frame 1 to ${quadros}).
+Would this customer's own family recognise the customer in the frames? Compare only permanent traits. Ignore light, dirt, wounds, costume, glasses, expression, sweat and hair moved by wind.
+Work in this order:
+1. For each trait compare photo and frames at the same head angle: "same", "close", "different", or "hidden" when no frame shows it.
+2. List every concrete difference you can see (empty list only if there is truly none).
+3. List defects in the frames that a customer would complain about: crossed or misaligned eyes, melted or doubled features, a wound or mark that changes place between frames, a face that changes identity between frames, broken hands, invented objects. ${roupa}Use "grave": true only when it is clearly visible at normal viewing size.
+4. Only then give the likeness: 0-3 another person, 4-6 same type of person but not them, 7-8 recognisable, 9-10 unmistakable.
+${feridas ? `5. The story gives him exactly these wounds: ${feridas}. Dirt, soot and sweat are fine. "mudaDeLugar": true only if between frames a wound moves to another part or side of the face, or plainly becomes a different cut (a long line turned into a short one). Small variation of angle or outline from head turn, light or sharpness is false. "lugarErrado": true if a wound is clearly on another part of the face than described, or if there is an extra wound. A wound hidden by the angle, the hair or a blurred frame is not an error.\n` : ''}JSON: {"tracos":{${TRACOS.map((t) => `"${t}":"..."`).join(',')}},"diferencas":["..."],"defeitos":[{"onde":"frame 2","que":"...","grave":false}],"semelhanca":0${feridas ? ',"feridas":{"mudaDeLugar":false,"lugarErrado":false,"porque":"..."}' : ''}}`;
+}
+
+export function lerParecer(b: unknown, comFeridas = false): Parecer {
+  const p = b as Parecer;
+  if (!p || typeof p !== 'object') throw new Error('parecer vazio');
+  for (const t of TRACOS) if (!VEREDITOS.includes(p.tracos?.[t])) throw new Error(`"tracos.${t}" precisa ser um de ${VEREDITOS.join(', ')}`);
+  if (!Array.isArray(p.diferencas) || p.diferencas.some((d) => typeof d !== 'string')) throw new Error('"diferencas" precisa ser lista de textos');
+  if (!Array.isArray(p.defeitos) || p.defeitos.some((d) => typeof d?.que !== 'string' || typeof d.onde !== 'string' || typeof d.grave !== 'boolean')) throw new Error('"defeitos" precisa ser lista de {onde, que, grave}');
+  if (typeof p.semelhanca !== 'number' || !(p.semelhanca >= 0 && p.semelhanca <= 10)) throw new Error('"semelhanca" precisa ser um número de 0 a 10');
+  if (comFeridas && (typeof p.feridas?.mudaDeLugar !== 'boolean' || typeof p.feridas.lugarErrado !== 'boolean' || typeof p.feridas.porque !== 'string')) throw new Error('"feridas" precisa de mudaDeLugar, lugarErrado e porque');
+  return p;
+}
+export interface Decisao { aprovado: boolean; /** A que vai para notas.json: reprovado nunca passa de 6. */ nota: number; motivos: string[] }
+/** Basta um dos pareceres reprovar. A nota sozinha não separa quem é parecido de quem é a pessoa; por isso defeito grave e ferida fora do lugar também reprovam.
+ * Exceção: ferida que "anda" é o apontamento que mais se confunde com giro de cabeça; com dois juízes nas mesmas imagens, só vale se os dois virem. */
+export function decidir(ps: Parecer[]): Decisao {
+  if (!ps.length) throw new Error('sem parecer não há decisão');
+  const anda = ps.every((p) => p.feridas?.mudaDeLugar);
+  const motivos = ps.flatMap((p) => [
+    ...(p.semelhanca >= NOTA_JUIZ ? [] : [`likeness ${p.semelhanca}: ${p.diferencas.slice(0, 4).join('; ')}`]),
+    ...p.defeitos.filter((d) => d.grave).map((d) => `${d.onde}: ${d.que}`),
+    ...(p.feridas && (anda || p.feridas.lugarErrado) ? [`wounds: ${p.feridas.porque}`] : []),
+  ]);
+  const nota = Math.min(...ps.map((p) => p.semelhanca));
+  return { aprovado: !motivos.length, nota: motivos.length ? Math.min(nota, 6) : nota, motivos };
+}
+
+/** O que falta na ficha do cliente sai das próprias fotos. Autorização e idade nunca: essas são do cliente. */
+/** O filme só passa se cada parte passar. */
+export function juntar(ds: Decisao[]): Decisao {
+  if (!ds.length) throw new Error('sem parecer não há decisão');
+  return { aprovado: ds.every((d) => d.aprovado), nota: Math.min(...ds.map((d) => d.nota)), motivos: ds.flatMap((d) => d.motivos) };
+}
+export interface FichaVista { mesmaPessoa: boolean; nitidas: boolean; primeiraDeFrente: boolean; perfil: number; adultoClaro: boolean; porque: string; cabelo: string; barba: string; olhos: string; sinais: string; rosto: string }
+export const perguntaFicha = (fotos: number) => `These ${fotos} photos were sent by one consenting customer, in order. First check them, then describe the person for an image generator.
+Checks: "mesmaPessoa": all photos show the same person. "nitidas": in every photo the shape of the eyes, nose, mouth and jaw can be made out clearly; soft shadow or a bright background is fine, false only for blur, darkness, a tiny face or something covering it. "primeiraDeFrente": photo 1 shows the face from the front. "perfil": number of the photo that best shows the side of the face, 0 if there is none. "adultoClaro": true only if the person is clearly over 21; false when in doubt. "porque": one sentence on whatever failed, or "ok".
+Descriptions, in English, concrete, visible facts only (shape, length, colour, place), never opinions, ethnicity, health or names. Describe what is there; never use the words "no", "not" or "without". Leave glasses and clothes out.
+"cabelo": length, colour, hairline, forehead, temples and sides. "barba": length, density, where it covers and its edges, or "clean-shaven smooth skin". "olhos": iris colour only, never the word "black" (use "very dark brown"). "sinais": lines, moles, scars and where, or "smooth even skin". "rosto": shapes of nose, forehead, jaw, cheeks and neck.
+JSON: {"mesmaPessoa":true,"nitidas":true,"primeiraDeFrente":true,"perfil":2,"adultoClaro":true,"porque":"ok","cabelo":"...","barba":"...","olhos":"...","sinais":"...","rosto":"..."}`;
+export function lerFichaVista(b: unknown, fotos: number): FichaVista {
+  const f = b as FichaVista;
+  for (const k of ['mesmaPessoa', 'nitidas', 'primeiraDeFrente', 'adultoClaro'] as const) if (typeof f?.[k] !== 'boolean') throw new Error(`"${k}" precisa ser true ou false`);
+  for (const k of ['porque', 'cabelo', 'barba', 'olhos', 'sinais', 'rosto'] as const) if (typeof f[k] !== 'string' || !f[k].trim()) throw new Error(`"${k}" precisa de texto`);
+  if (!Number.isInteger(f.perfil) || f.perfil < 0 || f.perfil > fotos) throw new Error('"perfil" precisa ser o número de uma foto, ou 0');
+  return f;
+}
+/** Fotos que não servem param antes de gastar; idade em dúvida vai para uma pessoa. */
+export const problemasFicha = (f: FichaVista): string[] => [
+  ...(f.mesmaPessoa ? [] : ['as fotos não parecem ser da mesma pessoa']), ...(f.nitidas ? [] : ['há foto sem nitidez ou escura']),
+  ...(f.primeiraDeFrente ? [] : ['a primeira foto precisa ser de frente']), ...(f.perfil > 1 ? [] : ['falta uma foto de perfil']),
+  ...(f.adultoClaro ? [] : ['a idade precisa ser conferida por uma pessoa']),
+];
+
+/** Segunda opinião sobre apontamentos médios: o que não existe, ou já está no filme que o dono aprovou, não segura o filme. */
+export interface Opiniao { id: string; real: boolean; herdado: boolean; motivo: string }
+export const perguntaOpiniao = (achados: { id: string; vejo: string; problema: string }[], imagens: string) => `A first inspector raised the findings below about a film. The film copies an already approved master shot by shot; only the person was replaced by the customer. Judge each finding yourself, looking at the images. Do not trust the first inspector, and do not excuse a true defect.
+${imagens}
+"real": the defect is truly visible or the text problem truly exists. "herdado": the same thing is already in the approved master (same framing, light, action, text about the scene), so it is not caused by the replacement. Anything about the person's face, hair, beard, eyes or wounds is never "herdado".
+Findings:
+${achados.map((a) => `- id ${JSON.stringify(a.id)}: sees: ${a.vejo} | problem: ${a.problema}`).join('\n')}
+JSON: {"opinioes":[{"id":"...","real":true,"herdado":false,"motivo":"one sentence in Portuguese"}]}`;
+export function lerOpinioes(b: unknown, ids: string[]): Opiniao[] {
+  const os = (b as { opinioes?: Opiniao[] })?.opinioes;
+  if (!Array.isArray(os)) throw new Error('"opinioes" precisa ser uma lista');
+  for (const id of ids) {
+    const o = os.filter((x) => x.id === id);
+    if (o.length !== 1 || typeof o[0]!.real !== 'boolean' || typeof o[0]!.herdado !== 'boolean' || !o[0]!.motivo?.trim()) throw new Error(`falta uma opinião completa para "${id}"`);
+  }
+  return os.filter((o) => ids.includes(o.id));
+}
+
+/** Insistir muitas vezes na mesma peça só gasta: o defeito que volta é da receita ou da foto, e isso uma pessoa resolve. */
+export const podeTentar = (feitas: number, limite: number) => feitas < limite;
+/** O que o juiz viu de errado entra no texto da próxima imagem-chave. */
+export const correcaoChave = (motivos: string[]) => (motivos.length ? `\nThe previous attempt was rejected. Match the reference photos exactly on these points: ${motivos.join('; ').slice(0, 600)}.` : '');

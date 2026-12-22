@@ -131,17 +131,37 @@ O dono aprovou este jeito ("agora parece natural o movimento") depois de três t
 
 O dono quer que o próximo cliente saia certo na primeira versão, sem pedir opinião nem mudança. Refazer o filme inteiro a cada venda traz de volta os mesmos riscos; por isso o filme aprovado vira o **mestre**, e cada cliente troca só a pessoa. Receita em `projetos/heroi-modelo/receita.json`, regras em `src/receita.ts`, comandos em `scripts/receita.ts`.
 
-**Estado: ainda não provada.** O primeiro filme inteiro com outra pessoa (v6) foi reprovado pelo dono: não era a pessoa. O segundo (v10c, 2026-12-22) recebeu **nota 10**, mas custou 17,30 US$ e teve pedidos avulsos e consertos à mão. Os clipes brutos dele, montados pela receita, passam na trava contra o mestre com um único conserto por comando (`clarao.py`). O que falta provar: uma pessoa nova, do começo ao fim, só pelos comandos e dentro do teto. Enquanto `provada` for falso, não vender.
+**Estado: ainda não provada.** O primeiro filme inteiro com outra pessoa (v6) foi reprovado pelo dono: não era a pessoa. O segundo (v10c, 2026-12-22) recebeu **nota 10**, mas custou 17,30 US$ e teve pedidos avulsos e consertos à mão. Os clipes brutos dele, montados pela receita, passam na trava contra o mestre com um único conserto por comando (`clarao.py`). O que falta provar: uma pessoa nova, do começo ao fim, só pelo sistema (`scripts/cliente.ts`). `provada` guarda a aprovação do dono (palavras, data e a impressão digital do texto da receita): se o pedido, o serviço ou os trechos mudarem depois, a aprovação cai sozinha e o filme não é entregue. Enquanto for falso, não vender.
 
-**Meta do dono (2026-12-22): no máximo 5 US$ por cliente, menos se der** (`tetoCliente`). Para onde foram os 17,30: método reprovado 9,21; procura do método que acerta o rosto 1,73; clipes da pessoa que estão no filme 4,70; pedras realistas 1,50 (uma vez só, vão para o mestre); óculos 0,16. Um cliente custa **4,97 se nada for refeito**, então o teto não paga nenhuma nova tentativa: refazer uma imagem soma 0,09; `a1` ou `b`, 0,94; `a2`, 2,82. A receita recusa o gasto que passa do teto, salvo `excecao` na ficha com as palavras do dono. Estudar para abrir folga: o plano de costas do `a2` (uns 4 s, perto de 0,75) só mostra cabelo e nuca.
+**Meta do dono (2026-12-22): o melhor vídeo pelo menor custo, perto de 5 US$ por cliente** (`tetoCliente`). É meta que avisa, não trava: parar no meio do filme gasta e não entrega nada. O que impede gasto sem fim é o limite de tentativas por peça. Para onde foram os 17,30: método reprovado 9,21; procura do método que acerta o rosto 1,73; clipes da pessoa que estão no filme 4,70; pedras realistas 1,50 (uma vez só, vão para o mestre); óculos 0,16. Um cliente custa **4,97 se nada for refeito**, mais cerca de 0,75 a 0,90 do auditor automático (estimativa somando as partes medidas): refazer uma imagem soma 0,09; `a1` ou `b`, 0,94; `a2`, 2,82. Estudar para abrir folga: o plano de costas do `a2` (uns 4 s, perto de 0,75) só mostra cabelo e nuca.
 
-**Ordem dos comandos** (`node scripts/receita.ts ...`, cada passo barra o seguinte até ter nota de quem não fez): `preparar`; `chave` e `nota` para `b`, `a1`, `a2`; `pedido` e auditoria; `trocar` e `nota` por trecho, do mais barato ao mais caro; `montar`; `conferir`; semelhança; `emendas.ts filme`; `revisao-filme.ts`; `entregar`.
+**Comando único do cliente:** `node scripts/cliente.ts <receita.json> <pasta do cliente>`. Faz tudo na ordem abaixo, julga cada peça, refaz a reprovada levando o motivo no pedido (até 3 vezes por imagem-chave e 2 por clipe) e para em `pendencia.json` quando precisa de uma pessoa. Rodar de novo continua de onde parou, sem pagar o que já está pronto. Até 2026-12-22 só foi testado com passos simulados.
+
+**Auditor automático** (`scripts/auditor-auto.ts`, regras em `src/juiz.ts`, chamada em `scripts/olhar.ts`): um modelo de visão olha as fotos, cada imagem-chave, o pedido, a semelhança e o filme; um segundo modelo, de outra empresa, confirma ou derruba os achados médios. Achado grave nunca é liberado por máquina. Cada julgamento fica em `vereditos.jsonl` (cliente) e em `data/auditor.jsonl` (sem dado pessoal), para medir onde a receita falha. Ele não reescreve a receita: isso continua sendo desenvolvimento.
+
+Calibração (2026-12-22, contra o que o dono já julgou):
+
+| Material | Dono | Auditor |
+|---|---|---|
+| Semelhança, v6 | reprovou | reprovou 2 de 2 |
+| Semelhança, v10c | nota 10 | aprovou 3 de 3 (7 a 8) |
+| Imagens-chave da pessoa certa | aprovadas | aprovou todas (7 a 8) |
+| Imagens-chave de outra pessoa | não se aplica | reprovou (3 e 3) |
+| Fotos autorizadas / duas pessoas misturadas | não se aplica | liberou / segurou |
+| Revisão, filme montado pela receita | não se aplica | liberou |
+| Revisão, v6 | reprovou | segurou (1 achado médio) |
+| Revisão, v10c (regra anterior) | nota 10 | **segurou errado**: voo refeito à mão |
+| Pedido atual da receita | não se aplica | segura (2 graves, 4 médios) |
+
+Limites: a amostra é pequena (um filme aprovado, um reprovado); a regra dos ferimentos foi ajustada nestes mesmos filmes e a reprovação do v6 depende dela; o controle com outra pessoa no filme inteiro não foi repetido com a regra final; quadro idêntico ao do mestre não é julgado de novo. Com a receita provada, os achados do roteiro já aceitos pelo dono deixam de segurar; os do pedido em si (`leitura`, `storyboard`) continuam segurando.
+
+**Ordem dos passos** (também à mão, `node scripts/receita.ts ...`, cada passo barra o seguinte até ter nota de quem não fez): `preparar`; `chave` e `nota` para `b`, `a1`, `a2`; `pedido` e auditoria; `trocar` e `nota` por trecho, do mais barato ao mais caro; `montar`; `conferir`; semelhança; `emendas.ts filme`; `revisao-filme.ts`; `entregar`.
 
 1. **Ficha do cliente completa antes de gastar:** adulto, autorização, 2 a 4 fotos (a primeira de frente, ao menos uma de perfil, 300 px ou mais), cabelo, barba, cor dos olhos, marcas e formato do rosto (`rosto`: nariz, testa, maxilar, bochechas, pescoço) por escrito.
 2. **O que não mostra rosto não é gerado de novo:** 9,7 dos 33,7 s (pedras e voo) e toda a trilha vêm do mestre. As pedras realistas também: entram uma vez no mestre de venda, sem custo por cliente. O mestre atual ainda tem as pedras antigas.
 3. **Os outros 24 s com rosto passam pela troca de pessoa em vídeo pronto** (`kling4trocaRef`): 4,70 US$ por cliente em 720p, em três trechos, mais as imagens-chave (0,09 cada tentativa, `nano3`). **Cada trecho leva uma imagem-chave**: um quadro do mestre já com a pessoa no traje (`chave-<trecho>.png`, feita a partir de `base-<trecho>.png`), conferida com as fotos antes de pagar o vídeo. As junções com o mestre ficam onde a cabeça está fora do quadro.
-4. **Quatro travas antes de entregar, todas obrigatórias:** a semelhança (`semelhanca.json`: quem não fez o filme compara cada trecho com as fotos, nota mínima 7, e responde se a pessoa se reconheceria), `receita.ts conferir` (o filme contra o mestre, segundo a segundo), `emendas.ts filme` e a revisão do filme (`revisao-filme.ts`). Rosto lado a lado com as fotos em todos os planos.
-5. **Reprovou: refaz só o trecho, uma vez, se couber no teto.** Reprovou de novo: para e chama o dono; o cliente não recebe filme com defeito.
+4. **Quatro travas antes de entregar, todas obrigatórias:** a semelhança (`semelhanca.json`, do auditor automático: compara cada trecho com as fotos, nota mínima 7, e responde se a pessoa se reconheceria), `receita.ts conferir` (o filme contra o mestre, segundo a segundo), `emendas.ts filme` e a revisão do filme (`revisao-filme.ts`). Rosto lado a lado com as fotos em todos os planos.
+5. **Reprovou: refaz só o trecho, uma vez (clipe) ou até duas (imagem-chave), avisando se passar da meta.** Reprovou de novo: para e chama o dono; o cliente não recebe filme com defeito.
 6. **O mestre de venda não pode ter o rosto de um cliente.** O da versão 12 tem; o primeiro teste troca esse rosto pelo do herói inventado, e o resultado aprovado vira o mestre.
 
 | O que o dono apontou | O que barra hoje |
@@ -185,7 +205,7 @@ O dono quer que o próximo cliente saia certo na primeira versão, sem pedir opi
 - **A troca pode apagar um objeto que cruza a imagem em um só quadro.** Uma pedra que caía pelo topo passou a surgir no meio do ar. Comparar com o mestre, quadro a quadro, a entrada e a saída de cada pedra; o quadro que falta vem do mestre. As travas de emenda e de ritmo não pegam isto nem imagem dobrada: só o olho.
 - **O clipe trocado atrasa os cortes** (2 e 4 quadros): achar os cortes no clipe antes de montar e escolher os quadros por eles, nunca no meio de um movimento.
 
-**Entrega ao cliente** (`receita.ts entregar`, que só roda com a receita provada, a revisão liberada e o filme igual ao mestre): `filme-full-hd.mp4` (1080 x 1920, para guardar e publicar) e `filme-para-mensagem.mp4` (720 x 1280, leve). Os trechos do cliente nascem em 720p e são ampliados, como na versão aprovada; em 1080p de origem custariam 7,05 US$ em vez de 4,70.
+**Entrega ao cliente** (`receita.ts entregar`, que só roda com a receita provada e sem mudança desde a aprovação, a revisão liberada e o filme igual ao mestre): `filme-full-hd.mp4` (1080 x 1920, para guardar e publicar) e `filme-para-mensagem.mp4` (720 x 1280, leve). Os trechos do cliente nascem em 720p e são ampliados, como na versão aprovada; em 1080p de origem custariam 7,05 US$ em vez de 4,70.
 
 Prova das travas (2026-12-21): passam o mestre remontado e a cópia de celular; são barrados as versões 1, 7, 8, 9 e 10, um giro com quadros repetidos e um rosto que muda de repente. A média da imagem inteira deixava passar os dois últimos: a medida é por região e por quadro. Os limites da troca de pessoa ainda são estimativa, porque nenhum filme com outra pessoa foi feito pela receita.
 

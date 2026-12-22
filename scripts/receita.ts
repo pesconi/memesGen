@@ -5,7 +5,7 @@
 //   node scripts/receita.ts chave <receita.json> <pasta> <trecho>                   PAGO: imagem-chave do trecho, das fotos da ficha
 //   node scripts/receita.ts nota <receita.json> <pasta> <arquivo> <0-10> <quem>     semelhança com as fotos de chave-<trecho>.png ou cliente-<trecho>.mp4, por quem não fez; abaixo de 7 não segue
 //   node scripts/receita.ts pedido <receita.json> <pasta>                          da <pasta>/ficha.json e das <pasta>/chave-<trecho>.png sai o pedido para o auditor; ficha incompleta para aqui
-//   node scripts/receita.ts trocar <receita.json> <pasta> <trecho>                  PAGO: exige o laudo do auditor e a verba da ficha
+//   node scripts/receita.ts trocar <receita.json> <pasta> <trecho>                  PAGO: exige o laudo do auditor
 //   node scripts/receita.ts montar <receita.json> <pasta> <saida.mp4>              põe os trechos do cliente (<pasta>/cliente-<id>.mp4) no mestre; o som é o do mestre
 //   node scripts/receita.ts conferir <receita.json> <filme.mp4>                    contra o mestre, quadro a quadro; sai com 2 se não puder ser entregue
 //   node scripts/receita.ts entregar <receita.json> <filme.mp4> <laudo.json> <pasta>   as cópias do cliente; só depois de todas as travas; exige <pasta>/semelhanca.json
@@ -13,10 +13,10 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { conferirPedido, sha, type PedidoAuditoria } from '../src/auditor.ts';
 import { exigirRevisao } from '../src/revisao-filme.ts';
-import { comparar, conferirFicha, conferirReceita, engasgos, escolherQuadros, exigirFolga, exigirVez, NOTA_SEMELHANCA, problemasSemelhanca, refsChave, rostoDoTrecho, saltosNovos, segundosTrocados, situacao, textoChave, textoTroca, type Ficha, type Nota, type Receita, type Semelhanca } from '../src/receita.ts';
+import { avisoMeta, comparar, conferirFicha, conferirReceita, engasgos, escolherQuadros, exigirVez, mesmoQuadro, NOTA_SEMELHANCA, problemasSemelhanca, provaValida, refsChave, rostoDoTrecho, saltosNovos, segundosTrocados, situacao, textoChave, textoTroca, type Ficha, type Nota, type Receita, type Semelhanca, type Trecho } from '../src/receita.ts';
 import { IMAGENS, MODELOS, custoEstimado, exigirClipeAuditado, gastoTotal, gerar, ladoMenorPng, lote } from './video-pago.ts';
 
-const L = 90, A = 160;
+const LADO = 90, ALTO = 160;
 export function lerReceita(arq: string): Receita {
   const r = conferirReceita(JSON.parse(readFileSync(arq, 'utf8')) as Receita);
   if (!MODELOS[r.servico]) throw new Error(`serviço ${r.servico} não existe`);
@@ -28,7 +28,7 @@ export function exigirMestre(r: Receita): void {
   if (sha(readFileSync(r.mestre)) !== r.sha) throw new Error(`${r.mestre} não é o filme aprovado`);
 }
 const ff = (args: string[]) => execFileSync('ffmpeg', ['-v', 'error', '-y', ...args], { maxBuffer: 1 << 30 });
-function lerQuadros(arq: string, fps: number): Uint8Array[] {
+function lerQuadros(arq: string, fps: number, L = LADO, A = ALTO): Uint8Array[] {
   const b = ff(['-i', arq, '-vf', `fps=${fps},scale=${L}:${A}:flags=area`, '-f', 'rawvideo', '-pix_fmt', 'gray', '-']), n = L * A;
   return Array.from({ length: Math.floor(b.length / n) }, (_, i) => b.subarray(i * n, (i + 1) * n));
 }
@@ -45,17 +45,14 @@ export function preparar(r: Receita, pasta: string): void {
     ff(['-i', r.mestre, '-vf', `select=eq(n\\,${t.chave.quadro})`, '-frames:v', '1', `${pasta}/base-${t.id}.png`]);
   }
 }
-type FichaPaga = Ficha & { /** Teto do cliente em US$, imagens incluídas. */ verba: number; /** Palavras do dono que liberam mais que o teto da receita. */ excecao?: string };
-function lerFicha(r: Receita, pasta: string): FichaPaga {
-  const f = JSON.parse(readFileSync(`${pasta}/ficha.json`, 'utf8')) as FichaPaga;
+export function lerFicha(pasta: string): Ficha {
+  const f = JSON.parse(readFileSync(`${pasta}/ficha.json`, 'utf8')) as Ficha;
   conferirFicha(f, ladoMenorPng);
-  if (!(f.verba > 0)) throw new Error('ficha do cliente: falta a verba');
-  if (f.verba > r.tetoCliente && !f.excecao?.trim()) throw new Error(`verba ${f.verba} acima do máximo por cliente (${r.tetoCliente} US$); só com "excecao": as palavras do dono`);
   return f;
 }
 const lerNotas = (pasta: string): Nota[] => (existsSync(`${pasta}/notas.json`) ? JSON.parse(readFileSync(`${pasta}/notas.json`, 'utf8')) as Nota[] : []);
 const shaDe = (arq: string) => (existsSync(arq) ? sha(readFileSync(arq)) : undefined);
-const verSituacao = (pasta: string) => { const n = lerNotas(pasta); return (a: string) => situacao(n, a, shaDe(`${pasta}/${a}`)); };
+export const verSituacao = (pasta: string) => { const n = lerNotas(pasta); return (a: string) => situacao(n, a, shaDe(`${pasta}/${a}`)); };
 export function darNota(r: Receita, pasta: string, arquivo: string, nota: number, quem: string): void {
   if (!r.trechos.some((t) => arquivo === `chave-${t.id}.png` || arquivo === `cliente-${t.id}.mp4`)) throw new Error(`${arquivo} não é imagem-chave nem clipe da receita`);
   if (!(nota >= 0 && nota <= 10) || !quem.trim()) throw new Error('nota de 0 a 10 e quem comparou');
@@ -64,24 +61,34 @@ export function darNota(r: Receita, pasta: string, arquivo: string, nota: number
   writeFileSync(`${pasta}/notas.json`, JSON.stringify([...lerNotas(pasta), { arquivo, sha: s, quem, nota }], null, 1));
   console.log(nota >= NOTA_SEMELHANCA ? `${arquivo}: aprovado` : `${arquivo}: reprovado; a próxima tentativa guarda este e faz outro`);
 }
-/** Confere a vez e a verba; o arquivo reprovado muda de nome, nunca é apagado. */
-function liberarGasto(r: Receita, f: FichaPaga, pasta: string, arquivo: string, antes: string[], usd: number): void {
+/** Confere a vez e avisa se passar da meta; o arquivo reprovado muda de nome, nunca é apagado. */
+function liberarGasto(r: Receita, pasta: string, arquivo: string, antes: string[], usd: number): void {
   const de = verSituacao(pasta);
   exigirVez(arquivo, antes, de);
   const faltam = r.trechos.filter((t) => arquivo !== `cliente-${t.id}.mp4` && de(`cliente-${t.id}.mp4`) !== 'aprovado');
-  exigirFolga(gastoTotal(`${pasta}/gastos.jsonl`), usd, faltam.reduce((s, t) => s + custoTrecho(r, t.id), 0), f.verba);
+  const aviso = avisoMeta(gastoTotal(`${pasta}/gastos.jsonl`), usd, faltam.reduce((s, t) => s + custoTrecho(r, t.id), 0), r.tetoCliente);
+  if (aviso) console.log(aviso);
   if (!existsSync(`${pasta}/${arquivo}`)) return;
   let n = 1; const nome = () => `${pasta}/${arquivo.replace(/(\.\w+)$/, `-reprovado${n}$1`)}`;
   while (existsSync(nome())) n++;
   renameSync(`${pasta}/${arquivo}`, nome());
 }
 const anteriores = (r: Receita, id: string) => r.chaves.ordem.slice(0, r.chaves.ordem.indexOf(id));
-export async function fazerChave(r: Receita, pasta: string, id: string): Promise<void> {
-  const f = lerFicha(r, pasta), t = r.trechos.find((x) => x.id === id);
+export async function fazerChave(r: Receita, pasta: string, id: string, correcao = ''): Promise<void> {
+  const f = lerFicha(pasta), t = r.trechos.find((x) => x.id === id);
   if (!t) throw new Error(`trecho ${id} não existe`);
   if (!existsSync(`${pasta}/base-${id}.png`)) preparar(r, pasta);
-  liberarGasto(r, f, pasta, `chave-${id}.png`, anteriores(r, id).map((x) => `chave-${x}.png`), custoChave(r));
-  await lote({ livro: `${pasta}/gastos.jsonl`, teto: f.verba, video: [] }, [{ modelo: r.chaves.modelo, saida: `${pasta}/chave-${id}.png`, prompt: textoChave(r, f, t), refs: refsChave(r, t, f, pasta) }]);
+  liberarGasto(r, pasta, `chave-${id}.png`, anteriores(r, id).map((x) => `chave-${x}.png`), custoChave(r));
+  await lote({ livro: `${pasta}/gastos.jsonl`, teto: Infinity, video: [] }, [{ modelo: r.chaves.modelo, saida: `${pasta}/chave-${id}.png`, prompt: textoChave(r, f, t) + correcao, refs: refsChave(r, t, f, pasta) }]);
+}
+/** Que imagem é cada nome usado no texto que vai ao serviço. */
+const estadoTroca = (t: Trecho, ids: string[]) => ({ '@Video1': `o trecho ${t.id} inteiro do filme aprovado; mestre-${t.id} é o primeiro quadro dele`, '@Image1': ids[0]!, '@Element1': ids.slice(1).map((x) => (x.startsWith('chave-') ? `${x} (a mesma pessoa, vista de lado)` : x)).join(', ') });
+/** Como um trecho trocado passa ao seguinte no filme montado. */
+function passagem(r: Receita, i: number): string {
+  const t = r.trechos[i]!, n = r.trechos[i + 1];
+  if (!n) return 'último trecho trocado: depois dele o filme aprovado segue como está';
+  if (n.de < t.ate) return `o trecho ${n.id} continua o mesmo plano a partir do quadro ${n.de}; o que este tem depois disso é sobra e não entra no filme`;
+  return `entre este e o trecho ${n.id} o filme aprovado segue como está, sem rosto à vista`;
 }
 /** O que o revisor vê antes de pagar: as fotos, o começo e o fim de cada trecho do mestre e o texto que vai ao serviço. */
 export function pedidoTroca(r: Receita, f: Ficha, pasta: string, shaDe: (arq: string) => string): PedidoAuditoria {
@@ -91,20 +98,31 @@ export function pedidoTroca(r: Receita, f: Ficha, pasta: string, shaDe: (arq: st
   return {
     pedido: `Trocar só a pessoa no filme aprovado (${r.modelo}). O vídeo do mestre vai inteiro ao serviço; as fotos dizem quem entra.`,
     historia: 'O filme já está aprovado pelo dono: câmera, tempo, luz, lugar, traje e ação não mudam. Muda só quem é o herói.',
-    comum: 'Não se corrige aqui a cena do mestre. Confira se as fotos são da mesma pessoa e nítidas, se o texto descreve essa pessoa e se algo no texto pode mudar a cena. A foto não precisa parecer com o quadro do mestre: a troca é o pedido.',
-    pessoas: { cliente: `Adulto que autorizou o uso. Cabelo: ${f.cabelo}. Barba: ${f.barba}. Olhos: ${f.olhos}. Marcas: ${f.sinais}` },
+    comum: 'Cada trecho é uma edição de vídeo: o serviço recebe o trecho inteiro do filme aprovado (@Video1), e dele vêm ação, câmera, expressão, pálpebras, luz e cortes. Aqui você vê só o primeiro quadro desse trecho (mestre-…), que não é o que se envia sozinho. @Image1 e @Element1 dizem apenas como é a pessoa que entra; em cada plano, "Estado" diz que imagem é cada um. Ação com vários momentos não é defeito: ela já existe pronta no vídeo. Não se corrige aqui a cena do mestre. Confira se as fotos são da mesma pessoa e nítidas, se o texto descreve essa pessoa e se algo no texto pode mudar a cena. A foto não precisa parecer com o quadro do mestre: a troca é o pedido.',
+    pessoas: { cliente: `Adulto que autorizou o uso. Cabelo: ${f.cabelo}. Barba: ${f.barba}. Olhos: ${f.olhos}. Marcas: ${f.sinais}`, heroi_que_sai: 'Quem está no filme aprovado e vai ser trocado pelo cliente. Não precisa parecer com as fotos.' },
     alturaVideo: 1280,
-    quadros: [...fotos, ...chaves, ...r.trechos.map((t) => ({ id: `mestre-${t.id}`, arquivo: `${pasta}/mestre-${t.id}.png`, pedido: `Primeiro quadro do trecho ${t.id} do filme aprovado, com o herói que sai: ${t.oQue}`, pessoas: [] }))],
-    planos: r.trechos.map((t) => ({ id: t.id, segundos: (t.ate - t.de) / r.fps, acao: t.oQue, movimento: textoTroca(r, f, t), saida: 'Igual ao fim do trecho do mestre, com a pessoa nova', quadros: [`mestre-${t.id}`], rosto: rostoDoTrecho(t, f, pasta).map((a) => idDe.get(a)!), corte: 'os trechos não são vizinhos: entre um e outro o filme aprovado segue como está, sem rosto à vista' })),
+    quadros: [...fotos, ...chaves, ...r.trechos.map((t) => ({ id: `mestre-${t.id}`, arquivo: `${pasta}/mestre-${t.id}.png`, pedido: `Primeiro quadro do trecho ${t.id} do filme aprovado, ainda com o herói que sai. O trecho todo: ${t.oQue}`, pessoas: ['heroi_que_sai'], aprovado: true }))],
+    planos: r.trechos.map((t, i) => ({ id: t.id, segundos: (t.ate - t.de) / r.fps, acao: t.oQue, movimento: textoTroca(r, f, t), saida: 'Igual ao fim do trecho do mestre, com a pessoa nova', quadros: [`mestre-${t.id}`], rosto: rostoDoTrecho(t, f, pasta).map((a) => idDe.get(a)!), continuidade: estadoTroca(t, rostoDoTrecho(t, f, pasta).map((a) => idDe.get(a)!)), corte: passagem(r, i) })),
     anexos: r.trechos.map((t) => ({ arquivo: `${pasta}/mestre-${t.id}.mp4`, sha: shaDe(`${pasta}/mestre-${t.id}.mp4`), conferido: 'trecho do filme aprovado pelo dono, cortado pelo programa' })),
   };
 }
+/** Onde ficam o pedido ao auditor e o laudo dele. */
+export const lugarPedido = (r: Receita, pasta: string) => { const ids = r.trechos.map((t) => t.id).join('-'); return { pedido: `${pasta}/pedido-${ids}.json`, auditoria: `${pasta}/auditoria-${ids}` }; };
+export function fazerPedido(r: Receita, pasta: string): string {
+  const f = lerFicha(pasta); preparar(r, pasta);
+  const de = verSituacao(pasta), faltam = r.trechos.map((t) => `chave-${t.id}.png`).filter((a) => de(a) !== 'aprovado');
+  if (faltam.length) throw new Error(`faltam imagens-chave aprovadas: ${faltam.map((a) => `${a} (${de(a)})`).join(', ')}`);
+  for (const t of r.trechos) ff(['-i', `${pasta}/mestre-${t.id}.mp4`, '-frames:v', '1', `${pasta}/mestre-${t.id}.png`]);
+  const p = pedidoTroca(r, f, pasta, (a) => sha(readFileSync(a))), saida = lugarPedido(r, pasta).pedido;
+  conferirPedido(p); writeFileSync(saida, JSON.stringify(p, null, 1));
+  return saida;
+}
 export async function trocar(r: Receita, pasta: string, id: string): Promise<void> {
-  const f = lerFicha(r, pasta), t = r.trechos.find((x) => x.id === id);
+  const f = lerFicha(pasta), t = r.trechos.find((x) => x.id === id);
   if (!t) throw new Error(`trecho ${id} não existe`);
-  const prod = { livro: `${pasta}/gastos.jsonl`, teto: f.verba, video: r.trechos.map((x) => `cliente-${x.id}`), modelosVideo: [r.servico], auditoria: { pedido: `${pasta}/pedido-${r.trechos.map((x) => x.id).join('-')}.json`, laudo: `${pasta}/auditoria-${r.trechos.map((x) => x.id).join('-')}/laudo.json` } };
+  const prod = { livro: `${pasta}/gastos.jsonl`, teto: Infinity, video: r.trechos.map((x) => `cliente-${x.id}`), modelosVideo: [r.servico], auditoria: { pedido: lugarPedido(r, pasta).pedido, laudo: `${lugarPedido(r, pasta).auditoria}/laudo.json` } };
   exigirClipeAuditado(prod, [`${pasta}/chave-${id}.png`, ...rostoDoTrecho(t, f, pasta)], textoTroca(r, f, t));
-  liberarGasto(r, f, pasta, `cliente-${id}.mp4`, [...r.trechos.map((x) => `chave-${x.id}.png`), ...anteriores(r, id).map((x) => `cliente-${x}.mp4`)], custoTrecho(r, id));
+  liberarGasto(r, pasta, `cliente-${id}.mp4`, [...r.trechos.map((x) => `chave-${x.id}.png`), ...anteriores(r, id).map((x) => `cliente-${x}.mp4`)], custoTrecho(r, id));
   await gerar(prod, r.servico, `${pasta}/chave-${id}.png`, `${pasta}/cliente-${id}.mp4`, (t.ate - t.de) / r.fps, textoTroca(r, f, t), false, `${pasta}/mestre-${id}.mp4`, undefined, undefined, [], rostoDoTrecho(t, f, pasta));
 }
 export function montar(r: Receita, pasta: string, saida: string): void {
@@ -122,12 +140,17 @@ export function montar(r: Receita, pasta: string, saida: string): void {
   });
   ff(['-i', r.mestre, ...r.trechos.flatMap((t) => ['-i', `${pasta}/cliente-${t.id}.mp4`]), '-filter_complex', `[0:v]null[m0];${filtros.join(';')}`, '-map', `[m${r.trechos.length}]`, '-map', '0:a', '-c:v', 'libx264', '-crf', '14', '-pix_fmt', 'yuv420p', '-c:a', 'copy', '-movflags', '+faststart', saida]);
 }
+/** Quadros do filme do cliente que são os do filme aprovado, medidos um a um: o que não mudou não se julga de novo. */
+export const quadrosDoMestre = (r: Receita, arq: string): boolean[] => {
+  const l = LADO * 2, a = ALTO * 2, m = lerQuadros(r.mestre, r.fps, l, a), f = lerQuadros(arq, r.fps, l, a);
+  return f.map((q, i) => m.length === f.length && mesmoQuadro(m[i]!, q, l));
+};
 /** Trava da entrega de todo filme feito por receita. Vale junto com a revisão do filme (scripts/revisao-filme.ts). */
 export function conferirContraMestre(r: Receita, arq: string): string[] {
   exigirMestre(r);
   const m = lerQuadros(r.mestre, r.fps), f = lerQuadros(arq, r.fps), t = (k: number) => `${(k / r.fps).toFixed(1)} s (quadro ${k})`;
   if (f.length !== r.quadros) return [`o filme tem ${f.length} quadros; o modelo tem ${r.quadros}`];
-  return [...comparar(m, f, r, L).flatMap((j) => j.problemas.map((p) => `${t(j.de)}: ${p} (diferença ${j.diferenca.toFixed(1)}, ritmo ${j.ritmo.toFixed(2)})`)), ...saltosNovos(m, f, L).map((k) => `${t(k)}: algo muda de repente, e no modelo não`), ...engasgos(f).map((k) => `${t(k)}: quadro repetido no meio do movimento`)];
+  return [...comparar(m, f, r, LADO).flatMap((j) => j.problemas.map((p) => `${t(j.de)}: ${p} (diferença ${j.diferenca.toFixed(1)}, ritmo ${j.ritmo.toFixed(2)})`)), ...saltosNovos(m, f, LADO).map((k) => `${t(k)}: algo muda de repente, e no modelo não`), ...engasgos(f).map((k) => `${t(k)}: quadro repetido no meio do movimento`)];
 }
 
 /** O que o cliente recebe: Full HD para guardar e publicar, e uma cópia leve para mandar por mensagem. */
@@ -144,7 +167,7 @@ function exigirSemelhanca(r: Receita, filme: string, arq: string): void {
   if (p.length) throw new Error(`não é a pessoa das fotos: ${p.join('; ')}`);
 }
 export function entregar(r: Receita, filme: string, laudo: string, pasta: string): string[] {
-  if (!r.provada) throw new Error('receita ainda não provada: nada feito por ela vai a cliente');
+  if (!provaValida(r)) throw new Error('receita ainda não provada: nada feito por ela vai a cliente');
   exigirSemelhanca(r, filme, `${pasta}/semelhanca.json`);
   exigirRevisao(filme, laudo);
   const p = conferirContraMestre(r, filme);
@@ -158,19 +181,13 @@ if (import.meta.main) {
   const r = lerReceita(arq);
   if (cmd === 'plano') {
     const s = segundosTrocados(r);
-    console.log(`${r.modelo}: ${(r.quadros / r.fps).toFixed(1)} s; ${s} s trocam a pessoa, ${(r.quadros / r.fps - s).toFixed(1)} s e todo o som ficam. Por cliente: ${custoCliente(r).toFixed(2)} US$ se nada for refeito (${custoPessoa(r).toFixed(2)} de vídeo e ${(custoCliente(r) - custoPessoa(r)).toFixed(2)} de imagens); máximo ${r.tetoCliente.toFixed(2)}. ${r.provada ? 'Receita provada.' : 'RECEITA AINDA NÃO PROVADA: não vender.'}`);
+    console.log(`${r.modelo}: ${(r.quadros / r.fps).toFixed(1)} s; ${s} s trocam a pessoa, ${(r.quadros / r.fps - s).toFixed(1)} s e todo o som ficam. Por cliente: ${custoCliente(r).toFixed(2)} US$ se nada for refeito (${custoPessoa(r).toFixed(2)} de vídeo e ${(custoCliente(r) - custoPessoa(r)).toFixed(2)} de imagens); meta ${r.tetoCliente.toFixed(2)}. ${r.provada ? 'Receita provada.' : 'RECEITA AINDA NÃO PROVADA: não vender.'}`);
     for (const t of r.chaves.ordem.map((id) => r.trechos.find((q) => q.id === id)!)) console.log(`- ${t.id} (${custoTrecho(r, t.id).toFixed(2)} US$ a cada tentativa): quadros ${t.de} a ${t.ate - 1}: ${t.oQue}`);
   } else if (cmd === 'preparar' && x) preparar(r, x);
   else if (cmd === 'chave' && x && y) await fazerChave(r, x, y);
   else if (cmd === 'nota' && x && y && z && w) darNota(r, x, y, Number(z), w);
-  else if (cmd === 'pedido' && x) {
-    const f = lerFicha(r, x); preparar(r, x);
-    const de = verSituacao(x), faltam = r.trechos.map((t) => `chave-${t.id}.png`).filter((a) => de(a) !== 'aprovado');
-    if (faltam.length) throw new Error(`faltam imagens-chave aprovadas: ${faltam.map((a) => `${a} (${de(a)})`).join(', ')}`);
-    for (const t of r.trechos) ff(['-i', `${x}/mestre-${t.id}.mp4`, '-frames:v', '1', `${x}/mestre-${t.id}.png`]);
-    const p = pedidoTroca(r, f, x, (a) => sha(readFileSync(a))), saida = `${x}/pedido-${r.trechos.map((t) => t.id).join('-')}.json`;
-    conferirPedido(p); writeFileSync(saida, JSON.stringify(p, null, 1)); console.log(saida);
-  } else if (cmd === 'trocar' && x && y) await trocar(r, x, y);
+  else if (cmd === 'pedido' && x) console.log(fazerPedido(r, x));
+  else if (cmd === 'trocar' && x && y) await trocar(r, x, y);
   else if (cmd === 'montar' && x && y) montar(r, x, y);
   else if (cmd === 'entregar' && x && y && z) console.log(entregar(r, x, y, z).join('\n'));
   else if (cmd === 'conferir' && x) {

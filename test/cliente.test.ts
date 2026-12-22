@@ -1,0 +1,79 @@
+import assert from 'node:assert/strict';
+import { appendFileSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import test from 'node:test';
+import { fazerCliente, TENTATIVAS, type Passos } from '../scripts/cliente.ts';
+import { darNota, lerReceita } from '../scripts/receita.ts';
+import { sha } from '../src/auditor.ts';
+import { shaTexto } from '../src/receita.ts';
+
+const RECEITA = 'projetos/heroi-modelo/receita.json';
+const base = lerReceita(RECEITA);
+/** Passos de mentira: gravam arquivos como os de verdade e anotam a ordem. `ruim` diz quantas vezes cada peça é reprovada. */
+function mundo(ruim: Record<string, number> = {}, muda: Partial<Passos> = {}) {
+  const pasta = mkdtempSync(join(tmpdir(), 'cliente-')).replaceAll('\\', '/'), ordem: string[] = [], correcoes: string[] = [];
+  let n = 0;
+  const criar = (arquivo: string) => {
+    const nome = arquivo.replace(/\.\w+$/, '');
+    if (readdirSync(pasta).includes(arquivo)) renameSync(`${pasta}/${arquivo}`, `${pasta}/${nome}-reprovado${n}${arquivo.slice(nome.length)}`);
+    writeFileSync(`${pasta}/${arquivo}`, `${arquivo} ${n++}`); ordem.push(arquivo);
+  };
+  const passos: Passos = {
+    completarFicha: async () => [], auditarPedido: async () => { ordem.push('auditoria'); return []; },
+    fazerChave: async (_r, _p, id, c = '') => { correcoes.push(c); criar(`chave-${id}.png`); }, trocar: async (_r, _p, id) => criar(`cliente-${id}.mp4`),
+    julgarPeca: async (r, p, a) => {
+      const aprovado = (ruim[a] ?? 0) <= 0, d = { aprovado, nota: aprovado ? 8 : 4, motivos: aprovado ? [] : ['nose too wide'] };
+      ruim[a] = (ruim[a] ?? 0) - 1; darNota(r, p, a, d.nota, 'teste');
+      appendFileSync(`${p}/vereditos.jsonl`, `${JSON.stringify({ peca: a, sha: sha(readFileSync(`${p}/${a}`)), ...d })}\n`);
+      return d;
+    },
+    montar: (_r, _p, saida) => { ordem.push('montar'); writeFileSync(saida, 'filme'); }, conferirContraMestre: () => [],
+    julgarFilme: async () => { ordem.push('semelhanca'); return { aprovado: true, nota: 8, motivos: [] }; }, revisarFilme: async () => { ordem.push('revisao'); return []; },
+    entregar: () => { ordem.push('entregar'); return ['x.mp4']; }, ...muda,
+  };
+  return { pasta, ordem, correcoes, passos, fim: () => rmSync(pasta, { recursive: true }) };
+}
+
+test('do pedido ao filme: barato primeiro, auditoria antes do vídeo, e sem o sim do dono nada é entregue', async () => {
+  const m = mundo();
+  const x = await fazerCliente(RECEITA, m.pasta, m.passos);
+  assert.deepEqual(m.ordem, ['chave-b.png', 'chave-a1.png', 'chave-a2.png', 'auditoria', 'cliente-b.mp4', 'cliente-a1.mp4', 'cliente-a2.mp4', 'montar', 'semelhanca', 'revisao']);
+  assert.deepEqual(x.entregues, []);
+  m.ordem.length = 0;
+  await fazerCliente(RECEITA, m.pasta, m.passos);
+  assert.ok(!m.ordem.some((o) => /^(chave|cliente)-|montar/.test(o)), 'rodar de novo não paga outra vez');
+  m.fim();
+});
+test('com a receita provada o filme conferido é entregue sozinho', async () => {
+  const m = mundo(), arq = `${m.pasta}/receita.json`;
+  writeFileSync(arq, JSON.stringify({ ...base, provada: { texto: shaTexto(base), quem: 'dono', palavras: 'aprovado', quando: 'hoje' } }));
+  assert.deepEqual((await fazerCliente(arq, m.pasta, m.passos)).entregues, ['x.mp4']);
+  m.fim();
+});
+test('imagem reprovada é refeita com o motivo no texto', async () => {
+  const m = mundo({ 'chave-b.png': 1 });
+  await fazerCliente(RECEITA, m.pasta, m.passos);
+  assert.equal(m.correcoes[0], ''); assert.match(m.correcoes[1]!, /nose too wide/);
+  m.fim();
+});
+test('insistir tem fim: para e chama uma pessoa, sem pagar o passo seguinte', async () => {
+  const m = mundo({ 'cliente-b.mp4': 9 });
+  await assert.rejects(fazerCliente(RECEITA, m.pasta, m.passos), /cliente-b\.mp4: reprovado 2 vezes/);
+  assert.equal(m.ordem.filter((o) => o === 'cliente-b.mp4').length, TENTATIVAS.clipe);
+  assert.ok(!m.ordem.includes('cliente-a1.mp4'));
+  m.fim();
+});
+test('ficha, auditoria, comparação e revisão seguram o filme', async () => {
+  for (const [muda, etapa, proibido] of [
+    [{ completarFicha: async () => ['falta perfil'] }, /ficha: falta perfil/, 'chave-b.png'],
+    [{ auditarPedido: async () => ['[grave] x'] }, /auditoria do pedido/, 'cliente-b.mp4'],
+    [{ conferirContraMestre: () => ['voo mudou'] }, /comparação com o modelo/, 'semelhanca'],
+    [{ revisarFilme: async () => ['pedra no ar'] }, /filme pronto: pedra no ar/, 'entregar'],
+  ] as [Partial<Passos>, RegExp, string][]) {
+    const m = mundo({}, muda);
+    await assert.rejects(fazerCliente(RECEITA, m.pasta, m.passos), etapa);
+    assert.ok(!m.ordem.includes(proibido), proibido);
+    m.fim();
+  }
+});

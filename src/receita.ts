@@ -1,18 +1,31 @@
 // Receita de um modelo aprovado: o filme do dono é o mestre, e cada cliente troca só a pessoa. O que não mostra rosto não é gerado de novo.
 // O cliente não opina nem pede mudança: por isso nada sai sem passar por exigirIgualAoMestre, além da revisão do filme.
+import { createHash } from 'node:crypto';
 export interface Trecho { id: string; /** Quadros do mestre, `ate` fora. */ de: number; ate: number; /** Quadros de fusão com o mestre nas pontas, onde não há rosto. */ entra: number; sai: number; oQue: string; /** O que existe neste trecho e não pode mudar, em inglês. Citar o que não está nele faz o serviço inventar. */ mantem: string;
   /** Quantos quadros do clipe entram; o resto volta ao mestre, onde já não há rosto. */ usa?: number;
   /** Quadro do trecho a partir do qual a montagem casa o tempo com o mestre (arranque rápido, em que 2 quadros de atraso aparecem). */ acerto?: number;
   /** Cortes do mestre dentro do trecho (quadro em que o plano novo começa). O clipe costuma atrasá-los 2 a 4 quadros; a montagem casa. */ cortes?: number[];
-  /** Quadro do mestre em que se faz a imagem-chave: a pessoa já no traje, em `<pasta>/chave-<id>.png`. Sem ela o serviço não acerta o rosto. */ chave: { quadro: number; /** O que a imagem mostra, em inglês. */ vista: string; /** De que lado se vê o rosto: diz qual foto manda. */ lado: 'frente' | 'perfil'; /** Outro trecho cuja chave também vai como referência (o perfil, quando a câmera passa de lado). */ apoio?: string } }
+  /** Quadro do mestre em que se faz a imagem-chave: a pessoa já no traje, em `<pasta>/chave-<id>.png`. Sem ela o serviço não acerta o rosto. */ chave: { quadro: number; /** O que a imagem mostra, em inglês. */ vista: string; /** De que lado se vê o rosto: diz qual foto manda. */ lado: 'frente' | 'perfil'; /** Outro trecho cuja chave também vai como referência (o perfil, quando a câmera passa de lado). */ apoio?: string };
+  /** Quadros do filme em que o rosto aparece: é neles que o juiz compara com as fotos. */ olhar?: number[] }
 export interface Receita {
   modelo: string; aprovado: string; mestre: string; sha: string; fps: number; quadros: number; largura: number; altura: number; servico: string;
-  /** Só vira true depois de um filme inteiro feito por ela passar nas travas e o dono aprovar. */
-  provada: boolean;
-  /** O máximo que um cliente pode custar, em US$, com imagens e tentativas. */ tetoCliente: number;
+  /** Só deixa de ser false depois de um filme inteiro feito por ela passar nas travas e o dono aprovar. */
+  provada: false | Prova;
+  /** Meta de custo por cliente, em US$, com imagens e tentativas. Passar dela avisa, nunca para o filme no meio. */ tetoCliente: number;
   /** Imagens-chave: serviço, texto e a ordem em que imagens e clipes são feitos e conferidos (o barato primeiro). */ chaves: { modelo: string; prompt: string; ordem: string[] };
   trechos: Trecho[]; emendas: number[]; limites: Limites; prompt: string;
+  /** Onde ficam os machucados da história, em inglês, para o juiz. */ feridas?: string;
 }
+/** O sim do dono a um filme inteiro feito por esta receita. Vale só para o texto que ele aprovou: mudou o texto, a receita volta a ser não provada. */
+export interface Prova { /** `shaTexto` da receita no dia. */ texto: string; quem: string; /** O que a pessoa disse. */ palavras: string; quando: string }
+/** Impressão digital de tudo na receita que muda o que o serviço faz. */
+export const shaTexto = (r: Receita) => createHash('sha256').update(JSON.stringify([r.sha, r.servico, r.prompt, r.chaves, r.trechos, r.emendas, r.feridas ?? ''])).digest('hex');
+export const provaValida = (r: Receita): Prova | null => (r.provada && r.provada.texto === shaTexto(r) && r.provada.quem?.trim() && r.provada.palavras?.trim() ? r.provada : null);
+/** O texto fixo é julgado uma vez, com a receita. Com ela provada, o que o revisor acha no roteiro dos trechos já foi aceito pelo dono; imagens, leitura e ficha do cliente continuam segurando. */
+export const aceitosNaReceita = (r: Receita, achados: { id: string; porta: string; alvo: string }[]): { achado: string; quem: string; motivo: string }[] => {
+  const p = provaValida(r);
+  return p ? achados.filter((a) => a.porta === 'roteiro' && r.trechos.some((t) => t.id === a.alvo)).map((a) => ({ achado: a.id, quem: p.quem, motivo: `texto fixo da receita, aprovado em ${p.quando}: "${p.palavras}"` })) : [];
+};
 export interface Limites { /** Diferença média (0 a 255) por segundo onde nada foi trocado. */ fixo: number; /** O mesmo onde a pessoa foi trocada. */ troca: number; ritmoMin: number; ritmoMax: number }
 export interface Ficha { adulto: boolean; autorizacao: string; fotos: string[]; cabelo: string; barba: string; olhos: string; sinais: string; /** Formato de nariz, testa, maxilar, bochechas e pescoço. */ rosto: string }
 
@@ -31,6 +44,7 @@ export function conferirReceita(r: Receita): Receita {
   if (!r.trechos.length) throw new Error('receita sem trechos');
   if ([...r.chaves.ordem].sort().join() !== r.trechos.map((t) => t.id).sort().join()) throw new Error('chaves.ordem precisa ter cada trecho uma vez');
   for (const t of r.trechos) if (t.cortes?.some((c, i) => c <= (t.cortes![i - 1] ?? 0) || c >= (t.usa ?? t.ate - t.de))) throw new Error(`trecho ${t.id}: cortes fora de ordem ou do trecho`);
+  for (const t of r.trechos) if (t.olhar?.some((q) => q < t.de || q >= fimUsado(t))) throw new Error(`trecho ${t.id}: olhar fora do que entra no filme`);
   return r;
 }
 /** Barra o pedido incompleto antes de gastar. */
@@ -78,9 +92,10 @@ export function exigirVez(arquivo: string, antes: string[], de: (arquivo: string
   if (de(arquivo) === 'aprovado') throw new Error(`${arquivo} já está aprovado; não se paga de novo`);
   if (de(arquivo) === 'sem nota') throw new Error(`${arquivo} já existe e espera a nota`);
 }
-/** Recusa o gasto que não deixaria dinheiro para os clipes que ainda faltam: filme pela metade é prejuízo inteiro. */
-export function exigirFolga(gasto: number, usd: number, reservaClipes: number, verba: number): void {
-  if (gasto + usd + reservaClipes > verba + 1e-9) throw new Error(`recusado: já gasto ${gasto.toFixed(2)} + agora ${usd.toFixed(2)} + clipes que faltam ${reservaClipes.toFixed(2)} passa de ${verba.toFixed(2)} US$`);
+/** Aviso quando o cliente vai sair mais caro que a meta. Não recusa: parar no meio joga fora tudo o que já foi pago. */
+export function avisoMeta(gasto: number, usd: number, reservaClipes: number, meta: number): string | null {
+  const total = gasto + usd + reservaClipes;
+  return total > meta + 1e-9 ? `aviso: este cliente deve sair por ${total.toFixed(2)} US$, acima da meta de ${meta.toFixed(2)} (já gasto ${gasto.toFixed(2)}, agora ${usd.toFixed(2)}, clipes que faltam ${reservaClipes.toFixed(2)})` : null;
 }
 /** Imagens que vão com o pedido da imagem-chave: o quadro do mestre, a foto que manda, a outra e a primeira chave aprovada. */
 export const refsChave = (r: Receita, t: Trecho, f: Ficha, pasta: string) => {
@@ -190,4 +205,16 @@ export function saltosNovos(mestre: Quadro[], filme: Quadro[], larg: number): nu
 export function engasgos(filme: Quadro[]): number[] {
   const p = filme.slice(1).map((x, i) => dist(filme[i]!, x));
   return p.flatMap((v, k) => (k > 0 && k + 1 < p.length && Math.min(p[k - 1]!, p[k + 1]!) > 1.2 && v < 0.55 * Math.min(p[k - 1]!, p[k + 1]!) ? [k + 1] : []));
+}
+/** Dois quadros em tons de cinza são o mesmo, fora o ruído de gravar de novo? Olha a média e o pior pedaço de 20 por 20: mudança pequena num canto também conta. */
+export function mesmoQuadro(a: Uint8Array, b: Uint8Array, largura: number, media = 0.6, pedaco = 1): boolean {
+  const alto = a.length / largura, somas = new Map<number, [number, number]>();
+  if (a.length !== b.length) return false;
+  let total = 0;
+  for (let i = 0; i < a.length; i++) {
+    const d = Math.abs(a[i]! - b[i]!), k = Math.floor(Math.floor(i / largura) / 20) * alto + Math.floor((i % largura) / 20), s = somas.get(k);
+    total += d;
+    if (s) { s[0] += d; s[1]++; } else somas.set(k, [d, 1]);
+  }
+  return total / a.length < media && [...somas.values()].every(([d, n]) => d / n < pedaco);
 }

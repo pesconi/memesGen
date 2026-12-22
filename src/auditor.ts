@@ -24,6 +24,8 @@ export interface Quadro {
   caixas?: number[][];
   /** Todos de costas: a cabeça é coberta, mas não há rosto a reconhecer nem a medir. */
   costas?: boolean;
+  /** Quadro de filme já aprovado, só para situar: o tamanho do rosto nele não se mede. */
+  aprovado?: boolean;
 }
 export const RITMOS = ['camera', 'ar', 'corpo', 'soltos'] as const;
 /** Velocidade e direção da câmera; vento, poeira, capa e cabelo; respiração e gesto; pedras, brasas e outras coisas soltas. */
@@ -140,7 +142,7 @@ export const ROSTO_PERDIDO = 170;
 export function medir(p: PedidoAuditoria, medidas: Medida[]): Achado[] {
   return medidas.flatMap((m): Achado[] => {
     const q = p.quadros.find((x) => x.id === m.quadro)!, parado = p.planos.filter((x) => x.quadros.includes(q.id)).every((x) => x.parado);
-    if (q.costas) return [];
+    if (q.costas || q.aprovado) return [];
     // Caixa a mais é engano do detector: valem as maiores, uma por pessoa
     const menor = m.caixas.map((c) => Math.round(c[3]! * p.alturaVideo / m.alturaImagem)).sort((a, b) => b - a).slice(0, q.pessoas.length).at(-1);
     if (menor === undefined || menor >= ROSTO_MINIMO) return [];
@@ -177,6 +179,8 @@ export function lerRitmo(p: PedidoAuditoria): Achado[] {
 
 /** Quem conduz pode aceitar um defeito médio, por escrito; um grave, não. */
 export const CONDUTOR = 'maestro';
+/** O auditor automático também só aceita apontamento médio, e com segunda opinião. */
+export const AUTOMATICO = 'auditor';
 /** Um defeito grave só sai por imagem ou texto novo (nova auditoria) ou porque uma pessoa, com nome e motivo, disse que é engano. */
 export interface Baixa { achado: string; quem: string; motivo: string }
 export interface AchadoNumerado extends Achado { id: string; vezes: number; baixa?: Baixa }
@@ -196,7 +200,7 @@ export function darBaixas<T extends { id: string; gravidade: Gravidade; baixa?: 
     const a = achados.find((x) => x.id === b.achado);
     if (!a) throw new Error(`baixa de achado que não existe: ${b.achado}`);
     if (!texto(b.quem) || !texto(b.motivo)) throw new Error(`baixa de ${b.achado} sem quem ou motivo`);
-    if (a.gravidade === 'grave' && b.quem.trim().toLowerCase() === CONDUTOR) throw new Error(`${b.achado} é grave: só uma pessoa pode aceitar`);
+    if (a.gravidade === 'grave' && [CONDUTOR, AUTOMATICO].includes(b.quem.trim().toLowerCase())) throw new Error(`${b.achado} é grave: só uma pessoa pode aceitar`);
     a.baixa = b;
   }
 }

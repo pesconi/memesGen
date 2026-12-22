@@ -21,7 +21,7 @@ interface Coberto { ok: boolean; motivo: string | null; aviso: string | null; al
 function cobrir(p: PedidoAuditoria, dir: string): Medida[] {
   if (!p.quadros.length) return []; // cena por referências: não há quadro a cobrir
   const lista = join(dir, 'lista-rostos.json');
-  gravar(lista, p.quadros.map((q) => ({ entrada: q.arquivo, saida: join(dir, 'cobertos', `${q.id}.jpg`), pessoas: q.pessoas.length, ficticias: q.ficticias ?? 0, ...(q.caixas ? { caixas: q.caixas } : {}) })));
+  gravar(lista, p.quadros.map((q) => ({ entrada: q.arquivo, saida: join(dir, 'cobertos', `${q.id}.jpg`), pessoas: q.aprovado ? 0 : q.pessoas.length, ficticias: q.ficticias ?? 0, ...(q.caixas ? { caixas: q.caixas } : {}) })));
   const linhas = execFileSync('powershell', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', 'scripts/cobrir-rostos.ps1', '-Lista', lista], { encoding: 'utf8' }).trim().split(/\r?\n/).map((l) => JSON.parse(l) as Coberto);
   if (linhas.length !== p.quadros.length) throw new Error('o programa que cobre rostos não respondeu por todos os quadros');
   const de = (i: number) => p.quadros[i]!.id, ruins = linhas.flatMap((l, i) => (l.ok ? [] : [`${de(i)}: ${l.motivo}`]));

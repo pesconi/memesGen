@@ -21,7 +21,7 @@
   },
   "trechos": [
     {
-      "id": "a1",
+      "id": "a1", "olhar": [60, 80, 95],
       "de": 0,
       "ate": 120,
       "entra": 0,
@@ -39,7 +39,7 @@
       ]
     },
     {
-      "id": "a2",
+      "id": "a2", "olhar": [265, 280, 300, 320, 335, 400],
       "de": 100,
       "ate": 460,
       "entra": 0,
@@ -54,7 +54,7 @@
       }
     },
     {
-      "id": "b",
+      "id": "b", "olhar": [600, 640, 655, 670],
       "de": 566,
       "ate": 686,
       "entra": 5,
@@ -84,5 +84,6 @@
     "ritmoMin": 0.65,
     "ritmoMax": 1.5
   },
-  "prompt": "Edit @Video1. The man in @Video1 becomes another man: the man of @Element1, exactly as he looks in @Image1. @Image1 is {vista}, already correct: same face, same hair, same beard, same eyes, same marks. Replace his whole head in every frame with that head: the width of his face, his nose, eyebrows, eyelids, lips, ears and hairline come from @Element1, from the first frame to the last, in front view, in side view and from behind. Hair: {cabelo}. Beard: {barba}. Eyes: {olhos} irises with a clear catchlight, both looking at the same point. His own skin: {sinais}. Wounds: one short thin cut on the outer side of his left cheekbone, close to the sideburn, and one tiny scratch above his right eyebrow, fixed on the skin at the same place in every frame, on clean skin. Keep as in @Video1: {mantem}."
+  "prompt": "Edit @Video1. The man in @Video1 becomes another man: the man of @Element1, exactly as he looks in @Image1. @Image1 is {vista}, already correct: same face, same hair, same beard, same eyes, same marks. Replace his whole head in every frame with that head: the width of his face, his nose, eyebrows, eyelids, lips, ears and hairline come from @Element1, from the first frame to the last, in front view, in side view and from behind. Hair: {cabelo}. Beard: {barba}. Eyes: {olhos} irises with a clear catchlight, both looking at the same point. His own skin: {sinais}. Wounds: one short thin cut on the outer side of his left cheekbone, close to the sideburn, and one tiny scratch above his right eyebrow, fixed on the skin at the same place in every frame, on clean skin. Keep as in @Video1: {mantem}.",
+  "feridas": "one short thin cut on the outer side of his left cheekbone, close to the sideburn, and one tiny scratch above his right eyebrow"
 }

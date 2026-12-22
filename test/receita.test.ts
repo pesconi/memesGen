@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { acharCortes, comparar, conferirFicha, conferirReceita, engasgos, escolherQuadros, exigirFolga, exigirVez, problemasSemelhanca, refsChave, rostoDoTrecho, saltosNovos, situacao, textoChave, textoTroca, type Ficha, type Receita } from '../src/receita.ts';
+import { acharCortes, avisoMeta, comparar, conferirFicha, conferirReceita, engasgos, escolherQuadros, exigirVez, problemasSemelhanca, refsChave, rostoDoTrecho, saltosNovos, situacao, textoChave, textoTroca, type Ficha, type Receita } from '../src/receita.ts';
 import { custoCliente, custoPessoa, entregar, lerReceita, pedidoTroca } from '../scripts/receita.ts';
 import { MODELOS } from '../scripts/video-pago.ts';
 
@@ -83,15 +83,15 @@ test('a primeira tentativa de um cliente cabe no teto', () => {
   assert.ok(custoCliente(r) <= r.tetoCliente, String(custoCliente(r)));
   assert.throws(() => conferirReceita({ ...r, chaves: { ...r.chaves, ordem: ['b', 'a1'] } }));
 });
-test('só paga o próximo depois da nota, e guarda dinheiro para o filme inteiro', () => {
+test('só paga o próximo depois da nota, e passar da meta avisa sem parar', () => {
   const notas = [{ arquivo: 'c', sha: '1', quem: 'x', nota: 8 }, { arquivo: 'd', sha: '1', quem: 'x', nota: 5 }];
   assert.deepEqual([situacao(notas, 'c', '1'), situacao(notas, 'd', '1'), situacao(notas, 'c', '2'), situacao(notas, 'z', undefined)], ['aprovado', 'reprovado', 'sem nota', 'falta']);
   const de = (a: string) => situacao(notas, a, a === 'novo' ? undefined : '1');
   exigirVez('novo', ['c'], de); exigirVez('d', ['c'], de); // reprovado pode ser refeito
   assert.throws(() => exigirVez('novo', ['c', 'd'], de), /d está reprovado/);
   assert.throws(() => exigirVez('c', [], de), /já está aprovado/);
-  exigirFolga(0.3, 0.94, 3.76, 5);
-  assert.throws(() => exigirFolga(0.4, 0.94, 3.76, 5), /recusado/);
+  assert.equal(avisoMeta(0.3, 0.94, 3.76, 5), null);
+  assert.match(avisoMeta(0.4, 0.94, 3.76, 5)!, /5\.10 US\$, acima da meta/);
 });
 test('imagem-chave: a foto do mesmo lado manda, e a primeira aprovada guia as outras', () => {
   const f: Ficha = { adulto: true, autorizacao: 'a1', fotos: ['frente', 'perfil'], cabelo: 'c', barba: 'b', olhos: 'green', sinais: 's', rosto: 'wide jaw' };
