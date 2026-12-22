@@ -176,6 +176,7 @@ O dono quer que o próximo cliente saia certo na primeira versão, sem pedir opi
 - **Imagem de fim só com o que o vídeo guia também tem.** A das pedras trazia umas doze que o mestre não tinha; o serviço as fez brotar no ar. Toda pedra tem de ser vista saindo do chão: conferir quadro a quadro de onde vem cada uma.
 - **Conserto sem custo:** onde não há rosto, a parte de baixo da imagem pode vir do mestre alinhado, com emenda suave.
 - **Mistura longa entre clipes desalinhados dobra a capa e os braços.** Alinhar tamanho, posição e tempo dos dois e trocar em 3 quadros, com o rosto fora do quadro; o atraso se recupera dentro da troca, senão aparece um salto.
+- **A troca pode apagar um objeto que cruza a imagem em um só quadro.** Uma pedra que caía pelo topo passou a surgir no meio do ar. Comparar com o mestre, quadro a quadro, a entrada e a saída de cada pedra; o quadro que falta vem do mestre. As travas de emenda e de ritmo não pegam isto nem imagem dobrada: só o olho.
 - **O clipe trocado atrasa os cortes** (2 e 4 quadros): achar os cortes no clipe antes de montar e escolher os quadros por eles, nunca no meio de um movimento.
 
 **Entrega ao cliente** (`receita.ts entregar`, que só roda com a receita provada, a revisão liberada e o filme igual ao mestre): `filme-full-hd.mp4` (1080 x 1920, para guardar e publicar) e `filme-para-mensagem.mp4` (720 x 1280, leve). Os trechos do cliente nascem em 720p e são ampliados, como na versão aprovada; em 1080p de origem custariam 7,05 US$ em vez de 4,70.
