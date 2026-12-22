@@ -10,10 +10,12 @@
 //   node scripts/receita.ts conferir <receita.json> <filme.mp4>                    contra o mestre, quadro a quadro; sai com 2 se não puder ser entregue
 //   node scripts/receita.ts entregar <receita.json> <filme.mp4> <laudo.json> <pasta>   as cópias do cliente; só depois de todas as travas; exige <pasta>/semelhanca.json
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { conferirPedido, sha, type PedidoAuditoria } from '../src/auditor.ts';
 import { exigirRevisao } from '../src/revisao-filme.ts';
 import { avisoMeta, ClipeSemEncaixe, comparar, conferirFicha, conferirReceita, corteSeparado, engasgos, escolherQuadros, exigirLimite, exigirVez, mesmoQuadro, NOTA_SEMELHANCA, problemasSemelhanca, provaValida, pedidosChave, rostoDoTrecho, saltosNovos, segundosTrocados, situacao, textoChave, textoTroca, type Ficha, type Nota, type Receita, type Semelhanca, type Trecho } from '../src/receita.ts';
+import { apagarBrilho, CHUTES, encaixar, julgarEntrada, quadrosDoEncaixe, registrar, type Imagem } from '../src/encaixe.ts';
 import { CENA } from '../src/juiz.ts';
 import { IMAGENS, MODELOS, custoEstimado, exigirClipeAuditado, gastoTotal, gerar, ladoMenorPng, lote } from './video-pago.ts';
 
@@ -149,20 +151,64 @@ export async function trocar(r: Receita, pasta: string, id: string, correcao = '
   liberarGasto(r, pasta, `cliente-${id}.mp4`, [...r.trechos.map((x) => `chave-${x.id}.png`), ...anteriores(r, id).map((x) => `cliente-${x}.mp4`)], custoTrecho(r, id));
   await gerar(prod, r.servico, `${pasta}/chave-${id}.png`, `${pasta}/cliente-${id}.mp4`, (t.ate - t.de) / r.fps, texto, false, `${pasta}/mestre-${id}.mp4`, undefined, undefined, [], rostoDoTrecho(t, f, pasta));
 }
+const CL = 720, CA = 1280;
+/** Quadros `de` a `ate` (fora) em cor, no tamanho do clipe. Sem passar por RGB: o clipe traz etiqueta de cor e o mestre não, e a conversão mudaria um deles. */
+function lerCor(arq: string, fps: number, de: number, ate: number): Imagem[] {
+  const b = ff(['-i', arq, '-vf', `fps=${fps},trim=start_frame=${de}:end_frame=${ate},setpts=PTS-STARTPTS,scale=${CL}:${CA}:flags=lanczos,format=yuv444p`, '-f', 'rawvideo', '-']), n = CL * CA;
+  if (b.length !== (ate - de) * 3 * n) throw new Error(`${arq}: não tem os quadros ${de} a ${ate - 1}`);
+  return Array.from({ length: ate - de }, (_, i) => { const p = (k: number) => Float32Array.from(b.subarray((i * 3 + k) * n, (i * 3 + k + 1) * n)); return { l: CL, a: CA, y: p(0), u: p(1), v: p(2) }; });
+}
+/** Quadros calculados pela montagem, a pôr no filme a partir de `de`. */
+interface Remendo { de: number; quadros: Imagem[] }
+/** Só mede e corrige o que a receita manda medir. Devolve também os quadros do clipe que entram depois do remendo. */
+function remendar(r: Receita, t: Trecho, arq: string, q: number[]): { remendos: Remendo[]; inicio: number; q: number[]; entra: number } {
+  const remendos: Remendo[] = [], n = t.usa ?? t.ate - t.de;
+  let inicio = 0, entra = t.entra;
+  if (t.brilho) {
+    const b = apagarBrilho(lerCor(arq, r.fps, t.brilho[0] - t.de, t.brilho[1] - t.de));
+    if (b) { remendos.push({ de: t.brilho[0] + b.de, quadros: b.quadros }); console.log(`trecho ${t.id}: o clarão some de uma vez no quadro ${t.brilho[0] + b.de}; passa a apagar aos poucos`); }
+  }
+  if (t.encaixe) {
+    const e = t.encaixe, total = e.suave + e.funde, clipe = lerCor(arq, r.fps, 0, total), fim = Math.max(e.quadro + e.funde + 1, e.frente?.ate ?? 0), m = lerCor(r.mestre, r.fps, t.de, fim), mestre = (f: number) => m[f - t.de]!;
+    const a = registrar(mestre(t.de), clipe[0]!, e.caixa, CHUTES), medida = `escala ${a.s.toFixed(3)}, lado ${a.dx.toFixed(0)}, altura ${a.dy.toFixed(0)}, erro ${a.erro.toFixed(2)}`, o = julgarEntrada(a);
+    console.log(`trecho ${t.id}: entrada ${o} (${medida})`);
+    if (o === 'recusar') throw new ClipeSemEncaixe(`trecho ${t.id}: na entrada, a pessoa está em outro lugar ou tamanho, ou há na tela coisas que o modelo não tem (${medida})`);
+    if (o === 'encaixar') {
+      const folha = e.frente ? ff(['-i', e.frente.recorte, '-f', 'rawvideo', '-pix_fmt', 'gray', '-']) : null, l = CL / 2, h = CA / 2;
+      const recorte = (f: number) => { const k = f - e.quadro, x0 = (k % 6) * l, y0 = Math.floor(k / 6) * h, p = new Float32Array(l * h); for (let y = 0; y < h; y++) for (let x = 0; x < l; x++) p[y * l + x] = folha![(y0 + y) * 6 * l + x0 + x]! / 255; return p; };
+      remendos.push({ de: e.quadro, quadros: encaixar(e, clipe, mestre, recorte).quadros });
+      inicio = e.quadro + total - t.de; entra = 0;
+      q = quadrosDoEncaixe(e, t.de, q.length ? q : Array.from({ length: n }, (_, k) => k)).slice(inicio) as number[];
+    }
+  }
+  return { remendos, inicio, q, entra };
+}
 export function montar(r: Receita, pasta: string, saida: string): void {
   exigirMestre(r);
-  const mestre = r.trechos.some((t) => t.acerto !== undefined) ? lerQuadros(r.mestre, r.fps) : [];
-  const filtros = r.trechos.map((t, i) => {
-    const n = t.usa ?? t.ate - t.de, f = r.fps;
-    const q = t.acerto === undefined && !t.cortes ? [] : escolherQuadros(t, mestre, lerQuadros(`${pasta}/cliente-${t.id}.mp4`, f));
-    const blocos: [number, number][] = [];
-    for (const k of q) if (blocos.length && blocos.at(-1)![1] === k - 1) blocos.at(-1)![1] = k; else blocos.push([k, k]);
-    if (q.length) console.log(`trecho ${t.id}: entram os quadros ${blocos.map(([a, b]) => (a === b ? a : `${a}-${b}`)).join(', ')} do clipe`);
-    const escolha = q.length ? `,select='${blocos.map(([a, b]) => `between(n\,${a}\,${b})`).join('+')}',setpts=N/${f}/TB` : '';
-    const fusao = `${t.entra ? `,fade=t=in:s=0:n=${t.entra}:alpha=1` : ''}${t.sai ? `,fade=t=out:s=${n - t.sai}:n=${t.sai}:alpha=1` : ''}`;
-    return `[${i + 1}:v]fps=${f}${escolha},trim=end_frame=${n},scale=${r.largura}:${r.altura}:flags=lanczos,format=yuva420p${fusao},setpts=PTS-STARTPTS+${t.de}/${f}/TB[t${i}];[m${i}][t${i}]overlay=eof_action=pass:format=yuv420[m${i + 1}]`;
-  });
-  ff(['-i', r.mestre, ...r.trechos.flatMap((t) => ['-i', `${pasta}/cliente-${t.id}.mp4`]), '-filter_complex', `[0:v]null[m0];${filtros.join(';')}`, '-map', `[m${r.trechos.length}]`, '-map', '0:a', '-c:v', 'libx264', '-crf', '14', '-pix_fmt', 'yuv420p', '-c:a', 'copy', '-movflags', '+faststart', saida]);
+  const f = r.fps, mestre = r.trechos.some((t) => t.acerto !== undefined) ? lerQuadros(r.mestre, f) : [], filtros: string[] = [], entradas: string[] = [], temp = mkdtempSync(`${tmpdir()}/montar-`);
+  let camadas = 0;
+  const camada = (entrada: string[], filtro: string, de: number) => {
+    const i = ++camadas;
+    entradas.push(...entrada);
+    filtros.push(`[${i}:v]${filtro},setpts=PTS-STARTPTS+${de}/${f}/TB[t${i}];[m${i - 1}][t${i}]overlay=eof_action=pass:format=yuv420[m${i}]`);
+  };
+  try {
+    for (const t of r.trechos) {
+      const n = t.usa ?? t.ate - t.de, arq = `${pasta}/cliente-${t.id}.mp4`, x = remendar(r, t, arq, t.acerto === undefined && !t.cortes ? [] : escolherQuadros(t, mestre, lerQuadros(arq, f))), resta = n - x.inicio;
+      const blocos: [number, number][] = [];
+      for (const k of x.q) if (blocos.length && blocos.at(-1)![1] === k - 1) blocos.at(-1)![1] = k; else blocos.push([k, k]);
+      if (x.q.length) console.log(`trecho ${t.id}: entram os quadros ${blocos.map(([a, b]) => (a === b ? a : `${a}-${b}`)).join(', ')} do clipe${x.inicio ? `, a partir do ${t.de + x.inicio} do filme` : ''}`);
+      const escolha = x.q.length ? `,select='${blocos.map(([a, b]) => `between(n\,${a}\,${b})`).join('+')}',setpts=N/${f}/TB` : '';
+      const fusao = `${x.entra ? `,fade=t=in:s=0:n=${x.entra}:alpha=1` : ''}${t.sai ? `,fade=t=out:s=${resta - t.sai}:n=${t.sai}:alpha=1` : ''}`, tamanho = `scale=${r.largura}:${r.altura}:flags=lanczos,format=yuva420p`;
+      camada(['-i', arq], `fps=${f}${escolha},trim=end_frame=${resta},${tamanho}${fusao}`, t.de + x.inicio);
+      for (const p of x.remendos) {
+        const bruto = `${temp}/${camadas}.yuv`;
+        writeFileSync(bruto, Buffer.concat(p.quadros.flatMap((o) => [o.y, o.u, o.v].map((c) => Buffer.from(Uint8ClampedArray.from(c).buffer)))));
+        camada(['-f', 'rawvideo', '-pix_fmt', 'yuv444p', '-s', `${CL}x${CA}`, '-r', String(f), '-i', bruto], tamanho, p.de);
+      }
+    }
+    ff(['-i', r.mestre, ...entradas, '-filter_complex', `[0:v]null[m0];${filtros.join(';')}`, '-map', `[m${camadas}]`, '-map', '0:a', '-c:v', 'libx264', '-crf', '14', '-pix_fmt', 'yuv420p', '-c:a', 'copy', '-movflags', '+faststart', saida]);
+  } finally { rmSync(temp, { recursive: true, force: true }); }
 }
 /** Quadros do filme do cliente que são os do filme aprovado, medidos um a um: o que não mudou não se julga de novo. */
 export const quadrosDoMestre = (r: Receita, arq: string): boolean[] => {

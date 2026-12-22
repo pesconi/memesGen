@@ -43,6 +43,7 @@
     {
       "id": "a2", "olhar": [265, 280, 300, 320, 335, 400], "roupa": [110, 130, 170, 210, 300, 400],
       "de": 100,
+      "brilho": [190, 206],
       "ate": 460,
       "entra": 0,
       "sai": 18,
@@ -65,6 +66,10 @@
       "mantem": "the camera move up to his face and its speed, his eyelids exactly as in @Video1 in every frame, closed until the moment his eyes open there (@Image1 shows his looks, not the timing of his eyes), his firm stare, the launch at the end, the wind in the cape, the dust, the light and the cliff",
       "usa": 117,
       "acerto": 109,
+      "encaixe": {
+        "quadro": 568, "suave": 42, "funde": 4, "referencia": 566, "caixa": [150, 580, 120, 900], "pula": [666, 670],
+        "frente": { "recorte": "projetos/heroi-modelo/frente.png", "ate": 590, "desliza": 577, "dx": 26, "dy": 0.85 }
+      },
       "chave": {
         "quadro": 664,
         "vista": "the front close-up near the end of @Video1",

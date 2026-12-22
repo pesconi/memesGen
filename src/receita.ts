@@ -1,11 +1,14 @@
 // Receita de um modelo aprovado: o filme do dono é o mestre, e cada cliente troca só a pessoa. O que não mostra rosto não é gerado de novo.
 // O cliente não opina nem pede mudança: por isso nada sai sem passar por exigirIgualAoMestre, além da revisão do filme.
 import { createHash } from 'node:crypto';
+import type { Encaixe } from './encaixe.ts';
 export interface Trecho { id: string; /** Quadros do mestre, `ate` fora. */ de: number; ate: number; /** Quadros de fusão com o mestre nas pontas, onde não há rosto. */ entra: number; sai: number; oQue: string; /** O trecho seguinte assume bem num corte visível do mestre, e não no meio de um plano. */ trocaNoCorte?: boolean; /** O que existe neste trecho e não pode mudar, em inglês. Citar o que não está nele faz o serviço inventar. */ mantem: string;
   /** Quantos quadros do clipe entram; o resto volta ao mestre, onde já não há rosto. */ usa?: number;
   /** Quadro do trecho a partir do qual a montagem casa o tempo com o mestre (arranque rápido, em que 2 quadros de atraso aparecem). */ acerto?: number;
   /** Cortes do mestre dentro do trecho (quadro em que o plano novo começa). O clipe costuma atrasá-los 2 a 4 quadros; a montagem casa. */ cortes?: number[];
   /** Quadro do mestre em que se faz a imagem-chave: a pessoa já no traje, em `<pasta>/chave-<id>.png`. Sem ela o serviço não acerta o rosto. */ chave: { quadro: number; /** O que a imagem mostra, em inglês. */ vista: string; /** De que lado se vê o rosto: diz qual foto manda. */ lado: 'frente' | 'perfil'; /** Outro trecho cuja chave também vai como referência (o perfil, quando a câmera passa de lado). */ apoio?: string };
+  /** Entrada no meio de um movimento de câmera: se o clipe veio deslocado, a montagem o alinha ao mestre e o devolve devagar ao lugar dele (src/encaixe.ts). */ encaixe?: Encaixe;
+  /** Quadros do filme (o fim fora) em que o sol some atrás da pessoa: se o clarão do clipe apaga de uma vez, a montagem o apaga aos poucos. */ brilho?: [number, number];
   /** Quadros do filme em que o rosto aparece: é neles que o juiz compara com as fotos. */ olhar?: number[];
   /** Quadros do filme em que a roupa é comparada com o modelo; inclui os de costas. */ roupa?: number[] }
 export interface Receita {
@@ -47,6 +50,13 @@ export function conferirReceita(r: Receita): Receita {
   for (const t of r.trechos) if (t.cortes?.some((c, i) => c <= (t.cortes![i - 1] ?? 0) || c >= (t.usa ?? t.ate - t.de))) throw new Error(`trecho ${t.id}: cortes fora de ordem ou do trecho`);
   for (const t of r.trechos) if (t.roupa?.some((q) => q < t.de || q >= fimUsado(t))) throw new Error(`trecho ${t.id}: roupa fora do que entra no filme`);
   for (const t of r.trechos) if (t.olhar?.some((q) => q < t.de || q >= fimUsado(t))) throw new Error(`trecho ${t.id}: olhar fora do que entra no filme`);
+  for (const t of r.trechos) if (t.brilho && !(t.brilho[0] >= t.de && t.brilho[1] <= fimUsado(t) && t.brilho[1] - t.brilho[0] >= 8)) throw new Error(`trecho ${t.id}: brilho fora do que entra no filme`);
+  for (const t of r.trechos) if (t.encaixe) {
+    const e = t.encaixe, fim = e.quadro + e.suave + e.funde, F = e.frente;
+    if (!t.entra || e.quadro <= t.de || e.referencia < t.de || e.referencia > e.quadro || fim >= fimUsado(t)) throw new Error(`trecho ${t.id}: encaixe fora do trecho`);
+    if (e.pula.length !== e.quadro - t.de || e.pula.some((p, i) => p < (e.pula[i - 1] ?? fim - 1) + 1 || p >= fimUsado(t))) throw new Error(`trecho ${t.id}: o encaixe precisa pular, depois de acabar, tantos quadros quantos atrasou`);
+    if (F && !(F.desliza > e.quadro && F.desliza < F.ate - 2 && F.ate <= fim)) throw new Error(`trecho ${t.id}: o que passa na frente precisa sumir antes do fim do encaixe`);
+  }
   return r;
 }
 /** Barra o pedido incompleto antes de gastar. */

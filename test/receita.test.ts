@@ -15,6 +15,12 @@ test('a receita do herói fecha com o filme aprovado e com o preço do serviço'
   assert.throws(() => conferirReceita({ ...r, trechos: [{ ...r.trechos[0]!, ate: 130 }] }), /segundos inteiros/);
   assert.throws(() => conferirReceita({ ...r, trechos: [r.trechos[0]!, { ...r.trechos[1]!, de: 90, ate: 450 }] }), /por cima/);
 });
+test('receita com encaixe ou janela do clarão fora do lugar não roda', () => {
+  const com = (id: string, m: object) => ({ ...r, trechos: r.trechos.map((t) => (t.id === id ? { ...t, ...m } : t)) }) as Receita, e = r.trechos.find((t) => t.id === 'b')!.encaixe!;
+  conferirReceita(r);
+  for (const m of [{ pula: [666] }, { pula: [670, 666] }, { quadro: 566 }, { referencia: 600 }, { suave: 300 }]) assert.throws(() => conferirReceita(com('b', { encaixe: { ...e, ...m } })), JSON.stringify(m));
+  for (const brilho of [[190, 193], [50, 80], [450, 470]]) assert.throws(() => conferirReceita(com('a2', { brilho })), String(brilho));
+});
 test('ficha incompleta não chega ao serviço, e o texto leva os traços da pessoa', () => {
   const f: Ficha = { adulto: true, autorizacao: 'a1', fotos: ['f', 'p'], cabelo: 'short red hair', barba: 'clean-shaven', olhos: 'light green', sinais: 'freckles on the nose', rosto: 'round face' };
   conferirFicha(f, () => 800);
