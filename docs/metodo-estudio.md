@@ -257,3 +257,25 @@ Lições (valem para toda venda com rosto de cliente):
 - **Chão intacto depois das rachaduras:** se a poeira vai baixar e mostrar chão liso, a câmera sobe antes, com um recorte preso ao topo do quadro que cresce e volta a zero aos poucos (sem gerar de novo).
 - **Escolher a emenda onde tudo já se move:** terminar o clipe novo num quadro do clipe seguinte que já tem vento e poeira, e não no primeiro quadro dele. E cortar o plano anterior no instante em que a câmera assenta, não depois de ela ficar parada.
 - **Olhar cabelo e roupa quadro a quadro nos últimos 25% do clipe de giro:** no arco do cliente a franja some em cerca de 4 quadros, já no clipe original. Tempo e câmera não consertam isso; só gerando de novo. Conferir antes de aceitar o clipe.
+
+## Primeira produção feita pelo sistema sozinho (outra pessoa, 2026-12-22, US$ 11,02 de 12)
+
+`scripts/cliente.ts` levou as 2 fotos até o filme em `cenas/heroi-cliente-3/filme.mp4`; o maestro só supervisionou. Notas do juiz: 7 na abertura, 7 no giro, 8 no close, 7 no filme inteiro. Sem refazer nada teria custado cerca de US$ 5,15; o resto foi repetição e conferência. **Falhou na capa** (abaixo).
+
+O que deu errado e a regra que fica:
+- **A roupa também é julgada, contra o modelo e com o herói de costas.** A capa saiu aberta, mostrando a armadura das costas (segundos 4 a 10), e faltou no ombro da abertura. Os juízes só olhavam rosto e ferida, e a revisão do filme também não viu; quem viu foi a supervisão. Agora cada clipe é comparado com o mesmo quadro do modelo (`roupa` na receita, `julgarRoupa`; cerca de US$ 0,07 por filme). Prova única: reprova este filme e aprova o de nota 10.
+- **Peça de roupa se descreve pelo que cobre, não só por onde fica.** A imagem-chave tinha a capa certa; o vídeo a perdeu. O texto dizia só "a capa atrás dos ombros"; agora diz que cobre as costas inteiras, num pano só. O texto novo ainda não foi testado em geração.
+- **O lugar da ferida vem da imagem de partida; mudar o texto não a move** (4 imagens perdidas). Funciona em dois passos: limpar o rosto e depois pôr a ferida por pontos de referência, com o close aprovado ao lado.
+- **Nunca refazer um clipe sem corrigir antes a imagem-chave dele:** o erro volta e custa US$ 0,94.
+- **De perfil, um só juiz decide o lugar da ferida; o rosto continua com os dois.** Vale também quando a ferida vem escrita na lista de defeitos: isso reprovou um clipe bom.
+- **Juiz novo se calibra em filmes que o dono já julgou** (um reprovado e um nota 10) antes de valer.
+- **Quadros de perfil sozinhos não separam a pessoa de um parecido;** é preciso ter um de frente.
+- **A barba tende a sair mais densa e a mandíbula mais marcada que nas fotos.** Conferir sempre.
+- **A ficha automática esqueceu pintas pequenas e sobrancelhas grossas.** Conferir contra as fotos.
+- **Pedaço aproveitado de outro filme troca exatamente num corte.** As pedras boas do filme nota 10 entraram no modelo assim, sem custo.
+
+Ainda por resolver:
+- **A nota oscila na linha de corte:** o mesmo clipe da abertura recebeu 7 e 7, depois 7 e 6. O maestro o aceitou por cima do juiz, com registro em `notas.json`. Falta uma regra fixa (número certo de leituras e a mediana), calibrada; repetir a pergunta até passar não vale.
+- **Guardar a melhor tentativa, não a última:** a primeira abertura era melhor que a segunda.
+- **O auditor do pedido volta a reclamar de texto já provado.** Aprovar o texto uma vez por versão da receita, também na parte de leitura, depois do sim do dono.
+- **Planos de costas não mostram o rosto:** estudar se podem vir prontos do modelo, o que evitaria o erro da capa e baratearia o giro.

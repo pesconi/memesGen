@@ -11,7 +11,7 @@ import { shaTexto } from '../src/receita.ts';
 const RECEITA = 'projetos/heroi-modelo/receita.json';
 const base = lerReceita(RECEITA);
 /** Passos de mentira: gravam arquivos como os de verdade e anotam a ordem. `ruim` diz quantas vezes cada peça é reprovada. */
-function mundo(ruim: Record<string, number> = {}, muda: Partial<Passos> = {}) {
+function mundo(ruim: Record<string, number> = {}, muda: Partial<Passos> = {}, motivo = 'nose too wide') {
   const pasta = mkdtempSync(join(tmpdir(), 'cliente-')).replaceAll('\\', '/'), ordem: string[] = [], correcoes: string[] = [];
   let n = 0;
   const criar = (arquivo: string) => {
@@ -23,7 +23,7 @@ function mundo(ruim: Record<string, number> = {}, muda: Partial<Passos> = {}) {
     completarFicha: async () => [], auditarPedido: async () => { ordem.push('auditoria'); return []; },
     fazerChave: async (_r, _p, id, c = '') => { correcoes.push(c); criar(`chave-${id}.png`); }, trocar: async (_r, _p, id) => criar(`cliente-${id}.mp4`),
     julgarPeca: async (r, p, a) => {
-      const aprovado = (ruim[a] ?? 0) <= 0, d = { aprovado, nota: aprovado ? 8 : 4, motivos: aprovado ? [] : ['nose too wide'] };
+      const aprovado = (ruim[a] ?? 0) <= 0, d = { aprovado, nota: aprovado ? 8 : 4, motivos: aprovado ? [] : [motivo] };
       ruim[a] = (ruim[a] ?? 0) - 1; darNota(r, p, a, d.nota, 'teste');
       appendFileSync(`${p}/vereditos.jsonl`, `${JSON.stringify({ peca: a, sha: sha(readFileSync(`${p}/${a}`)), ...d })}\n`);
       return d;
@@ -63,6 +63,30 @@ test('insistir tem fim: para e chama uma pessoa, sem pagar o passo seguinte', as
   assert.equal(m.ordem.filter((o) => o === 'cliente-b.mp4').length, TENTATIVAS.clipe);
   assert.ok(!m.ordem.includes('cliente-a1.mp4'));
   m.fim();
+});
+test('ferida fora do lugar no clipe: a imagem-chave é revista, refeita se for a culpada, e as tentativas do clipe recomeçam', async () => {
+  const visto: Record<string, number> = {}, fazer = (reprova: (a: string, vez: number) => boolean) => {
+    const m = mundo({}, {}, 'wounds: cut near the eye'), julgar = m.passos.julgarPeca;
+    m.passos.julgarPeca = async (r, p, a) => {
+      const vez = visto[a] = (visto[a] ?? 0) + 1;
+      if (!reprova(a, vez)) return julgar(r, p, a);
+      darNota(r, p, a, 6, 'teste'); const d = { aprovado: false, nota: 6, motivos: ['wounds: cut near the eye'] };
+      appendFileSync(`${p}/vereditos.jsonl`, `${JSON.stringify({ peca: a, ...d })}\n`); m.ordem.push(`reprova ${a}`);
+      return d;
+    };
+    return m;
+  };
+  const m = fazer((a, vez) => (a === 'cliente-a1.mp4' && vez <= 2) || (a === 'chave-a1.png' && vez === 2));
+  await fazerCliente(RECEITA, m.pasta, m.passos);
+  const i = m.ordem.indexOf('reprova cliente-a1.mp4');
+  assert.deepEqual(m.ordem.slice(i, i + 5), ['reprova cliente-a1.mp4', 'reprova chave-a1.png', 'chave-a1.png', 'auditoria', 'cliente-a1.mp4']);
+  assert.match(m.correcoes.at(-1)!, /cut near the eye/);
+  m.fim();
+  for (const k of Object.keys(visto)) delete visto[k];
+  const n = fazer((a) => a === 'cliente-a1.mp4');
+  await assert.rejects(fazerCliente(RECEITA, n.pasta, n.passos), /cliente-a1\.mp4: reprovado 2 vezes/);
+  assert.equal(n.ordem.filter((o) => o === 'chave-a1.png').length, 1, 'imagem boa não é refeita');
+  n.fim();
 });
 test('ficha, auditoria, comparação e revisão seguram o filme', async () => {
   for (const [muda, etapa, proibido] of [

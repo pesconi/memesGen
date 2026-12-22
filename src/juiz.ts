@@ -7,7 +7,7 @@ export const VEREDITOS = ['same', 'close', 'different', 'hidden'] as const;
 
 export interface Parecer {
   tracos: Record<(typeof TRACOS)[number], (typeof VEREDITOS)[number]>;
-  diferencas: string[]; defeitos: { onde: string; que: string; grave: boolean }[]; semelhanca: number;
+  diferencas: string[]; defeitos: { onde: string; que: string; grave: boolean; /** O defeito é só o lugar de um machucado. */ lugarFerida?: boolean }[]; semelhanca: number;
   /** Só quando a receita diz onde ficam os machucados. */ feridas?: { mudaDeLugar: boolean; lugarErrado: boolean; porque: string };
 }
 
@@ -20,15 +20,15 @@ export function extrairJson(texto: string): unknown {
 
 export const SISTEMA_JUIZ = 'You are a strict quality inspector for a studio that puts consenting adult customers in a short film. The customer pays only if they recognise themselves. Never name or guess who anyone is, and never comment on attractiveness, ethnicity or health. Be skeptical: generated images usually look plausible at first glance and still show a different face. Answer with JSON only.';
 
-export function perguntaSemelhanca(fotos: number, quadros: number, roupa = '', feridas = ''): string {
-  return `The first ${fotos} image(s) are real reference photos of the customer. The next ${quadros} image(s) are frames of the generated film, in order (frame 1 to ${quadros}).
+export function perguntaSemelhanca(fotos: number, quadros: number, roupa = '', feridas = '', apoio = false): string {
+  return `The first ${fotos} image(s) are real reference photos of the customer. The next ${quadros} image(s) are frames of the generated film, in order (frame 1 to ${quadros}).${apoio ? ' The last image is an already approved close-up of the same film: use it only to compare where the wounds are, never to judge likeness.' : ''}
 Would this customer's own family recognise the customer in the frames? Compare only permanent traits. Ignore light, dirt, wounds, costume, glasses, expression, sweat and hair moved by wind.
 Work in this order:
 1. For each trait compare photo and frames at the same head angle: "same", "close", "different", or "hidden" when no frame shows it.
 2. List every concrete difference you can see (empty list only if there is truly none).
-3. List defects in the frames that a customer would complain about: crossed or misaligned eyes, melted or doubled features, a wound or mark that changes place between frames, a face that changes identity between frames, broken hands, invented objects. ${roupa}Use "grave": true only when it is clearly visible at normal viewing size.
+3. List defects in the frames that a customer would complain about: crossed or misaligned eyes, melted or doubled features, a wound or mark that changes place between frames, a face that changes identity between frames, broken hands, invented objects. ${roupa}Use "grave": true only when it is clearly visible at normal viewing size.${feridas ? ' Add "lugarFerida": true to a defect that is only about where a wound sits on the face.' : ''}
 4. Only then give the likeness: 0-3 another person, 4-6 same type of person but not them, 7-8 recognisable, 9-10 unmistakable.
-${feridas ? `5. The story gives him exactly these wounds: ${feridas}. Dirt, soot and sweat are fine. "mudaDeLugar": true only if between frames a wound moves to another part or side of the face, or plainly becomes a different cut (a long line turned into a short one). Small variation of angle or outline from head turn, light or sharpness is false. "lugarErrado": true if a wound is clearly on another part of the face than described, or if there is an extra wound. A wound hidden by the angle, the hair or a blurred frame is not an error.\n` : ''}JSON: {"tracos":{${TRACOS.map((t) => `"${t}":"..."`).join(',')}},"diferencas":["..."],"defeitos":[{"onde":"frame 2","que":"...","grave":false}],"semelhanca":0${feridas ? ',"feridas":{"mudaDeLugar":false,"lugarErrado":false,"porque":"..."}' : ''}}`;
+${feridas ? `5. The story gives him exactly these wounds: ${feridas}. Dirt, soot and sweat are fine. "mudaDeLugar": true only if between frames a wound moves to another part or side of the face, or plainly becomes a different cut (a long line turned into a short one). Small variation of angle or outline from head turn, light or sharpness is false. "lugarErrado": true if a wound is clearly on another part of the face than described, or if there is an extra wound.${apoio ? ' Compare with the approved close-up, allowing for the head angle: measure each cut against the outer eye corner, the ear and the nose; "lugarErrado" is also true if a cut sits clearly nearer the eye or the middle of the cheek than there.' : ''} A wound hidden by the angle, the hair or a blurred frame is not an error.\n` : ''}JSON: {"tracos":{${TRACOS.map((t) => `"${t}":"..."`).join(',')}},"diferencas":["..."],"defeitos":[{"onde":"frame 2","que":"...","grave":false}],"semelhanca":0${feridas ? ',"feridas":{"mudaDeLugar":false,"lugarErrado":false,"porque":"..."}' : ''}}`;
 }
 
 export function lerParecer(b: unknown, comFeridas = false): Parecer {
@@ -43,17 +43,35 @@ export function lerParecer(b: unknown, comFeridas = false): Parecer {
 }
 export interface Decisao { aprovado: boolean; /** A que vai para notas.json: reprovado nunca passa de 6. */ nota: number; motivos: string[] }
 /** Basta um dos pareceres reprovar. A nota sozinha não separa quem é parecido de quem é a pessoa; por isso defeito grave e ferida fora do lugar também reprovam.
+ * `lugarPor`: de perfil, só este parecer decide o lugar da ferida (o outro modelo reprovou até o filme nota 10).
+ * Vale também quando ele repete o lugar da ferida na lista de defeitos (aconteceu em 2026-12-22 e reprovou um clipe bom).
  * Exceção: ferida que "anda" é o apontamento que mais se confunde com giro de cabeça; com dois juízes nas mesmas imagens, só vale se os dois virem. */
-export function decidir(ps: Parecer[]): Decisao {
+export function decidir(ps: Parecer[], lugarPor?: number): Decisao {
   if (!ps.length) throw new Error('sem parecer não há decisão');
   const anda = ps.every((p) => p.feridas?.mudaDeLugar);
-  const motivos = ps.flatMap((p) => [
+  const motivos = ps.flatMap((p, i) => [
     ...(p.semelhanca >= NOTA_JUIZ ? [] : [`likeness ${p.semelhanca}: ${p.diferencas.slice(0, 4).join('; ')}`]),
-    ...p.defeitos.filter((d) => d.grave).map((d) => `${d.onde}: ${d.que}`),
-    ...(p.feridas && (anda || p.feridas.lugarErrado) ? [`wounds: ${p.feridas.porque}`] : []),
+    ...p.defeitos.filter((d) => d.grave && !(d.lugarFerida && lugarPor !== undefined && i !== lugarPor)).map((d) => `${d.onde}: ${d.que}`),
+    ...(p.feridas && (anda || (p.feridas.lugarErrado && (lugarPor === undefined || i === lugarPor))) ? [`wounds: ${p.feridas.porque}`] : []),
   ]);
   const nota = Math.min(...ps.map((p) => p.semelhanca));
   return { aprovado: !motivos.length, nota: motivos.length ? Math.min(nota, 6) : nota, motivos };
+}
+
+/** O juiz do rosto não olha a roupa: em 2026-12-22 um filme passou com a capa aberta nas costas. Aqui cada quadro novo é visto ao lado do mesmo quadro do modelo. */
+export interface Roupa { diferencas: { par: number; que: string; grave: boolean }[] }
+export const perguntaRoupa = (pares: number) => `The ${pares * 2} images are ${pares} pairs: first a frame of the approved master film, then the same moment of a new film in which only the person was replaced. Pair 1 is images 1 and 2, and so on.
+Compare only costume and props: cape, armour plates, collar, belt, skirt, straps. Ignore the face, head, hair, skin, wounds, background, light, sharpness, small shifts in pose or timing, and how the wind folds the cloth.
+For each pair, say first to yourself what part of the shoulders and back the cape covers in the master, then in the new frame. "grave": true only when a viewer comparing the two at normal size would plainly notice that a piece is missing, added, or built differently, such as a cape that covers the back in one and leaves the back plates bare in the other. Fold, angle or motion blur is never grave.
+JSON: {"diferencas":[{"par":1,"que":"what the master shows and what the new frame shows","grave":false}]}, with an empty list when there is nothing.`;
+export function lerRoupa(b: unknown, pares: number): Roupa {
+  const r = b as Roupa;
+  if (!Array.isArray(r?.diferencas) || r.diferencas.some((d) => !Number.isInteger(d?.par) || d.par < 1 || d.par > pares || typeof d.que !== 'string' || typeof d.grave !== 'boolean')) throw new Error(`"diferencas" precisa ser lista de {par de 1 a ${pares}, que, grave}`);
+  return r;
+}
+export function decidirRoupa(r: Roupa): Decisao {
+  const motivos = r.diferencas.filter((d) => d.grave).map((d) => `costume, pair ${d.par}: ${d.que}`);
+  return { aprovado: !motivos.length, nota: motivos.length ? 6 : 10, motivos };
 }
 
 /** O que falta na ficha do cliente sai das próprias fotos. Autorização e idade nunca: essas são do cliente. */
@@ -86,7 +104,7 @@ export const problemasFicha = (f: FichaVista): string[] => [
 export interface Opiniao { id: string; real: boolean; herdado: boolean; motivo: string }
 export const perguntaOpiniao = (achados: { id: string; vejo: string; problema: string }[], imagens: string) => `A first inspector raised the findings below about a film. The film copies an already approved master shot by shot; only the person was replaced by the customer. Judge each finding yourself, looking at the images. Do not trust the first inspector, and do not excuse a true defect.
 ${imagens}
-"real": the defect is truly visible or the text problem truly exists. "herdado": the same thing is already in the approved master (same framing, light, action, text about the scene), so it is not caused by the replacement. Anything about the person's face, hair, beard, eyes or wounds is never "herdado".
+"real": the defect is truly visible or the text problem truly exists. "herdado": the same thing is already in the approved master (same framing, light, action, text about the scene), so it is not caused by the replacement; what a frame of the master itself shows is always "herdado". Anything about the person's face, hair, beard, eyes or wounds is never "herdado".
 Findings:
 ${achados.map((a) => `- id ${JSON.stringify(a.id)}: sees: ${a.vejo} | problem: ${a.problema}`).join('\n')}
 JSON: {"opinioes":[{"id":"...","real":true,"herdado":false,"motivo":"one sentence in Portuguese"}]}`;

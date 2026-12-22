@@ -26,18 +26,28 @@ export interface Passos {
 }
 const REAIS: Passos = { completarFicha, fazerChave, trocar, julgarPeca, auditarPedido, montar, conferirContraMestre, julgarFilme, revisarFilme, entregar };
 
-const motivosDe = (pasta: string, arquivo: string): string[] => (existsSync(`${pasta}/vereditos.jsonl`) ? readFileSync(`${pasta}/vereditos.jsonl`, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l) as { peca: string; motivos: string[] }).filter((v) => v.peca === arquivo).at(-1)?.motivos ?? [] : []);
+const vereditos = (pasta: string) => (existsSync(`${pasta}/vereditos.jsonl`) ? readFileSync(`${pasta}/vereditos.jsonl`, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l) as { peca: string; motivos: string[] }) : []);
+const motivosDe = (pasta: string, arquivo: string): string[] => vereditos(pasta).findLast((v) => v.peca === arquivo)?.motivos ?? [];
+const quando = (arq: string) => statSync(arq).mtimeMs;
 
-async function peca(r: Receita, pasta: string, arquivo: string, limite: number, fazer: (correcao: string) => Promise<void>, passos: Passos): Promise<void> {
-  const refeitas = () => readdirSync(pasta).filter((x) => x.startsWith(`${arquivo.replace(/\.\w+$/, '')}-reprovado`)).length;
+async function peca(r: Receita, pasta: string, arquivo: string, limite: number, fazer: (correcao: string) => Promise<void>, passos: Passos, depoisDe?: string, rever?: () => Promise<void>): Promise<void> {
+  // Clipe feito com imagem-chave que já foi trocada não conta como tentativa
+  const conta = (x: string) => !depoisDe || quando(`${pasta}/${x}`) >= quando(`${pasta}/${depoisDe}`);
+  const refeitas = () => readdirSync(pasta).filter((x) => x.startsWith(`${arquivo.replace(/\.\w+$/, '')}-reprovado`) && conta(x)).length;
   for (;;) {
     const s = verSituacao(pasta)(arquivo);
     if (s === 'aprovado') return;
     if (s === 'sem nota') { const d = await passos.julgarPeca(r, pasta, arquivo); console.log(`${arquivo}: ${d.aprovado ? 'aprovado' : 'reprovado'}, nota ${d.nota}`); continue; }
-    const feitas = refeitas() + (s === 'reprovado' ? 1 : 0);
+    if (s === 'reprovado') await rever?.();
+    const feitas = refeitas() + (s === 'reprovado' && conta(arquivo) ? 1 : 0);
     if (!podeTentar(feitas, limite)) throw new Pendencia(arquivo, [`reprovado ${feitas} vezes`, ...motivosDe(pasta, arquivo)]);
     await fazer(s === 'reprovado' ? correcaoChave(motivosDe(pasta, arquivo)) : '');
   }
+}
+/** Clipe reprovado por ferida fora do lugar: antes de pagar outro, a imagem-chave é julgada de novo, uma vez por clipe. */
+function suspeitaDaChave(pasta: string, id: string): boolean {
+  const vs = vereditos(pasta), clipe = vs.findLastIndex((v) => v.peca === `cliente-${id}.mp4`), chave = vs.findLastIndex((v) => v.peca === `chave-${id}.png`);
+  return clipe > chave && vs[clipe]!.motivos.some((m) => m.startsWith('wounds: '));
 }
 const passa = (f: () => unknown) => { try { f(); return true; } catch { return false; } };
 
@@ -46,9 +56,21 @@ export async function fazerCliente(arq: string, pasta: string, passos: Passos = 
   mkdirSync(pasta, { recursive: true });
   const exigir = (etapa: string, p: string[]) => { if (p.length) throw new Pendencia(etapa, p); };
   exigir('ficha', await passos.completarFicha(pasta));
-  for (const id of r.chaves.ordem) await peca(r, pasta, `chave-${id}.png`, TENTATIVAS.chave, (c) => passos.fazerChave(r, pasta, id, c), passos);
-  if (!passa(() => exigirAuditoria(pedido, `${auditoria}/laudo.json`, { imagens: [] }))) exigir('auditoria do pedido', await passos.auditarPedido(r, pasta));
-  for (const id of r.chaves.ordem) await peca(r, pasta, `cliente-${id}.mp4`, TENTATIVAS.clipe, () => passos.trocar(r, pasta, id), passos);
+  const chave = (id: string) => peca(r, pasta, `chave-${id}.png`, TENTATIVAS.chave, (c) => passos.fazerChave(r, pasta, id, c), passos);
+  const auditar = async () => { if (!passa(() => exigirAuditoria(pedido, `${auditoria}/laudo.json`, { imagens: [] }))) exigir('auditoria do pedido', await passos.auditarPedido(r, pasta)); };
+  const reverChave = async (id: string) => {
+    if (!suspeitaDaChave(pasta, id)) return;
+    const d = await passos.julgarPeca(r, pasta, `chave-${id}.png`);
+    console.log(`chave-${id}.png revista por causa do clipe: ${d.aprovado ? 'aprovada' : 'reprovada'}`);
+    if (!d.aprovado) { await chave(id); await auditar(); }
+  };
+  for (const id of r.chaves.ordem) {
+    // Retomada: o clipe já reprovado pode ter a causa na imagem
+    if (verSituacao(pasta)(`cliente-${id}.mp4`) === 'reprovado') await reverChave(id);
+    await chave(id);
+  }
+  await auditar();
+  for (const id of r.chaves.ordem) await peca(r, pasta, `cliente-${id}.mp4`, TENTATIVAS.clipe, () => passos.trocar(r, pasta, id), passos, `chave-${id}.png`, () => reverChave(id));
   // Clipe refeito depois da montagem: o filme velho não serve mais
   if (!existsSync(filme) || r.trechos.some((t) => statSync(`${pasta}/cliente-${t.id}.mp4`).mtimeMs > statSync(filme).mtimeMs)) passos.montar(r, pasta, filme);
   exigir('comparação com o modelo', passos.conferirContraMestre(r, filme));

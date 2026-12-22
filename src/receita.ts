@@ -6,13 +6,14 @@ export interface Trecho { id: string; /** Quadros do mestre, `ate` fora. */ de: 
   /** Quadro do trecho a partir do qual a montagem casa o tempo com o mestre (arranque rápido, em que 2 quadros de atraso aparecem). */ acerto?: number;
   /** Cortes do mestre dentro do trecho (quadro em que o plano novo começa). O clipe costuma atrasá-los 2 a 4 quadros; a montagem casa. */ cortes?: number[];
   /** Quadro do mestre em que se faz a imagem-chave: a pessoa já no traje, em `<pasta>/chave-<id>.png`. Sem ela o serviço não acerta o rosto. */ chave: { quadro: number; /** O que a imagem mostra, em inglês. */ vista: string; /** De que lado se vê o rosto: diz qual foto manda. */ lado: 'frente' | 'perfil'; /** Outro trecho cuja chave também vai como referência (o perfil, quando a câmera passa de lado). */ apoio?: string };
-  /** Quadros do filme em que o rosto aparece: é neles que o juiz compara com as fotos. */ olhar?: number[] }
+  /** Quadros do filme em que o rosto aparece: é neles que o juiz compara com as fotos. */ olhar?: number[];
+  /** Quadros do filme em que a roupa é comparada com o modelo; inclui os de costas. */ roupa?: number[] }
 export interface Receita {
   modelo: string; aprovado: string; mestre: string; sha: string; fps: number; quadros: number; largura: number; altura: number; servico: string;
   /** Só deixa de ser false depois de um filme inteiro feito por ela passar nas travas e o dono aprovar. */
   provada: false | Prova;
   /** Meta de custo por cliente, em US$, com imagens e tentativas. Passar dela avisa, nunca para o filme no meio. */ tetoCliente: number;
-  /** Imagens-chave: serviço, texto e a ordem em que imagens e clipes são feitos e conferidos (o barato primeiro). */ chaves: { modelo: string; prompt: string; ordem: string[] };
+  /** Imagens-chave: serviço, texto e a ordem em que imagens e clipes são feitos e conferidos (o barato primeiro). */ chaves: { modelo: string; prompt: string; ordem: string[]; /** Só nas imagens de lado: o serviço repõe a ferida onde o ator anterior a tinha, então ela é apagada e refeita em dois pedidos à parte. */ corteLado?: { limpar: string; por: string } };
   trechos: Trecho[]; emendas: number[]; limites: Limites; prompt: string;
   /** Onde ficam os machucados da história, em inglês, para o juiz. */ feridas?: string;
 }
@@ -44,6 +45,7 @@ export function conferirReceita(r: Receita): Receita {
   if (!r.trechos.length) throw new Error('receita sem trechos');
   if ([...r.chaves.ordem].sort().join() !== r.trechos.map((t) => t.id).sort().join()) throw new Error('chaves.ordem precisa ter cada trecho uma vez');
   for (const t of r.trechos) if (t.cortes?.some((c, i) => c <= (t.cortes![i - 1] ?? 0) || c >= (t.usa ?? t.ate - t.de))) throw new Error(`trecho ${t.id}: cortes fora de ordem ou do trecho`);
+  for (const t of r.trechos) if (t.roupa?.some((q) => q < t.de || q >= fimUsado(t))) throw new Error(`trecho ${t.id}: roupa fora do que entra no filme`);
   for (const t of r.trechos) if (t.olhar?.some((q) => q < t.de || q >= fimUsado(t))) throw new Error(`trecho ${t.id}: olhar fora do que entra no filme`);
   return r;
 }
@@ -217,4 +219,15 @@ export function mesmoQuadro(a: Uint8Array, b: Uint8Array, largura: number, media
     if (s) { s[0] += d; s[1]++; } else somas.set(k, [d, 1]);
   }
   return total / a.length < media && [...somas.values()].every(([d, n]) => d / n < pedaco);
+}
+
+/** A ferida desta imagem é apagada e refeita à parte? A primeira imagem é a que dá o modelo da ferida. */
+export const corteSeparado = (r: Receita, t: Trecho): boolean => !!r.chaves.corteLado && t.chave.lado === 'perfil' && t.id !== r.chaves.ordem[0];
+/** Os pedidos de uma imagem-chave, em ordem: o último sai com o nome definitivo. */
+export function pedidosChave(r: Receita, t: Trecho, f: Ficha, pasta: string, correcao = ''): Array<{ saida: string; prompt: string; refs: string[] }> {
+  const final = `${pasta}/chave-${t.id}.png`, corte = r.chaves.corteLado;
+  const inteira = { saida: final, prompt: textoChave(r, f, t) + correcao, refs: refsChave(r, t, f, pasta) };
+  if (!corte || !corteSeparado(r, t)) return [inteira];
+  const rosto = `${pasta}/passo-${t.id}-rosto.png`, limpa = `${pasta}/passo-${t.id}-limpa.png`;
+  return [{ ...inteira, saida: rosto }, { saida: limpa, prompt: corte.limpar, refs: [rosto] }, { saida: final, prompt: corte.por + (correcao.includes('wounds: ') ? correcao : ''), refs: [limpa, `${pasta}/chave-${r.chaves.ordem[0]!}.png`] }];
 }

@@ -13,7 +13,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { conferirPedido, sha, type PedidoAuditoria } from '../src/auditor.ts';
 import { exigirRevisao } from '../src/revisao-filme.ts';
-import { avisoMeta, comparar, conferirFicha, conferirReceita, engasgos, escolherQuadros, exigirVez, mesmoQuadro, NOTA_SEMELHANCA, problemasSemelhanca, provaValida, refsChave, rostoDoTrecho, saltosNovos, segundosTrocados, situacao, textoChave, textoTroca, type Ficha, type Nota, type Receita, type Semelhanca, type Trecho } from '../src/receita.ts';
+import { avisoMeta, comparar, conferirFicha, conferirReceita, corteSeparado, engasgos, escolherQuadros, exigirVez, mesmoQuadro, NOTA_SEMELHANCA, problemasSemelhanca, provaValida, pedidosChave, rostoDoTrecho, saltosNovos, segundosTrocados, situacao, textoTroca, type Ficha, type Nota, type Receita, type Semelhanca, type Trecho } from '../src/receita.ts';
 import { IMAGENS, MODELOS, custoEstimado, exigirClipeAuditado, gastoTotal, gerar, ladoMenorPng, lote } from './video-pago.ts';
 
 const LADO = 90, ALTO = 160;
@@ -34,9 +34,9 @@ function lerQuadros(arq: string, fps: number, L = LADO, A = ALTO): Uint8Array[] 
 }
 export const custoTrecho = (r: Receita, id: string) => { const t = r.trechos.find((x) => x.id === id)!; return custoEstimado(MODELOS[r.servico]!, (t.ate - t.de) / r.fps, false); };
 export const custoPessoa = (r: Receita) => r.trechos.reduce((s, t) => s + custoTrecho(r, t.id), 0);
-const custoChave = (r: Receita) => IMAGENS[r.chaves.modelo]!.usd(4);
+const custoChave = (r: Receita, t: Trecho) => IMAGENS[r.chaves.modelo]!.usd(4) + (corteSeparado(r, t) ? IMAGENS[r.chaves.modelo]!.usd(1) + IMAGENS[r.chaves.modelo]!.usd(2) : 0);
 /** Tudo o que um cliente paga ao serviço se nada for refeito. */
-export const custoCliente = (r: Receita) => custoPessoa(r) + r.trechos.length * custoChave(r);
+export const custoCliente = (r: Receita) => custoPessoa(r) + r.trechos.reduce((s, t) => s + custoChave(r, t), 0);
 
 export function preparar(r: Receita, pasta: string): void {
   exigirMestre(r); mkdirSync(pasta, { recursive: true });
@@ -68,18 +68,23 @@ function liberarGasto(r: Receita, pasta: string, arquivo: string, antes: string[
   const faltam = r.trechos.filter((t) => arquivo !== `cliente-${t.id}.mp4` && de(`cliente-${t.id}.mp4`) !== 'aprovado');
   const aviso = avisoMeta(gastoTotal(`${pasta}/gastos.jsonl`), usd, faltam.reduce((s, t) => s + custoTrecho(r, t.id), 0), r.tetoCliente);
   if (aviso) console.log(aviso);
-  if (!existsSync(`${pasta}/${arquivo}`)) return;
-  let n = 1; const nome = () => `${pasta}/${arquivo.replace(/(\.\w+)$/, `-reprovado${n}$1`)}`;
+  guardarVelho(`${pasta}/${arquivo}`);
+}
+function guardarVelho(arq: string): void {
+  if (!existsSync(arq)) return;
+  let n = 1; const nome = () => arq.replace(/(\.\w+)$/, `-reprovado${n}$1`);
   while (existsSync(nome())) n++;
-  renameSync(`${pasta}/${arquivo}`, nome());
+  renameSync(arq, nome());
 }
 const anteriores = (r: Receita, id: string) => r.chaves.ordem.slice(0, r.chaves.ordem.indexOf(id));
 export async function fazerChave(r: Receita, pasta: string, id: string, correcao = ''): Promise<void> {
   const f = lerFicha(pasta), t = r.trechos.find((x) => x.id === id);
   if (!t) throw new Error(`trecho ${id} não existe`);
   if (!existsSync(`${pasta}/base-${id}.png`)) preparar(r, pasta);
-  liberarGasto(r, pasta, `chave-${id}.png`, anteriores(r, id).map((x) => `chave-${x}.png`), custoChave(r));
-  await lote({ livro: `${pasta}/gastos.jsonl`, teto: Infinity, video: [] }, [{ modelo: r.chaves.modelo, saida: `${pasta}/chave-${id}.png`, prompt: textoChave(r, f, t) + correcao, refs: refsChave(r, t, f, pasta) }]);
+  liberarGasto(r, pasta, `chave-${id}.png`, anteriores(r, id).map((x) => `chave-${x}.png`), custoChave(r, t));
+  const pedidos = pedidosChave(r, t, f, pasta, correcao);
+  for (const p of pedidos.slice(0, -1)) guardarVelho(p.saida);
+  for (const p of pedidos) await lote({ livro: `${pasta}/gastos.jsonl`, teto: Infinity, video: [] }, [{ modelo: r.chaves.modelo, ...p }]);
 }
 /** Que imagem é cada nome usado no texto que vai ao serviço. */
 const estadoTroca = (t: Trecho, ids: string[]) => ({ '@Video1': `o trecho ${t.id} inteiro do filme aprovado; mestre-${t.id} é o primeiro quadro dele`, '@Image1': ids[0]!, '@Element1': ids.slice(1).map((x) => (x.startsWith('chave-') ? `${x} (a mesma pessoa, vista de lado)` : x)).join(', ') });

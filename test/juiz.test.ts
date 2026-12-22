@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { fazerLaudo } from '../src/auditor.ts';
-import { correcaoChave, decidir, extrairJson, juntar, lerOpinioes, lerParecer, podeTentar, problemasFicha, TRACOS, type FichaVista, type Parecer } from '../src/juiz.ts';
+import { correcaoChave, decidir, decidirRoupa, extrairJson, juntar, lerOpinioes, lerParecer, lerRoupa, perguntaSemelhanca, podeTentar, problemasFicha, TRACOS, type FichaVista, type Parecer } from '../src/juiz.ts';
 import { aceitosNaReceita, mesmoQuadro, provaValida, shaTexto, type Receita } from '../src/receita.ts';
 import { alvosFilme, alvosHerdados, type PedidoFilme } from '../src/revisao-filme.ts';
 import { entregar, lerReceita } from '../scripts/receita.ts';
@@ -72,4 +72,30 @@ test('só o que é idêntico ao filme aprovado fica fora do julgamento', () => {
   const h = alvosHerdados(p, iguais);
   assert.ok(h.includes('2') && h.includes('3') && h.includes('2|3') && !h.includes('1') && !h.includes('1|2'), h.join());
   assert.ok(!alvosFilme({ ...p, herdados: h }).includes('3'));
+});
+test('com imagem já aprovada, o lugar da ferida é comparado com ela e a semelhança não', () => {
+  assert.match(perguntaSemelhanca(2, 1, '', 'one cut', true), /last image is an already approved[\s\S]*nearer the eye/);
+  assert.doesNotMatch(perguntaSemelhanca(2, 1, '', 'one cut'), /approved/);
+});
+
+test('de perfil, o lugar da ferida é de um parecer só; o rosto continua valendo pelos dois', () => {
+  const f = (lugarErrado: boolean, semelhanca = 8) => parecer({ semelhanca, feridas: { mudaDeLugar: false, lugarErrado, porque: 'corte' } });
+  assert.equal(decidir([f(true), f(false)]).aprovado, false);
+  assert.equal(decidir([f(true), f(false)], 1).aprovado, true);
+  assert.equal(decidir([f(false), f(true)], 1).aprovado, false);
+  assert.equal(decidir([f(false, 5), f(false)], 1).aprovado, false);
+  const d = (lugarFerida: boolean) => ({ ...f(true), defeitos: [{ onde: 'q1', que: 'corte à frente', grave: true, lugarFerida }] });
+  assert.equal(decidir([d(true), f(false)], 1).aprovado, true, 'o lugar repetido como defeito não reprova');
+  assert.equal(decidir([d(false), f(false)], 1).aprovado, false, 'outro defeito grave reprova');
+  assert.equal(decidir([f(false), d(true)], 1).aprovado, false, 'o juiz do lugar continua valendo');
+  assert.equal(decidir([d(true), f(false)]).aprovado, false, 'de frente valem os dois');
+});
+
+test('roupa diferente do modelo reprova o clipe, mesmo com o rosto certo', () => {
+  const x = (grave: boolean) => lerRoupa({ diferencas: [{ par: 2, que: 'capa aberta', grave }] }, 3);
+  assert.equal(decidirRoupa(x(false)).aprovado, true);
+  const d = juntar([decidir([parecer()]), decidirRoupa(x(true))]);
+  assert.equal(d.aprovado, false); assert.equal(d.nota, 6); assert.match(d.motivos[0]!, /pair 2: capa aberta/);
+  assert.throws(() => lerRoupa({ diferencas: [{ par: 4, que: 'x', grave: true }] }, 3), /par de 1 a 3/);
+  assert.ok(r.trechos.find((t) => t.id === 'a2')!.roupa!.some((q) => q < 235), 'as costas também são olhadas');
 });
