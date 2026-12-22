@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { acharCortes, avisoMeta, comparar, conferirFicha, conferirReceita, engasgos, escolherQuadros, exigirVez, pedidosChave, problemasSemelhanca, refsChave, rostoDoTrecho, saltosNovos, situacao, textoChave, textoTroca, type Ficha, type Receita } from '../src/receita.ts';
+import { acharCortes, avisoMeta, comparar, conferirFicha, conferirReceita, engasgos, escolherQuadros, exigirLimite, exigirVez, pedidosChave, problemasSemelhanca, refsChave, rostoDoTrecho, saltosNovos, SemVerba, situacao, textoChave, textoTroca, type Ficha, type Receita } from '../src/receita.ts';
 import { custoCliente, custoPessoa, entregar, lerReceita, pedidoTroca } from '../scripts/receita.ts';
 import { MODELOS } from '../scripts/video-pago.ts';
 
@@ -93,6 +93,12 @@ test('só paga o próximo depois da nota, e passar da meta avisa sem parar', () 
   assert.throws(() => exigirVez('c', [], de), /já está aprovado/);
   assert.equal(avisoMeta(0.3, 0.94, 3.76, 5), null);
   assert.match(avisoMeta(0.4, 0.94, 3.76, 5)!, /5\.10 US\$, acima da meta/);
+});
+test('teto do pedido: barra a peça que não cabe com a reserva das conferências', () => {
+  exigirLimite(50, 3);
+  exigirLimite(8.18, 2.82, 12);
+  assert.throws(() => exigirLimite(8.19, 2.82, 12), SemVerba);
+  assert.throws(() => exigirLimite(0, 1, 0), /valor em US\$/);
 });
 test('imagem-chave: a foto do mesmo lado manda, e a primeira aprovada guia as outras', () => {
   const f: Ficha = { adulto: true, autorizacao: 'a1', fotos: ['frente', 'perfil'], cabelo: 'c', barba: 'b', olhos: 'green', sinais: 's', rosto: 'wide jaw' };

@@ -4,13 +4,13 @@
 //
 // A pasta começa só com ficha.json: {"adulto": true, "autorizacao": "...", "fotos": ["frente.png", "perfil.png"]}.
 // Tudo fica em arquivos: rodar de novo continua de onde parou e não paga outra vez o que já foi aprovado.
-// Passar da meta de custo avisa e segue. Só para, com pendencia.json, quando insistir não resolveria: aí uma pessoa olha.
+// Com "limite": 12 na ficha, nada que passe desse teto em US$ é pago. Passar da meta de custo só avisa e segue. Só para, com pendencia.json, quando insistir não resolveria: aí uma pessoa olha.
 // PAGO.
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { exigirAuditoria, sha } from '../src/auditor.ts';
 import { correcaoChave, podeTentar } from '../src/juiz.ts';
-import { problemasSemelhanca, provaValida, type Receita, type Semelhanca } from '../src/receita.ts';
+import { problemasSemelhanca, provaValida, SemVerba, type Receita, type Semelhanca } from '../src/receita.ts';
 import { exigirRevisao } from '../src/revisao-filme.ts';
 import { auditarPedido, completarFicha, julgarFilme, julgarPeca, revisarFilme } from './auditor-auto.ts';
 import { conferirContraMestre, entregar, fazerChave, lerReceita, lugarPedido, montar, trocar, verSituacao } from './receita.ts';
@@ -41,7 +41,7 @@ async function peca(r: Receita, pasta: string, arquivo: string, limite: number, 
     // Sem tentativa sobrando nada mais é pago, nem a revisão da imagem-chave
     if (!podeTentar(feitas, limite)) throw new Pendencia(arquivo, [`reprovado ${feitas} vezes`, ...motivos]);
     if (s === 'reprovado') await rever?.();
-    await fazer(s === 'reprovado' ? correcaoChave(motivos) : '');
+    try { await fazer(s === 'reprovado' ? correcaoChave(motivos) : ''); } catch (e) { throw e instanceof SemVerba ? new Pendencia(arquivo, [e.message, ...motivos]) : e; }
   }
 }
 /** Clipe reprovado por ferida fora do lugar: antes de pagar outro, a imagem-chave é julgada de novo, uma vez por clipe. */

@@ -28,7 +28,7 @@ export const aceitosNaReceita = (r: Receita, achados: { id: string; porta: strin
   return p ? achados.filter((a) => a.porta === 'roteiro' && r.trechos.some((t) => t.id === a.alvo)).map((a) => ({ achado: a.id, quem: p.quem, motivo: `texto fixo da receita, aprovado em ${p.quando}: "${p.palavras}"` })) : [];
 };
 export interface Limites { /** Diferença média (0 a 255) por segundo onde nada foi trocado. */ fixo: number; /** O mesmo onde a pessoa foi trocada. */ troca: number; ritmoMin: number; ritmoMax: number }
-export interface Ficha { adulto: boolean; autorizacao: string; fotos: string[]; cabelo: string; barba: string; olhos: string; sinais: string; /** Formato de nariz, testa, maxilar, bochechas e pescoço. */ rosto: string }
+export interface Ficha { adulto: boolean; autorizacao: string; fotos: string[]; cabelo: string; barba: string; olhos: string; sinais: string; /** Formato de nariz, testa, maxilar, bochechas e pescoço. */ rosto: string; /** Teto do pedido em US$, com tentativas e conferências. Sem ele só as tentativas seguram o gasto. */ limite?: number }
 
 const fimUsado = (t: Trecho) => t.de + (t.usa ?? t.ate - t.de);
 export function conferirReceita(r: Receita): Receita {
@@ -93,6 +93,15 @@ export function exigirVez(arquivo: string, antes: string[], de: (arquivo: string
   if (pend) throw new Error(`antes de pagar ${arquivo}: ${pend} está ${de(pend)}`);
   if (de(arquivo) === 'aprovado') throw new Error(`${arquivo} já está aprovado; não se paga de novo`);
   if (de(arquivo) === 'sem nota') throw new Error(`${arquivo} já existe e espera a nota`);
+}
+/** Quanto do teto fica guardado para as conferências, que são pagas depois de cada peça. */
+export const RESERVA_CONFERENCIA = 1;
+export class SemVerba extends Error {}
+/** Barra a peça que faria o pedido passar do teto dado pelo dono. */
+export function exigirLimite(gasto: number, usd: number, limite?: number): void {
+  if (limite === undefined) return;
+  if (!(limite > 0)) throw new Error('limite do pedido precisa ser um valor em US$');
+  if (gasto + usd + RESERVA_CONFERENCIA > limite + 1e-9) throw new SemVerba(`o teto de ${limite.toFixed(2)} US$ não cobre mais esta peça: já gasto ${gasto.toFixed(2)}, ela custa ${usd.toFixed(2)} e ${RESERVA_CONFERENCIA.toFixed(2)} ficam para conferir`);
 }
 /** Aviso quando o cliente vai sair mais caro que a meta. Não recusa: parar no meio joga fora tudo o que já foi pago. */
 export function avisoMeta(gasto: number, usd: number, reservaClipes: number, meta: number): string | null {

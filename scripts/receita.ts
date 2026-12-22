@@ -13,7 +13,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { conferirPedido, sha, type PedidoAuditoria } from '../src/auditor.ts';
 import { exigirRevisao } from '../src/revisao-filme.ts';
-import { avisoMeta, comparar, conferirFicha, conferirReceita, corteSeparado, engasgos, escolherQuadros, exigirVez, mesmoQuadro, NOTA_SEMELHANCA, problemasSemelhanca, provaValida, pedidosChave, rostoDoTrecho, saltosNovos, segundosTrocados, situacao, textoTroca, type Ficha, type Nota, type Receita, type Semelhanca, type Trecho } from '../src/receita.ts';
+import { avisoMeta, comparar, conferirFicha, conferirReceita, corteSeparado, engasgos, escolherQuadros, exigirLimite, exigirVez, mesmoQuadro, NOTA_SEMELHANCA, problemasSemelhanca, provaValida, pedidosChave, rostoDoTrecho, saltosNovos, segundosTrocados, situacao, textoTroca, type Ficha, type Nota, type Receita, type Semelhanca, type Trecho } from '../src/receita.ts';
 import { IMAGENS, MODELOS, custoEstimado, exigirClipeAuditado, gastoTotal, gerar, ladoMenorPng, lote } from './video-pago.ts';
 
 const LADO = 90, ALTO = 160;
@@ -67,6 +67,7 @@ export function darNota(r: Receita, pasta: string, arquivo: string, nota: number
 function liberarGasto(r: Receita, pasta: string, arquivo: string, antes: string[], usd: number): void {
   const de = verSituacao(pasta);
   exigirVez(arquivo, antes, de);
+  exigirLimite(gastoTotal(`${pasta}/gastos.jsonl`), usd, lerFicha(pasta).limite);
   const faltam = r.trechos.filter((t) => arquivo !== `cliente-${t.id}.mp4` && de(`cliente-${t.id}.mp4`) !== 'aprovado');
   const aviso = avisoMeta(gastoTotal(`${pasta}/gastos.jsonl`), usd, faltam.reduce((s, t) => s + custoTrecho(r, t.id), 0), r.tetoCliente);
   if (aviso) console.log(aviso);
