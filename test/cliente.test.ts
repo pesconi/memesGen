@@ -12,7 +12,7 @@ const RECEITA = 'projetos/heroi-modelo/receita.json';
 const base = lerReceita(RECEITA);
 /** Passos de mentira: gravam arquivos como os de verdade e anotam a ordem. `ruim` diz quantas vezes cada peça é reprovada. */
 function mundo(ruim: Record<string, number> = {}, muda: Partial<Passos> = {}, motivo = 'nose too wide') {
-  const pasta = mkdtempSync(join(tmpdir(), 'cliente-')).replaceAll('\\', '/'), ordem: string[] = [], correcoes: string[] = [];
+  const pasta = mkdtempSync(join(tmpdir(), 'cliente-')).replaceAll('\\', '/'), ordem: string[] = [], correcoes: string[] = [], correcoesClipe: string[] = [];
   let n = 0;
   const criar = (arquivo: string) => {
     const nome = arquivo.replace(/\.\w+$/, '');
@@ -21,7 +21,7 @@ function mundo(ruim: Record<string, number> = {}, muda: Partial<Passos> = {}, mo
   };
   const passos: Passos = {
     completarFicha: async () => [], auditarPedido: async () => { ordem.push('auditoria'); return []; },
-    fazerChave: async (_r, _p, id, c = '') => { correcoes.push(c); criar(`chave-${id}.png`); }, trocar: async (_r, _p, id) => criar(`cliente-${id}.mp4`),
+    fazerChave: async (_r, _p, id, c = '') => { correcoes.push(c); criar(`chave-${id}.png`); }, trocar: async (_r, _p, id, c = '') => { correcoesClipe.push(c); criar(`cliente-${id}.mp4`); },
     julgarPeca: async (r, p, a) => {
       const aprovado = (ruim[a] ?? 0) <= 0, d = { aprovado, nota: aprovado ? 8 : 4, motivos: aprovado ? [] : [motivo] };
       ruim[a] = (ruim[a] ?? 0) - 1; darNota(r, p, a, d.nota, 'teste');
@@ -32,7 +32,7 @@ function mundo(ruim: Record<string, number> = {}, muda: Partial<Passos> = {}, mo
     julgarFilme: async () => { ordem.push('semelhanca'); return { aprovado: true, nota: 8, motivos: [] }; }, revisarFilme: async () => { ordem.push('revisao'); return []; },
     entregar: () => { ordem.push('entregar'); return ['x.mp4']; }, ...muda,
   };
-  return { pasta, ordem, correcoes, passos, fim: () => rmSync(pasta, { recursive: true }) };
+  return { pasta, ordem, correcoes, correcoesClipe, passos, fim: () => rmSync(pasta, { recursive: true }) };
 }
 
 test('do pedido ao filme: barato primeiro, auditoria antes do vídeo, e sem o sim do dono nada é entregue', async () => {
@@ -64,7 +64,7 @@ test('insistir tem fim: para e chama uma pessoa, sem pagar o passo seguinte', as
   assert.ok(!m.ordem.includes('cliente-a1.mp4'));
   m.fim();
 });
-test('ferida fora do lugar no clipe: a imagem-chave é revista, refeita se for a culpada, e as tentativas do clipe recomeçam', async () => {
+test('ferida fora do lugar no clipe: a imagem-chave é revista, refeita se for a culpada, e o clipe só tem mais uma tentativa', async () => {
   const visto: Record<string, number> = {}, fazer = (reprova: (a: string, vez: number) => boolean) => {
     const m = mundo({}, {}, 'wounds: cut near the eye'), julgar = m.passos.julgarPeca;
     m.passos.julgarPeca = async (r, p, a) => {
@@ -76,7 +76,7 @@ test('ferida fora do lugar no clipe: a imagem-chave é revista, refeita se for a
     };
     return m;
   };
-  const m = fazer((a, vez) => (a === 'cliente-a1.mp4' && vez <= 2) || (a === 'chave-a1.png' && vez === 2));
+  const m = fazer((a, vez) => (a === 'cliente-a1.mp4' && vez === 1) || (a === 'chave-a1.png' && vez === 2));
   await fazerCliente(RECEITA, m.pasta, m.passos);
   const i = m.ordem.indexOf('reprova cliente-a1.mp4');
   assert.deepEqual(m.ordem.slice(i, i + 5), ['reprova cliente-a1.mp4', 'reprova chave-a1.png', 'chave-a1.png', 'auditoria', 'cliente-a1.mp4']);
@@ -100,4 +100,30 @@ test('ficha, auditoria, comparação e revisão seguram o filme', async () => {
     assert.ok(!m.ordem.includes(proibido), proibido);
     m.fim();
   }
+});
+test('clipe reprovado é refeito com o motivo no texto', async () => {
+  const m = mundo({ 'cliente-b.mp4': 1 }, {}, 'cape is missing');
+  await fazerCliente(RECEITA, m.pasta, m.passos);
+  assert.equal(m.correcoesClipe[0], ''); assert.match(m.correcoesClipe[1]!, /cape is missing/); assert.equal(m.correcoesClipe[2], '');
+  m.fim();
+});
+test('o teto do pedido não recomeça: rodar de novo depois de esgotado não gera nem julga nada', async () => {
+  const m = mundo({ 'cliente-a1.mp4': 9 }, {}, 'wounds: cut near the eye');
+  await assert.rejects(fazerCliente(RECEITA, m.pasta, m.passos), /cliente-a1\.mp4: reprovado 2 vezes/);
+  m.ordem.length = 0; let julgadas = 0; const julgar = m.passos.julgarPeca;
+  m.passos.julgarPeca = async (r, p, a) => { julgadas++; return julgar(r, p, a); };
+  await assert.rejects(fazerCliente(RECEITA, m.pasta, m.passos), /cliente-a1\.mp4: reprovado 2 vezes/);
+  assert.equal(julgadas, 0); assert.ok(!m.ordem.some((o) => /^(chave|cliente)-/.test(o)), m.ordem.join());
+  m.fim();
+});
+test('filme já reprovado na semelhança não é julgado de novo', async () => {
+  const m = mundo(); let vezes = 0;
+  m.passos.julgarFilme = async (_r, p, filme) => {
+    vezes++; writeFileSync(`${p}/semelhanca.json`, JSON.stringify({ filmeSha: sha(readFileSync(filme)), quem: 'x', reconheceriaASiMesmo: false, notas: {}, obs: 'outro nariz' }));
+    return { aprovado: false, nota: 5, motivos: ['outro nariz'] };
+  };
+  await assert.rejects(fazerCliente(RECEITA, m.pasta, m.passos), /outro nariz/);
+  await assert.rejects(fazerCliente(RECEITA, m.pasta, m.passos), /outro nariz/);
+  assert.equal(vezes, 1);
+  m.fim();
 });

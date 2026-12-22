@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { fazerLaudo } from '../src/auditor.ts';
-import { correcaoChave, decidir, decidirRoupa, extrairJson, juntar, lerOpinioes, lerParecer, lerRoupa, perguntaSemelhanca, podeTentar, problemasFicha, TRACOS, type FichaVista, type Parecer } from '../src/juiz.ts';
+import { correcaoChave, decidir, decidirRoupa, extrairJson, juntar, lerOpinioes, lerParecer, lerRoupa, maioria, perguntaSemelhanca, podeTentar, problemasFicha, soLimite, TRACOS, type FichaVista, type Parecer } from '../src/juiz.ts';
 import { aceitosNaReceita, mesmoQuadro, provaValida, shaTexto, type Receita } from '../src/receita.ts';
 import { alvosFilme, alvosHerdados, type PedidoFilme } from '../src/revisao-filme.ts';
 import { entregar, lerReceita } from '../scripts/receita.ts';
@@ -98,4 +98,14 @@ test('roupa diferente do modelo reprova o clipe, mesmo com o rosto certo', () =>
   assert.equal(d.aprovado, false); assert.equal(d.nota, 6); assert.match(d.motivos[0]!, /pair 2: capa aberta/);
   assert.throws(() => lerRoupa({ diferencas: [{ par: 4, que: 'x', grave: true }] }, 3), /par de 1 a 3/);
   assert.ok(r.trechos.find((t) => t.id === 'a2')!.roupa!.some((q) => q < 235), 'as costas também são olhadas');
+});
+test('nota na linha de corte sem defeito pede desempate; defeito visto ou nota baixa, não', () => {
+  const d = (aprovado: boolean, nota: number, ...motivos: string[]) => ({ aprovado, nota, motivos });
+  assert.ok(soLimite(d(false, 6, 'likeness 6: chin')));
+  assert.ok(!soLimite(d(false, 6, 'likeness 6: chin', 'wounds: moved')));
+  assert.ok(!soLimite(d(false, 5, 'likeness 5: chin'))); assert.ok(!soLimite(d(true, 7)));
+  const nao = d(false, 6, 'likeness 6: chin'), sim = d(true, 7);
+  assert.deepEqual(maioria([nao, sim, d(true, 8)]), sim);
+  assert.deepEqual(maioria([nao, sim, nao]), d(false, 6, 'likeness 6: chin', 'likeness 6: chin'));
+  assert.equal(maioria([nao, sim]).aprovado, false, 'empate reprova');
 });

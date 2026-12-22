@@ -12,12 +12,12 @@ import { execFileSync } from 'node:child_process';
 import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { AUTOMATICO, conferirResposta, lerResposta, PARTES, sha, type Achado, type Baixa, type Parte, type PedidoAuditoria } from '../src/auditor.ts';
-import { decidir, decidirRoupa, juntar, lerFichaVista, lerOpinioes, lerParecer, lerRoupa, perguntaFicha, perguntaOpiniao, perguntaRoupa, perguntaSemelhanca, problemasFicha, SISTEMA_JUIZ, type Decisao, type Parecer } from '../src/juiz.ts';
+import { decidir, decidirRoupa, juntar, lerFichaVista, lerOpinioes, lerParecer, lerRoupa, maioria, perguntaFicha, perguntaOpiniao, perguntaRoupa, perguntaSemelhanca, NOTA_JUIZ, problemasFicha, SISTEMA_JUIZ, soLimite, type Decisao, type Parecer } from '../src/juiz.ts';
 import { lerLicoes } from '../src/licoes.ts';
 import { aceitosNaReceita, conferirFicha, type Ficha, type Receita, type Semelhanca, type Trecho } from '../src/receita.ts';
 import { alvosFilme, alvosHerdados, type LaudoFilme, type PedidoFilme } from '../src/revisao-filme.ts';
 import { MODELO_OLHO, MODELO_SEGUNDO, olhar } from './olhar.ts';
-import { darNota, fazerPedido, lerFicha, lerReceita, lugarPedido, quadrosDoMestre } from './receita.ts';
+import { darNota, fazerPedido, lerFicha, lerReceita, lugarPedido, notaDe, quadrosDoMestre } from './receita.ts';
 import { ladoMenorPng } from './video-pago.ts';
 
 const ler = <T>(arq: string) => JSON.parse(readFileSync(arq, 'utf8').replace(/^\uFEFF/, '')) as T;
@@ -53,6 +53,13 @@ export async function julgar(o: { assunto: string; fotos: string[]; quadros: str
   })));
 }
 
+/** Nota na linha de corte, sem defeito: mais duas leituras, uma vez só, e vale a maioria. Defeito visto reprova na hora. */
+async function desempatar(d: Decisao, ps: Parecer[], pedido: Parameters<typeof julgar>[0], lugar?: Parameters<typeof decidir>[1]): Promise<{ d: Decisao; ps: Parecer[] }> {
+  if (!soLimite(d)) return { d, ps };
+  const mais = await Promise.all([1, 2].map((n) => julgar({ ...pedido, assunto: `${pedido.assunto} (desempate ${n})` })));
+  return { d: maioria([d, ...mais.map((p) => decidir(p, lugar))]), ps: [...ps, ...mais.flat()] };
+}
+
 /** Compara a roupa com a do modelo, quadro a quadro. `inicio`: em que quadro do filme o vídeo começa. */
 export async function julgarRoupa(r: Receita, video: string, ns: number[], inicio: number, dir: string, arqLivro: string): Promise<Decisao> {
   const s = [...ns].sort((a, b) => a - b), ms = quadros(r.mestre, s, dir, `roupa-mestre-${s[0]}`), cs = quadros(video, s.map((n) => n - inicio), dir, `roupa-novo-${s[0]}`);
@@ -84,8 +91,11 @@ export async function julgarPeca(r: Receita, pasta: string, arquivo: string): Pr
   const primeira = r.chaves.ordem[0]!, apoio = !video && r.feridas && id !== primeira ? `${pasta}/chave-${primeira}.png` : undefined;
   // Comparar a ferida de perfil com o close de frente: medido em 5 casos conhecidos, 3 vezes cada, o segundo modelo acertou os 15; o primeiro reprovou até o filme nota 10.
   // Imagem custa centavos para refazer: um olhar basta. Clipe leva os dois, e um só já reprova.
-  const [roupa, ps] = await Promise.all([video && t.roupa?.length ? julgarRoupa(r, `${pasta}/${arquivo}`, t.roupa, t.de, `${pasta}/olhar`, livro(pasta)) : undefined, julgar({ assunto: arquivo, fotos: f.fotos, quadros: qs, apoio, feridas: r.feridas, livro: livro(pasta), modelos: video ? OS_DOIS : [apoio ? MODELO_SEGUNDO : MODELO_OLHO] })]);
-  const d = juntar([decidir(ps, video ? lugarPor([t]) : undefined), ...(roupa ? [roupa] : [])]);
+  const pedido = { assunto: arquivo, fotos: f.fotos, quadros: qs, apoio, feridas: r.feridas, livro: livro(pasta), modelos: video ? OS_DOIS : [apoio ? MODELO_SEGUNDO : MODELO_OLHO] };
+  const lugar = video ? lugarPor([t]) : undefined;
+  const [roupa, ps1] = await Promise.all([video && t.roupa?.length ? julgarRoupa(r, `${pasta}/${arquivo}`, t.roupa, t.de, `${pasta}/olhar`, livro(pasta)) : undefined, julgar(pedido)]);
+  const d1 = decidir(ps1, lugar), { d: rosto, ps } = roupa && !roupa.aprovado ? { d: d1, ps: ps1 } : await desempatar(d1, ps1, pedido, lugar);
+  const d = juntar([rosto, ...(roupa ? [roupa] : [])]);
   registrar(r, pasta, arquivo, d, ps); darNota(r, pasta, arquivo, d.nota, `${AUTOMATICO} (${video ? 'dois modelos' : 'um modelo'})`);
   return d;
 }
@@ -131,12 +141,19 @@ export async function auditarPedido(r: Receita, pasta: string): Promise<string[]
 }
 
 /** A pessoa se reconheceria? Uma nota por trecho e um olhar pelo filme inteiro, onde rosto ou ferida que muda aparece. */
-export async function julgarFilme(r: Receita, pasta: string, filme: string): Promise<Decisao> {
+export async function julgarFilme(r: Receita, pasta: string, filme: string, reusar = false): Promise<Decisao> {
   const f = lerFicha(pasta), dir = `${pasta}/olhar`, notas: Record<string, number> = {}, partes: Decisao[] = [];
-  const grupos = [...r.trechos.map((t) => ({ id: t.id, ns: t.olhar ?? [] })), { id: 'filme inteiro', ns: r.trechos.flatMap((t) => { const o = t.olhar ?? []; return [...new Set([o[0]!, o[o.length >> 1]!, o.at(-1)!])]; }) }];
+  // Os clipes já foram julgados um a um: com `reusar`, a nota deles vale e só o filme inteiro é olhado
+  const prontas = reusar ? r.trechos.flatMap((t) => { const nota = notaDe(pasta, `cliente-${t.id}.mp4`); return nota !== undefined && nota >= NOTA_JUIZ ? [[t.id, nota] as const] : []; }) : [];
+  for (const [id, nota] of prontas) notas[id] = nota;
+  const grupos = [...r.trechos.filter((t) => !(t.id in notas)).map((t) => ({ id: t.id, ns: t.olhar ?? [] })), { id: 'filme inteiro', ns: r.trechos.flatMap((t) => { const o = t.olhar ?? []; return [...new Set([o[0]!, o[o.length >> 1]!, o.at(-1)!])]; }) }];
   if (grupos.some((g) => !g.ns.length)) throw new Error('a receita não diz em que quadros olhar o rosto');
-  const res = await Promise.all(grupos.map(async (g) => ({ id: g.id, ps: await julgar({ assunto: `semelhança ${g.id}`, fotos: f.fotos, quadros: quadros(filme, g.ns, dir, `filme-${g.id.replace(' ', '-')}`), feridas: r.feridas, livro: livro(pasta) }) })));
-  for (const x of res) { const d = decidir(x.ps, lugarPor(r.trechos.filter((t) => t.id === x.id || x.id === 'filme inteiro'))); if (x.id !== 'filme inteiro') notas[x.id] = d.nota; partes.push(d); registrar(r, pasta, `filme: ${x.id}`, d, x.ps); }
+  const res = await Promise.all(grupos.map(async (g) => {
+    const pedido = { assunto: `semelhança ${g.id}`, fotos: f.fotos, quadros: quadros(filme, g.ns, dir, `filme-${g.id.replace(' ', '-')}`), feridas: r.feridas, livro: livro(pasta) };
+    const lugar = lugarPor(r.trechos.filter((t) => t.id === g.id || g.id === 'filme inteiro')), ps = await julgar(pedido);
+    return { id: g.id, ...await desempatar(decidir(ps, lugar), ps, pedido, lugar) };
+  }));
+  for (const x of res) { if (x.id !== 'filme inteiro') notas[x.id] = x.d.nota; partes.push(x.d); registrar(r, pasta, `filme: ${x.id}`, x.d, x.ps); }
   const d = juntar(partes);
   gravar(`${pasta}/semelhanca.json`, { filmeSha: sha(readFileSync(filme)), quem: `${AUTOMATICO} (dois modelos)`, reconheceriaASiMesmo: d.aprovado, notas, obs: d.motivos.join(' | ') } satisfies Semelhanca);
   return d;

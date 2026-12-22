@@ -260,7 +260,7 @@ Lições (valem para toda venda com rosto de cliente):
 
 ## Primeira produção feita pelo sistema sozinho (outra pessoa, 2026-12-22, US$ 11,02 de 12)
 
-`scripts/cliente.ts` levou as 2 fotos até o filme em `cenas/heroi-cliente-3/filme.mp4`; o maestro só supervisionou. Notas do juiz: 7 na abertura, 7 no giro, 8 no close, 7 no filme inteiro. Sem refazer nada teria custado cerca de US$ 5,15; o resto foi repetição e conferência. **Falhou na capa** (abaixo).
+`scripts/cliente.ts` levou as 2 fotos até o filme em `cenas/heroi-cliente-3/filme.mp4`; o maestro só supervisionou. Notas do juiz: 7 na abertura, 7 no giro, 8 no close, 7 no filme inteiro. O filme está em US$ 11,02 no livro-caixa da pasta, mas a fal cobrou **US$ 14,33** no dia: 7,14 de vídeo, 6,27 de conferência e 0,91 de imagem. A diferença é quase toda calibração do juiz em outras pastas (cerca de 3,17). O clipe da abertura foi feito 4 vezes (3 a mais, cerca de US$ 2,80). Numa passada só, sem refazer nada, a estimativa é de **US$ 5,60 a 5,70**, e não os 5,15 ditos antes. O livro anota o vídeo uns 5% acima do cobrado e a conferência uns 10% abaixo; no total quase se compensam. **Falhou na capa** (abaixo).
 
 O que deu errado e a regra que fica:
 - **A roupa também é julgada, contra o modelo e com o herói de costas.** A capa saiu aberta, mostrando a armadura das costas (segundos 4 a 10), e faltou no ombro da abertura. Os juízes só olhavam rosto e ferida, e a revisão do filme também não viu; quem viu foi a supervisão. Agora cada clipe é comparado com o mesmo quadro do modelo (`roupa` na receita, `julgarRoupa`; cerca de US$ 0,07 por filme). Prova única: reprova este filme e aprova o de nota 10.
@@ -275,7 +275,8 @@ O que deu errado e a regra que fica:
 - **Pedaço aproveitado de outro filme troca exatamente num corte.** As pedras boas do filme nota 10 entraram no modelo assim, sem custo.
 
 Ainda por resolver:
-- **A nota oscila na linha de corte:** o mesmo clipe da abertura recebeu 7 e 7, depois 7 e 6. O maestro o aceitou por cima do juiz, com registro em `notas.json`. Falta uma regra fixa (número certo de leituras e a mediana), calibrada; repetir a pergunta até passar não vale.
-- **Guardar a melhor tentativa, não a última:** a primeira abertura era melhor que a segunda.
+- **A nota oscila na linha de corte:** o mesmo clipe da abertura recebeu 7 e 7, depois 7 e 6, e o maestro o aceitou por cima do juiz. Isso acabou (dono, 2026-12-22: em produção não há sessão conferindo). Regra fixa agora: nota 6 de semelhança **sem nenhum defeito** ganha mais duas leituras, uma vez só, e vale a maioria; defeito, ferida ou roupa errada reprova na hora. Testada com respostas simuladas; falta provar numa produção paga.
+- **Teto de tentativas que não recomeça:** 3 imagens-chave e 2 clipes por trecho no pedido inteiro, mesmo que a imagem-chave seja trocada no meio ou o comando rode de novo. O clipe refeito leva no texto o motivo da reprovação. Filme já reprovado não é julgado de novo, e o filme inteiro não paga outra vez a conferência dos clipes já aprovados.
+- **Acabaram as tentativas:** o pedido para com `pendencia.json` e o filme não é entregue. A melhor tentativa abaixo da linha não sai: a primeira abertura era melhor que a segunda, mas nenhuma das duas passava.
 - **O auditor do pedido volta a reclamar de texto já provado.** Aprovar o texto uma vez por versão da receita, também na parte de leitura, depois do sim do dono.
 - **Planos de costas não mostram o rosto:** estudar se podem vir prontos do modelo, o que evitaria o erro da capa e baratearia o giro.

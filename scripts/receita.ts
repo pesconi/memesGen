@@ -52,6 +52,8 @@ export function lerFicha(pasta: string): Ficha {
 }
 const lerNotas = (pasta: string): Nota[] => (existsSync(`${pasta}/notas.json`) ? JSON.parse(readFileSync(`${pasta}/notas.json`, 'utf8')) as Nota[] : []);
 const shaDe = (arq: string) => (existsSync(arq) ? sha(readFileSync(arq)) : undefined);
+/** Última nota do arquivo como ele está agora. */
+export const notaDe = (pasta: string, arquivo: string) => { const s = shaDe(`${pasta}/${arquivo}`); return s && lerNotas(pasta).findLast((n) => n.arquivo === arquivo && n.sha === s)?.nota; };
 export const verSituacao = (pasta: string) => { const n = lerNotas(pasta); return (a: string) => situacao(n, a, shaDe(`${pasta}/${a}`)); };
 export function darNota(r: Receita, pasta: string, arquivo: string, nota: number, quem: string): void {
   if (!r.trechos.some((t) => arquivo === `chave-${t.id}.png` || arquivo === `cliente-${t.id}.mp4`)) throw new Error(`${arquivo} não é imagem-chave nem clipe da receita`);
@@ -122,13 +124,15 @@ export function fazerPedido(r: Receita, pasta: string): string {
   conferirPedido(p); writeFileSync(saida, JSON.stringify(p, null, 1));
   return saida;
 }
-export async function trocar(r: Receita, pasta: string, id: string): Promise<void> {
+export async function trocar(r: Receita, pasta: string, id: string, correcao = ''): Promise<void> {
   const f = lerFicha(pasta), t = r.trechos.find((x) => x.id === id);
   if (!t) throw new Error(`trecho ${id} não existe`);
   const prod = { livro: `${pasta}/gastos.jsonl`, teto: Infinity, video: r.trechos.map((x) => `cliente-${x.id}`), modelosVideo: [r.servico], auditoria: { pedido: lugarPedido(r, pasta).pedido, laudo: `${lugarPedido(r, pasta).auditoria}/laudo.json` } };
-  exigirClipeAuditado(prod, [`${pasta}/chave-${id}.png`, ...rostoDoTrecho(t, f, pasta)], textoTroca(r, f, t));
+  // O serviço de vídeo não garante texto acima de 2500 letras: a correção cede, a receita não
+  const base = textoTroca(r, f, t), texto = base + correcao.slice(0, Math.max(0, 2500 - base.length));
+  exigirClipeAuditado(prod, [`${pasta}/chave-${id}.png`, ...rostoDoTrecho(t, f, pasta)], texto);
   liberarGasto(r, pasta, `cliente-${id}.mp4`, [...r.trechos.map((x) => `chave-${x.id}.png`), ...anteriores(r, id).map((x) => `cliente-${x}.mp4`)], custoTrecho(r, id));
-  await gerar(prod, r.servico, `${pasta}/chave-${id}.png`, `${pasta}/cliente-${id}.mp4`, (t.ate - t.de) / r.fps, textoTroca(r, f, t), false, `${pasta}/mestre-${id}.mp4`, undefined, undefined, [], rostoDoTrecho(t, f, pasta));
+  await gerar(prod, r.servico, `${pasta}/chave-${id}.png`, `${pasta}/cliente-${id}.mp4`, (t.ate - t.de) / r.fps, texto, false, `${pasta}/mestre-${id}.mp4`, undefined, undefined, [], rostoDoTrecho(t, f, pasta));
 }
 export function montar(r: Receita, pasta: string, saida: string): void {
   exigirMestre(r);

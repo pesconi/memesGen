@@ -74,12 +74,20 @@ export function decidirRoupa(r: Roupa): Decisao {
   return { aprovado: !motivos.length, nota: motivos.length ? 6 : 10, motivos };
 }
 
-/** O que falta na ficha do cliente sai das próprias fotos. Autorização e idade nunca: essas são do cliente. */
 /** O filme só passa se cada parte passar. */
 export function juntar(ds: Decisao[]): Decisao {
   if (!ds.length) throw new Error('sem parecer não há decisão');
   return { aprovado: ds.every((d) => d.aprovado), nota: Math.min(...ds.map((d) => d.nota)), motivos: ds.flatMap((d) => d.motivos) };
 }
+/** Quase passou só na semelhança, sem defeito nenhum: é a faixa em que o próprio juiz muda de ideia de uma leitura para outra. */
+export const soLimite = (d: Decisao) => !d.aprovado && d.motivos.length > 0 && d.motivos.every((m) => m.startsWith(`likeness ${NOTA_JUIZ - 1}: `));
+/** Várias leituras da mesma peça viram uma decisão: vale o lado com mais votos. Empate reprova. */
+export function maioria(ds: Decisao[]): Decisao {
+  if (!ds.length) throw new Error('sem parecer não há decisão');
+  const aprovado = ds.filter((d) => d.aprovado).length * 2 > ds.length, lado = ds.filter((d) => d.aprovado === aprovado);
+  return { aprovado, nota: Math.min(...lado.map((d) => d.nota)), motivos: aprovado ? [] : lado.flatMap((d) => d.motivos) };
+}
+/** O que falta na ficha do cliente sai das próprias fotos. Autorização e idade nunca: essas são do cliente. */
 export interface FichaVista { mesmaPessoa: boolean; nitidas: boolean; primeiraDeFrente: boolean; perfil: number; adultoClaro: boolean; porque: string; cabelo: string; barba: string; olhos: string; sinais: string; rosto: string }
 export const perguntaFicha = (fotos: number) => `These ${fotos} photos were sent by one consenting customer, in order. First check them, then describe the person for an image generator.
 Checks: "mesmaPessoa": all photos show the same person. "nitidas": in every photo the shape of the eyes, nose, mouth and jaw can be made out clearly; soft shadow or a bright background is fine, false only for blur, darkness, a tiny face or something covering it. "primeiraDeFrente": photo 1 shows the face from the front. "perfil": number of the photo that best shows the side of the face, 0 if there is none. "adultoClaro": true only if the person is clearly over 21; false when in doubt. "porque": one sentence on whatever failed, or "ok".
@@ -120,5 +128,5 @@ export function lerOpinioes(b: unknown, ids: string[]): Opiniao[] {
 
 /** Insistir muitas vezes na mesma peça só gasta: o defeito que volta é da receita ou da foto, e isso uma pessoa resolve. */
 export const podeTentar = (feitas: number, limite: number) => feitas < limite;
-/** O que o juiz viu de errado entra no texto da próxima imagem-chave. */
+/** O que o juiz viu de errado entra no texto da próxima tentativa, imagem-chave ou clipe. */
 export const correcaoChave = (motivos: string[]) => (motivos.length ? `\nThe previous attempt was rejected. Match the reference photos exactly on these points: ${motivos.join('; ').slice(0, 600)}.` : '');

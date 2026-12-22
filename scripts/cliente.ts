@@ -24,24 +24,24 @@ export interface Passos {
   completarFicha: typeof completarFicha; fazerChave: typeof fazerChave; trocar: typeof trocar; julgarPeca: typeof julgarPeca; auditarPedido: typeof auditarPedido;
   montar: typeof montar; conferirContraMestre: typeof conferirContraMestre; julgarFilme: typeof julgarFilme; revisarFilme: typeof revisarFilme; entregar: typeof entregar;
 }
-const REAIS: Passos = { completarFicha, fazerChave, trocar, julgarPeca, auditarPedido, montar, conferirContraMestre, julgarFilme, revisarFilme, entregar };
+const REAIS: Passos = { completarFicha, fazerChave, trocar, julgarPeca, auditarPedido, montar, conferirContraMestre, julgarFilme: (r, pasta, filme) => julgarFilme(r, pasta, filme, true), revisarFilme, entregar };
 
 const vereditos = (pasta: string) => (existsSync(`${pasta}/vereditos.jsonl`) ? readFileSync(`${pasta}/vereditos.jsonl`, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l) as { peca: string; motivos: string[] }) : []);
 const motivosDe = (pasta: string, arquivo: string): string[] => vereditos(pasta).findLast((v) => v.peca === arquivo)?.motivos ?? [];
-const quando = (arq: string) => statSync(arq).mtimeMs;
+/** Quantas vezes a peça já foi reprovada, contando a que está na pasta. Nunca recomeça: é o que segura o gasto do pedido. */
+const reprovacoes = (pasta: string, arquivo: string): number =>
+  readdirSync(pasta).filter((x) => x.startsWith(`${arquivo.replace(/\.\w+$/, '')}-reprovado`)).length + (verSituacao(pasta)(arquivo) === 'reprovado' ? 1 : 0);
 
-async function peca(r: Receita, pasta: string, arquivo: string, limite: number, fazer: (correcao: string) => Promise<void>, passos: Passos, depoisDe?: string, rever?: () => Promise<void>): Promise<void> {
-  // Clipe feito com imagem-chave que já foi trocada não conta como tentativa
-  const conta = (x: string) => !depoisDe || quando(`${pasta}/${x}`) >= quando(`${pasta}/${depoisDe}`);
-  const refeitas = () => readdirSync(pasta).filter((x) => x.startsWith(`${arquivo.replace(/\.\w+$/, '')}-reprovado`) && conta(x)).length;
+async function peca(r: Receita, pasta: string, arquivo: string, limite: number, fazer: (correcao: string) => Promise<void>, passos: Passos, rever?: () => Promise<void>): Promise<void> {
   for (;;) {
     const s = verSituacao(pasta)(arquivo);
     if (s === 'aprovado') return;
     if (s === 'sem nota') { const d = await passos.julgarPeca(r, pasta, arquivo); console.log(`${arquivo}: ${d.aprovado ? 'aprovado' : 'reprovado'}, nota ${d.nota}`); continue; }
+    const feitas = reprovacoes(pasta, arquivo), motivos = motivosDe(pasta, arquivo);
+    // Sem tentativa sobrando nada mais é pago, nem a revisão da imagem-chave
+    if (!podeTentar(feitas, limite)) throw new Pendencia(arquivo, [`reprovado ${feitas} vezes`, ...motivos]);
     if (s === 'reprovado') await rever?.();
-    const feitas = refeitas() + (s === 'reprovado' && conta(arquivo) ? 1 : 0);
-    if (!podeTentar(feitas, limite)) throw new Pendencia(arquivo, [`reprovado ${feitas} vezes`, ...motivosDe(pasta, arquivo)]);
-    await fazer(s === 'reprovado' ? correcaoChave(motivosDe(pasta, arquivo)) : '');
+    await fazer(s === 'reprovado' ? correcaoChave(motivos) : '');
   }
 }
 /** Clipe reprovado por ferida fora do lugar: antes de pagar outro, a imagem-chave é julgada de novo, uma vez por clipe. */
@@ -66,16 +66,19 @@ export async function fazerCliente(arq: string, pasta: string, passos: Passos = 
   };
   for (const id of r.chaves.ordem) {
     // Retomada: o clipe já reprovado pode ter a causa na imagem
-    if (verSituacao(pasta)(`cliente-${id}.mp4`) === 'reprovado') await reverChave(id);
+    if (verSituacao(pasta)(`cliente-${id}.mp4`) === 'reprovado' && podeTentar(reprovacoes(pasta, `cliente-${id}.mp4`), TENTATIVAS.clipe)) await reverChave(id);
     await chave(id);
   }
   await auditar();
-  for (const id of r.chaves.ordem) await peca(r, pasta, `cliente-${id}.mp4`, TENTATIVAS.clipe, () => passos.trocar(r, pasta, id), passos, `chave-${id}.png`, () => reverChave(id));
+  for (const id of r.chaves.ordem) await peca(r, pasta, `cliente-${id}.mp4`, TENTATIVAS.clipe, (c) => passos.trocar(r, pasta, id, c), passos, () => reverChave(id));
   // Clipe refeito depois da montagem: o filme velho não serve mais
   if (!existsSync(filme) || r.trechos.some((t) => statSync(`${pasta}/cliente-${t.id}.mp4`).mtimeMs > statSync(filme).mtimeMs)) passos.montar(r, pasta, filme);
   exigir('comparação com o modelo', passos.conferirContraMestre(r, filme));
   const laudo = `${pasta}/revisao-filme/laudo-filme.json`, arqS = `${pasta}/semelhanca.json`;
-  const parecida = existsSync(arqS) && !problemasSemelhanca(r, JSON.parse(readFileSync(arqS, 'utf8')) as Semelhanca, sha(readFileSync(filme))).length;
+  const shaFilme = sha(readFileSync(filme)), antes = existsSync(arqS) ? JSON.parse(readFileSync(arqS, 'utf8')) as Semelhanca : undefined;
+  // Filme já reprovado não é julgado de novo: repetir a pergunta até passar não vale
+  if (antes?.filmeSha === shaFilme && !antes.reconheceriaASiMesmo) throw new Pendencia('filme pronto', [antes.obs || 'reprovado na semelhança']);
+  const parecida = !!antes && !problemasSemelhanca(r, antes, shaFilme).length;
   const [s, rev] = await Promise.all([parecida ? { motivos: [] } : passos.julgarFilme(r, pasta, filme), passa(() => exigirRevisao(filme, laudo)) ? [] : passos.revisarFilme(r, arq, pasta, filme)]);
   exigir('filme pronto', [...s.motivos, ...rev]);
   return { filme, entregues: provaValida(r) ? passos.entregar(r, filme, laudo, pasta) : [] };
