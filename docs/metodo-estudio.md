@@ -280,3 +280,14 @@ Ainda por resolver:
 - **Acabaram as tentativas:** o pedido para com `pendencia.json` e o filme não é entregue. A melhor tentativa abaixo da linha não sai: a primeira abertura era melhor que a segunda, mas nenhuma das duas passava.
 - **O auditor do pedido volta a reclamar de texto já provado.** Aprovar o texto uma vez por versão da receita, também na parte de leitura, depois do sim do dono.
 - **Planos de costas não mostram o rosto:** estudar se podem vir prontos do modelo, o que evitaria o erro da capa e baratearia o giro.
+
+## Primeira parada do sistema sem ninguém por perto (filme do dono, 2026-12-22)
+
+A produção parou sozinha na auditoria do pedido, com US$ 0,94 gastos e nenhum clipe pago. Os motivos eram reais:
+
+- **A receita se contradizia:** pedia capa "sem rasgo" quando a do modelo tem a barra gasta, e pedia pálpebra e olhar das fotos quando eles vêm do vídeo. No filme anterior isso foi aceito à mão, e o aceite escondeu o defeito. Por isso o maestro não aceita mais nada à mão em produção.
+- **As imagens dizem só como a pessoa é.** Pose, expressão, olhar, boca e abertura das pálpebras vêm só do vídeo, quadro a quadro.
+- **Pinta do lado errado:** a ficha automática trocou esquerda e direita e o erro foi parar nas imagens-chave. Agora esquerda e direita são sempre as da própria pessoa, e um segundo modelo confere as marcas antes da primeira imagem.
+- **Imagem feita com texto antigo é refeita** (`textos.json`), sem contar como reprovada. Exceção: quando o clipe dela já foi aprovado.
+- **Troca de trecho em corte visível** é dita na receita (`trocaNoCorte`), para o auditor não achar que é um plano contínuo.
+- O texto do trecho mais longo fica perto de 2.300 letras: sobra espaço para levar o motivo de uma reprovação dentro das 2.500 do serviço.

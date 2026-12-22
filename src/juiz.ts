@@ -92,8 +92,20 @@ export interface FichaVista { mesmaPessoa: boolean; nitidas: boolean; primeiraDe
 export const perguntaFicha = (fotos: number) => `These ${fotos} photos were sent by one consenting customer, in order. First check them, then describe the person for an image generator.
 Checks: "mesmaPessoa": all photos show the same person. "nitidas": in every photo the shape of the eyes, nose, mouth and jaw can be made out clearly; soft shadow or a bright background is fine, false only for blur, darkness, a tiny face or something covering it. "primeiraDeFrente": photo 1 shows the face from the front. "perfil": number of the photo that best shows the side of the face, 0 if there is none. "adultoClaro": true only if the person is clearly over 21; false when in doubt. "porque": one sentence on whatever failed, or "ok".
 Descriptions, in English, concrete, visible facts only (shape, length, colour, place), never opinions, ethnicity, health or names. Describe what is there; never use the words "no", "not" or "without". Leave glasses and clothes out.
-"cabelo": length, colour, hairline, forehead, temples and sides. "barba": length, density, where it covers and its edges, or "clean-shaven smooth skin". "olhos": iris colour only, never the word "black" (use "very dark brown"). "sinais": lines, moles, scars and where, or "smooth even skin". "rosto": shapes of nose, forehead, jaw, cheeks and neck.
+"cabelo": length, colour, hairline, forehead, temples and sides. "barba": length, density, where it covers and its edges, or "clean-shaven smooth skin". "olhos": iris colour only, never the word "black" (use "very dark brown"). "sinais": lines, moles, scars and where, or "smooth even skin"; left and right are always the person's own (in a front photo the person's right side is on the left of the image), and a mark seen in two photos must be on the same side in both. "rosto": shapes of nose, forehead, jaw, cheeks and neck.
 JSON: {"mesmaPessoa":true,"nitidas":true,"primeiraDeFrente":true,"perfil":2,"adultoClaro":true,"porque":"ok","cabelo":"...","barba":"...","olhos":"...","sinais":"...","rosto":"..."}`;
+/** Lado trocado de uma pinta estraga todas as imagens: outro modelo confere antes da primeira. */
+export const perguntaSinais = (sinais: string) => `The photos show one consenting customer. Someone described the skin marks as: "${sinais}".
+Check every mark against all the photos: does it exist, and is it at that place and side? Left and right are always the person's own: in a front photo the person's right side is on the left of the image; when the face is turned towards the right of the image, the visible side is the person's right.
+"imagem": for each mark, which photo and on which side of the image it is seen, and which side of the person that is. "certo": true if every mark and side is right. "sinais": the description, in English, corrected only where it is wrong; describe what is there and never use the words "no", "not" or "without".
+JSON: {"imagem":"...","certo":true,"sinais":"..."}`;
+export function lerSinais(b: unknown): { certo: boolean; sinais: string } {
+  const f = b as { certo: boolean; sinais: string };
+  if (typeof f?.certo !== 'boolean') throw new Error('"certo" precisa ser true ou false');
+  if (typeof f.sinais !== 'string' || !f.sinais.trim()) throw new Error('"sinais" precisa de texto');
+  if (/\b(no|not|without)\b/i.test(f.sinais)) throw new Error('"sinais" sem negação');
+  return f;
+}
 export function lerFichaVista(b: unknown, fotos: number): FichaVista {
   const f = b as FichaVista;
   for (const k of ['mesmaPessoa', 'nitidas', 'primeiraDeFrente', 'adultoClaro'] as const) if (typeof f?.[k] !== 'boolean') throw new Error(`"${k}" precisa ser true ou false`);

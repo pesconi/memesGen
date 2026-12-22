@@ -1,7 +1,7 @@
 // Receita de um modelo aprovado: o filme do dono é o mestre, e cada cliente troca só a pessoa. O que não mostra rosto não é gerado de novo.
 // O cliente não opina nem pede mudança: por isso nada sai sem passar por exigirIgualAoMestre, além da revisão do filme.
 import { createHash } from 'node:crypto';
-export interface Trecho { id: string; /** Quadros do mestre, `ate` fora. */ de: number; ate: number; /** Quadros de fusão com o mestre nas pontas, onde não há rosto. */ entra: number; sai: number; oQue: string; /** O que existe neste trecho e não pode mudar, em inglês. Citar o que não está nele faz o serviço inventar. */ mantem: string;
+export interface Trecho { id: string; /** Quadros do mestre, `ate` fora. */ de: number; ate: number; /** Quadros de fusão com o mestre nas pontas, onde não há rosto. */ entra: number; sai: number; oQue: string; /** O trecho seguinte assume bem num corte visível do mestre, e não no meio de um plano. */ trocaNoCorte?: boolean; /** O que existe neste trecho e não pode mudar, em inglês. Citar o que não está nele faz o serviço inventar. */ mantem: string;
   /** Quantos quadros do clipe entram; o resto volta ao mestre, onde já não há rosto. */ usa?: number;
   /** Quadro do trecho a partir do qual a montagem casa o tempo com o mestre (arranque rápido, em que 2 quadros de atraso aparecem). */ acerto?: number;
   /** Cortes do mestre dentro do trecho (quadro em que o plano novo começa). O clipe costuma atrasá-los 2 a 4 quadros; a montagem casa. */ cortes?: number[];
@@ -64,7 +64,7 @@ export function conferirFicha(f: Ficha, lado: (arq: string) => number): void {
 export const textoTroca = (r: Receita, f: Ficha, t: Trecho) => r.prompt.replace(/\{(\w+)\}/g, (_, k: string) => {
   const v = ({ ...f, mantem: t.mantem, vista: t.chave.vista } as unknown as Record<string, unknown>)[k];
   if (typeof v !== 'string' || !v.trim()) throw new Error(`texto da troca: falta ${k}`);
-  return v;
+  return v.trim().replace(/\.$/, '');
 });
 /** Imagens da pessoa que vão com o trecho: a chave dele, a de apoio, o perfil e a frente. */
 export const rostoDoTrecho = (t: Trecho, f: Ficha, pasta: string) => [`${pasta}/chave-${t.id}.png`, ...(t.chave.apoio ? [`${pasta}/chave-${t.chave.apoio}.png`] : []), ...f.fotos.slice(0, 2).reverse()];

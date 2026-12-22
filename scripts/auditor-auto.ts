@@ -12,7 +12,7 @@ import { execFileSync } from 'node:child_process';
 import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { AUTOMATICO, conferirResposta, lerResposta, PARTES, sha, type Achado, type Baixa, type Parte, type PedidoAuditoria } from '../src/auditor.ts';
-import { decidir, decidirRoupa, juntar, lerFichaVista, lerOpinioes, lerParecer, lerRoupa, maioria, perguntaFicha, perguntaOpiniao, perguntaRoupa, perguntaSemelhanca, NOTA_JUIZ, problemasFicha, SISTEMA_JUIZ, soLimite, type Decisao, type Parecer } from '../src/juiz.ts';
+import { decidir, decidirRoupa, juntar, lerFichaVista, lerOpinioes, lerParecer, lerRoupa, maioria, perguntaFicha, perguntaSinais, lerSinais, perguntaOpiniao, perguntaRoupa, perguntaSemelhanca, NOTA_JUIZ, problemasFicha, SISTEMA_JUIZ, soLimite, type Decisao, type Parecer } from '../src/juiz.ts';
 import { lerLicoes } from '../src/licoes.ts';
 import { aceitosNaReceita, conferirFicha, type Ficha, type Receita, type Semelhanca, type Trecho } from '../src/receita.ts';
 import { alvosFilme, alvosHerdados, type LaudoFilme, type PedidoFilme } from '../src/revisao-filme.ts';
@@ -77,7 +77,9 @@ export async function completarFicha(pasta: string): Promise<string[]> {
   });
   const p = problemasFicha(f.idadeConferidaPor?.trim() ? { ...v, adultoClaro: true } : v);
   if (p.length) return [...p, `o que se viu: ${v.porque}`];
-  gravar(`${pasta}/ficha.json`, { ...f, ...Object.fromEntries(textos.map((k) => [k, v[k]])) });
+  const c = await olhar({ assunto: 'ficha: lado das marcas', modelo: MODELO_SEGUNDO, imagens: f.fotos, livro: livro(pasta), sistema: SISTEMA_JUIZ, pergunta: perguntaSinais(v.sinais), tentativas: 3, conferir: lerSinais });
+  if (!c.certo) console.log(`marcas corrigidas: ${c.sinais}`);
+  gravar(`${pasta}/ficha.json`, { ...f, ...Object.fromEntries(textos.map((k) => [k, v[k]])), sinais: c.certo ? v.sinais : c.sinais });
   return [];
 }
 

@@ -4,9 +4,10 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 import { fazerCliente, TENTATIVAS, type Passos } from '../scripts/cliente.ts';
-import { darNota, lerReceita } from '../scripts/receita.ts';
+import { aposentarChave, darNota, lerReceita } from '../scripts/receita.ts';
 import { sha } from '../src/auditor.ts';
-import { shaTexto } from '../src/receita.ts';
+import { lerSinais } from '../src/juiz.ts';
+import { shaTexto, textoChave } from '../src/receita.ts';
 
 const RECEITA = 'projetos/heroi-modelo/receita.json';
 const base = lerReceita(RECEITA);
@@ -126,4 +127,26 @@ test('filme já reprovado na semelhança não é julgado de novo', async () => {
   await assert.rejects(fazerCliente(RECEITA, m.pasta, m.passos), /outro nariz/);
   assert.equal(vezes, 1);
   m.fim();
+});
+
+test('imagem-chave feita com texto antigo é refeita e não conta como reprovada', () => {
+  const m = mundo(), t = base.trechos.find((x) => x.id === 'b')!;
+  const fotos = base.trechos.slice(0, 2).map((_, i) => `${m.pasta}/foto${i}.png`);
+  const png = Buffer.alloc(24); png.write('\x89PNG\r\n\x1a\n', 0, 'latin1'); png.write('IHDR', 12, 'latin1'); png.writeUInt32BE(800, 16); png.writeUInt32BE(800, 20);
+  for (const f of fotos) writeFileSync(f, png);
+  const ficha = { adulto: true, autorizacao: 'sim', fotos, cabelo: 'short dark hair', barba: 'short beard', olhos: 'brown', sinais: 'mole on the right temple', rosto: 'oval' };
+  const gravar = (sinais: string) => writeFileSync(`${m.pasta}/ficha.json`, JSON.stringify({ ...ficha, sinais }));
+  gravar(ficha.sinais); writeFileSync(`${m.pasta}/chave-b.png`, 'imagem');
+  writeFileSync(`${m.pasta}/textos.json`, JSON.stringify({ 'chave-b.png': { sha: sha(Buffer.from('imagem')), texto: sha(textoChave(base, ficha, t)) } }));
+  assert.equal(aposentarChave(base, m.pasta, 'b'), false);
+  gravar('mole on the left temple');
+  assert.equal(aposentarChave(base, m.pasta, 'b'), true);
+  assert.ok(readdirSync(m.pasta).includes('chave-b-textoantigo1.png') && !readdirSync(m.pasta).some((x) => x.includes('reprovado')));
+  m.fim();
+});
+
+test('lado das marcas: a correção do segundo modelo precisa vir inteira e sem negação', () => {
+  assert.equal(lerSinais({ certo: false, sinais: 'mole on the right temple' }).sinais, 'mole on the right temple');
+  assert.throws(() => lerSinais({ certo: false, sinais: '' }));
+  assert.throws(() => lerSinais({ certo: true, sinais: 'no marks' }));
 });

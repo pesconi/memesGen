@@ -13,7 +13,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { conferirPedido, sha, type PedidoAuditoria } from '../src/auditor.ts';
 import { exigirRevisao } from '../src/revisao-filme.ts';
-import { avisoMeta, comparar, conferirFicha, conferirReceita, corteSeparado, engasgos, escolherQuadros, exigirLimite, exigirVez, mesmoQuadro, NOTA_SEMELHANCA, problemasSemelhanca, provaValida, pedidosChave, rostoDoTrecho, saltosNovos, segundosTrocados, situacao, textoTroca, type Ficha, type Nota, type Receita, type Semelhanca, type Trecho } from '../src/receita.ts';
+import { avisoMeta, comparar, conferirFicha, conferirReceita, corteSeparado, engasgos, escolherQuadros, exigirLimite, exigirVez, mesmoQuadro, NOTA_SEMELHANCA, problemasSemelhanca, provaValida, pedidosChave, rostoDoTrecho, saltosNovos, segundosTrocados, situacao, textoChave, textoTroca, type Ficha, type Nota, type Receita, type Semelhanca, type Trecho } from '../src/receita.ts';
 import { IMAGENS, MODELOS, custoEstimado, exigirClipeAuditado, gastoTotal, gerar, ladoMenorPng, lote } from './video-pago.ts';
 
 const LADO = 90, ALTO = 160;
@@ -88,6 +88,18 @@ export async function fazerChave(r: Receita, pasta: string, id: string, correcao
   const pedidos = pedidosChave(r, t, f, pasta, correcao);
   for (const p of pedidos.slice(0, -1)) guardarVelho(p.saida);
   for (const p of pedidos) await lote({ livro: `${pasta}/gastos.jsonl`, teto: Infinity, video: [] }, [{ modelo: r.chaves.modelo, ...p }]);
+  const arquivo = `chave-${id}.png`;
+  writeFileSync(`${pasta}/textos.json`, JSON.stringify({ ...lerTextos(pasta), [arquivo]: { sha: shaDe(`${pasta}/${arquivo}`), texto: sha(textoChave(r, f, t)) } }, null, 1));
+}
+const lerTextos = (pasta: string): Record<string, { sha?: string; texto: string }> => (existsSync(`${pasta}/textos.json`) ? JSON.parse(readFileSync(`${pasta}/textos.json`, 'utf8')) : {});
+/** Imagem-chave feita com outra ficha ou outra receita sai do caminho, sem contar como reprovada. Com o clipe já aprovado, fica: o vídeo pago vale. */
+export function aposentarChave(r: Receita, pasta: string, id: string): boolean {
+  const arquivo = `chave-${id}.png`, x = lerTextos(pasta)[arquivo], t = r.trechos.find((y) => y.id === id)!;
+  if (!x || x.sha !== shaDe(`${pasta}/${arquivo}`) || verSituacao(pasta)(`cliente-${id}.mp4`) === 'aprovado' || x.texto === sha(textoChave(r, lerFicha(pasta), t))) return false;
+  let n = 1; const nome = () => `${pasta}/chave-${id}-textoantigo${n}.png`;
+  while (existsSync(nome())) n++;
+  renameSync(`${pasta}/${arquivo}`, nome());
+  return true;
 }
 /** Que imagem é cada nome usado no texto que vai ao serviço. */
 const estadoTroca = (t: Trecho, ids: string[]) => ({ '@Video1': `o trecho ${t.id} inteiro do filme aprovado; mestre-${t.id} é o primeiro quadro dele`, '@Image1': ids[0]!, '@Element1': ids.slice(1).map((x) => (x.startsWith('chave-') ? `${x} (a mesma pessoa, vista de lado)` : x)).join(', ') });
@@ -95,6 +107,7 @@ const estadoTroca = (t: Trecho, ids: string[]) => ({ '@Video1': `o trecho ${t.id
 function passagem(r: Receita, i: number): string {
   const t = r.trechos[i]!, n = r.trechos[i + 1];
   if (!n) return 'último trecho trocado: depois dele o filme aprovado segue como está';
+  if (n.de < t.ate && t.trocaNoCorte) return `corte visível do próprio filme aprovado no quadro ${n.de}: ali entra o trecho ${n.id}; o que este tem depois disso é sobra e não entra no filme`;
   if (n.de < t.ate) return `o trecho ${n.id} continua o mesmo plano a partir do quadro ${n.de}; o que este tem depois disso é sobra e não entra no filme`;
   return `entre este e o trecho ${n.id} o filme aprovado segue como está, sem rosto à vista`;
 }

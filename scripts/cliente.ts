@@ -13,7 +13,7 @@ import { correcaoChave, podeTentar } from '../src/juiz.ts';
 import { problemasSemelhanca, provaValida, SemVerba, type Receita, type Semelhanca } from '../src/receita.ts';
 import { exigirRevisao } from '../src/revisao-filme.ts';
 import { auditarPedido, completarFicha, julgarFilme, julgarPeca, revisarFilme } from './auditor-auto.ts';
-import { conferirContraMestre, entregar, fazerChave, lerReceita, lugarPedido, montar, trocar, verSituacao } from './receita.ts';
+import { aposentarChave, conferirContraMestre, entregar, fazerChave, lerReceita, lugarPedido, montar, trocar, verSituacao } from './receita.ts';
 import { gastoTotal } from './video-pago.ts';
 
 export const TENTATIVAS = { chave: 3, clipe: 2 };
@@ -65,6 +65,7 @@ export async function fazerCliente(arq: string, pasta: string, passos: Passos = 
     if (!d.aprovado) { await chave(id); await auditar(); }
   };
   for (const id of r.chaves.ordem) {
+    if (aposentarChave(r, pasta, id)) console.log(`chave-${id}.png era de um texto antigo: será refeita`);
     // Retomada: o clipe já reprovado pode ter a causa na imagem
     if (verSituacao(pasta)(`cliente-${id}.mp4`) === 'reprovado' && podeTentar(reprovacoes(pasta, `cliente-${id}.mp4`), TENTATIVAS.clipe)) await reverChave(id);
     await chave(id);
