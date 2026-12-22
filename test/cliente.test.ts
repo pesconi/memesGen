@@ -150,3 +150,22 @@ test('lado das marcas: a correção do segundo modelo precisa vir inteira e sem 
   assert.throws(() => lerSinais({ certo: false, sinais: '' }));
   assert.throws(() => lerSinais({ certo: true, sinais: 'no marks' }));
 });
+
+test('defeito de imagem achado na auditoria do pedido refaz só aquela imagem; defeito do texto para', async () => {
+  let vezes = 0;
+  const m = mundo({}, { auditarPedido: async () => (vezes++ ? [] : ['media em chave-a2: falta o risco (ferida some)']) });
+  await fazerCliente(RECEITA, m.pasta, m.passos);
+  assert.equal(vezes, 2);
+  assert.equal(m.ordem.filter((x) => x === 'chave-a2.png').length, 2);
+  assert.equal(m.ordem.filter((x) => x === 'chave-b.png').length, 1);
+  assert.match(m.correcoes.at(-1)!, /falta o risco/);
+  m.fim();
+  const sempre = mundo({}, { auditarPedido: async () => ['media em chave-a2: falta o risco (ferida some)'] });
+  await assert.rejects(fazerCliente(RECEITA, sempre.pasta, sempre.passos), /reprovado 3 vezes/);
+  assert.ok(!sempre.ordem.some((x) => x.startsWith('cliente-')));
+  sempre.fim();
+  const misto = mundo({}, { auditarPedido: async () => ['media em a2: texto (contradição)', 'media em chave-a2: falta o risco (ferida some)'] });
+  await assert.rejects(fazerCliente(RECEITA, misto.pasta, misto.passos), /auditoria do pedido/);
+  assert.equal(misto.ordem.filter((x) => x === 'chave-a2.png').length, 1);
+  misto.fim();
+});

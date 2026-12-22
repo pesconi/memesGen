@@ -102,6 +102,13 @@ export async function julgarPeca(r: Receita, pasta: string, arquivo: string): Pr
   return d;
 }
 
+/** A auditoria do pedido achou defeito numa imagem-chave que o juiz tinha aprovado: ela volta como reprovada, com o motivo, e gasta uma tentativa. */
+export function devolverChave(r: Receita, pasta: string, id: string, motivos: string[]): void {
+  const arquivo = `chave-${id}.png`;
+  registrar(r, pasta, arquivo, { aprovado: false, nota: NOTA_JUIZ - 1, motivos }, []);
+  darNota(r, pasta, arquivo, NOTA_JUIZ - 1, `${AUTOMATICO} (auditoria do pedido)`);
+}
+
 const jpgs = (dir: string) => (existsSync(dir) ? readdirSync(dir).filter((x) => x.endsWith('.jpg')).sort().map((x) => `${dir}/${x}`) : []);
 const FORMATO_VER = 'Responda só com {"descricoes":[{"alvo":"...","texto":"..."}]}, um item por alvo pedido.';
 const conferirDescricoes = (b: unknown) => { const d = (b as { descricoes?: { alvo: string; texto: string }[] })?.descricoes; if (!Array.isArray(d) || !d.length || d.some((x) => !x?.alvo || !x.texto)) throw new Error('faltam descricoes com alvo e texto'); return d; };

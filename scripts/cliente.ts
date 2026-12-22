@@ -12,7 +12,7 @@ import { exigirAuditoria, sha } from '../src/auditor.ts';
 import { correcaoChave, podeTentar } from '../src/juiz.ts';
 import { problemasSemelhanca, provaValida, SemVerba, type Receita, type Semelhanca } from '../src/receita.ts';
 import { exigirRevisao } from '../src/revisao-filme.ts';
-import { auditarPedido, completarFicha, julgarFilme, julgarPeca, revisarFilme } from './auditor-auto.ts';
+import { auditarPedido, completarFicha, devolverChave, julgarFilme, julgarPeca, revisarFilme } from './auditor-auto.ts';
 import { aposentarChave, conferirContraMestre, entregar, fazerChave, lerReceita, lugarPedido, montar, trocar, verSituacao } from './receita.ts';
 import { gastoTotal } from './video-pago.ts';
 
@@ -57,7 +57,16 @@ export async function fazerCliente(arq: string, pasta: string, passos: Passos = 
   const exigir = (etapa: string, p: string[]) => { if (p.length) throw new Pendencia(etapa, p); };
   exigir('ficha', await passos.completarFicha(pasta));
   const chave = (id: string) => peca(r, pasta, `chave-${id}.png`, TENTATIVAS.chave, (c) => passos.fazerChave(r, pasta, id, c), passos);
-  const auditar = async () => { if (!passa(() => exigirAuditoria(pedido, `${auditoria}/laudo.json`, { imagens: [] }))) exigir('auditoria do pedido', await passos.auditarPedido(r, pasta)); };
+  const auditar = async () => {
+    if (passa(() => exigirAuditoria(pedido, `${auditoria}/laudo.json`, { imagens: [] }))) return;
+    for (;;) {
+      const p = await passos.auditarPedido(r, pasta), daChave = (id: string) => p.filter((x) => /^\w+ em ([\w-]+):/.exec(x)?.[1] === `chave-${id}`);
+      const ids = r.chaves.ordem.filter((id) => daChave(id).length);
+      // Defeito só de imagem o sistema refaz, dentro das tentativas dela; defeito do texto é da receita e para
+      if (!p.length || ids.flatMap(daChave).length < p.length) return exigir('auditoria do pedido', p);
+      for (const id of ids) { console.log(`chave-${id}.png devolvida pela auditoria do pedido`); devolverChave(r, pasta, id, daChave(id)); await chave(id); }
+    }
+  };
   const reverChave = async (id: string) => {
     if (!suspeitaDaChave(pasta, id)) return;
     const d = await passos.julgarPeca(r, pasta, `chave-${id}.png`);

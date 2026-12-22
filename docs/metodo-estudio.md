@@ -291,3 +291,10 @@ A produção parou sozinha na auditoria do pedido, com US$ 0,94 gastos e nenhum 
 - **Imagem feita com texto antigo é refeita** (`textos.json`), sem contar como reprovada. Exceção: quando o clipe dela já foi aprovado.
 - **Troca de trecho em corte visível** é dita na receita (`trocaNoCorte`), para o auditor não achar que é um plano contínuo.
 - O texto do trecho mais longo fica perto de 2.300 letras: sobra espaço para levar o motivo de uma reprovação dentro das 2.500 do serviço.
+
+## Segunda parada do sistema (filme do dono, 2026-12-22)
+
+Nenhum vídeo tinha sido pago. Duas causas:
+
+1. **Texto exigindo brilho nos olhos.** A troca pedia um brilho claro no olho sempre que ele estivesse aberto e, ao mesmo tempo, a luz do modelo. Regra: nos clipes, a luz dos olhos é a do modelo; brilho só se pede na imagem-chave. O pedido de trocar a cabeça "em todos os quadros" virou "onde ela aparece", para não adiantar a revelação do rosto.
+2. **Imagem-chave aprovada pelo juiz com uma ferida faltando.** A auditoria do pedido achou, mas só sabia parar. Agora defeito só de imagem devolve aquela imagem como reprovada, com o motivo, e ela é refeita dentro das 3 tentativas; depois a auditoria roda de novo. Defeito de texto continua parando, porque é da receita e vale para todos os clientes.
