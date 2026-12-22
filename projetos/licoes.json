@@ -289,5 +289,19 @@
    "filme"
   ],
   "ativa": true
+ },
+ {
+  "id": "pedra-nasce-do-chao",
+  "revisada": "2026-12-22",
+  "origem": "dono",
+  "erro": "Um grupo de pedrinhas apareceu no ar, no meio da subida, sem ter saído do chão.",
+  "causa": "A imagem final dada ao gerador tinha pedras que o filme guia não tinha; o gerador inventou de onde elas vinham.",
+  "regra": "Toda pedra que flutua se solta do chão à vista ou entra por uma borda do quadro; imagem de começo ou de fim não pode ter objeto que o filme guia não tem naquele instante.",
+  "pergunta": "Siga cada pedra e cada pedaço solto de trás para frente, quadro a quadro: ele sai do chão, entra por uma borda ou sai de trás de alguma coisa, ou surge no ar do nada?",
+  "onde": [
+   "quadros",
+   "filme"
+  ],
+  "ativa": true
  }
 ]

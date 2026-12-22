@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { comparar, conferirFicha, conferirReceita, engasgos, escolherQuadros, saltosNovos, textoTroca, type Ficha, type Receita } from '../src/receita.ts';
-import { custoPessoa, entregar, lerReceita } from '../scripts/receita.ts';
+import { comparar, conferirFicha, conferirReceita, engasgos, escolherQuadros, problemasSemelhanca, rostoDoTrecho, saltosNovos, textoTroca, type Ficha, type Receita } from '../src/receita.ts';
+import { custoPessoa, entregar, lerReceita, pedidoTroca } from '../scripts/receita.ts';
 import { MODELOS } from '../scripts/video-pago.ts';
 
 const r = lerReceita('projetos/heroi-modelo/receita.json');
-const mini: Receita = { ...r, quadros: 240, trechos: [{ id: 'a', de: 0, ate: 120, entra: 0, sai: 6, oQue: '', mantem: 'x' }] };
+const mini: Receita = { ...r, quadros: 240, trechos: [{ id: 'a', de: 0, ate: 120, entra: 0, sai: 6, oQue: '', mantem: 'x', chave: { quadro: 60, vista: 'x' } }] };
 // Um ponto claro que anda: cada quadro difere do vizinho, como numa cena com movimento
 const cena = (n: number, em = (k: number) => k, base = 0) => Array.from({ length: n }, (_, k) => Array.from({ length: 60 }, (_, i) => base + 120 * Math.exp(-(((i - (em(k) % 60)) / 6) ** 2))));
 
@@ -44,8 +44,24 @@ test('mudança brusca que o mestre não tem é apontada no quadro certo', () => 
   assert.deepEqual(saltosNovos(m, m.map((q, k) => (k >= 60 ? q.map((v, i) => (i < 10 ? v + 60 : v)) : q)), 60), [60]);
 });
 test('troca de pessoa: cobra entrada e saída, e manda o vídeo, o rosto e a duração', () => {
-  const c = MODELOS.kling4troca!.corpo({ img: 'i', prompt: 't', seg: 5, audio: false, guia: 'v', rosto: ['f', 'p'] }) as Record<string, any>;
-  assert.equal(c.video_url, 'v'); assert.equal(c.duration, 5); assert.equal(c.keep_audio, false); assert.equal(c.elements[0].frontal_image_url, 'f');
+  const c = MODELOS.kling4trocaRef!.corpo({ img: 'i', prompt: 't', seg: 5, audio: false, guia: 'v', rosto: ['f', 'p'] }) as Record<string, any>;
+  assert.equal(c.video_url, 'v'); assert.equal(c.duration, 5); assert.equal(c.keep_audio, false); assert.equal(c.elements[0].frontal_image_url, 'f'); assert.deepEqual(c.image_urls, ['i']);
+});
+test('cada trecho leva a imagem-chave da pessoa, e o auditor vê tudo que vai ao serviço', () => {
+  const f: Ficha = { adulto: true, autorizacao: 'a1', fotos: ['frente', 'perfil'], cabelo: 'c', barba: 'b', olhos: 'green', sinais: 's' }, a2 = r.trechos.find((t) => t.id === 'a2')!;
+  assert.deepEqual(rostoDoTrecho(a2, f, 'p'), ['p/chave-a2.png', 'p/chave-a1.png', 'perfil', 'frente']);
+  assert.ok(r.trechos.every((t) => rostoDoTrecho(t, f, 'p').length <= MODELOS[r.servico]!.maxRosto!));
+  const p = pedidoTroca(r, f, 'p', () => 'x');
+  for (const x of p.planos) for (const id of x.rosto!) assert.ok(p.quadros.some((q) => q.id === id), id);
+  assert.throws(() => conferirReceita({ ...r, trechos: [{ ...r.trechos[0]!, chave: { quadro: 500, vista: 'x' } }] }), /imagem-chave/);
+});
+test('filme com outra pessoa, sem nota ou medido em outro arquivo não passa', () => {
+  const s = { filmeSha: 'h', quem: 'revisor', reconheceriaASiMesmo: true, notas: Object.fromEntries(r.trechos.map((t) => [t.id, 7])) };
+  assert.deepEqual(problemasSemelhanca(r, s, 'h'), []);
+  assert.equal(problemasSemelhanca(r, s, 'outro').length, 1);
+  assert.equal(problemasSemelhanca(r, { ...s, reconheceriaASiMesmo: false }, 'h').length, 1);
+  assert.equal(problemasSemelhanca(r, { ...s, notas: { ...s.notas, a1: 6 } }, 'h').length, 1);
+  assert.equal(problemasSemelhanca(r, { ...s, notas: {} }, 'h').length, r.trechos.length);
 });
 test('quadro repetido no giro é apontado; movimento contínuo não', () => {
   const m = cena(80);

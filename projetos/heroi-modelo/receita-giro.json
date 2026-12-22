@@ -17,7 +17,11 @@
       "entra": 0,
       "sai": 0,
       "oQue": "só o giro: das costas, com a ameaça ao fundo, até o rosto de frente",
-      "mantem": "the single continuous camera orbit from behind him to his face and its speed, his stance, the turn of his gaze, his open eyes and parted lips, the small cuts on his face, the wind in the cape, the drifting dust, the smoke with its red glow, the low sun, the cliffs and the cracked ground"
+      "mantem": "the single continuous camera orbit from behind him to his face and its speed, his stance, the turn of his gaze, his open eyes and parted lips, the small cuts on his face, the wind in the cape, the drifting dust, the smoke with its red glow, the low sun, the cliffs and the cracked ground",
+      "chave": {
+        "quadro": 240,
+        "vista": "a frame from the middle of @Video1"
+      }
     }
   ],
   "emendas": [

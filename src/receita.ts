@@ -2,7 +2,8 @@
 // O cliente não opina nem pede mudança: por isso nada sai sem passar por exigirIgualAoMestre, além da revisão do filme.
 export interface Trecho { id: string; /** Quadros do mestre, `ate` fora. */ de: number; ate: number; /** Quadros de fusão com o mestre nas pontas, onde não há rosto. */ entra: number; sai: number; oQue: string; /** O que existe neste trecho e não pode mudar, em inglês. Citar o que não está nele faz o serviço inventar. */ mantem: string;
   /** Quantos quadros do clipe entram; o resto volta ao mestre, onde já não há rosto. */ usa?: number;
-  /** Quadro do trecho a partir do qual a montagem casa o tempo com o mestre (arranque rápido, em que 2 quadros de atraso aparecem). */ acerto?: number }
+  /** Quadro do trecho a partir do qual a montagem casa o tempo com o mestre (arranque rápido, em que 2 quadros de atraso aparecem). */ acerto?: number;
+  /** Quadro do mestre em que se faz a imagem-chave: a pessoa já no traje, em `<pasta>/chave-<id>.png`. Sem ela o serviço não acerta o rosto. */ chave: { quadro: number; /** O que a imagem mostra, em inglês. */ vista: string; /** Outro trecho cuja chave também vai como referência (o perfil, quando a câmera passa de lado). */ apoio?: string } }
 export interface Receita {
   modelo: string; aprovado: string; mestre: string; sha: string; fps: number; quadros: number; largura: number; altura: number; servico: string;
   /** Só vira true depois de um filme inteiro feito por ela passar nas travas e o dono aprovar. */
@@ -20,6 +21,7 @@ export function conferirReceita(r: Receita): Receita {
     if (t.de < fim || t.ate > r.quadros) throw new Error(`trecho ${t.id}: fora do filme ou por cima de outro`);
     if (!Number.isInteger(s) || s < 3 || s > 30) throw new Error(`trecho ${t.id}: ${s} s; o serviço pede segundos inteiros, de 3 a 30`);
     if (t.entra + t.sai >= (t.usa ?? n)) throw new Error(`trecho ${t.id}: fusão maior que o trecho`);
+    if (!t.chave || t.chave.quadro < t.de || t.chave.quadro >= t.ate || (t.chave.apoio && !r.trechos.some((x) => x.id === t.chave.apoio && x !== t))) throw new Error(`trecho ${t.id}: imagem-chave fora do trecho ou apoio que não existe`);
     if ((t.usa ?? n) > n || (t.acerto ?? 0) >= (t.usa ?? n)) throw new Error(`trecho ${t.id}: usa ou acerto fora do trecho`);
     fim = fimUsado(t);
   }
@@ -39,10 +41,22 @@ export function conferirFicha(f: Ficha, lado: (arq: string) => number): void {
   if (falta.length) throw new Error(`ficha do cliente: falta ${falta.join('; ')}`);
 }
 export const textoTroca = (r: Receita, f: Ficha, t: Trecho) => r.prompt.replace(/\{(\w+)\}/g, (_, k: string) => {
-  const v = ({ ...f, mantem: t.mantem } as unknown as Record<string, unknown>)[k];
+  const v = ({ ...f, mantem: t.mantem, vista: t.chave.vista } as unknown as Record<string, unknown>)[k];
   if (typeof v !== 'string' || !v.trim()) throw new Error(`texto da troca: falta ${k}`);
   return v;
 });
+/** Imagens da pessoa que vão com o trecho: a chave dele, a de apoio, o perfil e a frente. */
+export const rostoDoTrecho = (t: Trecho, f: Ficha, pasta: string) => [`${pasta}/chave-${t.id}.png`, ...(t.chave.apoio ? [`${pasta}/chave-${t.chave.apoio}.png`] : []), ...f.fotos.slice(0, 2).reverse()];
+/** Semelhança com as fotos, dada por quem não fez o filme. A trava contra o mestre não vê isso: um filme com a cena certa e outra pessoa já foi entregue. */
+export interface Semelhanca { filmeSha: string; quem: string; reconheceriaASiMesmo: boolean; /** Nota de 0 a 10 por trecho, contra as fotos. */ notas: Record<string, number>; obs?: string }
+export const NOTA_SEMELHANCA = 7;
+export function problemasSemelhanca(r: Receita, s: Semelhanca, filmeSha: string): string[] {
+  return [
+    ...(s.filmeSha === filmeSha ? [] : ['a semelhança foi medida em outro filme']), ...(s.quem?.trim() ? [] : ['falta dizer quem comparou']),
+    ...(s.reconheceriaASiMesmo === true ? [] : ['a pessoa não se reconheceria']),
+    ...r.trechos.filter((t) => !(s.notas?.[t.id]! >= NOTA_SEMELHANCA)).map((t) => `trecho ${t.id}: semelhança ${s.notas?.[t.id] ?? 'sem nota'}, o mínimo é ${NOTA_SEMELHANCA}`),
+  ];
+}
 export const segundosTrocados = (r: Receita) => r.trechos.reduce((s, t) => s + (t.ate - t.de) / r.fps, 0);
 
 export type Quadro = ArrayLike<number>;

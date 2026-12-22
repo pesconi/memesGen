@@ -164,6 +164,16 @@ export const MODELOS: Record<string, Modelo> = {
       elements: [{ frontal_image_url: p.rosto![0], reference_image_urls: p.rosto!.slice(1) }],
     }),
   },
+  kling4cena: {
+    // Refaz objetos da cena num vídeo pronto, sem trocar pessoa: @Image1 mostra o material certo e o quadro final amarra a emenda.
+    // A página aceita end_image_url nesta edição; ainda não promete quanto ele pesa
+    servico: 'fal', endpoint: 'kling/v4/video-to-video/edit',
+    usdPorSeg: { audio: 0.188, mudo: 0.188 }, duracoes: { min: 3, max: 30 }, precisaGuia: true, guiaPorEndereco: true, aceitaFim: true,
+    corpo: (p) => ({
+      video_url: p.guia, prompt: p.prompt, duration: p.seg, resolution: '720p', keep_audio: false, image_urls: [p.img],
+      ...(p.fim && { end_image_url: p.fim }),
+    }),
+  },
   pixtroca: {
     // Troca a pessoa sem texto (fal, página lida em 2026-12-21): 0,20 US$ até 5 s a 720p, o dobro acima disso; por isso o limite de 5 s.
     // A imagem deve ser o quadro `quadroChave` (de 1 em diante, a 24 fps) já com a pessoa nova

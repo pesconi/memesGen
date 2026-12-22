@@ -7,7 +7,7 @@
   "quadros": 809,
   "largura": 1080,
   "altura": 1920,
-  "servico": "kling4troca",
+  "servico": "kling4trocaRef",
   "provada": false,
   "trechos": [
     {
@@ -18,7 +18,11 @@
       "sai": 0,
       "usa": 100,
       "oQue": "derrota: de joelhos e o close em que ele ergue a cabeça; corte no quadro 43. Do 100 em diante o a2 assume, no corte",
-      "mantem": "his armour stays on him in every shot, as visible as in @Video1: dark metal chest, shoulder and arm plates with bronze edges, knee and shin plates; the high dark collar of the armour closes around his neck and stays visible above the cape; the cape lies on the back of his shoulders, below the collar, and falls from his shoulders down his back; the camera moves and their speed, every cut at the same frame, his poses and expressions, the small cuts and blood spots on his face, the drifting dust, the light, the cliffs and the ground"
+      "mantem": "every cut at the same frame, the camera and its speed, his poses, his serious expression as he raises his head, his dark metal armour with bronze edges on chest, shoulders, arms, knees and shins, its high dark collar closed around his neck, the cape on the back of his shoulders below the collar, the drifting dust, the light, the cliffs and the ground, the black smoke with its red glow",
+      "chave": {
+        "quadro": 60,
+        "vista": "the side close-up in the middle of @Video1"
+      }
     },
     {
       "id": "a2",
@@ -27,7 +31,12 @@
       "entra": 0,
       "sai": 18,
       "oQue": "ele se levanta diante da ameaça, o arco, a concentração e o recuo; o rosto sai do quadro perto do 435",
-      "mantem": "his armour stays on him from the first frame to the last, as visible as in @Video1: dark metal chest, shoulder and arm plates with bronze edges, the red scratches on the chest, the leather belt and skirt panel, bronze knee and shin plates; the high dark collar of the armour closes around his neck and stays visible above the cape; the cape lies on the back of his shoulders, below the collar, and falls from his shoulders down his back; the camera moves and their speed, his poses and expressions, the moment his eyes close, the small cuts and blood spots on his face, the wind in the cape, the drifting dust, the scenery behind him exactly as in @Video1: a wide open plain with low dark cliffs far away on the horizon, a dark blue sky, the huge black smoke with its red glow, the light that starts dim and turns warm when the sun appears"
+      "mantem": "the camera circling from his back to his side to his front, then pulling back, at the same speed, his poses and expressions, the moment his eyes close, his dark metal armour with bronze edges on chest, shoulders, arms, knees and shins, its high dark collar closed around his neck, the cape on the back of his shoulders below the collar, the red scratches on the chest plates, the leather belt and skirt panel, the wind in the cape, the drifting dust, and the scenery behind him: first a wide open cracked plain with low dark cliffs far away on the horizon, a dark blue sky and the huge black smoke with its red glow, then the sun appearing and the light turning warm, then the tall sandstone cliff",
+      "chave": {
+        "quadro": 300,
+        "vista": "a front view from the middle of @Video1; @Element1 also holds his side view in this same costume, which rules while the camera passes his side",
+        "apoio": "a1"
+      }
     },
     {
       "id": "b",
@@ -36,9 +45,13 @@
       "entra": 5,
       "sai": 0,
       "oQue": "a câmera volta ao rosto, os olhos abrem, ele dispara; o rosto volta perto do 572",
-      "mantem": "the camera move up to his face and its speed, the moment his eyes open, his firm stare, the launch at the end, the small cuts on both cheeks, the wind in the cape, the floating stones, the dust, the light and the cliff",
+      "mantem": "the camera move up to his face and its speed, the moment his eyes open, his firm stare, the launch at the end, the wind in the cape, the dust, the light and the cliff",
       "usa": 117,
-      "acerto": 109
+      "acerto": 109,
+      "chave": {
+        "quadro": 664,
+        "vista": "the front close-up near the end of @Video1"
+      }
     }
   ],
   "emendas": [
@@ -55,5 +68,5 @@
     "ritmoMin": 0.65,
     "ritmoMax": 1.5
   },
-  "prompt": "Edit @Video1. Replace only the man's head with the head of @Element1: face, hair, beard, ears and neck skin. His exact face shape, eyes, nose, eyebrows, lips and ears, with the natural proportions of a portrait lens, the head the same size as the head in @Video1. Hair: {cabelo}. Beard: {barba}. Eyes: {olhos} iris with a small dark pupil, the white of the eye clearly visible around the iris in every shot. Marks: {sinais}. It is the same head from the very first frame to the last, also when seen from behind and from the side. His body, his armour with its collar, and his cape stay exactly as in @Video1. Everything else stays exactly as in @Video1, frame by frame: {mantem}."
+  "prompt": "Edit @Video1. The man in @Video1 becomes another man: the man of @Element1, exactly as he looks in @Image1. @Image1 is {vista}, already correct: same face, same hair, same beard, same eyes, same marks. Replace his whole head in every frame with that head: the width of his face, his nose, eyebrows, eyelids, lips, ears and hairline come from @Element1, from the first frame to the last, in front view, in side view and from behind. Hair: {cabelo}. Beard: {barba}. Eyes: {olhos} irises with a clear catchlight, both looking at the same point. His own skin: {sinais}. Wounds: one short thin cut on the outer side of his left cheekbone, close to the sideburn, and one tiny scratch above his right eyebrow, fixed on the skin at the same place in every frame, on clean skin. Keep as in @Video1: {mantem}."
 }

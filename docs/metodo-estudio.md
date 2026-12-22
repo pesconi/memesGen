@@ -131,12 +131,12 @@ O dono aprovou este jeito ("agora parece natural o movimento") depois de três t
 
 O dono quer que o próximo cliente saia certo na primeira versão, sem pedir opinião nem mudança. Refazer o filme inteiro a cada venda traz de volta os mesmos riscos; por isso o filme aprovado vira o **mestre**, e cada cliente troca só a pessoa. Receita em `projetos/heroi-modelo/receita.json`, regras em `src/receita.ts`, comandos em `scripts/receita.ts`.
 
-**Estado: ainda não provada.** O primeiro filme inteiro com outra pessoa saiu (2026-12-21), mas precisou de conserto à mão e o cenário de costas saiu diferente do mestre. Enquanto `provada` for falso, não vender.
+**Estado: ainda não provada.** O primeiro filme inteiro com outra pessoa (v6) foi reprovado pelo dono: não era a pessoa. O segundo (v8 a v10, 2026-12-22) acertou o rosto com imagem-chave e fotos, mas foi feito com pedidos avulsos e consertos de montagem; a receita com imagem-chave ainda não rodou de ponta a ponta. Enquanto `provada` for falso, não vender.
 
 1. **Ficha do cliente completa antes de gastar:** adulto, autorização, 2 a 4 fotos (a primeira de frente, ao menos uma de perfil, 300 px ou mais), cabelo, barba, cor dos olhos e marcas por escrito.
-2. **O que não mostra rosto não é gerado de novo:** 9,7 dos 33,7 s (pedras e voo) e toda a trilha vêm do mestre.
-3. **Os outros 24 s com rosto passam pela troca de pessoa em vídeo pronto** (`kling4troca`): 4,70 US$ por cliente em 720p, em três trechos. As junções com o mestre ficam onde a cabeça está fora do quadro.
-4. **Três travas antes de entregar, todas obrigatórias:** `receita.ts conferir` (o filme contra o mestre, segundo a segundo), `emendas.ts filme` e a revisão do filme (`revisao-filme.ts`). Rosto lado a lado com as fotos em todos os planos.
+2. **O que não mostra rosto não é gerado de novo:** 9,7 dos 33,7 s (pedras e voo) e toda a trilha vêm do mestre. As pedras realistas também: entram uma vez no mestre de venda, sem custo por cliente. O mestre atual ainda tem as pedras antigas.
+3. **Os outros 24 s com rosto passam pela troca de pessoa em vídeo pronto** (`kling4trocaRef`): 4,70 US$ por cliente em 720p, em três trechos, mais as imagens-chave (0,09 cada tentativa, `nano3`). **Cada trecho leva uma imagem-chave**: um quadro do mestre já com a pessoa no traje (`chave-<trecho>.png`, feita a partir de `base-<trecho>.png`), conferida com as fotos antes de pagar o vídeo. As junções com o mestre ficam onde a cabeça está fora do quadro.
+4. **Quatro travas antes de entregar, todas obrigatórias:** a semelhança (`semelhanca.json`: quem não fez o filme compara cada trecho com as fotos, nota mínima 7, e responde se a pessoa se reconheceria), `receita.ts conferir` (o filme contra o mestre, segundo a segundo), `emendas.ts filme` e a revisão do filme (`revisao-filme.ts`). Rosto lado a lado com as fotos em todos os planos.
 5. **Reprovou: refaz só o trecho, uma vez.** Reprovou de novo: para e chama o dono; o cliente não recebe filme com defeito.
 6. **O mestre de venda não pode ter o rosto de um cliente.** O da versão 12 tem; o primeiro teste troca esse rosto pelo do herói inventado, e o resultado aprovado vira o mestre.
 
@@ -148,6 +148,10 @@ O dono quer que o próximo cliente saia certo na primeira versão, sem pedir opi
 | Corte para outro lugar e outra luz (v9) | cena diferente do mestre; lição `camera-leva-ao-detalhe` |
 | Boneco levitando (v10 e v11) | voo vem pronto do mestre; lição `voo-pelo-estrago` |
 | Chão intacto depois das rachaduras (v11) | vem pronto do mestre; lição `estrago-continua-la` |
+| Não é a pessoa das fotos (troca v6) | trava de semelhança em `receita.ts entregar`; imagem-chave por trecho |
+| Olho vesgo e ferimento andando no rosto (troca v6) | nada de retoque à mão no rosto; dois ferimentos fixos, descritos no texto e já na imagem-chave |
+| Pedras lisas, com cara de jogo antigo (troca v6) | `kling4cena` com imagem de pedras reais; ficam no mestre de venda |
+| Grupo de pedras surge no ar (troca v8) | lição `pedra-nasce-do-chao` |
 | Música baixa ou sem força | o som é o do mestre, copiado sem mexer |
 
 **Primeiro teste da troca (2026-12-21, só o giro, 5 s, 0,94 US$):** com outra pessoa, de cabelo curto e barba cheia, a câmera, a capa, a luz e o traje ficaram como no mestre (até 2 quadros de atraso), e a pessoa já é outra desde as costas. Lições:
@@ -161,15 +165,24 @@ O dono quer que o próximo cliente saia certo na primeira versão, sem pedir opi
 **Primeiro filme inteiro com outra pessoa (2026-12-21, 9,37 US$ com 3,57 perdidos num trecho reprovado; consertos em `cenas/heroi-cliente-2/ferramentas/`):**
 - **Dividir nos cortes e descrever gola, capa e peças resolveu a armadura.** Gerar primeiro o trecho curto e conferir antes de pagar o longo.
 - **Olhos todos pretos no close:** causados pela ficha ("almost black"). A ficha agora recusa "black" nos olhos e o texto pede íris, pupila e branco. A trava contra o mestre não vê isso; o revisor precisa ampliar os olhos.
-- **O cenário das cenas de costas mudou** (paredões altos e perto, céu claro): o texto só dizia "the cliffs". O `mantem` agora descreve o cenário. Ainda não testado.
-- **Ferimentos diferentes entre trechos:** os cortes do meio foram levados para o close final no PC.
+- **O cenário das cenas de costas mudou** (paredões altos e perto, céu claro): o texto só dizia "the cliffs". O `mantem` agora descreve o cenário, e na segunda tentativa ele veio certo.
+- **Ferimentos diferentes entre trechos:** foram levados de um trecho a outro no PC, e o dono viu os machucados andando no rosto. Não repetir: ver a segunda tentativa.
 - **Pausa antes do disparo quase parada** (cabelo curto não balança ao vento e tira o movimento que o mestre tinha): aproximação lenta de 7,5% nesse trecho, até o ritmo ficar igual ao do mestre.
+
+**Segunda tentativa com a mesma pessoa (v8 a v10, 2026-12-22):**
+- **O que deu a semelhança foi a imagem-chave junto com as fotos.** Só com fotos o serviço faz um homem parecido, não a pessoa. O trecho em que a câmera passa de lado leva também a chave de perfil. Notas de quem não fez o filme: 7 de lado, 7 no giro, 9 no close; de lado o rosto ainda sai mais magro e jovem.
+- **Rosto errado se gera de novo, nunca se conserta à mão.** Olho e ferimento retocados no PC ficaram piores que o defeito.
+- **Poucos ferimentos, pequenos e com lugar exato** (dois), iguais nas imagens-chave.
+- **Imagem de fim só com o que o vídeo guia também tem.** A das pedras trazia umas doze que o mestre não tinha; o serviço as fez brotar no ar. Toda pedra tem de ser vista saindo do chão: conferir quadro a quadro de onde vem cada uma.
+- **Conserto sem custo:** onde não há rosto, a parte de baixo da imagem pode vir do mestre alinhado, com emenda suave.
+- **Mistura longa entre clipes desalinhados dobra a capa e os braços.** Alinhar tamanho, posição e tempo dos dois e trocar em 3 quadros, com o rosto fora do quadro; o atraso se recupera dentro da troca, senão aparece um salto.
+- **O clipe trocado atrasa os cortes** (2 e 4 quadros): achar os cortes no clipe antes de montar e escolher os quadros por eles, nunca no meio de um movimento.
 
 **Entrega ao cliente** (`receita.ts entregar`, que só roda com a receita provada, a revisão liberada e o filme igual ao mestre): `filme-full-hd.mp4` (1080 x 1920, para guardar e publicar) e `filme-para-mensagem.mp4` (720 x 1280, leve). Os trechos do cliente nascem em 720p e são ampliados, como na versão aprovada; em 1080p de origem custariam 7,05 US$ em vez de 4,70.
 
 Prova das travas (2026-12-21): passam o mestre remontado e a cópia de celular; são barrados as versões 1, 7, 8, 9 e 10, um giro com quadros repetidos e um rosto que muda de repente. A média da imagem inteira deixava passar os dois últimos: a medida é por região e por quadro. Os limites da troca de pessoa ainda são estimativa, porque nenhum filme com outra pessoa foi feito pela receita.
 
-Limite conhecido: a trava mede imagem e ritmo, não semelhança. Se a pessoa se parece com as fotos, quem julga é a comparação lado a lado. O corpo e a armadura são os do mestre; cliente com porte muito diferente ainda não foi testado.
+Limite conhecido: a trava contra o mestre mede imagem e ritmo, não semelhança. A semelhança é julgamento de quem compara com as fotos, registrado em `semelhanca.json` e preso ao arquivo do filme. O corpo e a armadura são os do mestre; cliente com porte muito diferente ainda não foi testado.
 
 ## Modelo pronto com o rosto do cliente (compra simulada, 2026-12-21, US$ 5,50 de 7,00)
 
