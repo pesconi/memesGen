@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { comparar, conferirFicha, conferirReceita, engasgos, escolherQuadros, problemasSemelhanca, rostoDoTrecho, saltosNovos, textoTroca, type Ficha, type Receita } from '../src/receita.ts';
-import { custoPessoa, entregar, lerReceita, pedidoTroca } from '../scripts/receita.ts';
+import { acharCortes, comparar, conferirFicha, conferirReceita, engasgos, escolherQuadros, exigirFolga, exigirVez, problemasSemelhanca, refsChave, rostoDoTrecho, saltosNovos, situacao, textoChave, textoTroca, type Ficha, type Receita } from '../src/receita.ts';
+import { custoCliente, custoPessoa, entregar, lerReceita, pedidoTroca } from '../scripts/receita.ts';
 import { MODELOS } from '../scripts/video-pago.ts';
 
 const r = lerReceita('projetos/heroi-modelo/receita.json');
-const mini: Receita = { ...r, quadros: 240, trechos: [{ id: 'a', de: 0, ate: 120, entra: 0, sai: 6, oQue: '', mantem: 'x', chave: { quadro: 60, vista: 'x' } }] };
+const mini: Receita = { ...r, quadros: 240, trechos: [{ id: 'a', de: 0, ate: 120, entra: 0, sai: 6, oQue: '', mantem: 'x', chave: { quadro: 60, vista: 'x', lado: 'frente' } }], chaves: { ...r.chaves, ordem: ['a'] } };
 // Um ponto claro que anda: cada quadro difere do vizinho, como numa cena com movimento
 const cena = (n: number, em = (k: number) => k, base = 0) => Array.from({ length: n }, (_, k) => Array.from({ length: 60 }, (_, i) => base + 120 * Math.exp(-(((i - (em(k) % 60)) / 6) ** 2))));
 
@@ -16,7 +16,7 @@ test('a receita do herói fecha com o filme aprovado e com o preço do serviço'
   assert.throws(() => conferirReceita({ ...r, trechos: [r.trechos[0]!, { ...r.trechos[1]!, de: 90, ate: 450 }] }), /por cima/);
 });
 test('ficha incompleta não chega ao serviço, e o texto leva os traços da pessoa', () => {
-  const f: Ficha = { adulto: true, autorizacao: 'a1', fotos: ['f', 'p'], cabelo: 'short red hair', barba: 'clean-shaven', olhos: 'light green', sinais: 'freckles on the nose' };
+  const f: Ficha = { adulto: true, autorizacao: 'a1', fotos: ['f', 'p'], cabelo: 'short red hair', barba: 'clean-shaven', olhos: 'light green', sinais: 'freckles on the nose', rosto: 'round face' };
   conferirFicha(f, () => 800);
   assert.throws(() => conferirFicha({ ...f, adulto: false }, () => 800), /adulto/);
   assert.throws(() => conferirFicha({ ...f, olhos: '' }, () => 800), /olhos/);
@@ -48,12 +48,12 @@ test('troca de pessoa: cobra entrada e saída, e manda o vídeo, o rosto e a dur
   assert.equal(c.video_url, 'v'); assert.equal(c.duration, 5); assert.equal(c.keep_audio, false); assert.equal(c.elements[0].frontal_image_url, 'f'); assert.deepEqual(c.image_urls, ['i']);
 });
 test('cada trecho leva a imagem-chave da pessoa, e o auditor vê tudo que vai ao serviço', () => {
-  const f: Ficha = { adulto: true, autorizacao: 'a1', fotos: ['frente', 'perfil'], cabelo: 'c', barba: 'b', olhos: 'green', sinais: 's' }, a2 = r.trechos.find((t) => t.id === 'a2')!;
+  const f: Ficha = { adulto: true, autorizacao: 'a1', fotos: ['frente', 'perfil'], cabelo: 'c', barba: 'b', olhos: 'green', sinais: 's', rosto: 'r' }, a2 = r.trechos.find((t) => t.id === 'a2')!;
   assert.deepEqual(rostoDoTrecho(a2, f, 'p'), ['p/chave-a2.png', 'p/chave-a1.png', 'perfil', 'frente']);
   assert.ok(r.trechos.every((t) => rostoDoTrecho(t, f, 'p').length <= MODELOS[r.servico]!.maxRosto!));
   const p = pedidoTroca(r, f, 'p', () => 'x');
   for (const x of p.planos) for (const id of x.rosto!) assert.ok(p.quadros.some((q) => q.id === id), id);
-  assert.throws(() => conferirReceita({ ...r, trechos: [{ ...r.trechos[0]!, chave: { quadro: 500, vista: 'x' } }] }), /imagem-chave/);
+  assert.throws(() => conferirReceita({ ...r, trechos: [{ ...r.trechos[0]!, chave: { quadro: 500, vista: 'x', lado: 'frente' } }] }), /imagem-chave/);
 });
 test('filme com outra pessoa, sem nota ou medido em outro arquivo não passa', () => {
   const s = { filmeSha: 'h', quem: 'revisor', reconheceriaASiMesmo: true, notas: Object.fromEntries(r.trechos.map((t) => [t.id, 7])) };
@@ -77,4 +77,38 @@ test('clipe atrasado no arranque alcança o mestre pulando quadros, sem repetir'
   assert.deepEqual(q.slice(0, 10), [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]);
   assert.equal(q[15], 17); assert.equal(q.length, 30);
   assert.ok(q.every((v, i) => !i || v > q[i - 1]!));
+});
+test('a primeira tentativa de um cliente cabe no teto', () => {
+  assert.equal(r.tetoCliente, 5);
+  assert.ok(custoCliente(r) <= r.tetoCliente, String(custoCliente(r)));
+  assert.throws(() => conferirReceita({ ...r, chaves: { ...r.chaves, ordem: ['b', 'a1'] } }));
+});
+test('só paga o próximo depois da nota, e guarda dinheiro para o filme inteiro', () => {
+  const notas = [{ arquivo: 'c', sha: '1', quem: 'x', nota: 8 }, { arquivo: 'd', sha: '1', quem: 'x', nota: 5 }];
+  assert.deepEqual([situacao(notas, 'c', '1'), situacao(notas, 'd', '1'), situacao(notas, 'c', '2'), situacao(notas, 'z', undefined)], ['aprovado', 'reprovado', 'sem nota', 'falta']);
+  const de = (a: string) => situacao(notas, a, a === 'novo' ? undefined : '1');
+  exigirVez('novo', ['c'], de); exigirVez('d', ['c'], de); // reprovado pode ser refeito
+  assert.throws(() => exigirVez('novo', ['c', 'd'], de), /d está reprovado/);
+  assert.throws(() => exigirVez('c', [], de), /já está aprovado/);
+  exigirFolga(0.3, 0.94, 3.76, 5);
+  assert.throws(() => exigirFolga(0.4, 0.94, 3.76, 5), /recusado/);
+});
+test('imagem-chave: a foto do mesmo lado manda, e a primeira aprovada guia as outras', () => {
+  const f: Ficha = { adulto: true, autorizacao: 'a1', fotos: ['frente', 'perfil'], cabelo: 'c', barba: 'b', olhos: 'green', sinais: 's', rosto: 'wide jaw' };
+  const de = (id: string) => r.trechos.find((t) => t.id === id)!;
+  assert.deepEqual(refsChave(r, de('a1'), f, 'p'), ['p/base-a1.png', 'perfil', 'frente', 'p/chave-b.png']);
+  assert.deepEqual(refsChave(r, de('b'), f, 'p'), ['p/base-b.png', 'frente', 'perfil']);
+  for (const t of r.trechos) { const x = textoChave(r, f, t); assert.ok(x.includes('wide jaw') && !/[{}]/.test(x)); }
+});
+test('corte que veio atrasado no clipe volta ao quadro do mestre', () => {
+  const m = [...cena(20), ...cena(40, (k) => k + 25, 80)], clipe = [...cena(22), ...cena(40, (k) => k + 25, 80)];
+  const t = { ...mini.trechos[0]!, de: 0, ate: 60, usa: 50, cortes: [20] };
+  assert.deepEqual(acharCortes(t, clipe), [22]);
+  assert.deepEqual(escolherQuadros(t, m, clipe), Array.from({ length: 50 }, (_, k) => (k < 20 ? k : k + 2)));
+  assert.throws(() => acharCortes(t, cena(62)), /não tem o corte/);
+});
+test('disparo atrasado com pouca sobra usa a melhor sequência inteira', () => {
+  const m = cena(30), clipe = cena(31, (k) => (k < 20 ? k : k - 1)), t = { ...mini.trechos[0]!, de: 0, ate: 30, usa: 30, acerto: 10 };
+  const q = escolherQuadros(t, m, clipe);
+  assert.equal(q.length, 30); assert.equal(q.at(-1), 30);
 });

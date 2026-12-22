@@ -131,13 +131,17 @@ O dono aprovou este jeito ("agora parece natural o movimento") depois de três t
 
 O dono quer que o próximo cliente saia certo na primeira versão, sem pedir opinião nem mudança. Refazer o filme inteiro a cada venda traz de volta os mesmos riscos; por isso o filme aprovado vira o **mestre**, e cada cliente troca só a pessoa. Receita em `projetos/heroi-modelo/receita.json`, regras em `src/receita.ts`, comandos em `scripts/receita.ts`.
 
-**Estado: ainda não provada.** O primeiro filme inteiro com outra pessoa (v6) foi reprovado pelo dono: não era a pessoa. O segundo (v8 a v10, 2026-12-22) acertou o rosto com imagem-chave e fotos, mas foi feito com pedidos avulsos e consertos de montagem; a receita com imagem-chave ainda não rodou de ponta a ponta. Enquanto `provada` for falso, não vender.
+**Estado: ainda não provada.** O primeiro filme inteiro com outra pessoa (v6) foi reprovado pelo dono: não era a pessoa. O segundo (v10c, 2026-12-22) recebeu **nota 10**, mas custou 17,30 US$ e teve pedidos avulsos e consertos à mão. Os clipes brutos dele, montados pela receita, passam na trava contra o mestre com um único conserto por comando (`clarao.py`). O que falta provar: uma pessoa nova, do começo ao fim, só pelos comandos e dentro do teto. Enquanto `provada` for falso, não vender.
 
-1. **Ficha do cliente completa antes de gastar:** adulto, autorização, 2 a 4 fotos (a primeira de frente, ao menos uma de perfil, 300 px ou mais), cabelo, barba, cor dos olhos e marcas por escrito.
+**Meta do dono (2026-12-22): no máximo 5 US$ por cliente, menos se der** (`tetoCliente`). Para onde foram os 17,30: método reprovado 9,21; procura do método que acerta o rosto 1,73; clipes da pessoa que estão no filme 4,70; pedras realistas 1,50 (uma vez só, vão para o mestre); óculos 0,16. Um cliente custa **4,97 se nada for refeito**, então o teto não paga nenhuma nova tentativa: refazer uma imagem soma 0,09; `a1` ou `b`, 0,94; `a2`, 2,82. A receita recusa o gasto que passa do teto, salvo `excecao` na ficha com as palavras do dono. Estudar para abrir folga: o plano de costas do `a2` (uns 4 s, perto de 0,75) só mostra cabelo e nuca.
+
+**Ordem dos comandos** (`node scripts/receita.ts ...`, cada passo barra o seguinte até ter nota de quem não fez): `preparar`; `chave` e `nota` para `b`, `a1`, `a2`; `pedido` e auditoria; `trocar` e `nota` por trecho, do mais barato ao mais caro; `montar`; `conferir`; semelhança; `emendas.ts filme`; `revisao-filme.ts`; `entregar`.
+
+1. **Ficha do cliente completa antes de gastar:** adulto, autorização, 2 a 4 fotos (a primeira de frente, ao menos uma de perfil, 300 px ou mais), cabelo, barba, cor dos olhos, marcas e formato do rosto (`rosto`: nariz, testa, maxilar, bochechas, pescoço) por escrito.
 2. **O que não mostra rosto não é gerado de novo:** 9,7 dos 33,7 s (pedras e voo) e toda a trilha vêm do mestre. As pedras realistas também: entram uma vez no mestre de venda, sem custo por cliente. O mestre atual ainda tem as pedras antigas.
 3. **Os outros 24 s com rosto passam pela troca de pessoa em vídeo pronto** (`kling4trocaRef`): 4,70 US$ por cliente em 720p, em três trechos, mais as imagens-chave (0,09 cada tentativa, `nano3`). **Cada trecho leva uma imagem-chave**: um quadro do mestre já com a pessoa no traje (`chave-<trecho>.png`, feita a partir de `base-<trecho>.png`), conferida com as fotos antes de pagar o vídeo. As junções com o mestre ficam onde a cabeça está fora do quadro.
 4. **Quatro travas antes de entregar, todas obrigatórias:** a semelhança (`semelhanca.json`: quem não fez o filme compara cada trecho com as fotos, nota mínima 7, e responde se a pessoa se reconheceria), `receita.ts conferir` (o filme contra o mestre, segundo a segundo), `emendas.ts filme` e a revisão do filme (`revisao-filme.ts`). Rosto lado a lado com as fotos em todos os planos.
-5. **Reprovou: refaz só o trecho, uma vez.** Reprovou de novo: para e chama o dono; o cliente não recebe filme com defeito.
+5. **Reprovou: refaz só o trecho, uma vez, se couber no teto.** Reprovou de novo: para e chama o dono; o cliente não recebe filme com defeito.
 6. **O mestre de venda não pode ter o rosto de um cliente.** O da versão 12 tem; o primeiro teste troca esse rosto pelo do herói inventado, e o resultado aprovado vira o mestre.
 
 | O que o dono apontou | O que barra hoje |
@@ -152,6 +156,8 @@ O dono quer que o próximo cliente saia certo na primeira versão, sem pedir opi
 | Olho vesgo e ferimento andando no rosto (troca v6) | nada de retoque à mão no rosto; dois ferimentos fixos, descritos no texto e já na imagem-chave |
 | Pedras lisas, com cara de jogo antigo (troca v6) | `kling4cena` com imagem de pedras reais; ficam no mestre de venda |
 | Grupo de pedras surge no ar (troca v8) | lição `pedra-nasce-do-chao` |
+| Cortes 2 e 4 quadros atrasados no clipe (troca v8) | `cortes` na receita: `montar` acha o corte no clipe e casa com o mestre |
+| Luz do sol some de uma vez no plano de costas (troca v8) | `conferir` aponta o quadro; `scripts/clarao.py` suaviza sem custo |
 | Música baixa ou sem força | o som é o do mestre, copiado sem mexer |
 
 **Primeiro teste da troca (2026-12-21, só o giro, 5 s, 0,94 US$):** com outra pessoa, de cabelo curto e barba cheia, a câmera, a capa, a luz e o traje ficaram como no mestre (até 2 quadros de atraso), e a pessoa já é outra desde as costas. Lições:

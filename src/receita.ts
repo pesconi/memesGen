@@ -3,15 +3,18 @@
 export interface Trecho { id: string; /** Quadros do mestre, `ate` fora. */ de: number; ate: number; /** Quadros de fusão com o mestre nas pontas, onde não há rosto. */ entra: number; sai: number; oQue: string; /** O que existe neste trecho e não pode mudar, em inglês. Citar o que não está nele faz o serviço inventar. */ mantem: string;
   /** Quantos quadros do clipe entram; o resto volta ao mestre, onde já não há rosto. */ usa?: number;
   /** Quadro do trecho a partir do qual a montagem casa o tempo com o mestre (arranque rápido, em que 2 quadros de atraso aparecem). */ acerto?: number;
-  /** Quadro do mestre em que se faz a imagem-chave: a pessoa já no traje, em `<pasta>/chave-<id>.png`. Sem ela o serviço não acerta o rosto. */ chave: { quadro: number; /** O que a imagem mostra, em inglês. */ vista: string; /** Outro trecho cuja chave também vai como referência (o perfil, quando a câmera passa de lado). */ apoio?: string } }
+  /** Cortes do mestre dentro do trecho (quadro em que o plano novo começa). O clipe costuma atrasá-los 2 a 4 quadros; a montagem casa. */ cortes?: number[];
+  /** Quadro do mestre em que se faz a imagem-chave: a pessoa já no traje, em `<pasta>/chave-<id>.png`. Sem ela o serviço não acerta o rosto. */ chave: { quadro: number; /** O que a imagem mostra, em inglês. */ vista: string; /** De que lado se vê o rosto: diz qual foto manda. */ lado: 'frente' | 'perfil'; /** Outro trecho cuja chave também vai como referência (o perfil, quando a câmera passa de lado). */ apoio?: string } }
 export interface Receita {
   modelo: string; aprovado: string; mestre: string; sha: string; fps: number; quadros: number; largura: number; altura: number; servico: string;
   /** Só vira true depois de um filme inteiro feito por ela passar nas travas e o dono aprovar. */
   provada: boolean;
+  /** O máximo que um cliente pode custar, em US$, com imagens e tentativas. */ tetoCliente: number;
+  /** Imagens-chave: serviço, texto e a ordem em que imagens e clipes são feitos e conferidos (o barato primeiro). */ chaves: { modelo: string; prompt: string; ordem: string[] };
   trechos: Trecho[]; emendas: number[]; limites: Limites; prompt: string;
 }
 export interface Limites { /** Diferença média (0 a 255) por segundo onde nada foi trocado. */ fixo: number; /** O mesmo onde a pessoa foi trocada. */ troca: number; ritmoMin: number; ritmoMax: number }
-export interface Ficha { adulto: boolean; autorizacao: string; fotos: string[]; cabelo: string; barba: string; olhos: string; sinais: string }
+export interface Ficha { adulto: boolean; autorizacao: string; fotos: string[]; cabelo: string; barba: string; olhos: string; sinais: string; /** Formato de nariz, testa, maxilar, bochechas e pescoço. */ rosto: string }
 
 const fimUsado = (t: Trecho) => t.de + (t.usa ?? t.ate - t.de);
 export function conferirReceita(r: Receita): Receita {
@@ -26,17 +29,19 @@ export function conferirReceita(r: Receita): Receita {
     fim = fimUsado(t);
   }
   if (!r.trechos.length) throw new Error('receita sem trechos');
+  if ([...r.chaves.ordem].sort().join() !== r.trechos.map((t) => t.id).sort().join()) throw new Error('chaves.ordem precisa ter cada trecho uma vez');
+  for (const t of r.trechos) if (t.cortes?.some((c, i) => c <= (t.cortes![i - 1] ?? 0) || c >= (t.usa ?? t.ate - t.de))) throw new Error(`trecho ${t.id}: cortes fora de ordem ou do trecho`);
   return r;
 }
 /** Barra o pedido incompleto antes de gastar. */
 export function conferirFicha(f: Ficha, lado: (arq: string) => number): void {
   const falta = [
     ...(f.adulto === true ? [] : ['confirmação de que é adulto']), ...(f.autorizacao?.trim() ? [] : ['autorização da pessoa']),
-    ...((['cabelo', 'barba', 'olhos', 'sinais'] as const).filter((k) => !f[k]?.trim())),
+    ...((['cabelo', 'barba', 'olhos', 'sinais', 'rosto'] as const).filter((k) => !f[k]?.trim())),
     ...(f.fotos?.length >= 2 && f.fotos.length <= 4 ? [] : ['de 2 a 4 fotos: a primeira de frente e ao menos uma de perfil']),
     ...(f.fotos ?? []).filter((x) => lado(x) < 300).map((x) => `${x}: menos de 300 px`),
   ];
-  for (const k of ['cabelo', 'barba', 'olhos', 'sinais'] as const) if (/\b(no|not|without)\b/i.test(f[k] ?? '')) falta.push(`${k} sem negação (descreva o que ele tem, não o que não tem)`);
+  for (const k of ['cabelo', 'barba', 'olhos', 'sinais', 'rosto'] as const) if (/\b(no|not|without)\b/i.test(f[k] ?? '')) falta.push(`${k} sem negação (descreva o que ele tem, não o que não tem)`);
   if (/\bblack\b/i.test(f.olhos ?? '')) falta.push('olhos com a cor da íris, sem "black" (o serviço pinta o olho inteiro de preto)');
   if (falta.length) throw new Error(`ficha do cliente: falta ${falta.join('; ')}`);
 }
@@ -57,20 +62,72 @@ export function problemasSemelhanca(r: Receita, s: Semelhanca, filmeSha: string)
     ...r.trechos.filter((t) => !(s.notas?.[t.id]! >= NOTA_SEMELHANCA)).map((t) => `trecho ${t.id}: semelhança ${s.notas?.[t.id] ?? 'sem nota'}, o mínimo é ${NOTA_SEMELHANCA}`),
   ];
 }
+/** Nota dada a uma imagem-chave ou a um clipe, presa ao arquivo, por quem comparou com as fotos. */
+export interface Nota { arquivo: string; sha: string; quem: string; nota: number }
+export type Situacao = 'falta' | 'sem nota' | 'reprovado' | 'aprovado';
+/** `sha` ausente = o arquivo ainda não existe. */
+export function situacao(notas: Nota[], arquivo: string, sha: string | undefined): Situacao {
+  if (!sha) return 'falta';
+  const n = notas.findLast((x) => x.arquivo === arquivo && x.sha === sha);
+  return !n ? 'sem nota' : n.nota >= NOTA_SEMELHANCA ? 'aprovado' : 'reprovado';
+}
+/** Barra o gasto seguinte enquanto o anterior não tiver sido conferido e aprovado. `antes`: o que já devia estar pronto. */
+export function exigirVez(arquivo: string, antes: string[], de: (arquivo: string) => Situacao): void {
+  const pend = antes.find((a) => de(a) !== 'aprovado');
+  if (pend) throw new Error(`antes de pagar ${arquivo}: ${pend} está ${de(pend)}`);
+  if (de(arquivo) === 'aprovado') throw new Error(`${arquivo} já está aprovado; não se paga de novo`);
+  if (de(arquivo) === 'sem nota') throw new Error(`${arquivo} já existe e espera a nota`);
+}
+/** Recusa o gasto que não deixaria dinheiro para os clipes que ainda faltam: filme pela metade é prejuízo inteiro. */
+export function exigirFolga(gasto: number, usd: number, reservaClipes: number, verba: number): void {
+  if (gasto + usd + reservaClipes > verba + 1e-9) throw new Error(`recusado: já gasto ${gasto.toFixed(2)} + agora ${usd.toFixed(2)} + clipes que faltam ${reservaClipes.toFixed(2)} passa de ${verba.toFixed(2)} US$`);
+}
+/** Imagens que vão com o pedido da imagem-chave: o quadro do mestre, a foto que manda, a outra e a primeira chave aprovada. */
+export const refsChave = (r: Receita, t: Trecho, f: Ficha, pasta: string) => {
+  const [frente, perfil, ...resto] = f.fotos as [string, string, ...string[]], primeira = r.chaves.ordem[0]!;
+  return [`${pasta}/base-${t.id}.png`, ...(t.chave.lado === 'perfil' ? [perfil, frente] : [frente, perfil]), ...(t.id === primeira ? [] : [`${pasta}/chave-${primeira}.png`]), ...resto];
+};
+export const textoChave = (r: Receita, f: Ficha, t: Trecho) => {
+  const lado = t.chave.lado === 'perfil', v: Record<string, string> = { ...(f as unknown as Record<string, string>),
+    manda: lado ? 'image 2 shows him from the side and rules the profile, image 3 shows his face from the front' : 'image 2 shows his face from the front and rules, image 3 shows his profile',
+    apoio: t.id === r.chaves.ordem[0] ? '' : ' Image 4 is an approved film close-up of him in costume: match his skin, his beard and the place of his two small cuts.' };
+  return r.chaves.prompt.replace(/\{(\w+)\}/g, (_, k: string) => { if (typeof v[k] !== 'string') throw new Error(`texto da imagem-chave: falta ${k}`); return v[k]; });
+};
 export const segundosTrocados = (r: Receita) => r.trechos.reduce((s, t) => s + (t.ate - t.de) / r.fps, 0);
 
 export type Quadro = ArrayLike<number>;
 const dist = (a: Quadro, b: Quadro) => { let s = 0; for (let i = 0; i < a.length; i++) s += Math.abs(a[i]! - b[i]!); return s / a.length; };
 const media = (x: number[]) => x.reduce((s, v) => s + v, 0) / x.length;
+/** Onde o clipe pôs cada corte do mestre: a maior mudança de quadro perto do lugar certo, e só se for mesmo um corte. */
+export function acharCortes(t: Trecho, clipe: Quadro[], folga = 6): number[] {
+  const passo = clipe.slice(1).map((q, i) => dist(clipe[i]!, q));
+  return (t.cortes ?? []).map((c) => {
+    const ks = Array.from({ length: 2 * folga + 1 }, (_, i) => c - folga + i).filter((k) => k >= 1 && k <= passo.length);
+    const k = ks.reduce((a, b) => (passo[b - 1]! > passo[a - 1]! ? b : a)), viz = [passo[k - 3], passo[k - 2], passo[k], passo[k + 1]].filter((v) => v !== undefined);
+    if (passo[k - 1]! < 3 * (media(viz) + 0.5)) throw new Error(`trecho ${t.id}: o clipe não tem o corte do quadro ${c}`);
+    return k;
+  });
+}
 /** Quais quadros do clipe entram: os mesmos do mestre e, a partir de `acerto`, o que mais casa com ele, sempre para a frente e pulando no máximo 3. */
 export function escolherQuadros(t: Trecho, mestre: Quadro[], clipe: Quadro[]): number[] {
-  const n = t.usa ?? t.ate - t.de, saida: number[] = [];
-  for (let k = 0; k < n; k++) {
-    if (t.acerto === undefined || k < t.acerto) { saida.push(k); continue; }
-    const ini = saida.at(-1)! + 1, op = Array.from({ length: 4 }, (_, i) => ini + i).filter((j) => j < clipe.length);
-    if (!op.length) throw new Error(`trecho ${t.id}: faltam quadros no clipe para casar com o mestre`);
-    saida.push(op.reduce((a, b) => (dist(clipe[b]!, mestre[t.de + k]!) < dist(clipe[a]!, mestre[t.de + k]!) ? b : a)));
+  const n = t.usa ?? t.ate - t.de, saida: number[] = [], achados = acharCortes(t, clipe);
+  for (let k = 0; k < Math.min(n, t.acerto ?? n); k++) {
+    const i = (t.cortes ?? []).findLastIndex((c) => k >= c), q = i < 0 ? k : k + achados[i]! - t.cortes![i]!, fim = achados[i + 1];
+    if (q >= (fim ?? clipe.length)) throw new Error(`trecho ${t.id}: no clipe o plano acaba antes do que no mestre (quadro ${k})`);
+    saida.push(q);
   }
+  // A melhor sequência inteira, e não o melhor quadro de cada vez: quem escolhe um a um pula cedo demais e fica sem clipe no fim
+  let caminhos = new Map([[saida.at(-1) ?? -1, { custo: 0, qs: [] as number[] }]]);
+  for (let k = saida.length; k < n; k++) {
+    const novos: typeof caminhos = new Map();
+    for (const [j, c] of caminhos) for (let q = j + 1; q <= j + 4 && q < clipe.length; q++) {
+      const custo = c.custo + dist(clipe[q]!, mestre[t.de + k]!);
+      if (custo < (novos.get(q)?.custo ?? Infinity)) novos.set(q, { custo, qs: [...c.qs, q] });
+    }
+    if (!novos.size) throw new Error(`trecho ${t.id}: faltam quadros no clipe para casar com o mestre`);
+    caminhos = novos;
+  }
+  saida.push(...[...caminhos.values()].reduce((a, b) => (b.custo < a.custo ? b : a)).qs);
   return saida;
 }
 /** Diferença do que está em volta da cabeça trocada: o terço das regiões que mais se parece (fundo, ombros), no melhor encaixe de até 2 quadros e 2 pontos. Média e mediana acusavam o close, onde a cabeça nova ocupa mais de meia imagem. Medido no herói: pessoa nova até 14; versões reprovadas de 17 a 60. */
