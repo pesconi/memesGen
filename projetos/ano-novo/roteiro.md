@@ -1,6 +1,6 @@
 # Ano Novo: "Falta a foto"
 
-Roteiro de teste (2026-12-23), ainda sem cenas geradas. Vertical, cerca de 27 s. Cada pessoa da família vem de um lugar e todos se
+Roteiro de teste (2026-12-23). Vertical, cerca de 26 s. Cada pessoa da família vem de um lugar e todos se
 juntam para tirar a foto; o filme termina exatamente na foto enviada, com os votos da família.
 
 Família de teste: inventada por IA só por texto, seis pessoas (avós, pais, menino e menina), em
@@ -10,17 +10,18 @@ Praia inventada, noite azulada, varal de luzes quentes, mesma luz do início ao 
 
 | Tempo | Cena | Câmera |
 |---|---|---|
-| 0–3 s | Praia vazia; máquina fotográfica num tripé, de frente para o mar | avança devagar |
+| 0–3 s | Praia vazia; máquina fotográfica antiga num tripé, com a lente virada para nós | avança devagar |
 | 3–6 s | Avós de costas, de mãos dadas, na passarela de madeira | segue atrás |
-| 6–8 s | Pai de costas, cabelo cacheado, caminha pela areia | segue atrás, mesma velocidade |
-| 8–11 s | Mãe de costas, cabelo ruivo ao vento | segue atrás, mesma velocidade |
-| 11–13 s | Pés do menino correndo na beira da água | segue rente ao chão |
-| 13–16 s | Menina de costas, trança e lanterninha; a mão de um adulto pega a dela | segue e chega perto das mãos |
-| 16–20 s | Os seis abraçados, de costas, em silhueta; fogos dourados | avança devagar |
-| 20–21 s | A máquina dispara; o flash deixa a tela branca | parada |
-| 21–27 s | A foto, inteira e sem alteração; faíscas viram as estrelas da parede; "Feliz Ano Novo! Com carinho, família ___" | quase parada |
+| 6–9 s | Pés do menino em passinhos na beira da água; ouve-se o riso dele | segue rente ao chão |
+| 9–12 s | Mãe de costas, cabelo ruivo ao vento; a espuma chega perto dos pés | segue atrás, mesma velocidade |
+| 12–15 s | Pai e menina de costas, de mãos dadas, ela com a lanterninha | segue atrás, mesma velocidade |
+| 15–18,75 s | Os seis abraçados, de costas, em silhueta; fogos dourados; contagem 3, 2, 1 | avança devagar |
+| 18,75 s | A máquina dispara; o flash deixa a tela branca | parada |
+| 18,75–26,25 s | A foto, inteira e sem alteração; faíscas douradas; "Feliz Ano Novo! Com carinho, família ___" | quase parada |
 
-Som: mar e piano; a contagem "3, 2, 1" cresce até o flash; depois, risadas e fogos ao longe.
+Som: mar e piano com cordas (música própria, feita no PC); cresce até o flash.
+
+Montagem sem custo: `python scripts/recordacao.py projetos/ano-novo/receita.json tudo`.
 
 ## Regras
 
@@ -28,3 +29,12 @@ Som: mar e piano; a contagem "3, 2, 1" cresce até o flash; depois, risadas e fo
 - Pessoas nas cenas: de costas, em silhueta ou em detalhe. Os rostos aparecem só na foto, montada aqui no PC.
 - Cabelo e roupa das cenas devem combinar com a foto: a diferença aparece mesmo de costas.
 - As cenas ficam guardadas por tipo de pessoa, para outra família reaproveitar.
+- Quadros vizinhos não repetem o mesmo fundo: recortar mais perto ou mudar o ponto da praia, senão parece truque.
+- Os pés do menino vêm logo depois dos avós; ao lado da mãe parecem ser os dela.
+- Contorno dourado forte numa pessoa não se conserta com retoque: gerar a imagem de novo, com luz suave.
+- Imagem e texto ficam prontos antes da revisão; qualquer mudança depois obriga a revisar de novo.
+
+## Filme completo (2026-12-23)
+
+Montado em `cenas/ano-novo/ano-novo-v1.mp4` (fora do Git): 26,25 s, 1080x1920. Custo de todo o teste: US$ 4,35, com as
+imagens descartadas. Os cinco clipes finais saíram de primeira. À espera da nota do dono.

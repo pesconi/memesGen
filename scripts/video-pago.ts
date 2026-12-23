@@ -36,8 +36,8 @@ export interface Producao {
 
 export const PRODUCOES: Record<string, Producao> = {
   qualidade: { livro: 'cenas/qualidade/gastos.jsonl', teto: TETO_USD, video: true },
-  // Ano Novo com a família inventada. Gasto 0,15 na foto; o dono liberou até 0,80 em 2026-12-23 só para a cena dos seis sob os fogos
-  anonovo: { livro: 'cenas/ano-novo/gastos.jsonl', teto: 0.95, video: ['seis-fogos'], modelosVideo: ['kling4'], auditoria: { pedido: 'cenas/ano-novo/pedido-fogos.json', laudo: 'cenas/ano-novo/auditoria-fogos/laudo.json' } },
+  // Ano Novo com a família inventada. O dono liberou em 2026-12-23 até 0,80 para a cena dos fogos (0,928 gastos com a foto) e depois até 3,80 para as seis cenas que faltavam
+  anonovo: { livro: 'cenas/ano-novo/gastos.jsonl', teto: 4.72, video: ['praia', 'avos', 'mae', 'pes', 'paimenina'], modelosVideo: ['kling4'], auditoria: { pedido: 'cenas/ano-novo/pedido-filme.json', laudo: 'cenas/ano-novo/auditoria-filme/laudo.json' } },
   // Vídeo-prova de Natal: o dono somou até 10 US$ aos 18,09 já gastos para as tomadas 2 a 4 no Kling 4 (2026-12-18).
   // Filme completo em 26,58. Conserto com cortes limpos (v3): o dono liberou até 7 US$ novos (2026-12-18); a etapa para em 6.
   prova: { livro: 'cenas/prova/gastos.jsonl', teto: 33.58, tetoEtapa: 32.58, video: ['entrada', 'delicia', 'noel-flagrado', 'susto', 'pra-mim', 'sentar', 'ceia'], modelosVideo: ['kling4voz', 'kling4'] },

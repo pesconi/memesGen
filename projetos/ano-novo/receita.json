@@ -1,0 +1,35 @@
+{
+  "saida": "cenas/ano-novo/ano-novo-v1.mp4",
+  "trabalho": "cenas/ano-novo/montagem",
+  "cenas": [
+    {
+      "arquivo": "cenas/ano-novo/praia.mp4",
+      "tempos": 4
+    },
+    {
+      "arquivo": "cenas/ano-novo/avos.mp4",
+      "tempos": 4
+    },
+    {
+      "arquivo": "cenas/ano-novo/pes.mp4",
+      "tempos": 4
+    },
+    {
+      "arquivo": "cenas/ano-novo/mae.mp4",
+      "tempos": 4
+    },
+    {
+      "arquivo": "cenas/ano-novo/paimenina.mp4",
+      "tempos": 4
+    },
+    {
+      "arquivo": "cenas/ano-novo/seis-fogos.mp4",
+      "tempos": 5,
+      "contagem": true
+    }
+  ],
+  "foto": "cenas/ano-novo/familia-ia-v1.png",
+  "titulo": "Feliz Ano Novo!",
+  "assinatura": "Com carinho, família Andrade",
+  "temposFoto": 10
+}
