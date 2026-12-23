@@ -220,3 +220,40 @@ Internet, lidas em 2026-12-22:
 8. [Ferramentas de troca de rosto abertas e licenças](https://www.wavespeed.ai/blog/posts/open-source-face-swap-software/) e [ferramentas locais em AMD (blog)](https://www.apatero.com/blog/best-amd-faceswap-local-tools)
 9. [Artigo 50, guia prático](https://artificialintelligenceact.eu/transparency-rules-article-50/) e [Orrick, agosto de 2026](https://www.orrick.com/en/Insights/2026/08/EU-AI-Act-Transparency-OBLIGATIONS-for-AI-Generated-Content-Article-50)
 10. [Cameo, personagem de herói](https://www.cameo.com/calplant) e [Fiverr, vídeo personalizado](https://fiverr.com/funlivery/create-a-custom-bluey-birthday-video-with-personalized-message)
+
+## Pesquisa de 2026-12-23: trocar só o rosto ou só a cabeça
+
+Pesquisa sem gasto, páginas oficiais lidas no dia. Trechos com a pessoa na receita atual: 5 + 15 + 5 = 25 s pagos. Nada aqui foi testado.
+
+| Serviço | O que troca | Preço | 25 s | Conta |
+|---|---|---|---|---|
+| WaveSpeed `video-head-swap` | cabeça inteira, com cabelo; a página diz manter corpo, roupa e fundo | 0,08/s a 720p; 0,04/s a 480p; mínimo 3 s | US$ 2,00 | nova |
+| WaveSpeed `video-face-swap` | só o rosto; uma foto | 0,01/s; mínimo 3 s | US$ 0,25 | nova |
+| Magic Hour | só o rosto, até 1080p | uns 0,0875/s no pacote avulso de US$ 10 (cálculo) | US$ 2,19 | nova |
+| Akool | só o rosto | API a partir do plano Pro Max (US$ 495,60 por ano) | não compensa | nova |
+| fal `wan/v2.2-14b/animate/replace` | a pessoa inteira | 0,08 por 16 quadros = 0,12/s a 24 fps, 720p | US$ 3,00 | já temos |
+| fal `minimax/h3-max/recast` | a pessoa inteira | uns 0,23/s a 768p | mais caro que o atual | já temos |
+| Atual, Kling na fal | refaz a imagem inteira | 0,188/s | US$ 4,70 | já temos |
+
+- Na lista de modelos da fal, as buscas feitas não acharam serviço de troca só do rosto ou só da cabeça em vídeo.
+- WaveSpeed: exige consentimento de cada pessoa (termos 12.2 e 8.3). Vídeos gerados somem em até 7 dias. **Não achado:** recarga mínima, prazo de guarda das fotos enviadas, promessa de não treinar com elas, quadros por segundo e tamanho exato da saída, licença comercial específica destes modelos.
+- Riscos a medir: cabeça de lado e de costas no giro, machucados e poeira do modelo sumirem, fundo mudar em volta da cabeça, nitidez a 720p.
+
+### Desenho do teste proposto (nada aprovado)
+
+- Dois pedaços do filme modelo, 120 quadros cada, sem corte seco dentro: quadros 566–686 (rosto de perto) e 216–336 (giro, começa de costas e termina de frente). Evitar 0–120, que tem dois cortes.
+- Cada pedaço passa uma vez em `video-head-swap` 720p e uma vez em `video-face-swap`: 10 × 0,08 + 10 × 0,01 = **US$ 0,90**. Semente fixa e registrada. A foto da pessoa vai direto, sem imagem-chave.
+- O quadro devolvido é usado inteiro. Não se cola a cabeça de volta no filme modelo: esse caminho já foi recusado.
+- Conferência grátis: 120 quadros a 24 fps, `receita.ts conferir`, e o pedaço 720p entre planos 1080p do filme modelo. Quem decide a cabeça, o contorno e o giro é o dono.
+- `video-face-swap` mantém cabelo, barba e formato da cabeça do modelo; o candidato real é `video-head-swap`, que também gera imagem (tem semente), não é troca exata.
+- Passar libera só pedir um filme inteiro; não muda a receita. A página de preços da WaveSpeed fala em US$ 1 de crédito para contas novas elegíveis, com possível exclusão de modelos.
+
+## Licença do Envato, lida em 2026-12-23
+
+Fontes: [licença](https://help.elements.envato.com/hc/en-us/articles/360000628966-Envato-Elements-License) (revisão de 2026-10-06) e [perguntas frequentes](https://help.elements.envato.com/hc/en-us/articles/360000629346-Envato-Elements-License-FAQ). Leitura nossa, não é parecer jurídico.
+
+- **Trocar o rosto de uma pessoa do acervo por IA: em geral, não.** As perguntas frequentes tratam exatamente disso, pela cláusula 19 (identidade falsa), mesmo com autorização de imagem do modelo.
+- **Produto personalizado por encomenda: não.** Cláusula 12c, aplicações "on demand" ou "made to order". Aplicá-la ao nosso serviço é inferência nossa, mas o texto é próximo do que vendemos.
+- Vídeo do acervo como produto principal, com mudança superficial: não (cláusulas 7c, 12b, 12d).
+- Pode: item sem pessoa (cenário, fumaça, efeito) dentro de uma obra maior, uma licença por projeto, com assinatura ativa até terminar. Também pode entrar em ferramenta de IA, sem treinar modelo. Dentro do filme personalizado, a 12c continua sendo dúvida: pedir confirmação por escrito antes.
+- Música do acervo não pode em transmissão (cláusula 14a).
