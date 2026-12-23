@@ -257,3 +257,11 @@ Fontes: [licença](https://help.elements.envato.com/hc/en-us/articles/3600006289
 - Vídeo do acervo como produto principal, com mudança superficial: não (cláusulas 7c, 12b, 12d).
 - Pode: item sem pessoa (cenário, fumaça, efeito) dentro de uma obra maior, uma licença por projeto, com assinatura ativa até terminar. Também pode entrar em ferramenta de IA, sem treinar modelo. Dentro do filme personalizado, a 12c continua sendo dúvida: pedir confirmação por escrito antes.
 - Música do acervo não pode em transmissão (cláusula 14a).
+
+## Runware, visto em 2026-12-23 (nada testado)
+
+- Não achamos troca só de rosto ou só de cabeça em vídeo (catálogo lido em parte). O mais próximo troca a **pessoa inteira**: [P-Video-2-Pro-Replace](https://runware.ai/docs/models/prunaai-p-video-2-pro-replace), US$ 0,12/s em 1080p (ampliado de 768p), saída a 24 fps com a duração da origem; e P-Video-Replace, US$ 0,06/s em 1080p.
+- Os dois também estão na WaveSpeed pelo mesmo preço ([Replace](https://wavespeed.ai/models/pruna-ai/p-video/replace), [2 Pro](https://wavespeed.ai/models/pruna-ai/p-video-2-pro/replace)). Não os achamos no fal.
+- 25 s pagos: US$ 1,50 (Replace) ou US$ 3,00 (2 Pro), em 1080p. A Pruna avisa que ação muito rápida, oclusão e câmera extrema reduzem a consistência.
+- Conta Runware: [recarga a partir de US$ 20](https://runware.ai/docs/models-api/accounts.md); [US$ 2 grátis só com e-mail de empresa](https://runware.ai/pricing); [diz não treinar com os dados](https://runware.ai/docs/models-api/zero-data-retention.md).
+- Decisão técnica: não abrir conta lá agora. P-Video-Replace fica como plano B, na mesma conta WaveSpeed, se a troca de cabeça falhar (10 s em 1080p = US$ 0,60, com novo pedido ao dono).
