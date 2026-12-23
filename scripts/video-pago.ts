@@ -42,6 +42,8 @@ export const PRODUCOES: Record<string, Producao> = {
   presente: { livro: 'cenas/presente-teste/gastos.jsonl', teto: 3, video: ['a-estrela', 'a-ceu'], modelosVideo: ['kling4'], auditoria: { pedido: 'cenas/presente-teste/pedido.json', laudo: 'cenas/presente-teste/auditoria/laudo.json' } },
   // Só retratos de frente das duas crianças inventadas, em desenho (dono, 2026-12-23: "Aprovo até US$ 1,00"). Sem vídeo.
   retrato: { livro: 'cenas/retrato-teste/gastos.jsonl', teto: 1, video: [] },
+  // Uma cena nova de cada criança em outro ângulo, só imagens (dono, 2026-12-23: "Aprovo até US$ 0,60").
+  'retrato-cena': { livro: 'cenas/retrato-cena/gastos.jsonl', teto: 0.6, video: [] },
   // Vídeo-prova de Natal: o dono somou até 10 US$ aos 18,09 já gastos para as tomadas 2 a 4 no Kling 4 (2026-12-18).
   // Filme completo em 26,58. Conserto com cortes limpos (v3): o dono liberou até 7 US$ novos (2026-12-18); a etapa para em 6.
   prova: { livro: 'cenas/prova/gastos.jsonl', teto: 33.58, tetoEtapa: 32.58, video: ['entrada', 'delicia', 'noel-flagrado', 'susto', 'pra-mim', 'sentar', 'ceia'], modelosVideo: ['kling4voz', 'kling4'] },
@@ -543,6 +545,11 @@ export const IMAGENS: Record<string, ModeloImagem> = {
     // O mesmo nanopro na horizontal, para filme visto na TV
     endpoint: 'fal-ai/nano-banana-pro/edit', endpointTexto: 'fal-ai/nano-banana-pro', usd: () => 0.15, maxRefs: 14,
     corpo: (prompt, refs) => ({ prompt, ...(refs.length && { image_urls: refs }), aspect_ratio: '16:9', resolution: '1K', num_images: 1, limit_generations: true }),
+  },
+  nanoproCena: {
+    // Cena 16:9 em 2K (mesmo preço de 1K), para o rosto sair com detalhe
+    endpoint: 'fal-ai/nano-banana-pro/edit', usd: () => 0.15, maxRefs: 14,
+    corpo: (prompt, refs) => ({ prompt, image_urls: refs, aspect_ratio: '16:9', resolution: '2K', num_images: 1, limit_generations: true }),
   },
   nanoproRetrato: {
     // Retrato 3:4 a partir da foto, com o rosto grande: 2K custa o mesmo que 1K
