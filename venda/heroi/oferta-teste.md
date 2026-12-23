@@ -1,5 +1,7 @@
 # Oferta de teste: você como herói
 
+> **Não usar.** Em 2026-12-23 o dono achou R$ 179 "um valor absurdo de caro para um video bobo de heroi" e quer seguir por vídeos de recordação para a família (Natal, Ano Novo). Os textos ficam só como referência.
+
 *Rascunho de 2026-12-23. Nada foi publicado, enviado ou gasto. Sem revisão de advogado. O que está entre [COLCHETES] é preenchido pelo dono na hora de usar e não fica guardado aqui.*
 
 **Objetivo:** descobrir se pessoas que não conhecemos pagam por este filme, antes de fazer outros filmes-modelo.
