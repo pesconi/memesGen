@@ -36,6 +36,8 @@ export interface Producao {
 
 export const PRODUCOES: Record<string, Producao> = {
   qualidade: { livro: 'cenas/qualidade/gastos.jsonl', teto: TETO_USD, video: true },
+  // Família inventada para o vídeo de Ano Novo: só imagens; o dono pediu em 2026-12-23 (uma foto, no máximo uma repetição)
+  anonovo: { livro: 'cenas/ano-novo/gastos.jsonl', teto: 0.30, video: false },
   // Vídeo-prova de Natal: o dono somou até 10 US$ aos 18,09 já gastos para as tomadas 2 a 4 no Kling 4 (2026-12-18).
   // Filme completo em 26,58. Conserto com cortes limpos (v3): o dono liberou até 7 US$ novos (2026-12-18); a etapa para em 6.
   prova: { livro: 'cenas/prova/gastos.jsonl', teto: 33.58, tetoEtapa: 32.58, video: ['entrada', 'delicia', 'noel-flagrado', 'susto', 'pra-mim', 'sentar', 'ceia'], modelosVideo: ['kling4voz', 'kling4'] },
@@ -532,6 +534,11 @@ export const IMAGENS: Record<string, ModeloImagem> = {
   nanopro: {
     endpoint: 'fal-ai/nano-banana-pro/edit', endpointTexto: 'fal-ai/nano-banana-pro', usd: () => 0.15, maxRefs: 14,
     corpo: (prompt, refs) => ({ prompt, ...(refs.length && { image_urls: refs }), aspect_ratio: '9:16', resolution: '1K', num_images: 1, limit_generations: true }),
+  },
+  nanoproFoto: {
+    // Foto horizontal só por texto (família inventada): 2K custa o mesmo que 1K
+    endpoint: 'fal-ai/nano-banana-pro', usd: () => 0.15, maxRefs: 0,
+    corpo: (prompt) => ({ prompt, aspect_ratio: '3:2', resolution: '2K', num_images: 1, limit_generations: true }),
   },
   nano3: {
     // Cobrado por uso (página de 2026-12-21: 0,041 US$ numa imagem 1K); aqui vai o teto estimado de uma 2K com 4 referências
