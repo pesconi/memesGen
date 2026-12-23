@@ -1,5 +1,7 @@
 # memesGen
 
+**Projeto encerrado pelo usuário em 2026-12-23: não gerar, não gastar e não propor continuação.** Balanço em `docs/encerramento.md`.
+
 Fábrica local de memes em vídeo controlando o ComfyUI Desktop (RX 7900 XTX 24 GB, 32 GB de RAM). Plano em `docs/plano.md`; perfil do maestro em `.claude/sessao.md`.
 
 ## Regras do usuário (permanentes)
