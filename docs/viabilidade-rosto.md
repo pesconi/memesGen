@@ -295,3 +295,16 @@ Dois pedaços, uma vez cada, 720p, só com a foto de frente. Gasto **US$ 0,30** 
 - Trecho `b`: a cabeça só entra perto do quadro 585 a 590, e paga desde 566. Trecho `a1`: paga 120 quadros e usa 100. Juntos, cerca de 1,5 s, ou US$ 0,28.
 - Trecho `a2`: de 100 a cerca de 170 ele está de costas e pequeno, cerca de 3 s, ou US$ 0,55. Risco: o cabelo do modelo aparece ali, e a emenda cairia com a câmera andando.
 - Estimativa: de US$ 6,00 para cerca de US$ 5,20 por filme. A cobrança por segundo inteiro pode mudar o ganho.
+
+## Catálogos prontos, pesquisa de 2026-12-23
+
+Pergunta do dono: dá para usar vídeos ou ideias prontas como catálogo? Leitura nossa, não é parecer jurídico.
+
+- **Economia só no custo fixo:** vídeo pronto evita criar a cena (cerca de US$ 20), mas a troca da pessoa custa o mesmo por segundo.
+- **Pexels** ([termos](https://www.pexels.com/terms-of-service/), lidos): permite modificar e usar comercialmente; proíbe vender o conteúdo "standalone" e não garante autorização de quem aparece. Troca de rosto não é citada. Possível, com risco.
+- **Artlist:** páginas recusaram a leitura; só trechos de busca, que restringem o uso de rosto de pessoa identificável sem direitos. Não verificado. Adobe Stock, Shutterstock e Pond5: sem resposta clara. Envato: não (seção acima).
+- **Tears of Steel** (Blender, CC BY): os atores mantêm os direitos de imagem, segundo o [README](https://anna.lysator.liu.se/pub/xiph/media/tearsofsteel/tearsofsteel-footage-exr/README.txt).
+- **Efeitos prontos por foto** ([PixVerse no fal](https://fal.ai/models/fal-ai/pixverse/v5.5/effects/llms.txt)): US$ 0,15 a 0,40 por clipe curto, 40+ efeitos. Não testado; não é filme de 30 s.
+- **Ideias e pedidos prontos** ([UlazAI](https://ulazai.com/prompt-directory), 2022+): servem de inspiração; licença não verificada.
+- **Conta:** a 29 €, com US$ 6 por filme, sobram cerca de 17 € antes de anúncio e tempo; US$ 20 de criação se pagam em 2 vendas.
+- **Recomendação:** cenas próprias, bancos só para ideia e cenário, e testar a procura antes de novo gasto em método.
