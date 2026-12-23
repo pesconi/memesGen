@@ -307,3 +307,10 @@ Os três clipes passaram no juiz de semelhança, mas nenhum encaixa no filme apr
 2. **A comparação de graça vinha por último.** O juiz pago olha a pessoa; enquadramento, fundo, capa e ritmo só eram medidos no filme montado, com tudo pago, e a falha só sabia parar. Agora `conferirClipe` monta cada clipe sozinho sobre o modelo assim que ele chega: se não encaixa, volta como reprovado, gasta uma tentativa, não paga o juiz e não paga o clipe seguinte. Numa retomada, os clipes que já existem são conferidos antes de qualquer gasto.
 
 Os limites não foram afrouxados: os três clipes do cliente anterior passam, e os três do dono são reprovados (a1 e b por enquadramento e cena; a2 só por um brilho que apaga de repente no quadro 196).
+
+**Conferência ajustada em 2026-12-23 (sem gasto), depois de o dono aceitar um filme que ela barrava.** Os limites são os mesmos; mudou o que conta como defeito:
+- **Cenário:** quando a diferença passa de 16, o sistema procura a aproximação (até 25%) e o deslocamento em que o fundo volta a bater. No filme aceito cai de 22 para no máximo 15,2: era só a câmera mais perto. No filme reprovado com outro cânion continua em até 21,5.
+- **Ritmo:** ritmo baixo só conta se faltarem mais de 3 tons por quadro, ou se cair abaixo da metade. No fim da aproximação ao rosto a câmera já está parando nos filmes aprovados.
+- **Salto:** capa ou braço que entra pela borda em dois quadros seguidos não é salto. No meio da imagem, num quadro só ou piscando, continua sendo.
+- **Prova:** passam o modelo e os quatro filmes de pessoas aceitos; são barrados as versões 1, 7, 8, 9 e 10, as duas reprovadas da segunda pessoa e a montagem com o clarão. As versões 9 e 10 caem pelo tamanho e pelos trechos fixos, quase nada pela troca.
+- **O que ela não vê:** rosto, feridas e cabeça colada. Isso é dos juízes pagos. A folga é pequena (15,2 para um limite de 16) e foi medida em poucos filmes.

@@ -182,7 +182,37 @@ export function cenaEmVolta(m: Quadro, vizinhos: Quadro[], larg: number, folga =
   }
   return melhor;
 }
+/** Quanto o enquadramento pode fugir do mestre: aproximação e deslocamento (fração da largura e da altura). O filme aceito pelo dono chegou a 1,22 e a 7,5% da altura. */
+const ENQUADRE = { menor: 0.8, maior: 1.25, x: 0.09, y: 0.08 };
+/**
+ * A mesma cena filmada um pouco mais de perto ou de lado? Procura a aproximação e o deslocamento em que o fundo volta a bater e devolve a diferença que sobra.
+ * No filme aceito cai de 22 para menos de 16; outro lugar ou outra luz continua acima (17 ou mais nas versões reprovadas).
+ */
+export function cenaReenquadrada(m: Quadro, vizinhos: Quadro[], larg: number): number {
+  const alt = m.length / larg; if (alt <= 20) return Infinity;
+  const tw = Math.ceil(larg / 6), th = Math.ceil(alt / 10), mx = Math.round(larg * ENQUADRE.x), my = Math.round(alt * ENQUADRE.y);
+  const custo = (q: Quadro, s: number, dx: number, dy: number, p: number): number => {
+    const soma = new Float64Array(60), conta = new Float64Array(60), l: number[] = [];
+    for (let y = 1; y < alt - 1; y += p) for (let x = 1; x < larg - 1; x += p) {
+      const u = Math.round((x - larg / 2) * s + larg / 2 + dx), v = Math.round((y - alt / 2) * s + alt / 2 + dy);
+      if (u < 0 || v < 0 || u >= larg || v >= alt) continue;
+      const r = Math.floor(y / th) * 6 + Math.floor(x / tw); soma[r]! += Math.abs(m[y * larg + x]! - q[v * larg + u]!); conta[r]! += 1;
+    }
+    for (let r = 0; r < 60; r++) if (conta[r]! > 0.4 * (tw / p) * (th / p)) l.push(soma[r]! / conta[r]!);
+    return l.length < 36 ? Infinity : l.sort((a, b) => a - b)[Math.floor(l.length * 0.3)]!; // com pouca imagem em comum não é a mesma cena
+  };
+  const meio = vizinhos[Math.floor(vizinhos.length / 2)]!;
+  let b = { e: Infinity, s: 1, dx: 0, dy: 0 };
+  for (let s = ENQUADRE.menor; s <= ENQUADRE.maior + 1e-9; s += 0.05) for (let dy = -my; dy <= my; dy += 2) for (let dx = -mx; dx <= mx; dx += 2) {
+    const e = custo(meio, s, dx, dy, 4); if (e < b.e) b = { e, s, dx, dy };
+  }
+  let melhor = Infinity;
+  for (const q of vizinhos) for (const s of [-0.04, -0.02, 0, 0.02, 0.04].map((d) => b.s + d)) for (let dy = b.dy - 1; dy <= b.dy + 1; dy++) for (let dx = b.dx - 1; dx <= b.dx + 1; dx++) melhor = Math.min(melhor, custo(q, s, dx, dy, 2));
+  return melhor;
+}
 export interface Janela { de: number; trocado: boolean; diferenca: number; ritmo: number; problemas: string[] }
+/** Movimento que precisa faltar, em tons por quadro, para um ritmo baixo contar. No fim da aproximação a câmera já está parando: ali falta 2,6 no filme aceito e o ritmo cai a 0,61 sem travar. Nas versões que travavam faltam 6 ou mais. */
+const FALTA_MOVIMENTO = 3;
 /**
  * O filme do cliente contra o mestre, segundo a segundo: mesma imagem onde nada mudou, mesma cena e mesmo ritmo onde a pessoa mudou.
  * Provada nas versões reprovadas do herói (7, 8, 9 e 10): a cópia de celular do mestre dá 0,6; os trechos de que o dono reclamou passam do limite.
@@ -190,38 +220,45 @@ export interface Janela { de: number; trocado: boolean; diferenca: number; ritmo
 export function comparar(mestre: Quadro[], filme: Quadro[], r: Receita, larg: number): Janela[] {
   if (filme.length !== mestre.length) throw new Error(`o filme tem ${filme.length} quadros; o mestre tem ${mestre.length}`);
   const n = mestre.length, trocado = (k: number) => r.trechos.some((t) => k >= t.de && k < fimUsado(t));
-  const dif = (k: number) => (trocado(k) ? cenaEmVolta(mestre[k]!, filme.slice(Math.max(0, k - 2), k + 3), larg) : dist(mestre[k]!, filme[k]!));
+  const perto = (k: number) => filme.slice(Math.max(0, k - 2), k + 3);
+  const dif = (k: number) => (trocado(k) ? cenaEmVolta(mestre[k]!, perto(k), larg) : dist(mestre[k]!, filme[k]!));
   const passo = (q: Quadro[], k: number) => (k + 1 < n ? dist(q[k]!, q[k + 1]!) : 0);
   const saida: Janela[] = [];
   for (let de = 0; de < n;) {
     const lado = trocado(de); let ate = de;
     while (ate < n && ate < de + r.fps && trocado(ate) === lado) ate++;
-    const ks = Array.from({ length: ate - de }, (_, i) => de + i), diferenca = media(ks.filter((_, i) => !lado || i % 4 === 0).map(dif));
+    const ks = Array.from({ length: ate - de }, (_, i) => de + i), olhados = ks.filter((_, i) => !lado || i % 4 === 0);
+    let diferenca = media(olhados.map(dif));
+    if (lado && diferenca > r.limites.troca) diferenca = Math.min(diferenca, media(olhados.map((k) => cenaReenquadrada(mestre[k]!, perto(k), larg))));
     const pm = media(ks.map((k) => passo(mestre, k))), pf = media(ks.map((k) => passo(filme, k))), ritmo = Math.max(pf, 0.3) / Math.max(pm, 0.3), problemas: string[] = [];
     if (diferenca > (lado ? r.limites.troca : r.limites.fixo)) problemas.push(lado ? 'a cena não é a do modelo' : 'mudou onde nada devia mudar');
-    if (lado && ks.length >= r.fps / 2 && ritmo < r.limites.ritmoMin) problemas.push('movimento mais lento ou travado que o do modelo');
+    if (lado && ks.length >= r.fps / 2 && ritmo < r.limites.ritmoMin && (pm - pf > FALTA_MOVIMENTO || ritmo < 0.5)) problemas.push('movimento mais lento ou travado que o do modelo');
     if (lado && ks.length >= r.fps / 2 && ritmo > r.limites.ritmoMax) problemas.push('movimento mais brusco que o do modelo');
     saida.push({ de, trocado: lado, diferenca, ritmo, problemas }); de = ate;
   }
   return saida;
 }
-/** Mudança de cada região da imagem (6 por 10) de um quadro para o seguinte. A média da imagem inteira esconde o que muda só no rosto. */
-function regioes(q: Quadro[], larg: number): number[][] {
+/** Mudança de cada região da imagem (6 por 10) de um quadro para o seguinte (ou para o que vem `passo` quadros depois). A média da imagem inteira esconde o que muda só no rosto. */
+function regioes(q: Quadro[], larg: number, passo = 1): number[][] {
   const alt = q[0]!.length / larg, tw = Math.ceil(larg / 6), th = Math.max(1, Math.ceil(alt / 10));
-  return q.slice(1).map((b, k) => {
+  return q.slice(passo).map((b, k) => {
     const a = q[k]!, soma: number[] = [], conta: number[] = [];
     for (let i = 0; i < b.length; i++) { const r = Math.floor(i / larg / th) * 6 + Math.floor((i % larg) / tw); soma[r] = (soma[r] ?? 0) + Math.abs(a[i]! - b[i]!); conta[r] = (conta[r] ?? 0) + 1; }
     return soma.map((v, r) => v / conta[r]!);
   });
 }
+/** Capa ou braço entrando no quadro: região da borda, com dois passos seguidos quase iguais que se somam. O que muda de repente muda num quadro só, e um clarão de um quadro volta para onde estava. */
+const entraPelaBorda = (p: number[][], dois: number[][], k: number, r: number): boolean =>
+  (r % 6 === 0 || r % 6 === 5 || r < 6 || r >= 54) && [k - 1, k].some((i) => Math.min(p[i]?.[r] ?? 0, p[i + 1]?.[r] ?? 0) > 0.8 * p[k]![r]! && (dois[i]?.[r] ?? 0) > 1.2 * p[k]![r]!);
 /** Quanto a região que mais pulou pulou acima do próprio ritmo dela, em cada passagem de quadro. */
-const pulos = (p: number[][]) => p.map((x, k) => Math.max(...x.map((v, r) => {
+const pulos = (p: number[][], dois?: number[][]) => p.map((x, k) => Math.max(...x.map((v, r) => {
+  if (dois && entraPelaBorda(p, dois, k, r)) return 0;
   const viz = [...p.slice(Math.max(0, k - 4), k), ...p.slice(k + 1, k + 5)].map((y) => y[r]!);
   return v > 8 ? v / (media(viz) + 1.5) : 0;
 })));
 /** Pulo de uma região que o mestre não tem ali: rosto que muda de repente, corte que não existe. Na versão 1 do herói acha o quadro 58, onde o dono viu o rosto mudar. */
 export function saltosNovos(mestre: Quadro[], filme: Quadro[], larg: number): number[] {
-  const a = pulos(regioes(mestre, larg)), b = pulos(regioes(filme, larg));
+  const a = pulos(regioes(mestre, larg)), b = pulos(regioes(filme, larg), regioes(filme, larg, 2));
   return b.flatMap((v, k) => (v > 2.8 && v > 1.4 * Math.max(...a.slice(Math.max(0, k - 3), k + 4)) ? [k + 1] : []));
 }
 /** Quadro quase repetido no meio de um movimento: a sensação de "25% menos quadros" do giro. O mestre não tem nenhum. */

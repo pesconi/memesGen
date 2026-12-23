@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { acharCortes, avisoMeta, comparar, conferirFicha, conferirReceita, engasgos, escolherQuadros, exigirLimite, exigirVez, pedidosChave, problemasSemelhanca, refsChave, rostoDoTrecho, saltosNovos, SemVerba, situacao, textoChave, textoTroca, type Ficha, type Receita } from '../src/receita.ts';
+import { acharCortes, avisoMeta, cenaReenquadrada, comparar, conferirFicha, conferirReceita, engasgos, escolherQuadros, exigirLimite, exigirVez, pedidosChave, problemasSemelhanca, refsChave, rostoDoTrecho, saltosNovos, SemVerba, situacao, textoChave, textoTroca, type Ficha, type Receita } from '../src/receita.ts';
 import { custoCliente, custoPessoa, entregar, lerReceita, pedidoTroca } from '../scripts/receita.ts';
 import { MODELOS } from '../scripts/video-pago.ts';
 
@@ -48,6 +48,28 @@ test('mudança brusca que o mestre não tem é apontada no quadro certo', () => 
   const m = cena(240);
   assert.deepEqual(saltosNovos(m, m, 60), []);
   assert.deepEqual(saltosNovos(m, m.map((q, k) => (k >= 60 ? q.map((v, i) => (i < 10 ? v + 60 : v)) : q)), 60), [60]);
+});
+// Um cenário com manchas grandes, visto com aproximação e deslocamento; outra semente é outro lugar
+const lugar = (semente: number, s = 1, dx = 0, dy = 0) => Array.from({ length: 90 * 160 }, (_, i) => {
+  const x = ((i % 90) - 45) * s + 45 + dx, y = (Math.floor(i / 90) - 80) * s + 80 + dy;
+  return 128 + 50 * Math.sin(x / (5 + semente) + semente * 2) + 50 * Math.cos(y / (7 - semente) + (x * semente) / 40);
+});
+test('mesmo cenário filmado mais de perto passa; outro lugar continua barrado', () => {
+  const m = lugar(1), perto = lugar(1, 1 / 1.2, 3, 5);
+  assert.ok(cenaReenquadrada(m, [perto], 90) < r.limites.troca);
+  assert.ok(cenaReenquadrada(m, [lugar(3)], 90) > r.limites.troca);
+  const curta: Receita = { ...mini, quadros: 24, trechos: [{ ...mini.trechos[0]!, ate: 24 }] }, filme = (q: number[]) => Array.from({ length: 24 }, () => q);
+  const cenaErrada = (q: number[]) => comparar(filme(m), filme(q), curta, 90).some((j) => j.problemas.includes('a cena não é a do modelo'));
+  assert.equal(cenaErrada(perto), false); assert.equal(cenaErrada(lugar(3)), true);
+});
+test('capa que entra pela borda em dois quadros passa; no meio, num quadro só ou piscando, é apontado', () => {
+  const m = Array.from({ length: 80 }, () => Array.from({ length: 90 * 160 }, () => 100));
+  const com = (coluna: number, quanto: (k: number) => number) => m.map((q, k) => q.map((v, i) => (Math.floor((i % 90) / 15) === coluna && i >= 90 * 80 && i < 90 * 96 ? v + 50 * quanto(k) : v)));
+  const entra = (k: number) => Math.min(2, Math.max(0, k - 39)), deUmaVez = (k: number) => Number(k >= 40), pisca = (k: number) => Number(k === 40);
+  assert.deepEqual(saltosNovos(m, com(0, entra), 90), []);
+  assert.deepEqual(saltosNovos(m, com(2, entra), 90), [40, 41]);
+  assert.deepEqual(saltosNovos(m, com(0, deUmaVez), 90), [40]);
+  assert.deepEqual(saltosNovos(m, com(0, pisca), 90), [40, 41]);
 });
 test('troca de pessoa: cobra entrada e saída, e manda o vídeo, o rosto e a duração', () => {
   const c = MODELOS.kling4trocaRef!.corpo({ img: 'i', prompt: 't', seg: 5, audio: false, guia: 'v', rosto: ['f', 'p'] }) as Record<string, any>;
