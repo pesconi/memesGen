@@ -265,3 +265,18 @@ Fontes: [licença](https://help.elements.envato.com/hc/en-us/articles/3600006289
 - 25 s pagos: US$ 1,50 (Replace) ou US$ 3,00 (2 Pro), em 1080p. A Pruna avisa que ação muito rápida, oclusão e câmera extrema reduzem a consistência.
 - Conta Runware: [recarga a partir de US$ 20](https://runware.ai/docs/models-api/accounts.md); [US$ 2 grátis só com e-mail de empresa](https://runware.ai/pricing); [diz não treinar com os dados](https://runware.ai/docs/models-api/zero-data-retention.md).
 - Decisão técnica: não abrir conta lá agora. P-Video-Replace fica como plano B, na mesma conta WaveSpeed, se a troca de cabeça falhar (10 s em 1080p = US$ 0,60, com novo pedido ao dono).
+
+## Teste da WaveSpeed, feito em 2026-12-23: reprovado na conferência
+
+Quatro gerações, uma por pedaço e por serviço, com a foto de frente do dono. Gasto **US$ 0,90** (saldo de 1,00 para 0,10). Arquivos em `cenas/teste-wavespeed/` (fora do Git). Falta o dono ver.
+
+| Serviço | Rosto de perto | Giro |
+|---|---|---|
+| Cabeça (720p) | Reprovado: sorri, abre os olhos quando deviam estar fechados, íris alaranjada, pele e cabelo de boneco, machucados somem | O melhor dos quatro: a pessoa muda e a armadura fica, mas o cabelo mistura topo curto com os cachos do modelo e os machucados somem |
+| Rosto | Reprovado: mantém o rosto do modelo em quase todo o pedaço e muda perto do fim | Muda pouco: cabelo e barba continuam do modelo |
+
+- `video-head-swap` devolveu 720x1280 a **30 quadros/s, 145 quadros, 4,83 s**, para entrada de 24 quadros/s, 120 quadros, 5 s. Não encaixa no filme modelo sem reamostrar. Levou de 5 a 6 minutos por pedaço.
+- `video-face-swap` manteve 1080x1920, 24 quadros/s, 120 quadros; cerca de 1 minuto.
+- A conta aceita **duas gerações por vez**; a terceira volta com erro 429, sem cobrança.
+- O pedido da cabeça mandava manter expressão, olhos e machucados, e não foi obedecido. Uma rodada só por caso: outra semente pode variar.
+- Nenhum dos dois entra na receita.
