@@ -38,6 +38,8 @@ export const PRODUCOES: Record<string, Producao> = {
   qualidade: { livro: 'cenas/qualidade/gastos.jsonl', teto: TETO_USD, video: true },
   // Ano Novo com a família inventada. O dono liberou em 2026-12-23 até 0,80 para a cena dos fogos (0,928 gastos com a foto) e depois até 3,80 para as seis cenas que faltavam
   anonovo: { livro: 'cenas/ano-novo/gastos.jsonl', teto: 4.72, video: ['praia', 'avos', 'mae', 'pes', 'paimenina'], modelosVideo: ['kling4'], auditoria: { pedido: 'cenas/ano-novo/pedido-filme.json', laudo: 'cenas/ano-novo/auditoria-filme/laudo.json' } },
+  // Presente personalizado em desenho animado, com duas crianças inventadas. O dono liberou até 3,00 em 2026-12-23
+  presente: { livro: 'cenas/presente-teste/gastos.jsonl', teto: 3, video: ['a-estrela', 'a-ceu'], modelosVideo: ['kling4'], auditoria: { pedido: 'cenas/presente-teste/pedido.json', laudo: 'cenas/presente-teste/auditoria/laudo.json' } },
   // Vídeo-prova de Natal: o dono somou até 10 US$ aos 18,09 já gastos para as tomadas 2 a 4 no Kling 4 (2026-12-18).
   // Filme completo em 26,58. Conserto com cortes limpos (v3): o dono liberou até 7 US$ novos (2026-12-18); a etapa para em 6.
   prova: { livro: 'cenas/prova/gastos.jsonl', teto: 33.58, tetoEtapa: 32.58, video: ['entrada', 'delicia', 'noel-flagrado', 'susto', 'pra-mim', 'sentar', 'ceia'], modelosVideo: ['kling4voz', 'kling4'] },
@@ -534,6 +536,11 @@ export const IMAGENS: Record<string, ModeloImagem> = {
   nanopro: {
     endpoint: 'fal-ai/nano-banana-pro/edit', endpointTexto: 'fal-ai/nano-banana-pro', usd: () => 0.15, maxRefs: 14,
     corpo: (prompt, refs) => ({ prompt, ...(refs.length && { image_urls: refs }), aspect_ratio: '9:16', resolution: '1K', num_images: 1, limit_generations: true }),
+  },
+  nanoproTv: {
+    // O mesmo nanopro na horizontal, para filme visto na TV
+    endpoint: 'fal-ai/nano-banana-pro/edit', endpointTexto: 'fal-ai/nano-banana-pro', usd: () => 0.15, maxRefs: 14,
+    corpo: (prompt, refs) => ({ prompt, ...(refs.length && { image_urls: refs }), aspect_ratio: '16:9', resolution: '1K', num_images: 1, limit_generations: true }),
   },
   nanoproFoto: {
     // Foto horizontal só por texto (família inventada): 2K custa o mesmo que 1K
