@@ -280,3 +280,18 @@ Quatro gerações, uma por pedaço e por serviço, com a foto de frente do dono.
 - A conta aceita **duas gerações por vez**; a terceira volta com erro 429, sem cobrança.
 - O pedido da cabeça mandava manter expressão, olhos e machucados, e não foi obedecido. Uma rodada só por caso: outra semente pode variar.
 - Nenhum dos dois entra na receita.
+
+### Plano B, P-Video-Replace (pessoa inteira), 2026-12-23: reprovado na conferência
+
+Dois pedaços, uma vez cada, 720p, só com a foto de frente. Gasto **US$ 0,30** (saldo de 5,60 para 5,30). Saída 768x1408, 24 quadros/s, 120 quadros; 49 s e 99 s de espera.
+
+- **Giro:** a pessoa mais natural de todos os testes, com cabelo certo e parecida. Mas a armadura virou outra (correias cruzadas), o paredão virou montanhas e surgiram pedras no ar.
+- **Rosto de perto:** saiu outra pessoa, de olhos abertos desde o início; a câmera não chega ao rosto; armadura e pedras diferentes.
+- O pedido citava "pedras flutuando" nos dois pedaços, e no giro elas não existem: isso pode ter causado as pedras ali. Não explica a armadura, a câmera nem a outra pessoa.
+- Não encaixa no filme modelo. Fim da procura por troca barata: três serviços, seis gerações, US$ 1,20.
+
+### Onde o método atual paga sem precisar (olhado no filme modelo, não testado)
+
+- Trecho `b`: a cabeça só entra perto do quadro 585 a 590, e paga desde 566. Trecho `a1`: paga 120 quadros e usa 100. Juntos, cerca de 1,5 s, ou US$ 0,28.
+- Trecho `a2`: de 100 a cerca de 170 ele está de costas e pequeno, cerca de 3 s, ou US$ 0,55. Risco: o cabelo do modelo aparece ali, e a emenda cairia com a câmera andando.
+- Estimativa: de US$ 6,00 para cerca de US$ 5,20 por filme. A cobrança por segundo inteiro pode mudar o ganho.
