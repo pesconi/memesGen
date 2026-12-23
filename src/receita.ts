@@ -108,10 +108,10 @@ export function exigirVez(arquivo: string, antes: string[], de: (arquivo: string
 export const RESERVA_CONFERENCIA = 1;
 export class SemVerba extends Error {}
 /** Barra a peça que faria o pedido passar do teto dado pelo dono. */
-export function exigirLimite(gasto: number, usd: number, limite?: number): void {
+export function exigirLimite(gasto: number, usd: number, limite?: number, reserva = RESERVA_CONFERENCIA): void {
   if (limite === undefined) return;
   if (!(limite > 0)) throw new Error('limite do pedido precisa ser um valor em US$');
-  if (gasto + usd + RESERVA_CONFERENCIA > limite + 1e-9) throw new SemVerba(`o teto de ${limite.toFixed(2)} US$ não cobre mais esta peça: já gasto ${gasto.toFixed(2)}, ela custa ${usd.toFixed(2)} e ${RESERVA_CONFERENCIA.toFixed(2)} ficam para conferir`);
+  if (gasto + usd + reserva > limite + 1e-9) throw new SemVerba(`o teto de ${limite.toFixed(2)} US$ não cobre mais este passo: já gasto ${gasto.toFixed(2)}, ele pode custar ${usd.toFixed(2)}${reserva ? ` e ${reserva.toFixed(2)} ficam para conferir` : ''}`);
 }
 /** Aviso quando o cliente vai sair mais caro que a meta. Não recusa: parar no meio joga fora tudo o que já foi pago. */
 export function avisoMeta(gasto: number, usd: number, reservaClipes: number, meta: number): string | null {

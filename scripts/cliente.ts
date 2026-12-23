@@ -116,7 +116,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     const x = await fazerCliente(arq, pasta);
     console.log(x.entregues.length ? `entregue:\n${x.entregues.join('\n')}` : `filme pronto e conferido em ${x.filme}; a receita ainda não foi provada, então falta o sim do dono para entregar`);
     console.log(gasto());
-  } catch (e) {
+  } catch (erro) {
+    const e = erro instanceof SemVerba ? new Pendencia('teto do pedido', [erro.message]) : erro;
     if (!(e instanceof Pendencia)) throw e;
     writeFileSync(`${pasta}/pendencia.json`, JSON.stringify({ quando: new Date().toISOString(), etapa: e.etapa, motivos: e.motivos }, null, 1));
     console.log(`PRECISA DE UMA PESSOA em "${e.etapa}":\n${e.motivos.map((m) => `- ${m}`).join('\n')}\n${gasto()}`);
