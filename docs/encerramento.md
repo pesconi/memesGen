@@ -28,6 +28,6 @@ Leitura de apoio, sem código: `docs/direcao.md` (ritmo, câmera, luz e som).
 - **Conferência de emendas** (`scripts/emendas.ts`): só ajuda em plano contínuo feito de vários clipes, que ele não usa.
 - **Rosto, clientes, pedidos, Saldo, fila e ComfyUI**: sem uso lá.
 
-## O que fica no PC
+## Arquivos apagados
 
-`cenas/` (22 GB) e `data/` (66 MB) estão fora do Git e só existem neste PC. Nada foi apagado; apagar depende do usuário.
+Em 2026-12-24, a pedido do usuário ("Pode apagar tudo"), foram apagados `cenas/` (22 GB), `data/`, as imagens de `projetos/natal/quadros/` e os 6 vídeos do herói em Downloads. Não há cópia. Os livros detalhados de gastos foram junto; o total está no começo deste documento.
